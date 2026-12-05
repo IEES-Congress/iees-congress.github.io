@@ -7,7 +7,7 @@
 
     <title>IEES 2027 | International Congress on Energetic and Environmental Systems</title>
 
-    <meta name="description" content="Official website of the Fifth International Congress on Energetic and Environmental Systems (IEES 2027).">
+    <meta name="description" content="Fifth International Congress on Energetic and Environmental Systems — IEES 2027. An international scientific forum for energy, engineering and environmental research.">
 
     <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
     <link rel="stylesheet" href="style.css">
@@ -15,88 +15,74 @@
 
 <body>
 
-<!-- =========================
-     HEADER AND NAVIGATION
-========================= -->
-
 <header class="site-header">
     <div class="header-container">
 
-        <a href="index.html" class="logo">
-            <img src="./IEES%20LOGO.png" alt="IEES 2027 Logo">
+        <a href="index.html" class="logo" aria-label="IEES 2027 home">
+            <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
         </a>
 
         <input type="checkbox" id="menu-toggle" class="menu-toggle">
 
-        <label for="menu-toggle" class="menu-button" aria-label="Open navigation menu">
+        <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
             <span></span>
             <span></span>
             <span></span>
         </label>
 
-        <nav class="main-navigation">
+        <nav class="main-navigation" aria-label="Main navigation">
             <ul class="nav-links">
 
                 <li>
                     <a href="index.html" class="nav-link active">Home</a>
                 </li>
 
-                <li>
-                    <details class="nav-dropdown">
-                        <summary class="nav-link">IEES '27</summary>
-                        <ul class="dropdown-menu">
-                            <li><a href="welcome.html">Welcome Message</a></li>
-                            <li><a href="call-for-papers.html">Call for Papers</a></li>
-                            <li><a href="topics.html">Congress Topics</a></li>
-                            <li><a href="important-dates.html">Important Dates</a></li>
-                            <li><a href="keynote-speakers.html">Keynote Speakers</a></li>
-                            <li><a href="scientific-programme.html">Scientific Programme</a></li>
-                            <li><a href="workshops-tutorials.html">Workshops and Tutorials</a></li>
-                            <li><a href="social-programme.html">Social Programme</a></li>
-                            <li><a href="venue-travel.html">Venue and Travel</a></li>
-                        </ul>
-                    </details>
+                <li class="nav-dropdown">
+                    <a href="welcome.html" class="nav-link">IEES '27</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="welcome.html">Welcome message</a></li>
+                        <li><a href="call-for-papers.html">Call for papers</a></li>
+                        <li><a href="topics.html">Congress topics</a></li>
+                        <li><a href="important-dates.html">Important dates</a></li>
+                        <li><a href="keynote-speakers.html">Keynote speakers</a></li>
+                        <li><a href="scientific-programme.html">Scientific programme</a></li>
+                        <li><a href="workshops-tutorials.html">Workshops and tutorials</a></li>
+                        <li><a href="social-programme.html">Social programme</a></li>
+                        <li><a href="venue-travel.html">Venue and travel</a></li>
+                    </ul>
                 </li>
 
-                <li>
-                    <details class="nav-dropdown">
-                        <summary class="nav-link">Submission</summary>
-                        <ul class="dropdown-menu">
-                            <li><a href="guidelines.html">Submission Guidelines and Templates</a></li>
-                            <li><a href="submission.html">Submit Your Paper</a></li>
-                        </ul>
-                    </details>
+                <li class="nav-dropdown">
+                    <a href="submission.html" class="nav-link">Submission</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="guidelines.html">Author guidelines and templates</a></li>
+                        <li><a href="submission.html">Submit your paper</a></li>
+                    </ul>
                 </li>
 
-                <li>
-                    <details class="nav-dropdown">
-                        <summary class="nav-link">Publications</summary>
-                        <ul class="dropdown-menu">
-                            <li><a href="proceedings.html">Congress Proceedings</a></li>
-                            <li><a href="best-paper-awards.html">Best Paper Awards</a></li>
-                            <li><a href="publication-partners.html">Publication Partners</a></li>
-                        </ul>
-                    </details>
+                <li class="nav-dropdown">
+                    <a href="proceedings.html" class="nav-link">Publications</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="proceedings.html">Congress proceedings</a></li>
+                        <li><a href="best-paper-awards.html">Best paper awards</a></li>
+                        <li><a href="publication-partners.html">Publication partners</a></li>
+                    </ul>
                 </li>
 
-                <li>
-                    <details class="nav-dropdown">
-                        <summary class="nav-link">Registration</summary>
-                        <ul class="dropdown-menu">
-                            <li><a href="registration-fees.html">Fees and Payment Terms</a></li>
-                            <li><a href="register.html">Register</a></li>
-                        </ul>
-                    </details>
+                <li class="nav-dropdown">
+                    <a href="registration.html" class="nav-link">Registration</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="registration-fees.html">Fees and payment terms</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
                 </li>
 
-                <li>
-                    <details class="nav-dropdown">
-                        <summary class="nav-link">About IEES</summary>
-                        <ul class="dropdown-menu">
-                            <li><a href="history.html">History</a></li>
-                            <li><a href="past-events.html">Past Events</a></li>
-                        </ul>
-                    </details>
+                <li class="nav-dropdown">
+                    <a href="history.html" class="nav-link">About IEES</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="history.html">History</a></li>
+                        <li><a href="past-events.html">Past events</a></li>
+                    </ul>
                 </li>
 
                 <li>
@@ -106,530 +92,428 @@
             </ul>
 
             <a href="submission.html" class="mobile-submit">
-                Submit Your Paper
+                Submit your paper
             </a>
         </nav>
 
         <a href="submission.html" class="header-button">
-            Submit Your Paper
-            <span>↗</span>
+            Submit your paper <span>↗</span>
         </a>
 
     </div>
 </header>
 
 
-<!-- =========================
-     HERO SECTION
-========================= -->
-
 <main>
 
-<section class="hero-section">
+    <!-- Hero banner -->
 
-    <div class="hero-overlay"></div>
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
 
-    <div class="hero-content">
+        <div class="hero-content">
 
-        <div class="hero-label">
-            <span class="label-line"></span>
-            FIFTH INTERNATIONAL CONGRESS
-            <span class="label-line"></span>
-        </div>
-
-        <h1>
-            Energetic and
-            <span>Environmental Systems</span>
-        </h1>
-
-        <p class="hero-subtitle">
-            IEES 2027
-        </p>
-
-        <p class="hero-description">
-            Advancing scientific knowledge, fostering innovation,
-            and promoting sustainable solutions for a better
-            energy and environmental future.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="call-for-papers.html" class="button button-orange">
-                Call for Papers
-                <span>↗</span>
-            </a>
-
-            <a href="about-iees.html" class="button button-outline">
-                Discover IEES
-            </a>
-        </div>
-
-        <div class="hero-bottom-note">
-            <span class="hero-dot"></span>
-            International Scientific Exchange and Collaboration
-        </div>
-
-    </div>
-
-    <div class="hero-side-text">
-        IEES 2027
-    </div>
-
-</section>
-
-
-<!-- =========================
-     CONGRESS INTRODUCTION
-========================= -->
-
-<section class="intro-section section-padding">
-
-    <div class="section-heading">
-        <span class="section-kicker">WELCOME TO IEES 2027</span>
-
-        <h2>
-            Connecting Research,
-            <span>Innovation and Sustainability</span>
-        </h2>
-
-        <div class="heading-decoration"></div>
-    </div>
-
-    <div class="intro-content">
-
-        <div class="intro-text">
-            <p>
-                The Fifth International Congress on Energetic and
-                Environmental Systems (IEES 2027) aims to provide
-                an international scientific forum for researchers,
-                academics, engineers and professionals to exchange
-                knowledge and discuss recent developments in energy
-                and environmental sciences.
+            <p class="hero-eyebrow">
+                Fifth international congress
             </p>
 
-            <p>
-                The congress encourages interdisciplinary dialogue,
-                scientific collaboration and innovative approaches
-                addressing current and emerging challenges in
-                sustainable energy and environmental systems.
+            <div class="hero-accent"></div>
+
+            <h1>
+                International Congress on
+                <span>Energetic and Environmental Systems</span>
+            </h1>
+
+            <p class="hero-edition">IEES 2027</p>
+
+            <p class="hero-description">
+                A scientific meeting point for research, innovation and
+                collaboration in energy and environmental systems.
             </p>
 
-            <a href="welcome.html" class="text-link">
-                Discover the Congress <span>→</span>
-            </a>
-        </div>
-
-        <div class="intro-highlight">
-            <div class="highlight-number">05</div>
-            <div class="highlight-line"></div>
-            <div class="highlight-title">FIFTH EDITION</div>
-            <p>
-                Continuing the IEES scientific exchange
-                and collaboration.
-            </p>
-            <span class="highlight-watermark">IEES</span>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     CONGRESS AT A GLANCE
-========================= -->
-
-<section class="glance-section">
-
-    <div class="glance-container">
-
-        <div class="glance-item">
-            <span class="glance-icon">01</span>
-            <div>
-                <h3>International Exchange</h3>
-                <p>Connecting researchers and professionals.</p>
-            </div>
-        </div>
-
-        <div class="glance-item">
-            <span class="glance-icon">02</span>
-            <div>
-                <h3>Scientific Innovation</h3>
-                <p>Sharing emerging research and technologies.</p>
-            </div>
-        </div>
-
-        <div class="glance-item">
-            <span class="glance-icon">03</span>
-            <div>
-                <h3>Sustainable Future</h3>
-                <p>Exploring solutions for global challenges.</p>
-            </div>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     SCIENTIFIC TOPICS
-========================= -->
-
-<section class="topics-section section-padding">
-
-    <div class="section-heading">
-        <span class="section-kicker">RESEARCH AND SCIENTIFIC EXCHANGE</span>
-
-        <h2>
-            Explore the <span>Congress Topics</span>
-        </h2>
-
-        <p>
-            IEES 2027 welcomes scientific contributions covering
-            a broad range of energy, engineering and environmental
-            research fields.
-        </p>
-
-        <div class="heading-decoration"></div>
-    </div>
-
-    <div class="topics-grid">
-
-        <article class="topic-card">
-            <span class="topic-number">01</span>
-            <div class="topic-icon">♻</div>
-            <h3>Renewable Energy</h3>
-            <p>
-                Renewable technologies, sustainable development
-                and clean energy solutions.
-            </p>
-            <a href="topics.html">Explore topic <span>→</span></a>
-        </article>
-
-        <article class="topic-card">
-            <span class="topic-number">02</span>
-            <div class="topic-icon">H₂</div>
-            <h3>Hydrogen and Fuel Cells</h3>
-            <p>
-                Hydrogen production, storage, fuel cells
-                and emerging technologies.
-            </p>
-            <a href="topics.html">Explore topic <span>→</span></a>
-        </article>
-
-        <article class="topic-card">
-            <span class="topic-number">03</span>
-            <div class="topic-icon">⚡</div>
-            <h3>Smart Energy Systems</h3>
-            <p>
-                Intelligent energy networks, management
-                and optimization.
-            </p>
-            <a href="topics.html">Explore topic <span>→</span></a>
-        </article>
-
-        <article class="topic-card">
-            <span class="topic-number">04</span>
-            <div class="topic-icon">AI</div>
-            <h3>Artificial Intelligence</h3>
-            <p>
-                Digital solutions, data-driven modelling
-                and intelligent technologies.
-            </p>
-            <a href="topics.html">Explore topic <span>→</span></a>
-        </article>
-
-        <article class="topic-card">
-            <span class="topic-number">05</span>
-            <div class="topic-icon">◈</div>
-            <h3>Advanced Materials</h3>
-            <p>
-                Advanced materials, nanomaterials
-                and functional applications.
-            </p>
-            <a href="topics.html">Explore topic <span>→</span></a>
-        </article>
-
-        <article class="topic-card">
-            <span class="topic-number">06</span>
-            <div class="topic-icon">⚙</div>
-            <h3>Thermal Engineering</h3>
-            <p>
-                Thermal sciences, fluid mechanics
-                and energy conversion systems.
-            </p>
-            <a href="topics.html">Explore topic <span>→</span></a>
-        </article>
-
-    </div>
-
-    <div class="section-bottom-link">
-        <a href="topics.html" class="button button-green">
-            View All Congress Topics <span>→</span>
-        </a>
-    </div>
-
-</section>
-
-
-<!-- =========================
-     IMPORTANT INFORMATION
-========================= -->
-
-<section class="information-section">
-
-    <div class="information-container">
-
-        <div class="information-heading">
-            <span class="section-kicker">PLAN YOUR PARTICIPATION</span>
-
-            <h2>
-                Everything You Need
-                <span>for IEES 2027</span>
-            </h2>
-
-            <p>
-                Explore the essential information for authors,
-                participants and visitors.
-            </p>
-        </div>
-
-        <div class="information-grid">
-
-            <a href="important-dates.html" class="information-card">
-                <span class="info-card-number">01</span>
-                <div class="info-card-icon">◷</div>
-                <h3>Important Dates</h3>
-                <p>Stay informed about congress deadlines and announcements.</p>
-                <span class="info-arrow">↗</span>
-            </a>
-
-            <a href="keynote-speakers.html" class="information-card">
-                <span class="info-card-number">02</span>
-                <div class="info-card-icon">✦</div>
-                <h3>Keynote Speakers</h3>
-                <p>Discover distinguished researchers and keynote lectures.</p>
-                <span class="info-arrow">↗</span>
-            </a>
-
-            <a href="guidelines.html" class="information-card">
-                <span class="info-card-number">03</span>
-                <div class="info-card-icon">▤</div>
-                <h3>Author Guidelines</h3>
-                <p>Find the information needed to prepare your contribution.</p>
-                <span class="info-arrow">↗</span>
-            </a>
-
-            <a href="registration-fees.html" class="information-card">
-                <span class="info-card-number">04</span>
-                <div class="info-card-icon">◎</div>
-                <h3>Registration</h3>
-                <p>Explore registration information and participation details.</p>
-                <span class="info-arrow">↗</span>
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     SCIENTIFIC PROGRAMME
-========================= -->
-
-<section class="programme-section section-padding">
-
-    <div class="programme-content">
-
-        <div class="programme-visual">
-            <div class="programme-visual-inner">
-                <span class="programme-small">IEES 2027</span>
-                <span class="programme-symbol">E<span>+</span></span>
-                <span class="programme-visual-caption">
-                    SCIENCE · TECHNOLOGY · SUSTAINABILITY
-                </span>
-            </div>
-        </div>
-
-        <div class="programme-text">
-            <span class="section-kicker">BE PART OF THE DISCUSSION</span>
-
-            <h2>
-                Scientific Programme
-                <span>and Activities</span>
-            </h2>
-
-            <p>
-                The scientific programme will bring together
-                keynote lectures, technical presentations,
-                workshops and tutorials, and opportunities
-                for scientific interaction.
-            </p>
-
-            <div class="programme-links">
-                <a href="scientific-programme.html">
-                    Scientific Programme <span>→</span>
+            <div class="hero-buttons">
+                <a href="call-for-papers.html" class="button button-orange">
+                    Call for papers <span>↗</span>
                 </a>
 
-                <a href="workshops-tutorials.html">
-                    Workshops and Tutorials <span>→</span>
-                </a>
-
-                <a href="social-programme.html">
-                    Social Programme <span>→</span>
+                <a href="welcome.html" class="button button-outline">
+                    Discover the congress
                 </a>
             </div>
 
         </div>
 
-    </div>
+        <div class="hero-bottom-line">
+            <span></span>
+            Research · Innovation · Sustainability
+        </div>
+    </section>
 
-</section>
+
+    <!-- Welcome section -->
+
+    <section class="intro-section section-padding">
+        <div class="section-heading">
+            <p class="section-kicker">Welcome to IEES 2027</p>
+            <h2>Connecting research, innovation and sustainability</h2>
+            <div class="heading-decoration"></div>
+        </div>
+
+        <div class="intro-content">
+            <div class="intro-text">
+                <p>
+                    The Fifth International Congress on Energetic and
+                    Environmental Systems (IEES 2027) aims to provide an
+                    international scientific forum for researchers,
+                    academics, engineers and professionals.
+                </p>
+
+                <p>
+                    The congress will encourage the exchange of scientific
+                    knowledge, the presentation of innovative research and
+                    the development of collaborations addressing current
+                    challenges in energy, engineering and environmental
+                    systems.
+                </p>
+
+                <a href="welcome.html" class="text-link">
+                    Discover the congress <span>→</span>
+                </a>
+            </div>
+
+            <div class="intro-highlight">
+                <span class="highlight-number">05</span>
+                <div class="highlight-line"></div>
+                <h3>Fifth edition</h3>
+                <p>
+                    Continuing the IEES tradition of scientific exchange
+                    and collaboration.
+                </p>
+                <span class="highlight-watermark">IEES</span>
+            </div>
+        </div>
+    </section>
 
 
-<!-- =========================
-     SUBMISSION CALL TO ACTION
-========================= -->
+    <!-- Congress highlights -->
 
-<section class="submission-banner">
+    <section class="glance-section">
+        <div class="glance-container">
 
-    <div class="submission-banner-content">
+            <article class="glance-item">
+                <span class="glance-number">01</span>
+                <div>
+                    <h3>International exchange</h3>
+                    <p>Connecting researchers and professionals.</p>
+                </div>
+            </article>
 
-        <div>
-            <span class="section-kicker">CALL FOR SCIENTIFIC CONTRIBUTIONS</span>
+            <article class="glance-item">
+                <span class="glance-number">02</span>
+                <div>
+                    <h3>Scientific innovation</h3>
+                    <p>Sharing research and emerging technologies.</p>
+                </div>
+            </article>
 
-            <h2>
-                Share Your Research.
-                <span>Shape the Future.</span>
-            </h2>
+            <article class="glance-item">
+                <span class="glance-number">03</span>
+                <div>
+                    <h3>Sustainable development</h3>
+                    <p>Exploring solutions for global challenges.</p>
+                </div>
+            </article>
 
+        </div>
+    </section>
+
+
+    <!-- Congress topics -->
+
+    <section class="topics-section section-padding">
+        <div class="section-heading">
+            <p class="section-kicker">Research and scientific exchange</p>
+            <h2>Explore the congress topics</h2>
             <p>
-                Researchers and professionals are invited to
-                contribute to the scientific exchange at IEES 2027.
+                IEES 2027 welcomes contributions across a broad range of
+                energy, engineering and environmental research fields.
             </p>
+            <div class="heading-decoration"></div>
         </div>
 
-        <a href="submission.html" class="button button-white">
-            Submit Your Paper <span>↗</span>
-        </a>
+        <div class="topics-grid">
 
-    </div>
+            <article class="topic-card">
+                <span class="topic-number">01</span>
+                <div class="topic-icon">♻</div>
+                <h3>Renewable energy</h3>
+                <p>
+                    Renewable technologies, sustainable development and
+                    clean energy solutions.
+                </p>
+                <a href="topics.html">Explore topic <span>→</span></a>
+            </article>
 
-</section>
+            <article class="topic-card">
+                <span class="topic-number">02</span>
+                <div class="topic-icon">H₂</div>
+                <h3>Hydrogen and fuel cells</h3>
+                <p>
+                    Hydrogen production, storage, fuel cells and
+                    emerging technologies.
+                </p>
+                <a href="topics.html">Explore topic <span>→</span></a>
+            </article>
+
+            <article class="topic-card">
+                <span class="topic-number">03</span>
+                <div class="topic-icon">⚡</div>
+                <h3>Smart energy systems</h3>
+                <p>
+                    Intelligent energy networks, energy management
+                    and optimization.
+                </p>
+                <a href="topics.html">Explore topic <span>→</span></a>
+            </article>
+
+            <article class="topic-card">
+                <span class="topic-number">04</span>
+                <div class="topic-icon">AI</div>
+                <h3>Artificial intelligence</h3>
+                <p>
+                    Digital solutions, data-driven modelling and
+                    intelligent technologies.
+                </p>
+                <a href="topics.html">Explore topic <span>→</span></a>
+            </article>
+
+            <article class="topic-card">
+                <span class="topic-number">05</span>
+                <div class="topic-icon">◈</div>
+                <h3>Advanced materials</h3>
+                <p>
+                    Advanced materials, nanomaterials and
+                    functional applications.
+                </p>
+                <a href="topics.html">Explore topic <span>→</span></a>
+            </article>
+
+            <article class="topic-card">
+                <span class="topic-number">06</span>
+                <div class="topic-icon">⚙</div>
+                <h3>Thermal engineering</h3>
+                <p>
+                    Thermal sciences, fluid mechanics and
+                    energy conversion systems.
+                </p>
+                <a href="topics.html">Explore topic <span>→</span></a>
+            </article>
+
+        </div>
+
+        <div class="section-bottom-link">
+            <a href="topics.html" class="button button-green">
+                View all congress topics <span>→</span>
+            </a>
+        </div>
+    </section>
 
 
-<!-- =========================
-     SPONSORS AND PARTNERS
-========================= -->
+    <!-- Important information -->
 
-<section class="partners-section section-padding">
+    <section class="information-section section-padding">
+        <div class="information-container">
 
-    <div class="section-heading">
-        <span class="section-kicker">COLLABORATION AND SUPPORT</span>
+            <div class="section-heading">
+                <p class="section-kicker">Plan your participation</p>
+                <h2>Everything you need for IEES 2027</h2>
+                <p>
+                    Explore essential information for authors,
+                    participants and visitors.
+                </p>
+                <div class="heading-decoration"></div>
+            </div>
 
-        <h2>
-            Our Sponsors and <span>Partners</span>
-        </h2>
+            <div class="information-grid">
 
-        <p>
-            We value the support of academic institutions,
-            scientific organizations and industry partners.
+                <a href="important-dates.html" class="information-card">
+                    <span class="info-number">01</span>
+                    <div class="info-icon">◷</div>
+                    <h3>Important dates</h3>
+                    <p>Follow the congress deadlines and announcements.</p>
+                    <span class="info-arrow">↗</span>
+                </a>
+
+                <a href="keynote-speakers.html" class="information-card">
+                    <span class="info-number">02</span>
+                    <div class="info-icon">✦</div>
+                    <h3>Keynote speakers</h3>
+                    <p>Discover keynote lectures and invited researchers.</p>
+                    <span class="info-arrow">↗</span>
+                </a>
+
+                <a href="guidelines.html" class="information-card">
+                    <span class="info-number">03</span>
+                    <div class="info-icon">▤</div>
+                    <h3>Author guidelines</h3>
+                    <p>Prepare your contribution using the author instructions.</p>
+                    <span class="info-arrow">↗</span>
+                </a>
+
+                <a href="registration-fees.html" class="information-card">
+                    <span class="info-number">04</span>
+                    <div class="info-icon">◎</div>
+                    <h3>Registration</h3>
+                    <p>Find registration information and participation details.</p>
+                    <span class="info-arrow">↗</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Scientific programme -->
+
+    <section class="programme-section section-padding">
+        <div class="programme-content">
+
+            <div class="programme-visual">
+                <div class="programme-visual-inner">
+                    <p>IEES 2027</p>
+                    <div class="programme-symbol">E<span>+</span></div>
+                    <span>Science · Technology · Sustainability</span>
+                </div>
+            </div>
+
+            <div class="programme-text">
+                <p class="section-kicker">Be part of the discussion</p>
+                <h2>Scientific programme and activities</h2>
+
+                <p>
+                    The scientific programme will bring together keynote
+                    lectures, technical presentations, workshops, tutorials
+                    and opportunities for scientific interaction.
+                </p>
+
+                <div class="programme-links">
+                    <a href="scientific-programme.html">
+                        Scientific programme <span>→</span>
+                    </a>
+
+                    <a href="workshops-tutorials.html">
+                        Workshops and tutorials <span>→</span>
+                    </a>
+
+                    <a href="social-programme.html">
+                        Social programme <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Call for papers -->
+
+    <section class="submission-banner">
+        <div class="submission-banner-content">
+            <div>
+                <p class="section-kicker">Call for scientific contributions</p>
+                <h2>Share your research. <span>Shape the future.</span></h2>
+                <p>
+                    Researchers and professionals are invited to contribute
+                    to the scientific exchange at IEES 2027.
+                </p>
+            </div>
+
+            <a href="submission.html" class="button button-white">
+                Submit your paper <span>↗</span>
+            </a>
+        </div>
+    </section>
+
+
+    <!-- Sponsors and partners -->
+
+    <section class="partners-section section-padding">
+        <div class="section-heading">
+            <p class="section-kicker">Collaboration and support</p>
+            <h2>Our sponsors and partners</h2>
+            <p>
+                We value the support of academic institutions,
+                scientific organizations and industry partners.
+            </p>
+            <div class="heading-decoration"></div>
+        </div>
+
+        <div class="partners-placeholder">
+            <div class="partner-placeholder-card">Institutional partner</div>
+            <div class="partner-placeholder-card">Scientific partner</div>
+            <div class="partner-placeholder-card">Industry partner</div>
+            <div class="partner-placeholder-card">Supporting organization</div>
+        </div>
+
+        <p class="partners-note">
+            Partner and sponsor information will be announced.
         </p>
+    </section>
 
-        <div class="heading-decoration"></div>
-    </div>
 
-    <div class="partners-placeholder">
+    <!-- Contact -->
 
-        <div class="partner-placeholder-card">
-            <span>Institutional Partner</span>
+    <section class="contact-strip">
+        <div class="contact-strip-content">
+            <div>
+                <p class="section-kicker">Stay connected</p>
+                <h2>Have a question about IEES 2027?</h2>
+                <p>Contact the congress organizing team for further information.</p>
+            </div>
+
+            <a href="contact.html" class="button button-green">
+                Contact us <span>→</span>
+            </a>
         </div>
-
-        <div class="partner-placeholder-card">
-            <span>Scientific Partner</span>
-        </div>
-
-        <div class="partner-placeholder-card">
-            <span>Industry Partner</span>
-        </div>
-
-        <div class="partner-placeholder-card">
-            <span>Supporting Organization</span>
-        </div>
-
-    </div>
-
-    <p class="partners-note">
-        Partner and sponsor information will be announced.
-    </p>
-
-</section>
-
-
-<!-- =========================
-     CONTACT CTA
-========================= -->
-
-<section class="contact-strip">
-
-    <div class="contact-strip-content">
-        <div>
-            <span class="section-kicker">STAY CONNECTED</span>
-            <h2>Have a question about IEES 2027?</h2>
-            <p>Contact the congress organizing team for further information.</p>
-        </div>
-
-        <a href="contact.html" class="button button-green">
-            Contact Us <span>→</span>
-        </a>
-    </div>
-
-</section>
+    </section>
 
 </main>
 
 
-<!-- =========================
-     FOOTER
-========================= -->
-
 <footer class="site-footer">
-
     <div class="footer-main">
 
         <div class="footer-brand">
             <a href="index.html">
-                <img src="./IEES%20LOGO.png" alt="IEES Logo">
+                <img src="./IEES%20LOGO.png" alt="IEES logo">
             </a>
 
             <p>
-                Fifth International Congress on Energetic
-                and Environmental Systems.
+                Fifth International Congress on Energetic and
+                Environmental Systems.
             </p>
         </div>
 
         <div class="footer-column">
             <h3>IEES '27</h3>
-            <a href="welcome.html">Welcome Message</a>
-            <a href="topics.html">Congress Topics</a>
-            <a href="important-dates.html">Important Dates</a>
-            <a href="keynote-speakers.html">Keynote Speakers</a>
+            <a href="welcome.html">Welcome message</a>
+            <a href="topics.html">Congress topics</a>
+            <a href="important-dates.html">Important dates</a>
+            <a href="keynote-speakers.html">Keynote speakers</a>
         </div>
 
         <div class="footer-column">
-            <h3>For Authors</h3>
-            <a href="call-for-papers.html">Call for Papers</a>
-            <a href="guidelines.html">Author Guidelines</a>
-            <a href="submission.html">Submit Your Paper</a>
-            <a href="proceedings.html">Congress Proceedings</a>
+            <h3>For authors</h3>
+            <a href="call-for-papers.html">Call for papers</a>
+            <a href="guidelines.html">Author guidelines</a>
+            <a href="submission.html">Submit your paper</a>
+            <a href="proceedings.html">Congress proceedings</a>
         </div>
 
         <div class="footer-column">
             <h3>Explore</h3>
             <a href="history.html">History</a>
-            <a href="past-events.html">Past Events</a>
+            <a href="past-events.html">Past events</a>
             <a href="registration.html">Registration</a>
             <a href="contact.html">Contact</a>
         </div>
@@ -638,14 +522,11 @@
 
     <div class="footer-bottom">
         <p>
-            © 2027 International Congress on Energetic and
-            Environmental Systems (IEES 2027).
-            All rights reserved.
+            © 2027 International Congress on Energetic and Environmental
+            Systems (IEES 2027). All rights reserved.
         </p>
-
-        <a href="index.html">Back to top ↑</a>
+        <a href="#top">Back to top ↑</a>
     </div>
-
 </footer>
 
 <script src="script.js"></script>
