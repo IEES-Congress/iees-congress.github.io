@@ -1,3 +1,4 @@
+
 /* =========================================================
    IEES 2027 — GLOBAL WEBSITE STYLESHEET
    Primary emerald: #1CB08F
@@ -1942,3 +1943,76 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
     }
 }
 
+/* =========================================================
+   IEES 2027 — HERO EVENT DATE AND LOCATION
+   Added without changing the existing website styles.
+========================================================= */
+
+.hero-bottom-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.hero-bottom-line > span {
+    display: none;
+}
+
+.hero-event-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.hero-event-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.hero-event-item svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+    fill: none;
+    stroke: var(--iees-green);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 600px) {
+    .hero-bottom-line {
+        right: 16px;
+        bottom: 16px;
+        left: 16px;
+        justify-content: center;
+    }
+
+    .hero-event-info {
+        gap: 4px;
+    }
+
+    .hero-event-item {
+        gap: 7px;
+        font-size: 13px;
+    }
+
+    .hero-event-item svg {
+        width: 17px;
+        height: 17px;
+        flex-basis: 17px;
+    }
+}
