@@ -1942,3 +1942,99 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
     }
 }
 
+
+/* =========================================================
+   IEES 2027 — HERO DATE AND LOCATION
+   Transparent information row replacing the old slogan
+========================================================= */
+
+.hero-bottom-line {
+    position: absolute;
+    z-index: 3;
+    right: 20px;
+    bottom: 25px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(24px, 5vw, 64px);
+    padding: 0;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: 0.025em;
+    line-height: 1.4;
+    text-align: left;
+    text-transform: none;
+}
+
+.hero-info-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    min-height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #FFFFFF;
+    white-space: nowrap;
+}
+
+.hero-info-icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.96;
+}
+
+.hero-bottom-line .hero-info-item span {
+    display: inline;
+    width: auto;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    text-transform: none;
+}
+
+@media (max-width: 600px) {
+    .hero-bottom-line {
+        bottom: 17px;
+        right: 12px;
+        left: 12px;
+        gap: 12px 22px;
+        font-size: 12px;
+    }
+
+    .hero-info-item {
+        gap: 7px;
+    }
+
+    .hero-info-icon {
+        width: 19px;
+        height: 19px;
+        flex-basis: 19px;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero-bottom-line {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+}
