@@ -1945,7 +1945,7 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
 
 /* =========================================================
    IEES 2027 — HERO EVENT DATE AND LOCATION
-   Clean horizontal layout with no background panel.
+   Horizontal layout: date and location on one line.
 ========================================================= */
 
 .hero-bottom-line {
@@ -1960,16 +1960,17 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
     width: max-content;
     max-width: calc(100% - 40px);
     gap: 0;
-    padding: 0;
+    padding: 10px 16px;
     transform: translateX(-50%);
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 7px;
+    background: rgba(5, 45, 37, 0.72);
     color: #FFFFFF;
     text-align: left;
     text-transform: none;
     letter-spacing: 0;
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
 }
 
 /* Hide the original decorative line */
@@ -1977,15 +1978,17 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
     display: none !important;
 }
 
+/* IMPORTANT: only the two information groups are laid out here */
 .hero-event-info {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 30px;
+    gap: 28px;
     width: auto;
 }
 
+/* Date and location: icon + text */
 .hero-event-item {
     display: inline-flex;
     flex: 0 0 auto;
@@ -2003,16 +2006,14 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
     white-space: nowrap;
 }
 
-/* Keep the text white and prevent inherited decorative span styling */
+/* Prevent the old .hero-bottom-line span rule from creating orange bars */
 .hero-bottom-line .hero-event-item > span {
     display: inline !important;
     width: auto !important;
     height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
-    border: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
+    background: none !important;
     color: #FFFFFF !important;
     font: inherit;
     line-height: inherit;
@@ -2020,7 +2021,7 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
     text-transform: none;
 }
 
-/* White outline icons to match the text */
+/* Calendar and location icons */
 .hero-event-item svg {
     display: block;
     width: 21px;
@@ -2028,16 +2029,18 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
     flex: 0 0 21px;
     margin: 0;
     fill: none;
-    stroke: #FFFFFF;
+    stroke: var(--iees-green);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 
+/* Mobile */
 @media (max-width: 600px) {
     .hero-bottom-line {
         bottom: 16px;
         max-width: calc(100% - 24px);
+        padding: 9px 11px;
     }
 
     .hero-event-info {
@@ -2058,9 +2061,11 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
     }
 }
 
+/* Very narrow screens: keep both items readable without overlap */
 @media (max-width: 360px) {
     .hero-bottom-line {
         max-width: calc(100% - 16px);
+        padding: 8px;
     }
 
     .hero-event-info {
