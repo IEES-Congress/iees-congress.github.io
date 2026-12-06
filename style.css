@@ -2038,3 +2038,151 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
         gap: 8px;
     }
 }
+/* =========================================================
+   IEES 2027 — TWO-SLIDE HERO CAROUSEL & INDICATORS
+========================================================= */
+
+.hero-carousel {
+    position: relative;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+}
+
+.hero-track {
+    display: flex;
+    width: 200%;
+    transform: translateX(0);
+    transition: transform 1.05s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+}
+
+.hero-track .hero-slide {
+    position: relative;
+    flex: 0 0 50%;
+    width: 50%;
+    min-height: 610px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 74px 24px 104px;
+    text-align: center;
+}
+
+.hero-slide::before {
+    content: "";
+    position: absolute;
+    inset: -5%;
+    z-index: -2;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    animation: ieesBackgroundMotion 30s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.hero-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+        120deg,
+        rgba(0, 35, 30, 0.12),
+        rgba(0, 0, 0, 0.02),
+        rgba(0, 55, 45, 0.18)
+    );
+    background-size: 200% 200%;
+    animation: ieesLightMotion 18s ease-in-out infinite alternate;
+}
+
+.hero-slide-1::before {
+    background-image: url("./hero-background.jpg.png");
+}
+
+.hero-slide-2::before {
+    background-image: url("./iees-2027-hero-background.webp.jpg");
+}
+
+.hero-slide .hero-bottom-line {
+    position: absolute;
+    right: 20px;
+    bottom: 25px;
+    left: 20px;
+}
+
+/* Indicator bars (emerald active bar + warm orange hover) */
+.hero-carousel-indicators {
+    position: absolute;
+    z-index: 10;
+    right: 0;
+    bottom: 68px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.hero-indicator {
+    display: block;
+    width: 34px;
+    height: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.52);
+    cursor: pointer;
+    transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.hero-indicator.active {
+    width: 50px;
+    background: var(--iees-green);
+}
+
+.hero-indicator:hover {
+    background: var(--iees-orange-light);
+}
+
+.hero-indicator.active:hover {
+    background: var(--iees-green);
+}
+
+.hero-indicator:focus-visible {
+    outline: 2px solid var(--iees-orange-light);
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .hero-track .hero-slide {
+        min-height: 560px;
+        padding: 64px 19px 98px;
+    }
+
+    .hero-carousel-indicators {
+        bottom: 64px;
+        gap: 8px;
+    }
+
+    .hero-indicator {
+        width: 27px;
+        height: 3px;
+    }
+
+    .hero-indicator.active {
+        width: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-track,
+    .hero-slide::before,
+    .hero-slide::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
