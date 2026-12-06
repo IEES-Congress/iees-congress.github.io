@@ -1864,99 +1864,77 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
 }
 
 /* =========================================================
-   IEES 2027 — CINEMATIC HERO BACKGROUND EFFECT
+   IEES 2027 — CINEMATIC HERO BACKGROUND ANIMATION
 ========================================================= */
 
 .hero-section {
     position: relative;
     overflow: hidden;
     isolation: isolate;
-
-    /* The image is now animated through ::before */
-    background-image: none !important;
 }
 
-/* Moving background image */
+/* Animated background image */
 .hero-section::before {
     content: "";
     position: absolute;
-    inset: -8%;
-    z-index: 0;
-    pointer-events: none;
+    inset: -5%;
+    z-index: -2;
 
     background-image: url("./hero-background.jpg.png");
-    background-position: center center;
+    background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
 
-    animation: ieesCinematicMove 18s ease-in-out infinite alternate;
+    animation: ieesBackgroundMotion 30s ease-in-out infinite alternate;
     will-change: transform;
 }
 
-/* Animated atmospheric lighting */
+/* Subtle changing light effect */
 .hero-section::after {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: -1;
     pointer-events: none;
 
     background: linear-gradient(
-        110deg,
-        rgba(0, 30, 25, 0.10),
-        rgba(20, 180, 140, 0.13),
-        rgba(0, 15, 20, 0.28),
-        rgba(20, 180, 140, 0.10)
+        120deg,
+        rgba(0, 35, 30, 0.12),
+        rgba(0, 0, 0, 0.02),
+        rgba(0, 55, 45, 0.18)
     );
 
-    background-size: 300% 300%;
-    animation: ieesAtmosphere 12s ease-in-out infinite alternate;
+    background-size: 200% 200%;
+    animation: ieesLightMotion 18s ease-in-out infinite alternate;
 }
 
-/* Keep existing content above the effects */
-.hero-overlay {
-    z-index: 2;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 3;
-}
-
-.hero-bottom-line {
-    position: relative;
-    z-index: 4;
-}
-
-/* Stronger background movement */
-@keyframes ieesCinematicMove {
+@keyframes ieesBackgroundMotion {
     0% {
-        transform: scale(1.02) translate3d(-1.2%, 0, 0);
+        transform: scale(1.02) translate3d(-0.5%, 0, 0);
     }
 
     50% {
-        transform: scale(1.12) translate3d(1%, -0.5%, 0);
+        transform: scale(1.09) translate3d(0.5%, -0.3%, 0);
     }
 
     100% {
-        transform: scale(1.20) translate3d(-0.8%, 0.6%, 0);
+        transform: scale(1.13) translate3d(-0.3%, 0.3%, 0);
     }
 }
 
-/* Moving green atmospheric light */
-@keyframes ieesAtmosphere {
+@keyframes ieesLightMotion {
     0% {
         background-position: 0% 50%;
-        opacity: 0.25;
+        opacity: 0.35;
     }
 
     100% {
         background-position: 100% 50%;
-        opacity: 0.85;
+        opacity: 0.75;
     }
 }
 
-/* Accessibility */
+/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
     .hero-section::before,
     .hero-section::after {
