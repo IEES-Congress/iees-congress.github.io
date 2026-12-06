@@ -7,12 +7,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let currentIndex = 0;
     let timerId = null;
-    const autoPlayDelay = 6500;
+    const autoPlayDelay = 7500;
 
     function goToSlide(index) {
         currentIndex = (index + totalSlides) % totalSlides;
         const offset = -(currentIndex * 50);
-        track.style.setProperty("transform", `translateX(${offset}%)`, "important");
+        track.style.setProperty("transition", "transform 1.6s cubic-bezier(0.19, 1, 0.22, 1)", "important");
+        track.style.setProperty("transform", `translate3d(${offset}%, 0, 0)`, "important");
 
         indicators.forEach((btn, idx) => {
             const isActive = idx === currentIndex;
