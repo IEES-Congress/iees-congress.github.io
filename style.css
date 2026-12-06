@@ -2038,7 +2038,4 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
         gap: 8px;
     }
 }
- /* IEES 2027 — Orange hero title text */
-.hero-content h1 > span {
-    color: #C77B36 !important;
-}
+
