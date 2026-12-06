@@ -2034,6 +2034,11 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
 @media (max-width: 380px) {
     .hero-bottom-line {
         flex-direction: column;
+
+
+       .hero-content h1 span {
+    color: #C77B36;
+}
         align-items: center;
         gap: 8px;
     }
