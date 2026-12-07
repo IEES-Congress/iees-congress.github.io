@@ -2040,7 +2040,7 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
 ========================================================= */
 
 .site-footer {
-    background: var(--iees-green-dark);
+    background: #0B6B56;
     color: rgba(255, 255, 255, 0.92);
     border-top: 3px solid var(--iees-orange);
 }
@@ -2184,7 +2184,7 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
     padding: 8px 13px;
     border: 0;
     border-radius: 6px;
-    background: var(--iees-green-deep);
+    background: #054234;
     color: var(--iees-white);
     font-size: 13px;
     font-weight: 700;
@@ -2243,6 +2243,11 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
     .footer-about {
         width: 100%;
     }
+
+    .footer-top-wrap {
+        text-align: left;
+    }
+}
 
     .footer-top-wrap {
         text-align: left;
