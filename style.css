@@ -85,7 +85,7 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 750;
 }
 
-h1 { font-size: clamp(2.5rem, 5vw, 4.6rem); }
+h1 { font-size: clamp(2.25rem, 4.2vw, 3.85rem); }
 h2 { font-size: clamp(2rem, 3.5vw, 3rem); }
 h3 { font-size: 1.35rem; }
 
@@ -368,18 +368,18 @@ h3 { font-size: 1.35rem; }
     text-transform: uppercase;
 }
 
-.hero-accent {
+.hero-title-emerald {
     color: var(--iees-green);
 }
 
 .hero-content h1 {
-    max-width: 1000px;
+    max-width: 1020px;
     margin: 0 auto 24px;
     color: var(--iees-white);
-    font-size: clamp(2.6rem, 5.3vw, 4.8rem);
+    font-size: clamp(2.25rem, 4.2vw, 3.85rem);
     font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1.12;
+    letter-spacing: -0.02em;
+    line-height: 1.16;
 }
 
 .hero-description {
@@ -1207,7 +1207,7 @@ label {
     }
 
     .hero-content h1 {
-        font-size: clamp(2.25rem, 10vw, 3.35rem);
+        font-size: clamp(2.1rem, 8.8vw, 3.1rem);
     }
 
     .hero-edition {
@@ -1351,7 +1351,7 @@ p {
     font-size: 16px;
     line-height: 1.8;
 }
-h1 { font-size: clamp(2.35rem, 4.4vw, 4rem); }
+h1 { font-size: clamp(2.25rem, 4.2vw, 3.85rem); }
 h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
 
 /* Header: remove the duplicate desktop submit link.
@@ -1445,25 +1445,21 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
     text-transform: uppercase;
     box-shadow: 0 0 0 1px rgba(224, 164, 95, 0.10);
 }
-.hero-accent {
-    width: 48px;
-    height: 3px;
-    margin: 0 auto 22px;
-    border-radius: 10px;
-    background: var(--iees-orange);
-}
 .hero-content {
     width: min(100%, 1080px);
 }
 .hero-content h1 {
-    max-width: 950px;
-    margin: 0 auto 22px;
-    font-size: clamp(2.45rem, 4.4vw, 4.05rem);
-    line-height: 1.12;
-    letter-spacing: -0.035em;
+    max-width: 1020px;
+    margin: 0 auto 24px;
+    font-size: clamp(2.25rem, 4.2vw, 3.85rem);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
 }
 .hero-content h1 span {
     display: block;
+}
+.hero-title-emerald {
+    color: var(--iees-green);
 }
 .hero-description {
     max-width: 790px;
@@ -1788,10 +1784,10 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
         font-size: 0.66rem;
         letter-spacing: 0.12em;
     }
-    .hero-accent { margin-bottom: 18px; }
     .hero-content h1 {
-        font-size: clamp(2.1rem, 8.8vw, 3rem);
-        line-height: 1.13;
+        font-size: clamp(2.05rem, 8.6vw, 2.95rem);
+        line-height: 1.16;
+        letter-spacing: -0.015em;
     }
     .hero-description {
         margin-bottom: 22px;
@@ -2038,3 +2034,4 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }
         gap: 8px;
     }
 }
+```[cite: 1]
