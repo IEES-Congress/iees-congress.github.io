@@ -14,7 +14,7 @@
 
     <style>
         /* ==========================================
-           IEES 2027 - CALL FOR PAPERS PAGE (EMERALD)
+           IEES 2027 - CALL FOR PAPERS PAGE (EMERALD + ORANGE ACCENTS)
         ========================================== */
 
         :root {
@@ -25,6 +25,11 @@
             --emerald-500: #10b981;
             --emerald-100: #d1fae5;
             --emerald-50: #ecfdf5;
+            --orange-700: #c2410c;
+            --orange-600: #ea580c;
+            --orange-500: #f97316;
+            --orange-100: #ffedd5;
+            --orange-50: #fff7ed;
             --surface-bg: #f4fbf8;
             --surface-card: #ffffff;
             --border-soft: #d1e7dd;
@@ -201,8 +206,7 @@
         }
 
         .cfp-topics-card h2,
-        .cfp-dates-card h2,
-        .cfp-pillars-section h2 {
+        .cfp-dates-card h2 {
             color: var(--emerald-900);
             font-size: 26px;
             margin: 0 0 10px;
@@ -315,93 +319,144 @@
         }
 
         /* ==========================================
-           UNIQUE PRE-FOOTER STRIP (INSPIRED BY STATS)
+           PRE-FOOTER STATS IN NUMBERS (ORANGE ACCENTS)
         ========================================== */
 
-        .cfp-pillars-section {
-            background: linear-gradient(180deg, rgba(236, 253, 245, 0.65), rgba(255, 255, 255, 0.95));
-            border: 1px solid var(--border-soft);
-            border-radius: 14px;
-            padding: 38px 32px;
-            box-shadow: 0 10px 26px rgba(5, 150, 105, 0.06);
+        .cfp-stats-section {
+            background: linear-gradient(135deg, #fff7ed 0%, #ffffff 55%, #ffedd5 100%);
+            border: 1px solid #fed7aa;
+            border-radius: 16px;
+            padding: 42px 32px;
+            box-shadow: 0 12px 30px rgba(234, 88, 12, 0.08);
         }
 
-        .pillars-header {
+        .stats-header {
             text-align: center;
-            max-width: 680px;
-            margin: 0 auto 28px;
+            max-width: 720px;
+            margin: 0 auto 30px;
         }
 
-        .pillars-header .cfp-section-lead {
+        .stats-eyebrow {
+            display: inline-block;
+            background: var(--orange-100);
+            color: var(--orange-700);
+            border: 1px solid #fdba74;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .stats-header h2 {
+            color: #431407;
+            font-size: clamp(26px, 3.6vw, 34px);
+            margin: 0 0 10px;
+        }
+
+        .stats-header p {
+            color: #7c2d12;
+            font-size: 15px;
+            line-height: 1.75;
             margin: 0 auto;
         }
 
-        .pillars-grid {
+        .stats-cards-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
+            gap: 20px;
         }
 
-        .pillar-tile {
+        .stat-box-card {
             position: relative;
-            background: var(--surface-card);
-            border: 1px solid var(--border-soft);
-            border-radius: 12px;
-            padding: 22px 20px 26px;
+            background: #ffffff;
+            border: 1px solid #fed7aa;
+            border-radius: 14px;
+            padding: 24px 20px 28px;
+            box-shadow: 0 8px 22px rgba(234, 88, 12, 0.07);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
             overflow: hidden;
-            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.05);
-            transition: transform 0.22s ease, border-color 0.22s ease;
         }
 
-        .pillar-tile:hover {
-            transform: translateY(-4px);
-            border-color: var(--emerald-600);
+        .stat-box-card::before {
+            content: "";
+            position: absolute;
+            top: -28px;
+            right: -28px;
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.16) 0%, rgba(249, 115, 22, 0) 72%);
+            transition: transform 0.3s ease;
         }
 
-        .pillar-badge {
+        .stat-box-card:hover {
+            transform: translateY(-6px) scale(1.015);
+            border-color: var(--orange-600);
+            box-shadow: 0 16px 32px rgba(234, 88, 12, 0.16);
+        }
+
+        .stat-box-card:hover::before {
+            transform: scale(1.25);
+        }
+
+        .stat-icon-chip {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: var(--emerald-50);
-            border: 1px solid var(--emerald-100);
-            color: var(--emerald-700);
-            font-size: 13px;
-            font-weight: 800;
-            margin-bottom: 14px;
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background: var(--orange-50);
+            border: 1px solid #fdba74;
+            color: var(--orange-600);
+            margin-bottom: 16px;
         }
 
-        .pillar-metric {
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--emerald-900);
-            line-height: 1.2;
-            margin: 0 0 6px;
+        .stat-icon-chip svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
-        .pillar-title {
+        .stat-number {
+            font-size: clamp(28px, 3vw, 36px);
+            font-weight: 800;
+            color: var(--orange-700);
+            line-height: 1.1;
+            margin: 0 0 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .stat-label {
             font-size: 14px;
             font-weight: 700;
-            color: var(--emerald-800);
-            margin: 0 0 6px;
-        }
-
-        .pillar-desc {
-            font-size: 13px;
-            line-height: 1.6;
-            color: var(--text-muted);
+            color: #1f2937;
             margin: 0;
+            line-height: 1.45;
         }
 
-        .pillar-bar {
+        .stat-accent-line {
             position: absolute;
-            left: 0;
-            right: 0;
+            left: 20px;
+            right: 20px;
             bottom: 0;
             height: 4px;
-            background: linear-gradient(90deg, var(--emerald-600), var(--emerald-500));
+            border-radius: 4px 4px 0 0;
+            background: linear-gradient(90deg, var(--orange-500), var(--orange-600));
+            transform: scaleX(0.55);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-box-card:hover .stat-accent-line {
+            transform: scaleX(1);
         }
 
         /* ==========================================
@@ -410,7 +465,7 @@
 
         @media (max-width: 1024px) {
             .dates-overview-grid,
-            .pillars-grid {
+            .stats-cards-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
@@ -428,7 +483,7 @@
 
             .topics-grid,
             .dates-overview-grid,
-            .pillars-grid {
+            .stats-cards-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -439,13 +494,12 @@
             .cfp-invitation-card,
             .cfp-topics-card,
             .cfp-dates-card,
-            .cfp-pillars-section {
+            .cfp-stats-section {
                 padding: 24px 20px;
             }
 
             .cfp-topics-card h2,
-            .cfp-dates-card h2,
-            .cfp-pillars-section h2 {
+            .cfp-dates-card h2 {
                 font-size: 23px;
             }
         }
@@ -718,50 +772,71 @@
 
             </section>
 
-            <!-- UNIQUE PRE-FOOTER HIGHLIGHTS (INSPIRED BY STATS, DISTINCT FROM RSEGP) -->
+            <!-- STATS IN NUMBERS BEFORE FOOTER (ORANGE ACCENTS & DISTINCT CARD EFFECTS) -->
 
-            <section class="cfp-pillars-section" id="congress-highlights" aria-label="IEES 2027 highlights">
+            <section class="cfp-stats-section" id="iees-in-numbers" aria-label="IEES in numbers">
 
-                <div class="pillars-header">
-                    <span class="cfp-section-label">Congress Pillars · IEES 2027</span>
-                    <h2>Built for Scientific Impact</h2>
-                    <p class="cfp-section-lead">
-                        Four core dimensions shaping the fifth edition of IEES in Monastir.
+                <div class="stats-header">
+                    <span class="stats-eyebrow">IEES in Numbers</span>
+                    <h2>Growing Momentum for the 5th Edition</h2>
+                    <p>
+                        Estimated reach and participation benchmarks across the fifth edition of IEES in Monastir.
                     </p>
                 </div>
 
-                <div class="pillars-grid">
+                <div class="stats-cards-grid">
 
-                    <article class="pillar-tile">
-                        <div class="pillar-badge">01</div>
-                        <p class="pillar-metric">5th Ed.</p>
-                        <h3 class="pillar-title">International Congress</h3>
-                        <p class="pillar-desc">Continuing the IEES tradition in energetic and environmental systems.</p>
-                        <div class="pillar-bar"></div>
+                    <article class="stat-box-card">
+                        <div class="stat-icon-chip" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"></path>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                <path d="M12 19v3"></path>
+                            </svg>
+                        </div>
+                        <p class="stat-number">30+</p>
+                        <h3 class="stat-label">Keynote & Invited Speakers</h3>
+                        <div class="stat-accent-line"></div>
                     </article>
 
-                    <article class="pillar-tile">
-                        <div class="pillar-badge">02</div>
-                        <p class="pillar-metric">9 Tracks</p>
-                        <h3 class="pillar-title">Multidisciplinary Scope</h3>
-                        <p class="pillar-desc">Spanning clean energy, materials, AI, fluid-thermal sciences, and sustainability.</p>
-                        <div class="pillar-bar"></div>
+                    <article class="stat-box-card">
+                        <div class="stat-icon-chip" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M3 12h18"></path>
+                                <path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18Z"></path>
+                            </svg>
+                        </div>
+                        <p class="stat-number">120+</p>
+                        <h3 class="stat-label">International Contributors</h3>
+                        <div class="stat-accent-line"></div>
                     </article>
 
-                    <article class="pillar-tile">
-                        <div class="pillar-badge">03</div>
-                        <p class="pillar-metric">Peer-Rev.</p>
-                        <h3 class="pillar-title">Academic Quality</h3>
-                        <p class="pillar-desc">Reviewed contributions for proceedings and partner journal tracks.</p>
-                        <div class="pillar-bar"></div>
+                    <article class="stat-box-card">
+                        <div class="stat-icon-chip" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <p class="stat-number">650+</p>
+                        <h3 class="stat-label">Expected Congress Attendees</h3>
+                        <div class="stat-accent-line"></div>
                     </article>
 
-                    <article class="pillar-tile">
-                        <div class="pillar-badge">04</div>
-                        <p class="pillar-metric">6 Days</p>
-                        <h3 class="pillar-title">Monastir, Tunisia</h3>
-                        <p class="pillar-desc">May 11–16, 2027 exchange across academia, research, and industry.</p>
-                        <div class="pillar-bar"></div>
+                    <article class="stat-box-card">
+                        <div class="stat-icon-chip" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                                <path d="M8 20h8"></path>
+                                <path d="M12 16v4"></path>
+                            </svg>
+                        </div>
+                        <p class="stat-number">90+</p>
+                        <h3 class="stat-label">Technical Sessions & Workshops</h3>
+                        <div class="stat-accent-line"></div>
                     </article>
 
                 </div>
