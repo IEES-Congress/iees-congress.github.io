@@ -92,7 +92,7 @@
             border-left: 5px solid var(--emerald-600);
             border-radius: 12px;
             padding: 36px 32px;
-            margin-bottom: 50px;
+            margin-bottom: 42px;
             box-shadow: 0 10px 28px rgba(5, 150, 105, 0.07);
         }
 
@@ -178,200 +178,246 @@
         }
 
         /* ==========================================
-           SECTION NAVIGATION CARDS
+           CONGRESS TOPICS OVERVIEW
         ========================================== */
 
-        .cfp-navigation {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-bottom: 60px;
-        }
-
-        .cfp-nav-card {
+        .cfp-topics-card {
             background: var(--surface-card);
             border: 1px solid var(--border-soft);
-            border-radius: 10px;
-            padding: 22px;
-            text-decoration: none;
-            color: var(--text-dark);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.05);
+            border-radius: 12px;
+            padding: 34px 32px;
+            margin-bottom: 42px;
+            box-shadow: 0 8px 24px rgba(5, 150, 105, 0.05);
         }
 
-        .cfp-nav-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--emerald-600);
-            box-shadow: 0 12px 26px rgba(5, 150, 105, 0.12);
-        }
-
-        .cfp-nav-card .number {
-            color: var(--emerald-600);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1.8px;
-        }
-
-        .cfp-nav-card h3 {
-            font-size: 18px;
-            margin: 10px 0 8px;
-            color: var(--emerald-900);
-        }
-
-        .cfp-nav-card p {
-            font-size: 13px;
-            line-height: 1.65;
-            color: var(--text-muted);
-            margin: 0;
-        }
-
-        /* ==========================================
-           CONTENT SECTIONS & CARDS
-        ========================================== */
-
-        .cfp-section {
-            scroll-margin-top: 90px;
-            margin-bottom: 60px;
-        }
-
-        .cfp-section-header {
-            border-bottom: 2px solid var(--border-soft);
-            padding-bottom: 16px;
-            margin-bottom: 26px;
-        }
-
-        .cfp-section-header .section-label {
+        .cfp-section-label {
+            display: block;
             color: var(--emerald-600);
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
+            margin-bottom: 8px;
         }
 
-        .cfp-section-header h2 {
+        .cfp-topics-card h2,
+        .cfp-dates-card h2,
+        .cfp-pillars-section h2 {
             color: var(--emerald-900);
-            font-size: 28px;
-            margin: 8px 0;
-        }
-
-        .cfp-section-header p {
-            color: var(--text-muted);
-            line-height: 1.75;
-            max-width: 850px;
-            margin: 0;
-        }
-
-        .cfp-grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .cfp-grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .cfp-card {
-            background: var(--surface-card);
-            padding: 24px 22px;
-            border-radius: 10px;
-            border: 1px solid var(--border-soft);
-            border-top: 3px solid var(--emerald-600);
-            box-shadow: 0 5px 18px rgba(5, 150, 105, 0.05);
-        }
-
-        .cfp-card .card-tag {
-            display: block;
-            color: var(--emerald-600);
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1.4px;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .cfp-card h3 {
-            color: var(--emerald-900);
-            font-size: 18px;
+            font-size: 26px;
             margin: 0 0 10px;
         }
 
-        .cfp-card p {
+        .cfp-section-lead {
             color: var(--text-muted);
-            font-size: 14px;
-            line-height: 1.7;
-            margin: 0 0 12px;
-        }
-
-        .cfp-card p:last-child {
-            margin-bottom: 0;
-        }
-
-        .cfp-list {
-            margin: 10px 0 0;
-            padding-left: 18px;
-            color: var(--text-muted);
-            font-size: 14px;
+            font-size: 15px;
             line-height: 1.75;
+            margin: 0 0 24px;
+            max-width: 780px;
         }
 
-        .cfp-list li {
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .topic-track-card {
+            background: var(--emerald-50);
+            border: 1px solid var(--border-soft);
+            border-top: 3px solid var(--emerald-600);
+            border-radius: 10px;
+            padding: 18px;
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .topic-track-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--emerald-600);
+            background: #ffffff;
+        }
+
+        .topic-abbr {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--emerald-700);
+            letter-spacing: 1px;
             margin-bottom: 6px;
         }
 
-        .cfp-inline-link {
-            color: var(--emerald-700);
+        .topic-name {
+            font-size: 15px;
             font-weight: 700;
-            text-decoration: none;
+            color: var(--emerald-900);
+            line-height: 1.45;
+            margin: 0;
         }
 
-        .cfp-inline-link:hover {
-            text-decoration: underline;
+        .cfp-section-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .cfp-footer-hint {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 0;
         }
 
         /* ==========================================
-           CLOSING CALLOUT
+           IMPORTANT DATES OVERVIEW
         ========================================== */
 
-        .cfp-closing-note {
+        .cfp-dates-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 34px 32px;
+            margin-bottom: 42px;
+            box-shadow: 0 8px 24px rgba(5, 150, 105, 0.05);
+        }
+
+        .dates-overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .date-milestone-box {
             background: var(--emerald-50);
             border: 1px solid var(--border-soft);
             border-radius: 10px;
-            padding: 36px 30px;
-            text-align: center;
+            padding: 18px;
         }
 
-        .cfp-closing-note h2 {
+        .date-milestone-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--emerald-700);
+            letter-spacing: 0.6px;
+            margin-bottom: 8px;
+        }
+
+        .date-milestone-value {
+            font-size: 15px;
+            font-weight: 700;
             color: var(--emerald-900);
-            margin: 0 0 12px;
-            font-size: 26px;
+            margin: 0;
         }
 
-        .cfp-closing-note p {
-            color: var(--text-muted);
-            line-height: 1.8;
-            margin: 0 auto 22px;
-            max-width: 760px;
+        /* ==========================================
+           UNIQUE PRE-FOOTER STRIP (INSPIRED BY STATS)
+        ========================================== */
+
+        .cfp-pillars-section {
+            background: linear-gradient(180deg, rgba(236, 253, 245, 0.65), rgba(255, 255, 255, 0.95));
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 38px 32px;
+            box-shadow: 0 10px 26px rgba(5, 150, 105, 0.06);
         }
 
-        .cfp-closing-note .cfp-actions {
+        .pillars-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 28px;
+        }
+
+        .pillars-header .cfp-section-lead {
+            margin: 0 auto;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .pillar-tile {
+            position: relative;
+            background: var(--surface-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 22px 20px 26px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.05);
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .pillar-tile:hover {
+            transform: translateY(-4px);
+            border-color: var(--emerald-600);
+        }
+
+        .pillar-badge {
+            display: inline-flex;
+            align-items: center;
             justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--emerald-50);
+            border: 1px solid var(--emerald-100);
+            color: var(--emerald-700);
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .pillar-metric {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--emerald-900);
+            line-height: 1.2;
+            margin: 0 0 6px;
+        }
+
+        .pillar-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--emerald-800);
+            margin: 0 0 6px;
+        }
+
+        .pillar-desc {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .pillar-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--emerald-600), var(--emerald-500));
         }
 
         /* ==========================================
            RESPONSIVE DESIGN
         ========================================== */
 
-        @media (max-width: 900px) {
-            .cfp-navigation,
-            .cfp-grid-3 {
+        @media (max-width: 1024px) {
+            .dates-overview-grid,
+            .pillars-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+        }
 
-            .cfp-grid-2 {
-                grid-template-columns: 1fr;
+        @media (max-width: 900px) {
+            .topics-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
@@ -380,9 +426,9 @@
                 padding: 60px 20px;
             }
 
-            .cfp-navigation,
-            .cfp-grid-3,
-            .cfp-grid-2 {
+            .topics-grid,
+            .dates-overview-grid,
+            .pillars-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -390,12 +436,17 @@
                 padding: 40px 18px 55px;
             }
 
-            .cfp-invitation-card {
+            .cfp-invitation-card,
+            .cfp-topics-card,
+            .cfp-dates-card,
+            .cfp-pillars-section {
                 padding: 24px 20px;
             }
 
-            .cfp-section-header h2 {
-                font-size: 24px;
+            .cfp-topics-card h2,
+            .cfp-dates-card h2,
+            .cfp-pillars-section h2 {
+                font-size: 23px;
             }
         }
     </style>
@@ -551,6 +602,173 @@
                 </div>
 
             </section>
+
+            <!-- CONGRESS TOPICS OVERVIEW -->
+
+            <section class="cfp-topics-card" id="congress-topics" aria-label="Congress topics">
+
+                <span class="cfp-section-label">Main Tracks</span>
+                <h2>Congress Topics</h2>
+                <p class="cfp-section-lead">
+                    Submissions are welcomed across the nine main thematic tracks of IEES 2027. Explore the broad congress scope and detailed sessions on the dedicated Congress Topics page.
+                </p>
+
+                <div class="topics-grid">
+
+                    <article class="topic-track-card">
+                        <span class="topic-abbr">MAIN TRACK 01 · RESD</span>
+                        <h3 class="topic-name">Renewable Energies and Sustainable Development (RESD)</h3>
+                    </article>
+
+                    <article class="topic-track-card">
+                        <span class="topic-abbr">MAIN TRACK 02 · HEFCFT</span>
+                        <h3 class="topic-name">Hydrogen Energy, Fuel Cells and Clean Fuels Technologies (HEFCFT)</h3>
+                    </article>
+
+                    <article class="topic-track-card">
+                        <span class="topic-abbr">MAIN TRACK 03 · SESEM</span>
+                        <h3 class="topic-name">Smart Energy Systems, Storage and Energy Management (SESEM)</h3>
+                    </article>
+
+                    <article class="topic-track-card">
+                        <span class="topic-abbr">MAIN TRACK 04 · AIDSTE</span>
+                        <h3 class="topic-name">Artificial Intelligence, Data Science and Digital Technologies for Energy and Environment (AIDSTE)</h3>
+                    </article>
+
+                    <article class="topic-track-card">
+                        <span class="topic-abbr">MAIN TRACK 05 · AMNFM</span>
+                        <h3 class="topic-name">Advanced Materials, Nanomaterials and Functional Materials (AMNFM)</h3>
+                    </article>
+
+                    <article class="topic-track-card">
+                        <span class="topic-abbr">MAIN TRACK 06 · MMMM</span>
+                        <h3 class="topic-name">Magnetic, Multiferroic and Magnetoelectric Materials (MMMM)</h3>
+                    </article>
+
+                    <article class="topic-track-card">
+                        <span class="topic-abbr">MAIN TRACK 07 · FMTH</span>
+                        <h3 class="topic-name">Fluid Mechanics, Thermodynamics and Heat Transfer (FMTH)</h3>
+                    </article>
+
+                    <article class="topic-track-card">
+                        <span class="topic-abbr">MAIN TRACK 08 · BBBM</span>
+                        <h3 class="topic-name">Biotechnology, Biomass and Bio-based Materials (BBBM)</h3>
+                    </article>
+
+                    <article class="topic-track-card">
+                        <span class="topic-abbr">MAIN TRACK 09 · WRESCE</span>
+                        <h3 class="topic-name">Water Resources, Environmental Sustainability and Circular Economy (WRESCE)</h3>
+                    </article>
+
+                </div>
+
+                <div class="cfp-section-footer">
+                    <p class="cfp-footer-hint">
+                        Browse the broad congress scope and detailed topic sessions.
+                    </p>
+                    <a href="topics.html" class="cfp-btn cfp-btn-primary">
+                        Explore Broad Congress & Detailed Topics <span>→</span>
+                    </a>
+                </div>
+
+            </section>
+
+            <!-- IMPORTANT DATES OVERVIEW -->
+
+            <section class="cfp-dates-card" id="important-dates" aria-label="Important dates">
+
+                <span class="cfp-section-label">Schedule Overview</span>
+                <h2>Important Dates</h2>
+                <p class="cfp-section-lead">
+                    General key milestones for IEES 2027 are summarized below. Visit the Important Dates page for full details and updates.
+                </p>
+
+                <div class="dates-overview-grid">
+
+                    <div class="date-milestone-box">
+                        <span class="date-milestone-label">Abstract Submission deadline:</span>
+                        <p class="date-milestone-value">To Be Announced</p>
+                    </div>
+
+                    <div class="date-milestone-box">
+                        <span class="date-milestone-label">Acceptance Notification:</span>
+                        <p class="date-milestone-value">To Be Announced</p>
+                    </div>
+
+                    <div class="date-milestone-box">
+                        <span class="date-milestone-label">Final submissions due:</span>
+                        <p class="date-milestone-value">To Be Announced</p>
+                    </div>
+
+                    <div class="date-milestone-box">
+                        <span class="date-milestone-label">Registration deadline:</span>
+                        <p class="date-milestone-value">To Be Announced</p>
+                    </div>
+
+                </div>
+
+                <div class="cfp-section-footer">
+                    <p class="cfp-footer-hint">
+                        Congress dates: May 11–16, 2027 in Monastir, Tunisia.
+                    </p>
+                    <a href="important-dates.html" class="cfp-btn cfp-btn-secondary">
+                        View Important Dates Details <span>→</span>
+                    </a>
+                </div>
+
+            </section>
+
+            <!-- UNIQUE PRE-FOOTER HIGHLIGHTS (INSPIRED BY STATS, DISTINCT FROM RSEGP) -->
+
+            <section class="cfp-pillars-section" id="congress-highlights" aria-label="IEES 2027 highlights">
+
+                <div class="pillars-header">
+                    <span class="cfp-section-label">Congress Pillars · IEES 2027</span>
+                    <h2>Built for Scientific Impact</h2>
+                    <p class="cfp-section-lead">
+                        Four core dimensions shaping the fifth edition of IEES in Monastir.
+                    </p>
+                </div>
+
+                <div class="pillars-grid">
+
+                    <article class="pillar-tile">
+                        <div class="pillar-badge">01</div>
+                        <p class="pillar-metric">5th Ed.</p>
+                        <h3 class="pillar-title">International Congress</h3>
+                        <p class="pillar-desc">Continuing the IEES tradition in energetic and environmental systems.</p>
+                        <div class="pillar-bar"></div>
+                    </article>
+
+                    <article class="pillar-tile">
+                        <div class="pillar-badge">02</div>
+                        <p class="pillar-metric">9 Tracks</p>
+                        <h3 class="pillar-title">Multidisciplinary Scope</h3>
+                        <p class="pillar-desc">Spanning clean energy, materials, AI, fluid-thermal sciences, and sustainability.</p>
+                        <div class="pillar-bar"></div>
+                    </article>
+
+                    <article class="pillar-tile">
+                        <div class="pillar-badge">03</div>
+                        <p class="pillar-metric">Peer-Rev.</p>
+                        <h3 class="pillar-title">Academic Quality</h3>
+                        <p class="pillar-desc">Reviewed contributions for proceedings and partner journal tracks.</p>
+                        <div class="pillar-bar"></div>
+                    </article>
+
+                    <article class="pillar-tile">
+                        <div class="pillar-badge">04</div>
+                        <p class="pillar-metric">6 Days</p>
+                        <h3 class="pillar-title">Monastir, Tunisia</h3>
+                        <p class="pillar-desc">May 11–16, 2027 exchange across academia, research, and industry.</p>
+                        <div class="pillar-bar"></div>
+                    </article>
+
+                </div>
+
+            </section>
+
+        </div>
 
     </main>
 
