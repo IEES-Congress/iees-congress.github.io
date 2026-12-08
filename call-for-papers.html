@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Call for Papers | IEES 2027</title>
+
+    <meta name="description" content="Call for papers for the Fifth International Congress on Energetic and Environmental Systems (IEES 2027), May 11–16, 2027 in Monastir, Tunisia.">
+
+    <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==========================================
+           IEES 2027 - CALL FOR PAPERS PAGE (EMERALD)
+        ========================================== */
+
+        :root {
+            --emerald-900: #064e3b;
+            --emerald-800: #065f46;
+            --emerald-700: #047857;
+            --emerald-600: #059669;
+            --emerald-500: #10b981;
+            --emerald-100: #d1fae5;
+            --emerald-50: #ecfdf5;
+            --surface-bg: #f4fbf8;
+            --surface-card: #ffffff;
+            --border-soft: #d1e7dd;
+            --text-dark: #0f2922;
+            --text-muted: #4b6b60;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .cfp-page {
+            background: var(--surface-bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        .cfp-hero {
+            background-color: var(--emerald-700);
+            background-image: linear-gradient(135deg, rgba(5, 150, 105, 0.45), rgba(4, 120, 87, 0.62)), url('iees-2027-hero-background.webp.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 85px 20px;
+            text-align: center;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        .cfp-hero .eyebrow {
+            color: var(--emerald-100);
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .cfp-hero h1 {
+            color: #ffffff;
+            font-size: clamp(34px, 5vw, 48px);
+            margin: 0 0 16px;
+        }
+
+        .cfp-hero p {
+            max-width: 760px;
+            margin: 0 auto;
+            color: #f0fdf4;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .cfp-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 55px 25px 75px;
+        }
+
+        /* ==========================================
+           INVITATION CALLOUT BANNER
+        ========================================== */
+
+        .cfp-invitation-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-soft);
+            border-left: 5px solid var(--emerald-600);
+            border-radius: 12px;
+            padding: 36px 32px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 28px rgba(5, 150, 105, 0.07);
+        }
+
+        .cfp-invitation-card .lead-badge {
+            display: inline-block;
+            background: var(--emerald-50);
+            color: var(--emerald-700);
+            border: 1px solid var(--border-soft);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        .cfp-invitation-card p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin: 0 0 14px;
+        }
+
+        .cfp-invitation-card .cta-highlight {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--emerald-800);
+            margin-top: 18px;
+            margin-bottom: 24px;
+        }
+
+        .cfp-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .cfp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .cfp-btn-primary {
+            background: var(--emerald-600);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.22);
+        }
+
+        .cfp-btn-primary:hover {
+            background: var(--emerald-700);
+            transform: translateY(-2px);
+        }
+
+        .cfp-btn-secondary {
+            background: var(--emerald-50);
+            color: var(--emerald-800);
+            border: 1px solid var(--emerald-600);
+        }
+
+        .cfp-btn-secondary:hover {
+            background: var(--emerald-100);
+            transform: translateY(-2px);
+        }
+
+        .cfp-btn-outline {
+            background: var(--surface-card);
+            color: var(--emerald-900);
+            border: 1px solid var(--border-soft);
+        }
+
+        .cfp-btn-outline:hover {
+            border-color: var(--emerald-600);
+            background: var(--emerald-50);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================
+           SECTION NAVIGATION CARDS
+        ========================================== */
+
+        .cfp-navigation {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 60px;
+        }
+
+        .cfp-nav-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 22px;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.05);
+        }
+
+        .cfp-nav-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--emerald-600);
+            box-shadow: 0 12px 26px rgba(5, 150, 105, 0.12);
+        }
+
+        .cfp-nav-card .number {
+            color: var(--emerald-600);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+        }
+
+        .cfp-nav-card h3 {
+            font-size: 18px;
+            margin: 10px 0 8px;
+            color: var(--emerald-900);
+        }
+
+        .cfp-nav-card p {
+            font-size: 13px;
+            line-height: 1.65;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ==========================================
+           CONTENT SECTIONS & CARDS
+        ========================================== */
+
+        .cfp-section {
+            scroll-margin-top: 90px;
+            margin-bottom: 60px;
+        }
+
+        .cfp-section-header {
+            border-bottom: 2px solid var(--border-soft);
+            padding-bottom: 16px;
+            margin-bottom: 26px;
+        }
+
+        .cfp-section-header .section-label {
+            color: var(--emerald-600);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .cfp-section-header h2 {
+            color: var(--emerald-900);
+            font-size: 28px;
+            margin: 8px 0;
+        }
+
+        .cfp-section-header p {
+            color: var(--text-muted);
+            line-height: 1.75;
+            max-width: 850px;
+            margin: 0;
+        }
+
+        .cfp-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .cfp-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .cfp-card {
+            background: var(--surface-card);
+            padding: 24px 22px;
+            border-radius: 10px;
+            border: 1px solid var(--border-soft);
+            border-top: 3px solid var(--emerald-600);
+            box-shadow: 0 5px 18px rgba(5, 150, 105, 0.05);
+        }
+
+        .cfp-card .card-tag {
+            display: block;
+            color: var(--emerald-600);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .cfp-card h3 {
+            color: var(--emerald-900);
+            font-size: 18px;
+            margin: 0 0 10px;
+        }
+
+        .cfp-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0 0 12px;
+        }
+
+        .cfp-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .cfp-list {
+            margin: 10px 0 0;
+            padding-left: 18px;
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .cfp-list li {
+            margin-bottom: 6px;
+        }
+
+        .cfp-inline-link {
+            color: var(--emerald-700);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .cfp-inline-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ==========================================
+           CLOSING CALLOUT
+        ========================================== */
+
+        .cfp-closing-note {
+            background: var(--emerald-50);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 36px 30px;
+            text-align: center;
+        }
+
+        .cfp-closing-note h2 {
+            color: var(--emerald-900);
+            margin: 0 0 12px;
+            font-size: 26px;
+        }
+
+        .cfp-closing-note p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin: 0 auto 22px;
+            max-width: 760px;
+        }
+
+        .cfp-closing-note .cfp-actions {
+            justify-content: center;
+        }
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+        ========================================== */
+
+        @media (max-width: 900px) {
+            .cfp-navigation,
+            .cfp-grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cfp-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cfp-hero {
+                padding: 60px 20px;
+            }
+
+            .cfp-navigation,
+            .cfp-grid-3,
+            .cfp-grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .cfp-container {
+                padding: 40px 18px 55px;
+            }
+
+            .cfp-invitation-card {
+                padding: 24px 20px;
+            }
+
+            .cfp-section-header h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- ==========================================
+         HEADER
+    ========================================== -->
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="index.html" class="logo" aria-label="IEES 2027 home">
+                <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
+            </a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+            <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+                <ul class="nav-links">
+
+                    <li>
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#iees-27" class="nav-link active" onclick="return false;" aria-expanded="false">IEES '27</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="welcome.html">Welcome message</a></li>
+                            <li><a href="committees.html">Committees</a></li>
+                            <li><a href="call-for-papers.html">Call for papers</a></li>
+                            <li><a href="topics.html">Congress topics</a></li>
+                            <li><a href="important-dates.html">Important dates</a></li>
+                            <li><a href="keynote-speakers.html">Keynote speakers</a></li>
+                            <li><a href="scientific-programme.html">Scientific programme</a></li>
+                            <li><a href="workshops-tutorials.html">Workshops and tutorials</a></li>
+                            <li><a href="social-programme.html">Social programme</a></li>
+                            <li><a href="venue-travel.html">Venue and travel</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#submission" class="nav-link" onclick="return false;" aria-expanded="false">Submission</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="guidelines.html">Author guidelines and templates</a></li>
+                            <li><a href="submission.html">Submit your paper</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#publications" class="nav-link" onclick="return false;" aria-expanded="false">Publications</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="proceedings.html">Congress proceedings</a></li>
+                            <li><a href="best-paper-awards.html">Best paper awards</a></li>
+                            <li><a href="publication-partners.html">Publication partners</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#registration" class="nav-link" onclick="return false;" aria-expanded="false">Registration</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="registration-fees.html">Fees and payment terms</a></li>
+                            <li><a href="register.html">Register</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#about-iees" class="nav-link" onclick="return false;" aria-expanded="false">About IEES</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="history.html">History</a></li>
+                            <li><a href="past-events.html">Past events</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+
+                </ul>
+
+                <a href="submission.html" class="mobile-submit">
+                    Submit your paper
+                </a>
+            </nav>
+
+            <a href="submission.html" class="header-button">
+                Submit your paper <span>↗</span>
+            </a>
+
+        </div>
+    </header>
+
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="cfp-page">
+
+        <!-- HERO -->
+
+        <section class="cfp-hero">
+
+            <div class="eyebrow">
+                May 11–16, 2027 · Monastir, Tunisia
+            </div>
+
+            <h1>Call for Papers</h1>
+
+            <p>
+                Fifth International Congress on Energetic and Environmental Systems (IEES 2027) — advancing scientific research, sustainable engineering, and environmental innovation.
+            </p>
+
+        </section>
+
+        <div class="cfp-container">
+
+            <!-- CORE CALL FOR PAPERS INVITATION -->
+
+            <section class="cfp-invitation-card" aria-label="Call for papers invitation">
+
+                <span class="lead-badge">Call for Contributions · IEES 2027</span>
+
+                <p>
+                    We invite researchers, academics, engineers, and industry professionals to submit their original research contributions to the <strong>Fifth International Congress on Energetic and Environmental Systems (IEES 2027)</strong>.
+                </p>
+
+                <p>
+                    Join an international platform for sharing scientific advances, exchanging innovative ideas, and fostering collaboration in energy, engineering, and environmental sustainability.
+                </p>
+
+                <p class="cta-highlight">
+                    Submit your paper and be part of IEES 2027!
+                </p>
+
+                <div class="cfp-actions">
+                    <a href="guidelines.html" class="cfp-btn cfp-btn-secondary">
+                        View Submission Guidelines <span>→</span>
+                    </a>
+                    <a href="submission.html" class="cfp-btn cfp-btn-primary">
+                        Submit Your Paper <span>↗</span>
+                    </a>
+                    <a href="./IEES-2027-CFP.pdf" download class="cfp-btn cfp-btn-outline">
+                        Download CFP IEES'27 <span>↓</span>
+                    </a>
+                </div>
+
+            </section>
+
+            <!-- SECTION NAVIGATION -->
+
+            <nav class="cfp-navigation" aria-label="Call for papers sections">
+
+                <a href="#research-tracks" class="cfp-nav-card">
+                    <div class="number">01 / RESEARCH SCOPE</div>
+                    <h3>Topics & Tracks</h3>
+                    <p>Energy systems, thermal engineering, renewables, and environment.</p>
+                </a>
+
+                <a href="#submission-process" class="cfp-nav-card">
+                    <div class="number">02 / AUTHOR PATHWAY</div>
+                    <h3>Submission & Review</h3>
+                    <p>Originality standards, formatting templates, and peer evaluation.</p>
+                </a>
+
+                <a href="#publication-pathways" class="cfp-nav-card">
+                    <div class="number">03 / DISSEMINATION</div>
+                    <h3>Proceedings & Journals</h3>
+                    <p>Conference proceedings, special issues, and recognition awards.</p>
+                </a>
+
+            </nav>
+
+            <!-- ==========================================
+                 01. RESEARCH SCOPE & TOPICS
+            ========================================== -->
+
+            <section class="cfp-section" id="research-tracks">
+
+                <div class="cfp-section-header">
+                    <div class="section-label">Section 01</div>
+                    <h2>Research Scope & Thematic Areas</h2>
+                    <p>
+                        IEES 2027 welcomes theoretical, numerical, experimental, and applied industrial contributions addressing modern energy transition and environmental challenges.
+                    </p>
+                </div>
+
+                <div class="cfp-grid-3">
+
+                    <article class="cfp-card">
+                        <span class="card-tag">Track 01</span>
+                        <h3>Thermal & Energy Systems</h3>
+                        <p>
+                            Thermodynamics, heat and mass transfer, waste heat recovery, power cycles, and high-efficiency industrial thermal equipment.
+                        </p>
+                    </article>
+
+                    <article class="cfp-card">
+                        <span class="card-tag">Track 02</span>
+                        <h3>Renewables & Storage</h3>
+                        <p>
+                            Solar, wind, geothermal, and hybrid energy systems, thermal energy storage, hydrogen production, and smart grid integration.
+                        </p>
+                    </article>
+
+                    <article class="cfp-card">
+                        <span class="card-tag">Track 03</span>
+                        <h3>Environment & Sustainability</h3>
+                        <p>
+                            Emission reduction, carbon capture and utilization, water and waste treatment, sustainable buildings, and life-cycle assessment.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- ==========================================
+                 02. SUBMISSION & PEER REVIEW
+            ========================================== -->
+
+            <section class="cfp-section" id="submission-process">
+
+                <div class="cfp-section-header">
+                    <div class="section-label">Section 02</div>
+                    <h2>Submission Guidelines & Peer Review</h2>
+                    <p>
+                        All manuscripts undergo peer review by the <a href="committees.html#review" class="cfp-inline-link">Technical Review Committee</a> to ensure scientific rigor, originality, and clarity.
+                    </p>
+                </div>
+
+                <div class="cfp-grid-2">
+
+                    <article class="cfp-card">
+                        <span class="card-tag">Author Requirements</span>
+                        <h3>Preparing Your Manuscript</h3>
+                        <ul class="cfp-list">
+                            <li>Submissions must present original, previously unpublished work.</li>
+                            <li>Follow the official layout and formatting rules in <a href="guidelines.html" class="cfp-inline-link">Author guidelines and templates</a>.</li>
+                            <li>Align your contribution with the thematic scope listed in <a href="topics.html" class="cfp-inline-link">Congress topics</a>.</li>
+                            <li>Check submission milestones and deadlines on <a href="important-dates.html" class="cfp-inline-link">Important dates</a>.</li>
+                        </ul>
+                    </article>
+
+                    <article class="cfp-card">
+                        <span class="card-tag">Evaluation & Presentation</span>
+                        <h3>Review & Congress Participation</h3>
+                        <ul class="cfp-list">
+                            <li>Accepted papers are evaluated on technical quality, methodology, and relevance.</li>
+                            <li>Authors of accepted works will be invited to present during the <a href="scientific-programme.html" class="cfp-inline-link">Scientific programme</a>.</li>
+                            <li>At least one author must complete registration according to <a href="registration-fees.html" class="cfp-inline-link">Fees and payment terms</a>.</li>
+                        </ul>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- ==========================================
+                 03. PUBLICATION OPPORTUNITIES
+            ========================================== -->
+
+            <section class="cfp-section" id="publication-pathways">
+
+                <div class="cfp-section-header">
+                    <div class="section-label">Section 03</div>
+                    <h2>Proceedings, Special Issues & Awards</h2>
+                    <p>
+                        IEES 2027 supports high-visibility academic dissemination through official proceedings and partnered scientific journals.
+                    </p>
+                </div>
+
+                <div class="cfp-grid-3">
+
+                    <article class="cfp-card">
+                        <span class="card-tag">Proceedings</span>
+                        <h3>Congress Proceedings</h3>
+                        <p>
+                            Accepted and presented papers will be published in the official <a href="proceedings.html" class="cfp-inline-link">Congress proceedings</a> following editorial review.
+                        </p>
+                    </article>
+
+                    <article class="cfp-card">
+                        <span class="card-tag">Special Issues</span>
+                        <h3>Journal Publications</h3>
+                        <p>
+                            Selected high-quality contributions may be recommended for extended publication with our <a href="publication-partners.html" class="cfp-inline-link">Publication partners</a>.
+                        </p>
+                    </article>
+
+                    <article class="cfp-card">
+                        <span class="card-tag">Recognition</span>
+                        <h3>Best Paper Awards</h3>
+                        <p>
+                            Outstanding papers and young researcher contributions will be recognized through <a href="best-paper-awards.html" class="cfp-inline-link">Best paper awards</a>.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- CLOSING CTA -->
+
+            <section class="cfp-closing-note">
+
+                <h2>Ready to Share Your Research in Monastir?</h2>
+
+                <p>
+                    Join international scholars, engineers, and practitioners from May 11 to May 16, 2027, at IEES 2027 in Monastir, Tunisia.
+                </p>
+
+                <div class="cfp-actions">
+                    <a href="submission.html" class="cfp-btn cfp-btn-primary">
+                        Submit Your Paper <span>↗</span>
+                    </a>
+                    <a href="important-dates.html" class="cfp-btn cfp-btn-secondary">
+                        Important Dates <span>→</span>
+                    </a>
+                    <a href="contact.html" class="cfp-btn cfp-btn-outline">
+                        Contact Organizers
+                    </a>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="site-footer" id="site-footer">
+        <div class="footer-main">
+
+            <div class="footer-col footer-about">
+                <a href="index.html" class="footer-brand-row">
+                    <img src="./IEES%20LOGO.png" alt="IEES 2027 logo" class="footer-logo-lg">
+                    <span>IEES'27</span>
+                </a>
+                <p class="footer-slogan">
+                    Support research, innovation and sustainability
+                </p>
+                <p class="footer-copyright">
+                    © 2027 IEES 2027. All rights reserved.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <ul class="footer-list">
+                    <li><a href="mailto:contact@iees-congress.org">contact@iees-congress.org</a></li>
+                    <li><a href="tel:+21600000000">+216 00 000 000</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Follow us</h3>
+                <div class="footer-socials" aria-label="Social media links">
+                    <a href="index.html" aria-label="LinkedIn">in</a>
+                    <a href="index.html" aria-label="X">𝕏</a>
+                    <a href="index.html" aria-label="Facebook">f</a>
+                    <a href="index.html" aria-label="YouTube">▶</a>
+                </div>
+                <form class="footer-subscribe" action="index.html" method="get" onsubmit="return false;">
+                    <label for="footer-subscribe-email" class="sr-only">Subscribe for updates</label>
+                    <input id="footer-subscribe-email" type="email" placeholder="Subscribe for updates">
+                    <button type="submit">Join</button>
+                </form>
+                <div class="footer-top-wrap">
+                    <a href="#top" class="footer-back-top">Back to top ↑</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
