@@ -309,6 +309,62 @@
             margin: 0 0 18px;
         }
 
+        /* SPEAKER RESUME BLOCK */
+
+        .speaker-resume-box {
+            background: var(--surface-bg);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 18px;
+        }
+
+        .speaker-resume-heading {
+            color: var(--emerald-900);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin: 0 0 12px;
+        }
+
+        .speaker-resume-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px 20px;
+            margin-bottom: 12px;
+        }
+
+        .resume-meta-label {
+            display: block;
+            color: var(--emerald-700);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .resume-meta-value {
+            color: var(--emerald-900);
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .speaker-resume-list {
+            margin: 8px 0 0;
+            padding-left: 18px;
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .speaker-resume-list li {
+            margin-bottom: 4px;
+        }
+
         .speaker-keywords {
             display: flex;
             flex-wrap: wrap;
@@ -393,6 +449,10 @@
 
             .speaker-photo-box {
                 min-height: 260px;
+            }
+
+            .speaker-resume-grid {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -628,6 +688,25 @@
                             peer-reviewed studies on sustainable energy transition strategies.
                         </p>
 
+                        <div class="speaker-resume-box">
+                            <h4 class="speaker-resume-heading">Academic Resume & Highlights</h4>
+                            <div class="speaker-resume-grid">
+                                <div>
+                                    <span class="resume-meta-label">Academic Rank & Role</span>
+                                    <p class="resume-meta-value">Professor of Mechanical & Energy Engineering · Senior Researcher</p>
+                                </div>
+                                <div>
+                                    <span class="resume-meta-label">Core Specializations</span>
+                                    <p class="resume-meta-value">Hybrid Renewables, Thermal Storage, System Integration</p>
+                                </div>
+                            </div>
+                            <ul class="speaker-resume-list">
+                                <li>Leads research initiatives on renewable microgrids and thermal storage integration.</li>
+                                <li>Principal investigator and collaborator on regional energy transition projects.</li>
+                                <li>Author of peer-reviewed articles and conference papers in thermal and energy systems.</li>
+                            </ul>
+                        </div>
+
                         <div class="speaker-keywords">
                             <span>Renewable Energy</span>
                             <span>Energy Transition</span>
@@ -683,6 +762,25 @@
                             conversion. Her work bridges thermodynamic and electrochemical modeling with
                             practical scale-up challenges in decarbonized transport and industry.
                         </p>
+
+                        <div class="speaker-resume-box">
+                            <h4 class="speaker-resume-heading">Academic Resume & Highlights</h4>
+                            <div class="speaker-resume-grid">
+                                <div>
+                                    <span class="resume-meta-label">Academic Rank & Role</span>
+                                    <p class="resume-meta-value">Research Scientist in Clean Energy & Electrochemistry</p>
+                                </div>
+                                <div>
+                                    <span class="resume-meta-label">Core Specializations</span>
+                                    <p class="resume-meta-value">Water Electrolysis, Green Hydrogen, Fuel Cell Durability</p>
+                                </div>
+                            </div>
+                            <ul class="speaker-resume-list">
+                                <li>Develops thermodynamic and electrochemical models for hydrogen production systems.</li>
+                                <li>Evaluates degradation mechanisms and operational durability in fuel cell stacks.</li>
+                                <li>Actively participates in European and international clean-hydrogen research networks.</li>
+                            </ul>
+                        </div>
 
                         <div class="speaker-keywords">
                             <span>Green Hydrogen</span>
@@ -740,6 +838,25 @@
                             heat exchanger performance across industrial and geothermal heat sources.
                         </p>
 
+                        <div class="speaker-resume-box">
+                            <h4 class="speaker-resume-heading">Academic Resume & Highlights</h4>
+                            <div class="speaker-resume-grid">
+                                <div>
+                                    <span class="resume-meta-label">Academic Rank & Role</span>
+                                    <p class="resume-meta-value">Professor of Industrial & Applied Thermodynamics</p>
+                                </div>
+                                <div>
+                                    <span class="resume-meta-label">Core Specializations</span>
+                                    <p class="resume-meta-value">Organic Rankine Cycles, Waste Heat Recovery, Exergy Analysis</p>
+                                </div>
+                            </div>
+                            <ul class="speaker-resume-list">
+                                <li>Specializes in thermodynamic and exergy optimization of ORC and thermal recovery cycles.</li>
+                                <li>Researches working-fluid screening and heat transfer enhancement for geothermal and industrial heat.</li>
+                                <li>Publishes extensively in international thermal engineering and energy conversion journals.</li>
+                            </ul>
+                        </div>
+
                         <div class="speaker-keywords">
                             <span>Thermal Engineering</span>
                             <span>Waste Heat Recovery</span>
@@ -796,6 +913,25 @@
                             control, and digital decision support to improve reliability and
                             environmental performance.
                         </p>
+
+                        <div class="speaker-resume-box">
+                            <h4 class="speaker-resume-heading">Academic Resume & Highlights</h4>
+                            <div class="speaker-resume-grid">
+                                <div>
+                                    <span class="resume-meta-label">Academic Rank & Role</span>
+                                    <p class="resume-meta-value">Professor · Smart Grids & Sustainable Systems</p>
+                                </div>
+                                <div>
+                                    <span class="resume-meta-label">Core Specializations</span>
+                                    <p class="resume-meta-value">AI Forecasting, Predictive Control, Multi-Energy Optimization</p>
+                                </div>
+                            </div>
+                            <ul class="speaker-resume-list">
+                                <li>Develops machine learning and optimization tools for smart multi-energy grids.</li>
+                                <li>Focuses on demand/generation forecasting, predictive control, and digital twins.</li>
+                                <li>Advises doctoral researchers and leads interdisciplinary smart-energy studies.</li>
+                            </ul>
+                        </div>
 
                         <div class="speaker-keywords">
                             <span>Artificial Intelligence</span>
