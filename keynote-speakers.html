@@ -103,7 +103,7 @@
             margin: 0;
         }
 
-        /* QUICK NAVIGATION CARDS (MATCHING COMMITTEES NAV) */
+        /* QUICK NAVIGATION CARDS */
 
         .speakers-navigation {
             display: grid;
@@ -201,6 +201,7 @@
             padding: 28px 20px;
             text-align: center;
             min-height: 300px;
+            overflow: hidden;
         }
 
         .speaker-photo-img {
@@ -312,6 +313,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
+            margin-bottom: 18px;
         }
 
         .speaker-keywords span {
@@ -324,7 +326,37 @@
             border-radius: 6px;
         }
 
-        /* CLOSING NOTE (MATCHING COMMITTEE NOTE) */
+        /* ACADEMIC PROFILE LINKS */
+
+        .speaker-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .speaker-profile-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--emerald-600);
+            background: var(--emerald-50);
+            color: var(--emerald-800);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .speaker-profile-link:hover {
+            background: var(--emerald-700);
+            color: #ffffff;
+        }
+
+        /* CLOSING NOTE */
 
         .keynotes-note {
             background: var(--emerald-50);
@@ -360,7 +392,7 @@
             }
 
             .speaker-photo-box {
-                min-height: 180px;
+                min-height: 260px;
             }
         }
 
@@ -568,10 +600,9 @@
                 <article class="speaker-card">
 
                     <div class="speaker-photo-box">
-                        <!-- Add image path when ready, e.g.: src="./speakers/speaker-01.jpg" -->
-                        <img class="speaker-photo-img" src="" alt="Prof. Karim Ben Salem portrait">
+                        <img class="speaker-photo-img" src="./key%201.jpg" data-base="./key%201" alt="Prof. Karim Ben Salem portrait">
                         <div class="speaker-photo-number">01</div>
-                        <div class="speaker-photo-caption">Photo slot · Add image</div>
+                        <div class="speaker-photo-caption">Keynote Speaker</div>
                     </div>
 
                     <div class="speaker-details">
@@ -603,6 +634,11 @@
                             <span>Sustainable Systems</span>
                             <span>Energy Integration</span>
                         </div>
+
+                        <div class="speaker-links">
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">ResearchGate <span>↗</span></a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">Google Scholar <span>↗</span></a>
+                        </div>
                     </div>
 
                 </article>
@@ -621,10 +657,9 @@
                 <article class="speaker-card">
 
                     <div class="speaker-photo-box">
-                        <!-- Add image path when ready, e.g.: src="./speakers/speaker-02.jpg" -->
-                        <img class="speaker-photo-img" src="" alt="Dr. Nadia Belhaj portrait">
+                        <img class="speaker-photo-img" src="./key%202.jpg" data-base="./key%202" alt="Dr. Nadia Belhaj portrait">
                         <div class="speaker-photo-number">02</div>
-                        <div class="speaker-photo-caption">Photo slot · Add image</div>
+                        <div class="speaker-photo-caption">Keynote Speaker</div>
                     </div>
 
                     <div class="speaker-details">
@@ -655,6 +690,11 @@
                             <span>Electrolysis</span>
                             <span>Low-Carbon Energy</span>
                         </div>
+
+                        <div class="speaker-links">
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">ResearchGate <span>↗</span></a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">Google Scholar <span>↗</span></a>
+                        </div>
                     </div>
 
                 </article>
@@ -673,10 +713,9 @@
                 <article class="speaker-card">
 
                     <div class="speaker-photo-box">
-                        <!-- Add image path when ready, e.g.: src="./speakers/speaker-03.jpg" -->
-                        <img class="speaker-photo-img" src="" alt="Prof. Marco Conti portrait">
+                        <img class="speaker-photo-img" src="./key%203.jpg" data-base="./key%203" alt="Prof. Marco Conti portrait">
                         <div class="speaker-photo-number">03</div>
-                        <div class="speaker-photo-caption">Photo slot · Add image</div>
+                        <div class="speaker-photo-caption">Keynote Speaker</div>
                     </div>
 
                     <div class="speaker-details">
@@ -707,6 +746,11 @@
                             <span>ORC</span>
                             <span>Energy Efficiency</span>
                         </div>
+
+                        <div class="speaker-links">
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">ResearchGate <span>↗</span></a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">Google Scholar <span>↗</span></a>
+                        </div>
                     </div>
 
                 </article>
@@ -725,10 +769,9 @@
                 <article class="speaker-card">
 
                     <div class="speaker-photo-box">
-                        <!-- Add image path when ready, e.g.: src="./speakers/speaker-04.jpg" -->
-                        <img class="speaker-photo-img" src="" alt="Prof. Sofia Al-Mansoor portrait">
+                        <img class="speaker-photo-img" src="./key%204.jpg" data-base="./key%204" alt="Prof. Sofia Al-Mansoor portrait">
                         <div class="speaker-photo-number">04</div>
-                        <div class="speaker-photo-caption">Photo slot · Add image</div>
+                        <div class="speaker-photo-caption">Keynote Speaker</div>
                     </div>
 
                     <div class="speaker-details">
@@ -760,6 +803,11 @@
                             <span>Digitalisation</span>
                             <span>Energy Management</span>
                         </div>
+
+                        <div class="speaker-links">
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">ResearchGate <span>↗</span></a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">Google Scholar <span>↗</span></a>
+                        </div>
                     </div>
 
                 </article>
@@ -781,6 +829,23 @@
 
     </main>
 
+    <script>
+        // Automatically resolve file extension (.jpg, .jpeg, .png, .webp) for key 1..key 4
+        document.querySelectorAll('.speaker-photo-img').forEach(function (img) {
+            const extensions = ['.jpg', '.jpeg', '.png', '.webp'];
+            let attempt = 1;
+            const base = img.getAttribute('data-base');
+
+            img.addEventListener('error', function () {
+                if (attempt < extensions.length) {
+                    img.src = base + extensions[attempt];
+                    attempt++;
+                } else {
+                    img.style.display = 'none';
+                }
+            });
+        });
+    </script>
     <script src="script.js"></script>
 
 </body>
