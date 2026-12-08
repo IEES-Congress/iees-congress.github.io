@@ -7,7 +7,7 @@
 
     <title>Keynote Speakers | IEES 2027</title>
 
-    <meta name="description" content="Discover the plenary and keynote speakers presenting at the Fifth International Congress on Energetic and Environmental Systems (IEES 2027) in Monastir, Tunisia.">
+    <meta name="description" content="Discover the plenary and keynote speakers and their lecture abstracts presenting at the Fifth International Congress on Energetic and Environmental Systems (IEES 2027) in Monastir, Tunisia.">
 
     <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
     <link rel="stylesheet" href="style.css">
@@ -179,7 +179,7 @@
 
         .speaker-card {
             display: grid;
-            grid-template-columns: 270px 1fr;
+            grid-template-columns: 205px 1fr;
             background: var(--surface-card);
             border: 1px solid var(--border-soft);
             border-top: 3px solid var(--emerald-600);
@@ -188,20 +188,33 @@
             box-shadow: 0 6px 22px rgba(5, 150, 105, 0.05);
         }
 
-        /* PHOTO SLOT */
+        /* COMPACT PORTRAIT COLUMN */
+
+        .speaker-photo-column {
+            background: var(--emerald-50);
+            border-right: 1px solid var(--border-soft);
+            padding: 22px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+        }
 
         .speaker-photo-box {
             position: relative;
+            width: 156px;
+            height: 184px;
+            border-radius: 10px;
+            border: 2px solid var(--border-soft);
             background: linear-gradient(155deg, var(--emerald-800), var(--emerald-900));
             color: #ffffff;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 28px 20px;
-            text-align: center;
-            min-height: 300px;
             overflow: hidden;
+            box-shadow: 0 6px 16px rgba(6, 78, 59, 0.12);
         }
 
         .speaker-photo-img {
@@ -210,7 +223,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center top;
+            object-position: center 20%;
             z-index: 2;
         }
 
@@ -220,25 +233,52 @@
         }
 
         .speaker-photo-number {
-            font-size: 44px;
+            font-size: 30px;
             font-weight: 800;
             color: var(--emerald-100);
             line-height: 1;
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
 
         .speaker-photo-caption {
-            font-size: 12px;
-            letter-spacing: 1.6px;
+            font-size: 10px;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
             color: var(--emerald-100);
             opacity: 0.9;
         }
 
+        .speaker-slot-badge {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--emerald-800);
+            background: #ffffff;
+            border: 1px solid var(--border-soft);
+            padding: 5px 10px;
+            border-radius: 999px;
+        }
+
+        .speaker-session-meta {
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        .speaker-session-meta strong {
+            display: block;
+            color: var(--emerald-900);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 2px;
+        }
+
         /* SPEAKER DETAILS */
 
         .speaker-details {
-            padding: 28px 30px;
+            padding: 26px 30px;
         }
 
         .speaker-role-tag {
@@ -268,12 +308,14 @@
             margin: 0 0 18px;
         }
 
+        /* LECTURE SUMMARY / RESUME BOX (CONFERENCE STYLE) */
+
         .lecture-box {
             background: var(--emerald-50);
             border: 1px solid var(--border-soft);
             border-left: 4px solid var(--emerald-600);
             border-radius: 8px;
-            padding: 16px 20px;
+            padding: 18px 20px;
             margin-bottom: 20px;
         }
 
@@ -292,7 +334,39 @@
             font-size: 17px;
             font-weight: 700;
             line-height: 1.5;
+            margin: 0 0 12px;
+        }
+
+        .lecture-resume-heading {
+            color: var(--emerald-800);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 0 0 6px;
+        }
+
+        .lecture-resume-text {
+            color: var(--text-dark);
+            font-size: 14px;
+            line-height: 1.72;
+            margin: 0 0 12px;
+        }
+
+        .lecture-highlights {
             margin: 0;
+            padding-left: 18px;
+            color: var(--text-muted);
+            font-size: 13.5px;
+            line-height: 1.65;
+        }
+
+        .lecture-highlights li {
+            margin-bottom: 4px;
+        }
+
+        .lecture-highlights li:last-child {
+            margin-bottom: 0;
         }
 
         .speaker-bio-heading {
@@ -309,67 +383,23 @@
             margin: 0 0 18px;
         }
 
-        /* SPEAKER RESUME BLOCK */
+        /* TOPICS / KEYWORDS */
 
-        .speaker-resume-box {
-            background: var(--surface-bg);
-            border: 1px solid var(--border-soft);
-            border-radius: 8px;
-            padding: 16px 20px;
-            margin-bottom: 18px;
-        }
-
-        .speaker-resume-heading {
-            color: var(--emerald-900);
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            margin: 0 0 12px;
-        }
-
-        .speaker-resume-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px 20px;
-            margin-bottom: 12px;
-        }
-
-        .resume-meta-label {
+        .speaker-keywords-label {
             display: block;
-            color: var(--emerald-700);
+            color: var(--text-muted);
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
             text-transform: uppercase;
-            margin-bottom: 3px;
-        }
-
-        .resume-meta-value {
-            color: var(--emerald-900);
-            font-size: 13px;
-            font-weight: 600;
-            line-height: 1.5;
-            margin: 0;
-        }
-
-        .speaker-resume-list {
-            margin: 8px 0 0;
-            padding-left: 18px;
-            color: var(--text-muted);
-            font-size: 13px;
-            line-height: 1.7;
-        }
-
-        .speaker-resume-list li {
-            margin-bottom: 4px;
+            margin-bottom: 8px;
         }
 
         .speaker-keywords {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .speaker-keywords span {
@@ -382,33 +412,67 @@
             border-radius: 6px;
         }
 
-        /* ACADEMIC PROFILE LINKS */
+        /* DEDICATED ACADEMIC PROFILE LINKS BAR */
+
+        .speaker-profiles-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px 16px;
+            background: var(--surface-bg);
+            border: 1px dashed #b7decb;
+            border-radius: 8px;
+        }
+
+        .speaker-profiles-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--emerald-900);
+            letter-spacing: 0.4px;
+        }
 
         .speaker-links {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            padding-top: 14px;
-            border-top: 1px solid var(--border-soft);
         }
 
         .speaker-profile-link {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 7px 14px;
+            gap: 7px;
+            padding: 6px 13px;
             border-radius: 6px;
-            border: 1px solid var(--emerald-600);
-            background: var(--emerald-50);
-            color: var(--emerald-800);
+            border: 1px solid #a7d7c1;
+            background: #ffffff;
+            color: var(--emerald-900);
             font-size: 12px;
             font-weight: 700;
             text-decoration: none;
-            transition: background-color 0.2s ease, color 0.2s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
         }
 
         .speaker-profile-link:hover {
             background: var(--emerald-700);
+            border-color: var(--emerald-700);
+            color: #ffffff;
+        }
+
+        .profile-tag-pill {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: var(--emerald-100);
+            color: var(--emerald-800);
+        }
+
+        .speaker-profile-link:hover .profile-tag-pill {
+            background: rgba(255, 255, 255, 0.2);
             color: #ffffff;
         }
 
@@ -447,12 +511,10 @@
                 grid-template-columns: 1fr;
             }
 
-            .speaker-photo-box {
-                min-height: 260px;
-            }
-
-            .speaker-resume-grid {
-                grid-template-columns: 1fr;
+            .speaker-photo-column {
+                border-right: none;
+                border-bottom: 1px solid var(--border-soft);
+                padding: 20px;
             }
         }
 
@@ -495,551 +557,4 @@
 
             <input type="checkbox" id="menu-toggle" class="menu-toggle">
 
-            <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
-
-            <nav class="main-navigation" aria-label="Main navigation">
-                <ul class="nav-links">
-
-                    <li>
-                        <a href="index.html" class="nav-link">Home</a>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#iees-27" class="nav-link active" onclick="return false;" aria-expanded="false">IEES '27</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="welcome.html">Welcome message</a></li>
-                            <li><a href="committees.html">Committees</a></li>
-                            <li><a href="call-for-papers.html">Call for papers</a></li>
-                            <li><a href="topics.html">Congress topics</a></li>
-                            <li><a href="important-dates.html">Important dates</a></li>
-                            <li><a href="keynote-speakers.html">Keynote speakers</a></li>
-                            <li><a href="scientific-programme.html">Scientific programme</a></li>
-                            <li><a href="workshops-tutorials.html">Workshops and tutorials</a></li>
-                            <li><a href="social-programme.html">Social programme</a></li>
-                            <li><a href="venue-travel.html">Venue and travel</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#submission" class="nav-link" onclick="return false;" aria-expanded="false">Submission</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="guidelines.html">Author guidelines and templates</a></li>
-                            <li><a href="submission.html">Submit your paper</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#publications" class="nav-link" onclick="return false;" aria-expanded="false">Publications</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="proceedings.html">Congress proceedings</a></li>
-                            <li><a href="best-paper-awards.html">Best paper awards</a></li>
-                            <li><a href="publication-partners.html">Publication partners</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#registration" class="nav-link" onclick="return false;" aria-expanded="false">Registration</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="registration-fees.html">Fees and payment terms</a></li>
-                            <li><a href="register.html">Register</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#about-iees" class="nav-link" onclick="return false;" aria-expanded="false">About IEES</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="history.html">History</a></li>
-                            <li><a href="past-events.html">Past events</a></li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a href="contact.html" class="nav-link">Contact</a>
-                    </li>
-
-                </ul>
-
-                <a href="submission.html" class="mobile-submit">
-                    Submit your paper
-                </a>
-            </nav>
-
-            <a href="submission.html" class="header-button">
-                Submit your paper <span>↗</span>
-            </a>
-
-        </div>
-    </header>
-
-    <!-- ==========================================
-         MAIN CONTENT
-    ========================================== -->
-
-    <main class="keynotes-page">
-
-        <!-- HERO -->
-
-        <section class="keynotes-hero">
-
-            <div class="eyebrow">
-                Fifth Edition · IEES 2027 · Monastir, Tunisia
-            </div>
-
-            <h1>Keynote Speakers</h1>
-
-            <p>
-                Discover the experts and distinguished researchers who will share
-                their knowledge, present emerging perspectives, and explore new
-                directions in energy and environmental systems during IEES 2027
-                (May 11–16, 2027).
-            </p>
-
-        </section>
-
-        <div class="keynotes-container">
-
-            <!-- INTRODUCTION -->
-
-            <section class="keynotes-intro">
-
-                <h2>Meet Our Keynote Speakers</h2>
-
-                <p>
-                    IEES 2027 brings together leading academics, researchers, and
-                    professionals to exchange scientific knowledge and discuss
-                    innovative solutions to today's energy and environmental
-                    challenges. Our keynote sessions highlight recent advances,
-                    emerging technologies, and future research opportunities.
-                </p>
-
-            </section>
-
-            <!-- QUICK SPEAKER NAVIGATION -->
-
-            <nav class="speakers-navigation" aria-label="Keynote speakers index">
-
-                <a href="#speaker-01" class="speaker-nav-card">
-                    <div class="number">01 / PLENARY KEYNOTE</div>
-                    <h3>Prof. Karim Ben Salem</h3>
-                    <p>Renewable Energy Integration & Sustainable Systems</p>
-                </a>
-
-                <a href="#speaker-02" class="speaker-nav-card">
-                    <div class="number">02 / KEYNOTE SPEAKER</div>
-                    <h3>Dr. Nadia Belhaj</h3>
-                    <p>Hydrogen Technologies & Fuel Cells</p>
-                </a>
-
-                <a href="#speaker-03" class="speaker-nav-card">
-                    <div class="number">03 / KEYNOTE SPEAKER</div>
-                    <h3>Prof. Marco Conti</h3>
-                    <p>Thermal Energy Conversion & Waste Heat Recovery</p>
-                </a>
-
-                <a href="#speaker-04" class="speaker-nav-card">
-                    <div class="number">04 / KEYNOTE SPEAKER</div>
-                    <h3>Prof. Sofia Al-Mansoor</h3>
-                    <p>AI & Digital Innovation for Smart Energy</p>
-                </a>
-
-            </nav>
-
-            <!-- SPEAKER 01 -->
-
-            <section class="speaker-section" id="speaker-01">
-
-                <div class="speaker-section-header">
-                    <div class="section-label">Keynote 01</div>
-                    <h2>Prof. Karim Ben Salem</h2>
-                </div>
-
-                <article class="speaker-card">
-
-                    <div class="speaker-photo-box">
-                        <img class="speaker-photo-img" src="./key%201.jpg" data-base="./key%201" alt="Prof. Karim Ben Salem portrait">
-                        <div class="speaker-photo-number">01</div>
-                        <div class="speaker-photo-caption">Keynote Speaker</div>
-                    </div>
-
-                    <div class="speaker-details">
-                        <span class="speaker-role-tag">Plenary Keynote · Sample Profile</span>
-                        <h3>Prof. Karim Ben Salem</h3>
-                        <p class="speaker-affiliation">
-                            Laboratory of Energy & Thermal Systems, National Engineering School · Tunisia
-                        </p>
-
-                        <div class="lecture-box">
-                            <span class="lecture-label">Keynote Lecture</span>
-                            <p class="lecture-title">
-                                Renewable Energy Integration and Sustainable Energy Systems: Challenges and Future Perspectives
-                            </p>
-                        </div>
-
-                        <h4 class="speaker-bio-heading">Biography</h4>
-                        <p class="speaker-bio">
-                            Prof. Karim Ben Salem is a professor of mechanical and energy engineering
-                            whose research focuses on hybrid renewable power systems, thermal energy
-                            storage, and grid-aware integration for industrial and municipal
-                            applications. He has led collaborative energy projects and authored
-                            peer-reviewed studies on sustainable energy transition strategies.
-                        </p>
-
-                        <div class="speaker-resume-box">
-                            <h4 class="speaker-resume-heading">Academic Resume & Highlights</h4>
-                            <div class="speaker-resume-grid">
-                                <div>
-                                    <span class="resume-meta-label">Academic Rank & Role</span>
-                                    <p class="resume-meta-value">Professor of Mechanical & Energy Engineering · Senior Researcher</p>
-                                </div>
-                                <div>
-                                    <span class="resume-meta-label">Core Specializations</span>
-                                    <p class="resume-meta-value">Hybrid Renewables, Thermal Storage, System Integration</p>
-                                </div>
-                            </div>
-                            <ul class="speaker-resume-list">
-                                <li>Leads research initiatives on renewable microgrids and thermal storage integration.</li>
-                                <li>Principal investigator and collaborator on regional energy transition projects.</li>
-                                <li>Author of peer-reviewed articles and conference papers in thermal and energy systems.</li>
-                            </ul>
-                        </div>
-
-                        <div class="speaker-keywords">
-                            <span>Renewable Energy</span>
-                            <span>Energy Transition</span>
-                            <span>Sustainable Systems</span>
-                            <span>Energy Integration</span>
-                        </div>
-
-                        <div class="speaker-links">
-                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">ResearchGate <span>↗</span></a>
-                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">Google Scholar <span>↗</span></a>
-                        </div>
-                    </div>
-
-                </article>
-
-            </section>
-
-            <!-- SPEAKER 02 -->
-
-            <section class="speaker-section" id="speaker-02">
-
-                <div class="speaker-section-header">
-                    <div class="section-label">Keynote 02</div>
-                    <h2>Dr. Nadia Belhaj</h2>
-                </div>
-
-                <article class="speaker-card">
-
-                    <div class="speaker-photo-box">
-                        <img class="speaker-photo-img" src="./key%202.jpg" data-base="./key%202" alt="Dr. Nadia Belhaj portrait">
-                        <div class="speaker-photo-number">02</div>
-                        <div class="speaker-photo-caption">Keynote Speaker</div>
-                    </div>
-
-                    <div class="speaker-details">
-                        <span class="speaker-role-tag">Keynote Speaker · Sample Profile</span>
-                        <h3>Dr. Nadia Belhaj</h3>
-                        <p class="speaker-affiliation">
-                            Institute of Clean Energy & Electrochemistry · France
-                        </p>
-
-                        <div class="lecture-box">
-                            <span class="lecture-label">Keynote Lecture</span>
-                            <p class="lecture-title">
-                                Hydrogen Technologies and Fuel Cells: Towards a Low-Carbon Energy Future
-                            </p>
-                        </div>
-
-                        <h4 class="speaker-bio-heading">Biography</h4>
-                        <p class="speaker-bio">
-                            Dr. Nadia Belhaj investigates water electrolysis, green hydrogen production
-                            pathways, and fuel cell system durability for low-carbon energy
-                            conversion. Her work bridges thermodynamic and electrochemical modeling with
-                            practical scale-up challenges in decarbonized transport and industry.
-                        </p>
-
-                        <div class="speaker-resume-box">
-                            <h4 class="speaker-resume-heading">Academic Resume & Highlights</h4>
-                            <div class="speaker-resume-grid">
-                                <div>
-                                    <span class="resume-meta-label">Academic Rank & Role</span>
-                                    <p class="resume-meta-value">Research Scientist in Clean Energy & Electrochemistry</p>
-                                </div>
-                                <div>
-                                    <span class="resume-meta-label">Core Specializations</span>
-                                    <p class="resume-meta-value">Water Electrolysis, Green Hydrogen, Fuel Cell Durability</p>
-                                </div>
-                            </div>
-                            <ul class="speaker-resume-list">
-                                <li>Develops thermodynamic and electrochemical models for hydrogen production systems.</li>
-                                <li>Evaluates degradation mechanisms and operational durability in fuel cell stacks.</li>
-                                <li>Actively participates in European and international clean-hydrogen research networks.</li>
-                            </ul>
-                        </div>
-
-                        <div class="speaker-keywords">
-                            <span>Green Hydrogen</span>
-                            <span>Fuel Cells</span>
-                            <span>Electrolysis</span>
-                            <span>Low-Carbon Energy</span>
-                        </div>
-
-                        <div class="speaker-links">
-                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">ResearchGate <span>↗</span></a>
-                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">Google Scholar <span>↗</span></a>
-                        </div>
-                    </div>
-
-                </article>
-
-            </section>
-
-            <!-- SPEAKER 03 -->
-
-            <section class="speaker-section" id="speaker-03">
-
-                <div class="speaker-section-header">
-                    <div class="section-label">Keynote 03</div>
-                    <h2>Prof. Marco Conti</h2>
-                </div>
-
-                <article class="speaker-card">
-
-                    <div class="speaker-photo-box">
-                        <img class="speaker-photo-img" src="./key%203.jpg" data-base="./key%203" alt="Prof. Marco Conti portrait">
-                        <div class="speaker-photo-number">03</div>
-                        <div class="speaker-photo-caption">Keynote Speaker</div>
-                    </div>
-
-                    <div class="speaker-details">
-                        <span class="speaker-role-tag">Keynote Speaker · Sample Profile</span>
-                        <h3>Prof. Marco Conti</h3>
-                        <p class="speaker-affiliation">
-                            Department of Industrial & Thermal Engineering · Italy
-                        </p>
-
-                        <div class="lecture-box">
-                            <span class="lecture-label">Keynote Lecture</span>
-                            <p class="lecture-title">
-                                Advanced Thermal Energy Conversion and Waste Heat Recovery for Improved Energy Efficiency
-                            </p>
-                        </div>
-
-                        <h4 class="speaker-bio-heading">Biography</h4>
-                        <p class="speaker-bio">
-                            Prof. Marco Conti specializes in applied thermodynamics, Organic Rankine
-                            Cycles, and low- to medium-grade waste heat recovery systems. His
-                            research emphasizes exergy optimization, working-fluid selection, and
-                            heat exchanger performance across industrial and geothermal heat sources.
-                        </p>
-
-                        <div class="speaker-resume-box">
-                            <h4 class="speaker-resume-heading">Academic Resume & Highlights</h4>
-                            <div class="speaker-resume-grid">
-                                <div>
-                                    <span class="resume-meta-label">Academic Rank & Role</span>
-                                    <p class="resume-meta-value">Professor of Industrial & Applied Thermodynamics</p>
-                                </div>
-                                <div>
-                                    <span class="resume-meta-label">Core Specializations</span>
-                                    <p class="resume-meta-value">Organic Rankine Cycles, Waste Heat Recovery, Exergy Analysis</p>
-                                </div>
-                            </div>
-                            <ul class="speaker-resume-list">
-                                <li>Specializes in thermodynamic and exergy optimization of ORC and thermal recovery cycles.</li>
-                                <li>Researches working-fluid screening and heat transfer enhancement for geothermal and industrial heat.</li>
-                                <li>Publishes extensively in international thermal engineering and energy conversion journals.</li>
-                            </ul>
-                        </div>
-
-                        <div class="speaker-keywords">
-                            <span>Thermal Engineering</span>
-                            <span>Waste Heat Recovery</span>
-                            <span>ORC</span>
-                            <span>Energy Efficiency</span>
-                        </div>
-
-                        <div class="speaker-links">
-                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">ResearchGate <span>↗</span></a>
-                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">Google Scholar <span>↗</span></a>
-                        </div>
-                    </div>
-
-                </article>
-
-            </section>
-
-            <!-- SPEAKER 04 -->
-
-            <section class="speaker-section" id="speaker-04">
-
-                <div class="speaker-section-header">
-                    <div class="section-label">Keynote 04</div>
-                    <h2>Prof. Sofia Al-Mansoor</h2>
-                </div>
-
-                <article class="speaker-card">
-
-                    <div class="speaker-photo-box">
-                        <img class="speaker-photo-img" src="./key%204.jpg" data-base="./key%204" alt="Prof. Sofia Al-Mansoor portrait">
-                        <div class="speaker-photo-number">04</div>
-                        <div class="speaker-photo-caption">Keynote Speaker</div>
-                    </div>
-
-                    <div class="speaker-details">
-                        <span class="speaker-role-tag">Keynote Speaker · Sample Profile</span>
-                        <h3>Prof. Sofia Al-Mansoor</h3>
-                        <p class="speaker-affiliation">
-                            Center for Smart Grids & Sustainable Systems · United Arab Emirates
-                        </p>
-
-                        <div class="lecture-box">
-                            <span class="lecture-label">Keynote Lecture</span>
-                            <p class="lecture-title">
-                                Artificial Intelligence and Digital Innovation for Smart and Sustainable Energy Systems
-                            </p>
-                        </div>
-
-                        <h4 class="speaker-bio-heading">Biography</h4>
-                        <p class="speaker-bio">
-                            Prof. Sofia Al-Mansoor works at the intersection of data-driven
-                            modeling, optimization algorithms, and smart energy management for
-                            multi-energy systems. Her research explores forecasting, predictive
-                            control, and digital decision support to improve reliability and
-                            environmental performance.
-                        </p>
-
-                        <div class="speaker-resume-box">
-                            <h4 class="speaker-resume-heading">Academic Resume & Highlights</h4>
-                            <div class="speaker-resume-grid">
-                                <div>
-                                    <span class="resume-meta-label">Academic Rank & Role</span>
-                                    <p class="resume-meta-value">Professor · Smart Grids & Sustainable Systems</p>
-                                </div>
-                                <div>
-                                    <span class="resume-meta-label">Core Specializations</span>
-                                    <p class="resume-meta-value">AI Forecasting, Predictive Control, Multi-Energy Optimization</p>
-                                </div>
-                            </div>
-                            <ul class="speaker-resume-list">
-                                <li>Develops machine learning and optimization tools for smart multi-energy grids.</li>
-                                <li>Focuses on demand/generation forecasting, predictive control, and digital twins.</li>
-                                <li>Advises doctoral researchers and leads interdisciplinary smart-energy studies.</li>
-                            </ul>
-                        </div>
-
-                        <div class="speaker-keywords">
-                            <span>Artificial Intelligence</span>
-                            <span>Smart Energy</span>
-                            <span>Digitalisation</span>
-                            <span>Energy Management</span>
-                        </div>
-
-                        <div class="speaker-links">
-                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">ResearchGate <span>↗</span></a>
-                            <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">Google Scholar <span>↗</span></a>
-                        </div>
-                    </div>
-
-                </article>
-
-            </section>
-
-            <!-- CLOSING NOTE -->
-
-            <section class="keynotes-note">
-                <h2>Knowledge. Innovation. Collaboration.</h2>
-                <p>
-                    Join leading researchers and professionals at IEES 2027 in Monastir
-                    to exchange ideas, explore scientific advances, and contribute to the
-                    development of sustainable energy and environmental solutions.
-                </p>
-            </section>
-
-        </div>
-
-    </main>
-
-    <!-- ==========================================
-         FOOTER
-    ========================================== -->
-
-    <footer class="site-footer">
-        <div class="footer-main">
-
-            <div class="footer-brand">
-                <a href="index.html">
-                    <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
-                </a>
-                <p>
-                    Fifth International Congress on Energetic and Environmental Systems (IEES 2027)
-                    — Monastir, Tunisia (May 11–16, 2027).
-                </p>
-            </div>
-
-            <div class="footer-column">
-                <h3>Congress</h3>
-                <ul>
-                    <li><a href="welcome.html">Welcome message</a></li>
-                    <li><a href="committees.html">Committees</a></li>
-                    <li><a href="call-for-papers.html">Call for papers</a></li>
-                    <li><a href="keynote-speakers.html">Keynote speakers</a></li>
-                    <li><a href="venue-travel.html">Venue and travel</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-column">
-                <h3>Authors & Program</h3>
-                <ul>
-                    <li><a href="guidelines.html">Author guidelines and templates</a></li>
-                    <li><a href="submission.html">Submit your paper</a></li>
-                    <li><a href="scientific-programme.html">Scientific programme</a></li>
-                    <li><a href="proceedings.html">Congress proceedings</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-column">
-                <h3>Registration</h3>
-                <ul>
-                    <li><a href="registration-fees.html">Fees and payment terms</a></li>
-                    <li><a href="register.html">Register</a></li>
-                    <li><a href="history.html">History</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-            <p>© 2027 International Congress on Energetic and Environmental Systems (IEES 2027). All rights reserved.</p>
-            <a href="#top">Back to top</a>
-        </div>
-    </footer>
-
-    <script>
-        // Automatically resolve file extension (.jpg, .jpeg, .png, .webp) for key 1..key 4
-        document.querySelectorAll('.speaker-photo-img').forEach(function (img) {
-            const extensions = ['.jpg', '.jpeg', '.png', '.webp'];
-            let attempt = 1;
-            const base = img.getAttribute('data-base');
-
-            img.addEventListener('error', function () {
-                if (attempt < extensions.length) {
-                    img.src = base + extensions[attempt];
-                    attempt++;
-                } else {
-                    img.style.display = 'none';
-                }
-            });
-        });
-    </script>
-    <script src="script.js"></script>
-
-</body>
-
-</html>
+            <label for="menu-toggle" class="menu-button" aria-
