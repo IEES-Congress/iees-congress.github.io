@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -158,7 +157,7 @@
             box-shadow: 0 15px 35px rgba(16, 36, 59, 0.10);
         }
 
-        /* PHOTO PLACEHOLDER */
+        /* PHOTO PLACEHOLDER & IMAGE SLOT */
 
         .keynote-photo {
             position: relative;
@@ -181,6 +180,7 @@
             height: 260px;
             border: 1px solid rgba(255,255,255,0.13);
             border-radius: 50%;
+            pointer-events: none;
         }
 
         .keynote-photo::after {
@@ -190,6 +190,23 @@
             height: 190px;
             border: 1px solid rgba(189,155,97,0.35);
             border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .speaker-photo-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            z-index: 2;
+        }
+
+        /* Hide broken/empty image icon until a photo path is added */
+        .speaker-photo-img:not([src]),
+        .speaker-photo-img[src=""] {
+            display: none;
         }
 
         .photo-number {
@@ -461,7 +478,7 @@
         <div class="keynote-hero-content">
 
             <span class="keynote-eyebrow">
-                IEES 2027 · Distinguished Researchers
+                IEES 2027 · Distinguished Researchers · Monastir, Tunisia
             </span>
 
             <h1>Keynote Speakers</h1>
@@ -470,7 +487,7 @@
                 Discover the experts and distinguished researchers
                 who will share their knowledge, present emerging
                 perspectives, and explore new directions in energy
-                and environmental systems.
+                and environmental systems during IEES 2027 (May 11–16, 2027).
             </p>
 
         </div>
@@ -504,7 +521,7 @@
 
     <!-- =====================================
          KEYNOTE SPEAKER PROFILES
-         Provisional content: replace after confirmation
+         Sample / provisional content: replace once speakers are confirmed
     ====================================== -->
 
     <main class="keynote-speakers-container">
@@ -515,22 +532,24 @@
         <article class="keynote-profile">
 
             <div class="keynote-photo">
+                <!-- Add image path when ready, e.g.: src="./speakers/speaker-01.jpg" -->
+                <img class="speaker-photo-img" src="" alt="Prof. Karim Ben Salem portrait">
                 <span class="photo-number">01</span>
-                <span class="photo-caption">Speaker portrait</span>
+                <span class="photo-caption">Photo slot · Add image</span>
             </div>
 
             <div class="keynote-information">
 
                 <span class="speaker-category">
-                    Keynote Speaker
+                    Plenary Keynote · Sample Profile
                 </span>
 
                 <h2 class="speaker-name">
-                    Speaker Name to Be Announced
+                    Prof. Karim Ben Salem
                 </h2>
 
                 <div class="speaker-affiliation">
-                    University / Research Institution · Country
+                    Laboratory of Energy & Thermal Systems, National Engineering School · Tunisia
                 </div>
 
                 <div class="keynote-divider"></div>
@@ -549,13 +568,13 @@
                 </h4>
 
                 <p class="speaker-biography">
-                    The speaker's biography will present their academic
-                    background, current institutional position,
-                    principal research interests, and contributions
-                    to renewable energy technologies and sustainable
-                    energy systems. Further details about their
-                    scientific achievements and professional experience
-                    will be announced following confirmation.
+                    Prof. Karim Ben Salem is a professor of mechanical and
+                    energy engineering whose research focuses on hybrid
+                    renewable power systems, thermal energy storage, and
+                    grid-aware integration for industrial and municipal
+                    applications. He has led collaborative energy projects
+                    and authored peer-reviewed studies on sustainable
+                    energy transition strategies.
                 </p>
 
                 <div class="keywords-heading">
@@ -579,22 +598,24 @@
         <article class="keynote-profile">
 
             <div class="keynote-photo">
+                <!-- Add image path when ready, e.g.: src="./speakers/speaker-02.jpg" -->
+                <img class="speaker-photo-img" src="" alt="Dr. Nadia Belhaj portrait">
                 <span class="photo-number">02</span>
-                <span class="photo-caption">Speaker portrait</span>
+                <span class="photo-caption">Photo slot · Add image</span>
             </div>
 
             <div class="keynote-information">
 
                 <span class="speaker-category">
-                    Keynote Speaker
+                    Keynote Speaker · Sample Profile
                 </span>
 
                 <h2 class="speaker-name">
-                    Speaker Name to Be Announced
+                    Dr. Nadia Belhaj
                 </h2>
 
                 <div class="speaker-affiliation">
-                    University / Research Institution · Country
+                    Institute of Clean Energy & Electrochemistry · France
                 </div>
 
                 <div class="keynote-divider"></div>
@@ -613,12 +634,12 @@
                 </h4>
 
                 <p class="speaker-biography">
-                    The speaker's biography will introduce their
-                    academic and professional career, research
-                    specializations, and contributions to hydrogen
-                    production, storage, fuel cell technologies,
-                    and low-carbon energy conversion. Confirmed
-                    biographical information will be added later.
+                    Dr. Nadia Belhaj investigates water electrolysis,
+                    green hydrogen production pathways, and fuel cell
+                    system durability for low-carbon energy conversion.
+                    Her work bridges thermodynamic and electrochemical
+                    modeling with practical scale-up challenges in
+                    decarbonized transport and industry.
                 </p>
 
                 <div class="keywords-heading">
@@ -642,22 +663,24 @@
         <article class="keynote-profile">
 
             <div class="keynote-photo">
+                <!-- Add image path when ready, e.g.: src="./speakers/speaker-03.jpg" -->
+                <img class="speaker-photo-img" src="" alt="Prof. Marco Conti portrait">
                 <span class="photo-number">03</span>
-                <span class="photo-caption">Speaker portrait</span>
+                <span class="photo-caption">Photo slot · Add image</span>
             </div>
 
             <div class="keynote-information">
 
                 <span class="speaker-category">
-                    Keynote Speaker
+                    Keynote Speaker · Sample Profile
                 </span>
 
                 <h2 class="speaker-name">
-                    Speaker Name to Be Announced
+                    Prof. Marco Conti
                 </h2>
 
                 <div class="speaker-affiliation">
-                    University / Research Institution · Country
+                    Department of Industrial & Thermal Engineering · Italy
                 </div>
 
                 <div class="keynote-divider"></div>
@@ -676,13 +699,12 @@
                 </h4>
 
                 <p class="speaker-biography">
-                    The speaker's biography will outline their
-                    academic career, expertise in thermal sciences
-                    and energy conversion, and research contributions
-                    to advanced energy systems. Particular attention
-                    will be given to their work in thermal efficiency,
-                    waste heat recovery, and innovative energy
-                    conversion technologies.
+                    Prof. Marco Conti specializes in applied thermodynamics,
+                    Organic Rankine Cycles, and low- to medium-grade waste
+                    heat recovery systems. His research emphasizes exergy
+                    optimization, working-fluid selection, and heat
+                    exchanger performance across industrial and geothermal
+                    heat sources.
                 </p>
 
                 <div class="keywords-heading">
@@ -706,22 +728,24 @@
         <article class="keynote-profile">
 
             <div class="keynote-photo">
+                <!-- Add image path when ready, e.g.: src="./speakers/speaker-04.jpg" -->
+                <img class="speaker-photo-img" src="" alt="Prof. Sofia Al-Mansoor portrait">
                 <span class="photo-number">04</span>
-                <span class="photo-caption">Speaker portrait</span>
+                <span class="photo-caption">Photo slot · Add image</span>
             </div>
 
             <div class="keynote-information">
 
                 <span class="speaker-category">
-                    Keynote Speaker
+                    Keynote Speaker · Sample Profile
                 </span>
 
                 <h2 class="speaker-name">
-                    Speaker Name to Be Announced
+                    Prof. Sofia Al-Mansoor
                 </h2>
 
                 <div class="speaker-affiliation">
-                    University / Research Institution · Country
+                    Center for Smart Grids & Sustainable Systems · United Arab Emirates
                 </div>
 
                 <div class="keynote-divider"></div>
@@ -740,13 +764,12 @@
                 </h4>
 
                 <p class="speaker-biography">
-                    The speaker's biography will highlight their
-                    academic background, research experience, and
-                    contributions to digital technologies and
-                    intelligent engineering systems. Their profile
-                    will also describe relevant work in artificial
-                    intelligence, data-driven modelling, and smart
-                    energy management.
+                    Prof. Sofia Al-Mansoor works at the intersection of
+                    data-driven modeling, optimization algorithms, and
+                    smart energy management for multi-energy systems. Her
+                    research explores forecasting, predictive control, and
+                    digital decision support to improve reliability and
+                    environmental performance.
                 </p>
 
                 <div class="keywords-heading">
@@ -777,8 +800,8 @@
 
         <p>
             Join leading researchers and professionals at IEES 2027
-            to exchange ideas, explore scientific advances, and
-            contribute to the development of sustainable energy
+            in Monastir to exchange ideas, explore scientific advances,
+            and contribute to the development of sustainable energy
             and environmental solutions.
         </p>
 
