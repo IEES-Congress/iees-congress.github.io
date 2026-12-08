@@ -14,7 +14,7 @@
 
     <style>
         /* ==========================================
-           IEES 2027 - CALL FOR PAPERS PAGE (EMERALD + ORANGE ACCENTS)
+           IEES 2027 - CALL FOR PAPERS PAGE (EMERALD + ORANGE)
         ========================================== */
 
         :root {
@@ -145,7 +145,7 @@
             font-size: 14px;
             font-weight: 700;
             text-decoration: none;
-            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
         }
 
         .cfp-btn-primary {
@@ -177,13 +177,25 @@
         }
 
         .cfp-btn-outline:hover {
-            border-color: var(--emerald-600);
-            background: var(--emerald-50);
+            border-color: var(--orange-600);
+            color: var(--orange-700);
+            background: var(--orange-50);
+            transform: translateY(-2px);
+        }
+
+        .cfp-btn-orange {
+            background: var(--orange-600);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.22);
+        }
+
+        .cfp-btn-orange:hover {
+            background: var(--orange-700);
             transform: translateY(-2px);
         }
 
         /* ==========================================
-           CONGRESS TOPICS OVERVIEW
+           CONGRESS TOPICS OVERVIEW (REDESIGNED)
         ========================================== */
 
         .cfp-topics-card {
@@ -228,27 +240,41 @@
         }
 
         .topic-track-card {
-            background: var(--emerald-50);
+            position: relative;
+            background: linear-gradient(145deg, #ffffff 0%, var(--emerald-50) 100%);
             border: 1px solid var(--border-soft);
-            border-top: 3px solid var(--emerald-600);
+            border-left: 4px solid var(--emerald-600);
             border-radius: 10px;
-            padding: 18px;
-            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+            padding: 18px 18px 18px 20px;
+            transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
         }
 
         .topic-track-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--emerald-600);
-            background: #ffffff;
+            transform: translateY(-4px);
+            border-color: #fdba74;
+            border-left-color: var(--orange-600);
+            background: linear-gradient(145deg, #ffffff 0%, var(--orange-50) 100%);
+            box-shadow: 0 12px 24px rgba(234, 88, 12, 0.1);
         }
 
         .topic-abbr {
             display: inline-block;
-            font-size: 12px;
-            font-weight: 700;
+            font-size: 11px;
+            font-weight: 800;
             color: var(--emerald-700);
-            letter-spacing: 1px;
-            margin-bottom: 6px;
+            background: #ffffff;
+            border: 1px solid var(--border-soft);
+            padding: 3px 9px;
+            border-radius: 999px;
+            letter-spacing: 0.8px;
+            margin-bottom: 10px;
+            transition: color 0.24s ease, border-color 0.24s ease, background-color 0.24s ease;
+        }
+
+        .topic-track-card:hover .topic-abbr {
+            color: var(--orange-700);
+            border-color: #fdba74;
+            background: var(--orange-100);
         }
 
         .topic-name {
@@ -319,21 +345,21 @@
         }
 
         /* ==========================================
-           PRE-FOOTER STATS IN NUMBERS (ORANGE ACCENTS)
+           PRE-FOOTER STATS (EMERALD + ORANGE MIX)
         ========================================== */
 
         .cfp-stats-section {
-            background: linear-gradient(135deg, #fff7ed 0%, #ffffff 55%, #ffedd5 100%);
-            border: 1px solid #fed7aa;
+            background: linear-gradient(135deg, var(--emerald-50) 0%, #ffffff 52%, var(--orange-50) 100%);
+            border: 1px solid var(--border-soft);
             border-radius: 16px;
-            padding: 42px 32px;
-            box-shadow: 0 12px 30px rgba(234, 88, 12, 0.08);
+            padding: 40px 32px;
+            box-shadow: 0 12px 28px rgba(5, 150, 105, 0.08);
         }
 
         .stats-header {
             text-align: center;
             max-width: 720px;
-            margin: 0 auto 30px;
+            margin: 0 auto 28px;
         }
 
         .stats-eyebrow {
@@ -351,13 +377,13 @@
         }
 
         .stats-header h2 {
-            color: #431407;
+            color: var(--emerald-900);
             font-size: clamp(26px, 3.6vw, 34px);
             margin: 0 0 10px;
         }
 
         .stats-header p {
-            color: #7c2d12;
+            color: var(--text-muted);
             font-size: 15px;
             line-height: 1.75;
             margin: 0 auto;
@@ -372,34 +398,18 @@
         .stat-box-card {
             position: relative;
             background: #ffffff;
-            border: 1px solid #fed7aa;
+            border: 1px solid var(--border-soft);
             border-radius: 14px;
             padding: 24px 20px 28px;
-            box-shadow: 0 8px 22px rgba(234, 88, 12, 0.07);
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.06);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
             overflow: hidden;
         }
 
-        .stat-box-card::before {
-            content: "";
-            position: absolute;
-            top: -28px;
-            right: -28px;
-            width: 84px;
-            height: 84px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(249, 115, 22, 0.16) 0%, rgba(249, 115, 22, 0) 72%);
-            transition: transform 0.3s ease;
-        }
-
         .stat-box-card:hover {
-            transform: translateY(-6px) scale(1.015);
-            border-color: var(--orange-600);
-            box-shadow: 0 16px 32px rgba(234, 88, 12, 0.16);
-        }
-
-        .stat-box-card:hover::before {
-            transform: scale(1.25);
+            transform: translateY(-6px);
+            border-color: var(--orange-500);
+            box-shadow: 0 16px 30px rgba(234, 88, 12, 0.14);
         }
 
         .stat-icon-chip {
@@ -409,10 +419,17 @@
             width: 42px;
             height: 42px;
             border-radius: 11px;
-            background: var(--orange-50);
-            border: 1px solid #fdba74;
-            color: var(--orange-600);
+            background: var(--emerald-50);
+            border: 1px solid var(--emerald-100);
+            color: var(--emerald-700);
             margin-bottom: 16px;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .stat-box-card:hover .stat-icon-chip {
+            background: var(--orange-50);
+            border-color: #fdba74;
+            color: var(--orange-600);
         }
 
         .stat-icon-chip svg {
@@ -428,16 +445,21 @@
         .stat-number {
             font-size: clamp(28px, 3vw, 36px);
             font-weight: 800;
-            color: var(--orange-700);
+            color: var(--emerald-800);
             line-height: 1.1;
             margin: 0 0 8px;
             letter-spacing: -0.5px;
+            transition: color 0.25s ease;
+        }
+
+        .stat-box-card:hover .stat-number {
+            color: var(--orange-700);
         }
 
         .stat-label {
             font-size: 14px;
             font-weight: 700;
-            color: #1f2937;
+            color: var(--text-dark);
             margin: 0;
             line-height: 1.45;
         }
@@ -449,8 +471,8 @@
             bottom: 0;
             height: 4px;
             border-radius: 4px 4px 0 0;
-            background: linear-gradient(90deg, var(--orange-500), var(--orange-600));
-            transform: scaleX(0.55);
+            background: linear-gradient(90deg, var(--emerald-600) 0%, var(--orange-500) 100%);
+            transform: scaleX(0.5);
             transform-origin: left;
             transition: transform 0.3s ease;
         }
@@ -720,7 +742,7 @@
                     <p class="cfp-footer-hint">
                         Browse the broad congress scope and detailed topic sessions.
                     </p>
-                    <a href="topics.html" class="cfp-btn cfp-btn-primary">
+                    <a href="topics.html" class="cfp-btn cfp-btn-orange">
                         Explore Broad Congress & Detailed Topics <span>→</span>
                     </a>
                 </div>
@@ -772,15 +794,15 @@
 
             </section>
 
-            <!-- STATS IN NUMBERS BEFORE FOOTER (ORANGE ACCENTS & DISTINCT CARD EFFECTS) -->
+            <!-- STATS IN NUMBERS BEFORE FOOTER -->
 
             <section class="cfp-stats-section" id="iees-in-numbers" aria-label="IEES in numbers">
 
                 <div class="stats-header">
                     <span class="stats-eyebrow">IEES in Numbers</span>
-                    <h2>Growing Momentum for the 5th Edition</h2>
+                    <h2>Estimated Reach for the 5th Edition</h2>
                     <p>
-                        Estimated reach and participation benchmarks across the fifth edition of IEES in Monastir.
+                        Indicative benchmarks for the fifth edition of IEES in Monastir based on prior editions and congress scope.
                     </p>
                 </div>
 
@@ -794,7 +816,7 @@
                                 <path d="M12 19v3"></path>
                             </svg>
                         </div>
-                        <p class="stat-number">30+</p>
+                        <p class="stat-number">15+</p>
                         <h3 class="stat-label">Keynote & Invited Speakers</h3>
                         <div class="stat-accent-line"></div>
                     </article>
@@ -808,7 +830,7 @@
                             </svg>
                         </div>
                         <p class="stat-number">120+</p>
-                        <h3 class="stat-label">International Contributors</h3>
+                        <h3 class="stat-label">International Participants</h3>
                         <div class="stat-accent-line"></div>
                     </article>
 
@@ -822,7 +844,7 @@
                             </svg>
                         </div>
                         <p class="stat-number">650+</p>
-                        <h3 class="stat-label">Expected Congress Attendees</h3>
+                        <h3 class="stat-label">Expected Event Attendees</h3>
                         <div class="stat-accent-line"></div>
                     </article>
 
@@ -834,8 +856,8 @@
                                 <path d="M12 16v4"></path>
                             </svg>
                         </div>
-                        <p class="stat-number">90+</p>
-                        <h3 class="stat-label">Technical Sessions & Workshops</h3>
+                        <p class="stat-number">25+</p>
+                        <h3 class="stat-label">Sessions & Workshops</h3>
                         <div class="stat-accent-line"></div>
                     </article>
 
