@@ -1,0 +1,1730 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Fees and Payment | IEES 2027</title>
+    <meta name="description" content="Registration fees, accommodation packages, reduced rates and payment information for the Fifth International Congress on Energetic and Environmental Systems (IEES 2027).">
+
+    <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==========================================
+           IEES 2027 — REGISTRATION FEES AND PAYMENT
+           Shared site header, footer and global CSS.
+        ========================================== */
+
+        :root {
+            --reg-green: #1CB08F;
+            --reg-dark: #064E3B;
+            --reg-deep: #065F46;
+            --reg-soft: #ECFDF5;
+            --reg-orange: #EA580C;
+            --reg-orange-soft: #FFF7ED;
+            --reg-bg: #F4FBF8;
+            --reg-border: #D1E7DD;
+            --reg-text: #0F2922;
+            --reg-muted: #4B6B60;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .registration-page {
+            min-height: 100vh;
+            background: var(--reg-bg);
+            color: var(--reg-text);
+        }
+
+        /* HERO — translucent emerald overlay matching CFP */
+        .registration-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 82px 20px 88px;
+            text-align: center;
+            color: #fff;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(6, 95, 70, .72),
+                    rgba(28, 176, 143, .55)
+                ),
+                url('iees-2027-hero-background.webp.jpg')
+                center/cover no-repeat;
+            text-shadow: 0 2px 8px rgba(0,0,0,.30);
+        }
+
+        .registration-hero .eyebrow {
+            display: block;
+            width: 100%;
+            margin: 0 auto 15px;
+            text-align: center;
+            color: #D1FAE5;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2.6px;
+            text-transform: uppercase;
+        }
+
+        .registration-hero h1 {
+            margin: 0 0 16px;
+            color: #fff;
+            font-size: clamp(34px, 5vw, 48px);
+            line-height: 1.15;
+        }
+
+        .registration-hero p {
+            max-width: 790px;
+            margin: 0 auto;
+            color: #F0FDF4;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .registration-container {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 54px 0 76px;
+        }
+
+        .reg-intro,
+        .reg-panel {
+            background: #fff;
+            border: 1px solid var(--reg-border);
+            border-radius: 13px;
+            box-shadow: 0 10px 28px rgba(5,150,105,.055);
+        }
+
+        .reg-intro {
+            margin-bottom: 38px;
+            padding: 29px 32px;
+            border-left: 5px solid var(--reg-green);
+        }
+
+        .reg-kicker {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: var(--reg-deep);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .reg-intro h2,
+        .reg-section-heading h2 {
+            margin: 0 0 10px;
+            color: var(--reg-dark);
+            font-size: clamp(23px, 3vw, 29px);
+        }
+
+        .reg-intro p,
+        .reg-section-heading p {
+            max-width: 930px;
+            margin: 0;
+            color: var(--reg-muted);
+            font-size: 15px;
+            line-height: 1.85;
+        }
+
+        .reg-section {
+            margin-top: 48px;
+        }
+
+        .reg-section-heading {
+            margin-bottom: 22px;
+        }
+
+        .reg-section-heading p {
+            margin-top: 7px;
+        }
+
+        .subheading {
+            margin: 30px 0 13px;
+            color: var(--reg-dark);
+            font-size: 19px;
+        }
+
+        /* Participation cards */
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .mode-card {
+            position: relative;
+            overflow: hidden;
+            padding: 24px 25px;
+            background: #fff;
+            border: 1px solid var(--reg-border);
+            border-radius: 12px;
+            box-shadow: 0 7px 22px rgba(5,150,105,.045);
+        }
+
+        .mode-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 4px;
+            background: var(--reg-green);
+        }
+
+        .mode-card.online::before {
+            background: var(--reg-orange);
+        }
+
+        .mode-card h3 {
+            margin: 0 0 8px;
+            color: var(--reg-dark);
+            font-size: 19px;
+        }
+
+        .mode-card p {
+            margin: 0;
+            color: var(--reg-muted);
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .mode-label {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--reg-soft);
+            color: var(--reg-deep);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        .online .mode-label {
+            background: var(--reg-orange-soft);
+            color: var(--reg-orange);
+        }
+
+        /* Registration tables */
+        .table-wrap {
+            overflow-x: auto;
+            background: #fff;
+            border: 1px solid var(--reg-border);
+            border-radius: 12px;
+            box-shadow: 0 7px 22px rgba(5,150,105,.045);
+        }
+
+        .fees-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+        }
+
+        .fees-table th,
+        .fees-table td {
+            padding: 16px 17px;
+            border-bottom: 1px solid #E7F1EB;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .fees-table thead th {
+            background: #EAF8F1;
+            color: var(--reg-dark);
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: .45px;
+        }
+
+        .fees-table tbody th {
+            width: 38%;
+            color: var(--reg-dark);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .fees-table td {
+            color: var(--reg-muted);
+            font-size: 14px;
+        }
+
+        .fees-table tr:last-child th,
+        .fees-table tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .fee-placeholder {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: #F3F7F5;
+            color: #557166;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .table-note {
+            margin: 12px 2px 0;
+            color: var(--reg-muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* Reduced rates */
+        .discount-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .discount-card {
+            padding: 22px 23px;
+            background: #fff;
+            border: 1px solid var(--reg-border);
+            border-radius: 11px;
+        }
+
+        .discount-card h3 {
+            margin: 0 0 8px;
+            color: var(--reg-dark);
+            font-size: 17px;
+        }
+
+        .discount-card p {
+            margin: 0;
+            color: var(--reg-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .discount-tag {
+            display: inline-block;
+            margin-bottom: 11px;
+            padding: 5px 9px;
+            border-radius: 999px;
+            background: var(--reg-orange-soft);
+            color: var(--reg-orange);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        /* Included items */
+        .included-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px 20px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .included-grid li {
+            position: relative;
+            padding: 12px 14px 12px 40px;
+            background: #FBFEFC;
+            border: 1px solid #E3F0E9;
+            border-radius: 8px;
+            color: #294A3E;
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .included-grid li::before {
+            content: "✓";
+            position: absolute;
+            left: 14px;
+            top: 11px;
+            color: var(--reg-green);
+            font-weight: 900;
+            font-size: 16px;
+        }
+
+        /* Notices */
+        .reg-notice {
+            margin-top: 22px;
+            padding: 20px 23px;
+            border: 1px solid #B7E4D2;
+            border-left: 5px solid var(--reg-green);
+            border-radius: 10px;
+            background: #F0FBF5;
+            color: #315B4A;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .reg-notice strong {
+            color: var(--reg-dark);
+        }
+
+        .publication-notice {
+            border-color: #F5D4B8;
+            border-left-color: var(--reg-orange);
+            background: #FFFAF5;
+        }
+
+        .publication-notice strong {
+            color: #9A3412;
+        }
+
+        /* Accommodation and information cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .info-card {
+            padding: 21px 20px;
+            background: #fff;
+            border: 1px solid var(--reg-border);
+            border-radius: 10px;
+        }
+
+        .info-card h3 {
+            margin: 0 0 8px;
+            color: var(--reg-dark);
+            font-size: 16px;
+        }
+
+        .info-card p {
+            margin: 0;
+            color: var(--reg-muted);
+            font-size: 13px;
+            line-height: 1.75;
+        }
+
+        /* Payment cards */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .payment-card {
+            padding: 24px;
+            background: #fff;
+            border: 1px solid var(--reg-border);
+            border-radius: 12px;
+        }
+
+        .payment-card h3 {
+            margin: 0 0 12px;
+            color: var(--reg-dark);
+            font-size: 19px;
+        }
+
+        .payment-card p,
+        .payment-card li {
+            color: var(--reg-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .payment-card ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .bank-details {
+            margin-top: 18px;
+            padding: 20px;
+            background: #F4FBF8;
+            border: 1px solid var(--reg-border);
+            border-radius: 9px;
+        }
+
+        .bank-details h4 {
+            margin: 0 0 14px;
+            color: var(--reg-dark);
+            font-size: 16px;
+        }
+
+        .bank-details table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .bank-details td {
+            padding: 9px 7px;
+            border-bottom: 1px solid #DDECE4;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .bank-details td:first-child {
+            width: 38%;
+            color: var(--reg-dark);
+            font-weight: 800;
+        }
+
+        .bank-details tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .payment-highlight {
+            margin-top: 18px;
+            padding: 16px 19px;
+            background: #FFF7ED;
+            border-left: 4px solid var(--reg-orange);
+            border-radius: 8px;
+            color: #7C3A16;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Tunisian payment order form */
+        .order-form {
+            margin-top: 30px;
+            padding: 28px;
+            background: #fff;
+            border: 1px solid var(--reg-border);
+            border-radius: 12px;
+        }
+
+        .order-form h3 {
+            margin: 0 0 8px;
+            color: var(--reg-dark);
+        }
+
+        .order-form-intro {
+            margin-bottom: 22px;
+            color: var(--reg-muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .order-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .order-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .order-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .order-field label {
+            color: var(--reg-dark);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .order-field input,
+        .order-field select,
+        .order-field textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #C9DDD2;
+            border-radius: 6px;
+            background: #fff;
+            color: var(--reg-text);
+            font: inherit;
+            font-size: 14px;
+        }
+
+        .order-field textarea {
+            min-height: 75px;
+            resize: vertical;
+        }
+
+        .order-form-note {
+            margin-top: 18px;
+            color: var(--reg-muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .order-form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .order-print-button {
+            padding: 12px 19px;
+            border: 0;
+            border-radius: 6px;
+            background: var(--reg-dark);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .order-print-button:hover {
+            background: var(--reg-deep);
+        }
+
+        /* Main CTA */
+        .reg-cta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-top: 48px;
+            padding: 30px 32px;
+            border-radius: 13px;
+            color: #fff;
+            background: linear-gradient(115deg, #075B43, #1CB08F);
+            box-shadow: 0 12px 28px rgba(6,95,70,.16);
+        }
+
+        .reg-cta h2 {
+            margin: 0 0 8px;
+            color: #fff;
+            font-size: 23px;
+        }
+
+        .reg-cta p {
+            margin: 0;
+            color: #E7FFF4;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .reg-cta-button {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 20px;
+            border-radius: 7px;
+            background: #fff;
+            color: var(--reg-dark);
+            font-size: 14px;
+            font-weight: 900;
+            text-decoration: none;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .reg-cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(0,0,0,.16);
+        }
+
+        @media (max-width: 760px) {
+            .registration-hero {
+                padding: 66px 18px 70px;
+            }
+
+            .registration-container {
+                width: min(100% - 30px, 600px);
+                padding: 38px 0 55px;
+            }
+
+            .reg-intro {
+                padding: 23px 22px;
+            }
+
+            .mode-grid,
+            .discount-grid,
+            .included-grid,
+            .info-grid,
+            .payment-grid,
+            .order-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-field.full {
+                grid-column: auto;
+            }
+
+            .order-form {
+                padding: 21px;
+            }
+
+            .reg-cta {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 25px 23px;
+            }
+
+            .reg-cta-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+
+            #tn-order-form,
+            #tn-order-form * {
+                visibility: visible !important;
+            }
+
+            #tn-order-form {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: 0;
+                box-shadow: none;
+            }
+
+            .order-form-actions {
+                display: none !important;
+            }
+
+            .order-field input,
+            .order-field select,
+            .order-field textarea {
+                border: 1px solid #777;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- ==========================================
+         SHARED IEES HEADER
+    =========================================== -->
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="index.html" class="logo" aria-label="IEES 2027 home">
+                <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
+            </a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+            <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+                <ul class="nav-links">
+
+                    <li>
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#iees-27" class="nav-link"
+                           onclick="return false;" aria-expanded="false">
+                            IEES '27
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="welcome.html">Welcome message</a></li>
+                            <li><a href="committees.html">Committees</a></li>
+                            <li><a href="call-for-papers.html">Call for papers</a></li>
+                            <li><a href="topics.html">Congress topics</a></li>
+                            <li><a href="important-dates.html">Important dates</a></li>
+                            <li><a href="keynote-speakers.html">Keynote speakers</a></li>
+                            <li><a href="scientific-programme.html">Scientific programme</a></li>
+                            <li><a href="workshops-tutorials.html">Workshops and tutorials</a></li>
+                            <li><a href="social-programme.html">Social programme</a></li>
+                            <li><a href="venue-travel.html">Venue and travel</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#submission" class="nav-link"
+                           onclick="return false;" aria-expanded="false">
+                            Submission
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="guidelines.html">Author guidelines and templates</a></li>
+                            <li><a href="submission.html">Submit your paper</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#publications" class="nav-link"
+                           onclick="return false;" aria-expanded="false">
+                            Publications
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="proceedings.html">Congress proceedings</a></li>
+                            <li><a href="best-paper-awards.html">Best paper awards</a></li>
+                            <li><a href="publication-partners.html">Publication partners</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#registration" class="nav-link active"
+                           onclick="return false;" aria-expanded="true">
+                            Registration
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="registration-fees.html" aria-current="page">
+                                    Fees and payment terms
+                                </a>
+                            </li>
+                            <li><a href="register.html">Register</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#about-iees" class="nav-link"
+                           onclick="return false;" aria-expanded="false">
+                            About IEES
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="history.html">History</a></li>
+                            <li><a href="past-events.html">Past events</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+
+                </ul>
+
+                <a href="register.html" class="mobile-submit">Register now</a>
+            </nav>
+
+            <a href="register.html" class="header-button">
+                Register now <span>↗</span>
+            </a>
+
+        </div>
+    </header>
+
+
+    <main class="registration-page">
+
+        <!-- ==========================================
+             HERO
+        =========================================== -->
+
+        <section class="registration-hero">
+            <span class="eyebrow">May 11–16, 2027 · Monastir, Tunisia</span>
+            <h1>Registration Fees</h1>
+            <p>
+                Choose the participation option that best suits you
+                and join the international scientific community
+                at IEES 2027.
+            </p>
+        </section>
+
+
+        <div class="registration-container">
+
+            <!-- INTRODUCTION -->
+
+            <section class="reg-intro">
+                <span class="reg-kicker">Participate in IEES 2027</span>
+                <h2>Registration Options</h2>
+                <p>
+                    IEES 2027 is planned to welcome participants both
+                    on-site in Monastir and online. Registration rates
+                    will depend on participation format, participant
+                    category and, where applicable, accommodation
+                    arrangements. All fees shown below are provisional
+                    placeholders and will be updated after approval
+                    by the organizing committee.
+                </p>
+            </section>
+
+
+            <!-- PARTICIPATION FORMATS -->
+
+            <section class="reg-section" aria-labelledby="participation-options">
+
+                <div class="reg-section-heading">
+                    <h2 id="participation-options">
+                        Choose Your Participation Format
+                    </h2>
+                    <p>
+                        In-person attendance offers on-site access to
+                        the congress, while online participation provides
+                        a remote option for authors and attendees.
+                    </p>
+                </div>
+
+                <div class="mode-grid">
+
+                    <article class="mode-card">
+                        <span class="mode-label">On-site · Monastir</span>
+                        <h3>In-Person Participation</h3>
+                        <p>
+                            Attend the scientific sessions and congress
+                            activities in person. Select a registration
+                            option with or without accommodation,
+                            depending on your needs.
+                        </p>
+                    </article>
+
+                    <article class="mode-card online">
+                        <span class="mode-label">Remote participation</span>
+                        <h3>Online Participation</h3>
+                        <p>
+                            Join the designated online sessions and,
+                            subject to the final technical arrangements,
+                            present an accepted contribution remotely.
+                        </p>
+                    </article>
+
+                </div>
+            </section>
+
+
+            <!-- ==========================================
+                 REGISTRATION FEES
+            =========================================== -->
+
+            <section class="reg-section" aria-labelledby="standard-fees">
+
+                <div class="reg-section-heading">
+                    <h2 id="standard-fees">Registration Fees</h2>
+                    <p>
+                        The registration options are presented separately
+                        according to accommodation arrangements.
+                        Final amounts and package details will be
+                        announced once approved.
+                    </p>
+                </div>
+
+
+                <!-- TABLE 1: WITH ACCOMMODATION -->
+
+                <h3 class="subheading">
+                    1. In-Person Registration with Accommodation
+                </h3>
+
+                <p class="table-note">
+                    The proposed package includes congress registration
+                    and hotel accommodation. Participants may choose
+                    between a 3-night or 2-night package.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="fees-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Participant category</th>
+                                <th scope="col">3-night package</th>
+                                <th scope="col">2-night package</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <th scope="row">Tunisian students</th>
+                                <td><span class="fee-placeholder">TND — To be announced</span></td>
+                                <td><span class="fee-placeholder">TND — To be announced</span></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Tunisian academics and researchers</th>
+                                <td><span class="fee-placeholder">TND — To be announced</span></td>
+                                <td><span class="fee-placeholder">TND — To be announced</span></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Tunisian industry professionals</th>
+                                <td><span class="fee-placeholder">TND — To be announced</span></td>
+                                <td><span class="fee-placeholder">TND — To be announced</span></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Maghreb participants</th>
+                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
+                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Other international participants</th>
+                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
+                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <!-- TABLE 2: WITHOUT ACCOMMODATION -->
+
+                <h3 class="subheading">
+                    2. In-Person Registration without Accommodation
+                </h3>
+
+                <p class="table-note">
+                    This option covers congress participation only.
+                    Participants are responsible for arranging
+                    their own accommodation.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="fees-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Participant category</th>
+                                <th scope="col">Registration fee</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <th scope="row">Tunisian students</th>
+                                <td><span class="fee-placeholder">TND — To be announced</span></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Tunisian academics and researchers</th>
+                                <td><span class="fee-placeholder">TND — To be announced</span></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Tunisian industry professionals</th>
+                                <td><span class="fee-placeholder">TND — To be announced</span></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Maghreb participants</th>
+                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Other international participants</th>
+                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <!-- TABLE 3: ONLINE -->
+
+                <h3 class="subheading">
+                    3. Online Registration
+                </h3>
+
+                <p class="table-note">
+                    Online registration provides access to the
+                    designated remote scientific sessions and
+                    presentation facilities.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="fees-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Participant category</th>
+                                <th scope="col">Registration fee</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <th scope="row">Tunisian students</th>
+                                <td><span class="fee-placeholder">TND — To be announced</span></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Tunisian academics and researchers</th>
+                                <td><span class="fee-placeholder">TND — To be announced</span></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Tunisian industry professionals</th>
+                                <td><span class="fee-placeholder">TND — To be announced</span></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">International students</th>
+                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">International academics and researchers</th>
+                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">International industry professionals</th>
+                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 REDUCED RATES
+            =========================================== -->
+
+            <section class="reg-section" aria-labelledby="reduced-rates">
+
+                <div class="reg-section-heading">
+                    <h2 id="reduced-rates">
+                        Special and Reduced Registration Rates
+                    </h2>
+                    <p>
+                        IEES 2027 aims to encourage broad participation
+                        and support the involvement of students,
+                        early-career researchers and delegates from
+                        countries with different economic circumstances.
+                    </p>
+                </div>
+
+                <div class="discount-grid">
+
+                    <article class="discount-card">
+                        <span class="discount-tag">Regional student support</span>
+                        <h3>Maghreb Student Rate</h3>
+                        <p>
+                            A special reduced rate is proposed for
+                            eligible students from Maghreb countries.
+                            Valid student-status documentation will
+                            be required.
+                        </p>
+                    </article>
+
+                    <article class="discount-card">
+                        <span class="discount-tag">International support</span>
+                        <h3>Low-Income Country Rate</h3>
+                        <p>
+                            Reduced rates are proposed for eligible
+                            participants from low-income and
+                            lower-middle-income economies. Eligibility
+                            and supporting documents will be specified
+                            by the organizing committee.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="reg-notice">
+                    <strong>Important:</strong>
+                    These special rates are proposed and remain subject
+                    to approval. Final eligibility criteria, applicable
+                    country classifications and discount amounts will
+                    be announced with the official registration fees.
+                    Discounts cannot be combined unless explicitly stated.
+                </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 ACCOMMODATION SUPPLEMENTS
+            =========================================== -->
+
+            <section class="reg-section" aria-labelledby="accommodation">
+
+                <div class="reg-section-heading">
+                    <h2 id="accommodation">Accommodation and Additional Supplements</h2>
+                    <p>
+                        The following additional accommodation arrangements
+                        are proposed for participants travelling with
+                        accompanying persons or requiring specific
+                        room arrangements.
+                    </p>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="fees-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Accommodation arrangement</th>
+                                <th scope="col">Supplement / Conditions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <th scope="row">Accompanying adult</th>
+                                <td>Additional fee per person, per night — To be announced.</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Single-room supplement</th>
+                                <td>Additional supplement per night — To be announced.</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Child under 2 years</th>
+                                <td>Proposed free accommodation when sharing with parents, subject to hotel policy.</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Child aged 2–12 years</th>
+                                <td>Proposed reduced rate when sharing a room with two adults, subject to hotel policy.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="table-note">
+                    Final accommodation supplements, age conditions,
+                    room occupancy rules and hotel arrangements will
+                    be confirmed later.
+                </p>
+
+            </section>
+
+
+            <!-- ==========================================
+                 REGISTRATION INCLUSIONS
+            =========================================== -->
+
+            <section class="reg-section" aria-labelledby="included">
+
+                <div class="reg-section-heading">
+                    <h2 id="included">What Does Registration Include?</h2>
+                    <p>
+                        The final inclusions will be confirmed for
+                        each participation format and registration
+                        category.
+                    </p>
+                </div>
+
+                <ul class="included-grid">
+                    <li>Access to the scientific sessions corresponding to the selected format</li>
+                    <li>Congress badge and digital or printed congress materials, as applicable</li>
+                    <li>Certificate of participation or presentation</li>
+                    <li>Coffee breaks and lunches for eligible in-person registrations, if included in the final package</li>
+                    <li>Access to online sessions for online registrants</li>
+                    <li>Access to digital congress information and programme updates</li>
+                </ul>
+
+            </section>
+
+
+            <!-- ==========================================
+                 AUTHOR REGISTRATION
+            =========================================== -->
+
+            <section class="reg-section" aria-labelledby="author-registration">
+
+                <div class="reg-section-heading">
+                    <h2 id="author-registration">
+                        Author Registration and Paper Presentation
+                    </h2>
+                    <p>
+                        At least one author of each accepted contribution
+                        is expected to complete registration and present
+                        the paper for it to be included in the congress
+                        programme, subject to the final author and
+                        presentation policies.
+                    </p>
+                </div>
+
+                <div class="reg-notice">
+                    <strong>Multiple papers:</strong>
+                    The policy for presenting more than one accepted
+                    paper under a single registration, including any
+                    additional-paper fee, will be specified in the
+                    final registration terms.
+                </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 PUBLICATION
+            =========================================== -->
+
+            <section class="reg-section" aria-labelledby="publication">
+
+                <div class="reg-section-heading">
+                    <h2 id="publication">Publication and Proceedings</h2>
+                </div>
+
+                <div class="reg-notice publication-notice">
+                    <strong>Publication information:</strong>
+                    Publication opportunities for selected contributions
+                    are currently under consideration. (Details regarding
+                    the conference proceedings, potential publication
+                    outlets and indexing arrangements will be announced
+                    later, subject to confirmation by the organizing
+                    committee.)
+                </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 PAYMENT INFORMATION
+            =========================================== -->
+
+            <section class="reg-section" aria-labelledby="payment">
+
+                <div class="reg-section-heading">
+                    <h2 id="payment">Payment Information</h2>
+                    <p>
+                        Registration payments for IEES 2027 must be
+                        made according to the participant's country
+                        of residence and the applicable registration
+                        category. Please complete your registration
+                        before proceeding with payment.
+                    </p>
+                </div>
+
+
+                <div class="payment-grid">
+
+                    <!-- TUNISIAN PARTICIPANTS -->
+
+                    <article class="payment-card">
+
+                        <span class="mode-label">Tunisian participants</span>
+
+                        <h3>Payment by Postal / Bank Transfer</h3>
+
+                        <p>
+                            Tunisian participants may pay their
+                            registration fees by transferring the
+                            corresponding amount to the
+                            <strong>Association Tunisienne des Sciences
+                            et de la Recherche (ATSR)</strong>.
+                        </p>
+
+                        <div class="bank-details">
+
+                            <h4>Beneficiary and Account Details</h4>
+
+                            <table>
+                                <tbody>
+
+                                    <tr>
+                                        <td>Beneficiary</td>
+                                        <td>
+                                            Association Tunisienne des
+                                            Sciences et de la Recherche
+                                            (ATSR)
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Postal account (CCP)</td>
+                                        <td>17706000000202361582</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>RIP / IBAN</td>
+                                        <td>TN59 17706000000202361582</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Tax identification number</td>
+                                        <td>1295057K</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Registered address</td>
+                                        <td>
+                                            Higher Institute of Applied
+                                            Sciences and Technology of
+                                            Gabès (ISSATG), Cité Erriadh,
+                                            Zrig, Gabès, Tunisia
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Email</td>
+                                        <td>atsr.issatg@gmail.com</td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                        <div class="reg-notice">
+                            <strong>Payment reference:</strong>
+                            Please indicate
+                            "IEES 2027 Registration – Participant's
+                            Full Name" as the transfer description
+                            or payment reference.
+                        </div>
+
+                    </article>
+
+
+                    <!-- INTERNATIONAL PARTICIPANTS -->
+
+                    <article class="payment-card">
+
+                        <span class="mode-label">International participants</span>
+
+                        <h3>International Bank Transfer</h3>
+
+                        <p>
+                            International registration payments must
+                            be made in <strong>EURO (EUR)</strong>
+                            by bank transfer, using the international
+                            payment instructions provided by the
+                            organizing committee.
+                        </p>
+
+                        <div class="payment-highlight">
+                            <strong>Important banking instruction:</strong>
+                            Payments should be made in
+                            <strong>EURO and WITHOUT CHARGES TO THE BENEFICIARY.</strong>
+                            All bank transfer fees and intermediary
+                            bank charges must be borne by the sender.
+                        </div>
+
+                        <p>
+                            Please use the following payment reference:
+                            <strong>IEES 2027 Registration –
+                            Participant's Full Name.</strong>
+                        </p>
+
+                        <p>
+                            International bank account details and
+                            applicable transfer instructions will
+                            be published once confirmed.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <!-- TUNISIAN PAYMENT ORDER FORM -->
+
+                <div class="order-form" id="tn-order-form">
+
+                    <span class="reg-kicker">Tunisian participants only</span>
+
+                    <h3>Registration Payment Order Form</h3>
+
+                    <p class="order-form-intro">
+                        This form is intended for Tunisian participants
+                        who need to prepare an administrative payment
+                        order (Bon de commande) in favour of the
+                        Association Tunisienne des Sciences et de la
+                        Recherche for IEES 2027 registration.
+                        It may be printed and completed for submission
+                        to the participant's institution or administration.
+                    </p>
+
+                    <div class="bank-details">
+
+                        <h4>Payment Beneficiary</h4>
+
+                        <p>
+                            <strong>
+                                Association Tunisienne des Sciences
+                                et de la Recherche
+                            </strong><br>
+                            Tax identification number: 1295057K<br>
+                            CCP: 17706000000202361582<br>
+                            RIP / IBAN: TN59 17706000000202361582<br>
+                            ISSATG, Cité Erriadh, Zrig, Gabès, Tunisia
+                        </p>
+
+                    </div>
+
+
+                    <div class="order-form-grid">
+
+                        <div class="order-field">
+                            <label for="order-fullname">
+                                Participant's full name
+                            </label>
+                            <input id="order-fullname" type="text"
+                                   placeholder="Full name">
+                        </div>
+
+                        <div class="order-field">
+                            <label for="order-email">
+                                Email address
+                            </label>
+                            <input id="order-email" type="email"
+                                   placeholder="Email address">
+                        </div>
+
+                        <div class="order-field">
+                            <label for="order-institution">
+                                Institution / University
+                            </label>
+                            <input id="order-institution" type="text"
+                                   placeholder="Institution name">
+                        </div>
+
+                        <div class="order-field">
+                            <label for="order-category">
+                                Participant category
+                            </label>
+                            <select id="order-category">
+                                <option value="">Select category</option>
+                                <option>Student</option>
+                                <option>Academic / Researcher</option>
+                                <option>Industry / Professional</option>
+                            </select>
+                        </div>
+
+                        <div class="order-field">
+                            <label for="order-participation">
+                                Participation format
+                            </label>
+                            <select id="order-participation">
+                                <option value="">Select format</option>
+                                <option>In-person with accommodation</option>
+                                <option>In-person without accommodation</option>
+                                <option>Online participation</option>
+                            </select>
+                        </div>
+
+                        <div class="order-field">
+                            <label for="order-amount">
+                                Registration amount (TND)
+                            </label>
+                            <input id="order-amount" type="text"
+                                   placeholder="Amount in TND">
+                        </div>
+
+                        <div class="order-field">
+                            <label for="order-institution-address">
+                                Institution's billing address
+                            </label>
+                            <input id="order-institution-address"
+                                   type="text"
+                                   placeholder="Institution address">
+                        </div>
+
+                        <div class="order-field">
+                            <label for="order-reference">
+                                Registration reference
+                            </label>
+                            <input id="order-reference" type="text"
+                                   placeholder="Registration number, if available">
+                        </div>
+
+                        <div class="order-field full">
+                            <label for="order-notes">
+                                Additional information
+                            </label>
+                            <textarea id="order-notes"
+                                      placeholder="Additional administrative information"></textarea>
+                        </div>
+
+                    </div>
+
+                    <p class="order-form-note">
+                        <strong>Note:</strong>
+                        This is a printable information template,
+                        not an automatically submitted order or
+                        an official invoice. The participant's
+                        institution should prepare and issue its
+                        formal Bon de commande using the beneficiary
+                        details above. Registration is confirmed
+                        only after the applicable payment or approved
+                        administrative commitment has been verified
+                        by the organizing committee.
+                    </p>
+
+                    <div class="order-form-actions">
+                        <button type="button"
+                                class="order-print-button"
+                                onclick="window.print()">
+                            Print Payment Order Form
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PAYMENT CONFIRMATION -->
+
+            <section class="reg-section" aria-labelledby="payment-confirmation">
+
+                <div class="reg-section-heading">
+                    <h2 id="payment-confirmation">Payment Confirmation</h2>
+                    <p>
+                        After completing the bank or postal transfer,
+                        participants must send a scanned copy of the
+                        payment receipt to the congress registration team.
+                    </p>
+                </div>
+
+                <div class="reg-notice">
+                    <strong>Payment receipt submission:</strong>
+                    A copy of the bank transfer or postal payment
+                    receipt should be emailed to the official IEES 2027
+                    registration email address. The email address
+                    will be announced shortly.
+                </div>
+
+            </section>
+
+
+            <!-- CASH PAYMENT -->
+
+            <section class="reg-section" aria-labelledby="cash-payment">
+
+                <h3 class="subheading" id="cash-payment">
+                    Cash Payment
+                </h3>
+
+                <p class="table-note">
+                    Cash payment may be accepted only under very
+                    special and limited circumstances, subject to
+                    prior approval by the organizing committee.
+                    Participants should not assume that on-site
+                    cash payment will be available.
+                </p>
+
+            </section>
+
+
+            <!-- CANCELLATION AND REFUNDS -->
+
+            <section class="reg-section" aria-labelledby="cancellation">
+
+                <div class="reg-section-heading">
+                    <h2 id="cancellation">
+                        Cancellation and Refund Policy
+                    </h2>
+                    <p>
+                        The official cancellation, withdrawal and
+                        refund conditions will be announced with
+                        the final registration terms.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- FINAL CTA -->
+
+            <section class="reg-cta">
+
+                <div>
+                    <h2>Ready to Join IEES 2027?</h2>
+                    <p>
+                        Complete your registration and become part
+                        of the international scientific community
+                        at IEES 2027.
+                    </p>
+                </div>
+
+                <a href="register.html" class="reg-cta-button">
+                    Proceed to Registration <span>↗</span>
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==========================================
+         SHARED IEES FOOTER
+    =========================================== -->
+
+    <footer class="site-footer" id="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-col footer-about">
+
+                <a href="index.html" class="footer-brand-row">
+                    <img src="./IEES%20LOGO.png"
+                         alt="IEES 2027 logo"
+                         class="footer-logo-lg">
+                    <span>IEES'27</span>
+                </a>
+
+                <p class="footer-slogan">
+                    Support research, innovation and sustainability
+                </p>
+
+                <p class="footer-copyright">
+                    © 2027 IEES 2027. All rights reserved.
+                </p>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Contact</h3>
+
+                <ul class="footer-list">
+                    <li>
+                        <a href="mailto:contact@iees-congress.org">
+                            contact@iees-congress.org
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+21600000000">
+                            +216 00 000 000
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Follow us</h3>
+
+                <div class="footer-socials" aria-label="Social media links">
+                    <a href="index.html" aria-label="LinkedIn">in</a>
+                    <a href="index.html" aria-label="X">𝕏</a>
+                    <a href="index.html" aria-label="Facebook">f</a>
+                    <a href="index.html" aria-label="YouTube">▶</a>
+                </div>
+
+                <form class="footer-subscribe"
+                      action="index.html"
+                      method="get"
+                      onsubmit="return false;">
+
+                    <label for="footer-subscribe-email" class="sr-only">
+                        Subscribe for updates
+                    </label>
+
+                    <input id="footer-subscribe-email"
+                           type="email"
+                           placeholder="Subscribe for updates">
+
+                    <button type="submit">Join</button>
+
+                </form>
+
+                <div class="footer-top-wrap">
+                    <a href="#top" class="footer-back-top">
+                        Back to top ↑
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
