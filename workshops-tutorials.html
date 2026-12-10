@@ -1,0 +1,1125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Workshops and Tutorials | IEES 2027</title>
+
+    <meta name="description" content="Discover workshops and tutorials at IEES 2027, and learn how to propose a workshop or tutorial for the Fifth International Congress on Energetic and Environmental Systems in Monastir, Tunisia.">
+
+    <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==========================================
+           IEES 2027 - WORKSHOPS AND TUTORIALS
+           Emerald Green Design
+        ========================================== */
+
+        :root {
+            --wt-emerald-900: #064e3b;
+            --wt-emerald-800: #065f46;
+            --wt-emerald-700: #047857;
+            --wt-emerald-600: #059669;
+            --wt-emerald-100: #d1fae5;
+            --wt-emerald-50: #ecfdf5;
+            --wt-bg: #f4fbf8;
+            --wt-white: #ffffff;
+            --wt-border: #d1e7dd;
+            --wt-text: #0f2922;
+            --wt-muted: #4b6b60;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .workshops-page {
+            background: var(--wt-bg);
+            color: var(--wt-text);
+            min-height: 100vh;
+        }
+
+        /* HERO */
+
+        .workshops-hero {
+            background-color: var(--wt-emerald-700);
+            background-image:
+                linear-gradient(
+                    135deg,
+                    rgba(5, 150, 105, 0.45),
+                    rgba(4, 120, 87, 0.62)
+                ),
+                url('iees-2027-hero-background.webp.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 85px 20px;
+            text-align: center;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        .workshops-hero .eyebrow {
+            color: var(--wt-emerald-100);
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .workshops-hero h1 {
+            color: #ffffff;
+            font-size: clamp(34px, 5vw, 48px);
+            margin: 0 0 16px;
+        }
+
+        .workshops-hero p {
+            max-width: 760px;
+            margin: 0 auto;
+            color: #f0fdf4;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .workshops-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 55px 25px 75px;
+        }
+
+        /* INTRODUCTION */
+
+        .workshops-intro {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 40px;
+        }
+
+        .workshops-intro h2 {
+            color: var(--wt-emerald-800);
+            font-size: 28px;
+            margin: 0 0 14px;
+        }
+
+        .workshops-intro p {
+            color: var(--wt-muted);
+            line-height: 1.85;
+            margin: 0;
+        }
+
+        /* GENERAL ANNOUNCEMENT */
+
+        .workshops-announcement {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            background: var(--wt-white);
+            border: 1px solid var(--wt-border);
+            border-left: 5px solid var(--wt-emerald-600);
+            border-radius: 12px;
+            padding: 25px 28px;
+            margin-bottom: 48px;
+            box-shadow: 0 6px 22px rgba(5, 150, 105, 0.05);
+        }
+
+        .announcement-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--wt-emerald-50);
+            color: var(--wt-emerald-700);
+            border-radius: 10px;
+            font-size: 23px;
+        }
+
+        .announcement-content h2 {
+            color: var(--wt-emerald-900);
+            font-size: 19px;
+            margin: 0 0 8px;
+        }
+
+        .announcement-content p {
+            color: var(--wt-muted);
+            line-height: 1.8;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* SECTION HEADINGS */
+
+        .wt-section-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .wt-section-heading h2 {
+            color: var(--wt-emerald-900);
+            font-size: 26px;
+            margin: 0 0 10px;
+        }
+
+        .wt-section-heading p {
+            color: var(--wt-muted);
+            line-height: 1.7;
+            margin: 0 auto;
+            max-width: 780px;
+            font-size: 14px;
+        }
+
+        /* WORKSHOP EXAMPLES */
+
+        .workshop-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-bottom: 48px;
+        }
+
+        .workshop-card {
+            background: var(--wt-white);
+            border: 1px solid var(--wt-border);
+            border-top: 3px solid var(--wt-emerald-600);
+            border-radius: 11px;
+            padding: 24px;
+            box-shadow: 0 5px 18px rgba(5, 150, 105, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .workshop-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(5, 150, 105, 0.09);
+        }
+
+        .workshop-category {
+            display: inline-block;
+            background: var(--wt-emerald-50);
+            border: 1px solid var(--wt-border);
+            color: var(--wt-emerald-700);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-bottom: 13px;
+        }
+
+        .workshop-card h3 {
+            color: var(--wt-emerald-900);
+            font-size: 18px;
+            line-height: 1.45;
+            margin: 0 0 11px;
+        }
+
+        .workshop-card p {
+            color: var(--wt-muted);
+            font-size: 13.5px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .workshop-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 17px;
+        }
+
+        .workshop-topics span {
+            background: var(--wt-bg);
+            border: 1px solid var(--wt-border);
+            color: var(--wt-emerald-800);
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* PROPOSAL INVITATION */
+
+        .proposal-section {
+            background: var(--wt-white);
+            border: 1px solid var(--wt-border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 45px;
+            box-shadow: 0 6px 22px rgba(5, 150, 105, 0.04);
+        }
+
+        .proposal-section h2 {
+            color: var(--wt-emerald-900);
+            font-size: 23px;
+            margin: 0 0 13px;
+        }
+
+        .proposal-section > p {
+            color: var(--wt-muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0 0 23px;
+        }
+
+        .proposal-callout {
+            background: var(--wt-emerald-50);
+            border-left: 4px solid var(--wt-emerald-600);
+            border-radius: 7px;
+            padding: 17px 20px;
+            margin-bottom: 22px;
+        }
+
+        .proposal-callout h3 {
+            color: var(--wt-emerald-900);
+            font-size: 15px;
+            margin: 0 0 7px;
+        }
+
+        .proposal-callout p {
+            color: var(--wt-muted);
+            font-size: 13.5px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* PROPOSAL REQUIREMENTS */
+
+        .proposal-requirements {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .requirement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: var(--wt-bg);
+            border: 1px solid var(--wt-border);
+            border-radius: 8px;
+        }
+
+        .requirement-number {
+            width: 27px;
+            height: 27px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--wt-emerald-700);
+            color: #ffffff;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .requirement-item h3 {
+            color: var(--wt-emerald-900);
+            font-size: 13px;
+            margin: 2px 0 5px;
+        }
+
+        .requirement-item p {
+            color: var(--wt-muted);
+            font-size: 12.5px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* SUBMISSION STEPS */
+
+        .submission-steps {
+            margin-bottom: 45px;
+        }
+
+        .steps-list {
+            background: var(--wt-white);
+            border: 1px solid var(--wt-border);
+            border-radius: 11px;
+            padding: 12px 24px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            padding: 17px 0;
+            border-bottom: 1px solid var(--wt-border);
+        }
+
+        .step-item:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--wt-emerald-50);
+            color: var(--wt-emerald-700);
+            border: 1px solid var(--wt-border);
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .step-item h3 {
+            color: var(--wt-emerald-900);
+            font-size: 14px;
+            margin: 2px 0 5px;
+        }
+
+        .step-item p {
+            color: var(--wt-muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* BOTTOM CONTACT */
+
+        .workshops-contact {
+            background: var(--wt-emerald-50);
+            border: 1px solid var(--wt-border);
+            border-radius: 12px;
+            padding: 35px 30px;
+            text-align: center;
+            margin-top: 42px;
+        }
+
+        .workshops-contact h2 {
+            color: var(--wt-emerald-900);
+            font-size: 23px;
+            margin: 0 0 12px;
+        }
+
+        .workshops-contact p {
+            color: var(--wt-muted);
+            max-width: 740px;
+            margin: 0 auto 20px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .workshops-contact-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: var(--wt-emerald-700);
+            color: #ffffff;
+            padding: 11px 22px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .workshops-contact-btn:hover {
+            background: var(--wt-emerald-800);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 780px) {
+            .workshop-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .workshops-hero {
+                padding: 60px 20px;
+            }
+
+            .workshops-container {
+                padding: 40px 18px 55px;
+            }
+
+            .workshops-intro h2 {
+                font-size: 24px;
+            }
+
+            .workshops-announcement {
+                padding: 20px 17px;
+                gap: 13px;
+            }
+
+            .announcement-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 19px;
+            }
+
+            .workshop-card {
+                padding: 21px;
+            }
+
+            .proposal-section {
+                padding: 23px 18px;
+            }
+
+            .proposal-requirements {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-list {
+                padding: 8px 17px;
+            }
+
+            .workshops-contact {
+                padding: 28px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- ==========================================
+         HEADER
+    ========================================== -->
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="index.html" class="logo" aria-label="IEES 2027 home">
+                <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
+            </a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+            <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+                <ul class="nav-links">
+
+                    <li>
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#iees-27" class="nav-link active" onclick="return false;" aria-expanded="false">IEES '27</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="welcome.html">Welcome message</a></li>
+                            <li><a href="committees.html">Committees</a></li>
+                            <li><a href="call-for-papers.html">Call for papers</a></li>
+                            <li><a href="topics.html">Congress topics</a></li>
+                            <li><a href="important-dates.html">Important dates</a></li>
+                            <li><a href="keynote-speakers.html">Keynote speakers</a></li>
+                            <li><a href="scientific-programme.html">Scientific programme</a></li>
+                            <li><a href="workshops-tutorials.html">Workshops and tutorials</a></li>
+                            <li><a href="social-programme.html">Social programme</a></li>
+                            <li><a href="venue-travel.html">Venue and travel</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#submission" class="nav-link" onclick="return false;" aria-expanded="false">Submission</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="guidelines.html">Author guidelines and templates</a></li>
+                            <li><a href="submission.html">Submit your paper</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#publications" class="nav-link" onclick="return false;" aria-expanded="false">Publications</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="proceedings.html">Congress proceedings</a></li>
+                            <li><a href="best-paper-awards.html">Best paper awards</a></li>
+                            <li><a href="publication-partners.html">Publication partners</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#registration" class="nav-link" onclick="return false;" aria-expanded="false">Registration</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="registration-fees.html">Fees and payment terms</a></li>
+                            <li><a href="register.html">Register</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#about-iees" class="nav-link" onclick="return false;" aria-expanded="false">About IEES</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="history.html">History</a></li>
+                            <li><a href="past-events.html">Past events</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+
+                </ul>
+
+                <a href="submission.html" class="mobile-submit">
+                    Submit your paper
+                </a>
+            </nav>
+
+            <a href="submission.html" class="header-button">
+                Submit your paper <span>↗</span>
+            </a>
+
+        </div>
+    </header>
+
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="workshops-page">
+
+        <!-- HERO -->
+
+        <section class="workshops-hero">
+
+            <div class="eyebrow">
+                Fifth Edition · IEES 2027
+            </div>
+
+            <h1>Workshops and Tutorials</h1>
+
+            <p>
+                Explore specialized learning opportunities, technical
+                workshops and interactive tutorials addressing emerging
+                challenges in energy and environmental systems.
+            </p>
+
+        </section>
+
+        <div class="workshops-container">
+
+            <!-- INTRODUCTION -->
+
+            <section class="workshops-intro">
+
+                <h2>Knowledge Sharing and Technical Learning</h2>
+
+                <p>
+                    IEES 2027 aims to provide opportunities for researchers,
+                    academics, engineers and professionals to deepen their
+                    knowledge through specialized workshops and tutorials.
+                    These activities will encourage practical learning,
+                    technical exchange and collaboration across the
+                    congress research areas.
+                </p>
+
+            </section>
+
+            <!-- ANNOUNCEMENT -->
+
+            <section class="workshops-announcement">
+
+                <div class="announcement-icon" aria-hidden="true">
+                    <span>i</span>
+                </div>
+
+                <div class="announcement-content">
+
+                    <h2>Workshops and Tutorials – Coming Soon</h2>
+
+                    <p>
+                        The programme of workshops and tutorials will be
+                        announced closer to the congress dates. Information
+                        about confirmed activities, instructors, topics,
+                        formats and participation procedures will be
+                        published on this page. Researchers and experts
+                        interested in organizing a workshop or tutorial
+                        are invited to submit their proposals to the
+                        organizing committee.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- PROPOSED WORKSHOP EXAMPLES -->
+
+            <section>
+
+                <div class="wt-section-heading">
+
+                    <h2>Potential Workshop Topics</h2>
+
+                    <p>
+                        The following topics illustrate the types of
+                        specialized activities that could be organized
+                        within the scientific scope of IEES 2027.
+                    </p>
+
+                </div>
+
+                <div class="workshop-grid">
+
+                    <article class="workshop-card">
+
+                        <span class="workshop-category">
+                            Renewable Energy
+                        </span>
+
+                        <h3>Solar Energy Systems and Advanced Thermal Applications</h3>
+
+                        <p>
+                            An overview of solar thermal technologies,
+                            photovoltaic systems, thermal storage and
+                            innovative approaches for improving the
+                            performance of renewable energy installations.
+                        </p>
+
+                        <div class="workshop-topics">
+                            <span>Solar Energy</span>
+                            <span>Thermal Storage</span>
+                            <span>Energy Efficiency</span>
+                        </div>
+
+                    </article>
+
+                    <article class="workshop-card">
+
+                        <span class="workshop-category">
+                            Artificial Intelligence
+                        </span>
+
+                        <h3>Artificial Intelligence for Energy and Environmental Systems</h3>
+
+                        <p>
+                            Practical introduction to machine learning,
+                            data-driven modelling, predictive maintenance
+                            and intelligent optimization for energy and
+                            environmental applications.
+                        </p>
+
+                        <div class="workshop-topics">
+                            <span>Machine Learning</span>
+                            <span>Optimization</span>
+                            <span>Data Analytics</span>
+                        </div>
+
+                    </article>
+
+                    <article class="workshop-card">
+
+                        <span class="workshop-category">
+                            Hydrogen and Clean Energy
+                        </span>
+
+                        <h3>Green Hydrogen and Fuel Cell Technologies</h3>
+
+                        <p>
+                            Explore hydrogen production, electrolysis,
+                            fuel cell systems, energy conversion and
+                            the integration of hydrogen technologies
+                            into sustainable energy networks.
+                        </p>
+
+                        <div class="workshop-topics">
+                            <span>Green Hydrogen</span>
+                            <span>Electrolysis</span>
+                            <span>Fuel Cells</span>
+                        </div>
+
+                    </article>
+
+                    <article class="workshop-card">
+
+                        <span class="workshop-category">
+                            Modelling and Simulation
+                        </span>
+
+                        <h3>Numerical Modelling and Multi-Objective Optimization</h3>
+
+                        <p>
+                            Introduction to advanced computational tools,
+                            numerical modelling, response surface
+                            methodology and multi-objective optimization
+                            for engineering applications.
+                        </p>
+
+                        <div class="workshop-topics">
+                            <span>Simulation</span>
+                            <span>RSM</span>
+                            <span>Optimization</span>
+                        </div>
+
+                    </article>
+
+                    <article class="workshop-card">
+
+                        <span class="workshop-category">
+                            Sustainable Materials
+                        </span>
+
+                        <h3>Advanced Materials for Energy and Environmental Applications</h3>
+
+                        <p>
+                            Discover emerging materials, nanotechnology,
+                            functional surfaces and innovative materials
+                            for energy conversion, storage and
+                            environmental protection.
+                        </p>
+
+                        <div class="workshop-topics">
+                            <span>Nanomaterials</span>
+                            <span>Energy Storage</span>
+                            <span>Materials Science</span>
+                        </div>
+
+                    </article>
+
+                    <article class="workshop-card">
+
+                        <span class="workshop-category">
+                            Water and Environment
+                        </span>
+
+                        <h3>Water Treatment, Desalination and Resource Recovery</h3>
+
+                        <p>
+                            Explore modern water treatment technologies,
+                            desalination processes, wastewater management
+                            and resource recovery approaches within
+                            the circular economy.
+                        </p>
+
+                        <div class="workshop-topics">
+                            <span>Desalination</span>
+                            <span>Water Treatment</span>
+                            <span>Circular Economy</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- INVITATION TO PROPOSE -->
+
+            <section class="proposal-section">
+
+                <h2>Call for Workshop and Tutorial Proposals</h2>
+
+                <p>
+                    The IEES 2027 Organizing Committee welcomes proposals
+                    from academics, researchers, industry experts and
+                    professionals interested in organizing workshops
+                    or tutorials during the congress.
+                </p>
+
+                <div class="proposal-callout">
+
+                    <h3>Share Your Expertise with the IEES Community</h3>
+
+                    <p>
+                        Proposed activities should address relevant
+                        scientific, technological or practical issues
+                        related to the congress themes. Contributions
+                        offering hands-on demonstrations, practical
+                        exercises, specialized knowledge or interactive
+                        discussions are particularly welcome.
+                    </p>
+
+                </div>
+
+                <h3 style="color: var(--wt-emerald-900); font-size: 17px; margin: 0 0 7px;">
+                    Proposal Information
+                </h3>
+
+                <p>
+                    Interested organizers are encouraged to prepare
+                    a proposal containing the following information:
+                </p>
+
+                <div class="proposal-requirements">
+
+                    <div class="requirement-item">
+                        <span class="requirement-number">01</span>
+                        <div>
+                            <h3>Workshop or Tutorial Title</h3>
+                            <p>
+                                A clear and descriptive title
+                                identifying the proposed activity.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="requirement-item">
+                        <span class="requirement-number">02</span>
+                        <div>
+                            <h3>Abstract and Objectives</h3>
+                            <p>
+                                A brief description of the subject,
+                                purpose and expected learning outcomes.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="requirement-item">
+                        <span class="requirement-number">03</span>
+                        <div>
+                            <h3>Organizer and Instructors</h3>
+                            <p>
+                                Names, affiliations and short
+                                professional biographies.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="requirement-item">
+                        <span class="requirement-number">04</span>
+                        <div>
+                            <h3>Target Audience</h3>
+                            <p>
+                                Intended participants, required
+                                background and prerequisites.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="requirement-item">
+                        <span class="requirement-number">05</span>
+                        <div>
+                            <h3>Duration and Format</h3>
+                            <p>
+                                Proposed duration, teaching format
+                                and practical activities.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="requirement-item">
+                        <span class="requirement-number">06</span>
+                        <div>
+                            <h3>Required Resources</h3>
+                            <p>
+                                Equipment, software, facilities
+                                or materials needed, if applicable.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- HOW TO SUBMIT -->
+
+            <section class="submission-steps">
+
+                <div class="wt-section-heading">
+
+                    <h2>How to Submit a Proposal?</h2>
+
+                    <p>
+                        Researchers and experts interested in contributing
+                        to the workshop and tutorial programme can follow
+                        the proposed submission procedure below.
+                    </p>
+
+                </div>
+
+                <div class="steps-list">
+
+                    <div class="step-item">
+
+                        <span class="step-number">1</span>
+
+                        <div>
+                            <h3>Prepare Your Proposal</h3>
+                            <p>
+                                Prepare a short description of your
+                                proposed workshop or tutorial, including
+                                its objectives, content, organizers
+                                and intended audience.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="step-item">
+
+                        <span class="step-number">2</span>
+
+                        <div>
+                            <h3>Submit Your Proposal</h3>
+                            <p>
+                                Send your proposal to the IEES 2027
+                                Organizing Committee using the contact
+                                information provided below.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="step-item">
+
+                        <span class="step-number">3</span>
+
+                        <div>
+                            <h3>Evaluation and Selection</h3>
+                            <p>
+                                Submitted proposals will be reviewed
+                                by the organizing committee based on
+                                their relevance, scientific quality
+                                and suitability for the congress.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="step-item">
+
+                        <span class="step-number">4</span>
+
+                        <div>
+                            <h3>Confirmation and Programme Integration</h3>
+                            <p>
+                                Selected activities will be included
+                                in the congress programme, with further
+                                details communicated to their organizers.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- BOTTOM CONTACT -->
+
+            <section class="workshops-contact">
+
+                <h2>Interested in Organizing a Workshop or Tutorial?</h2>
+
+                <p>
+                    We welcome proposals from researchers, academics
+                    and industry professionals wishing to share their
+                    expertise and contribute to the scientific activities
+                    of IEES 2027. For proposal submissions and further
+                    information, please contact the organizing committee.
+                </p>
+
+                <a href="mailto:contact@iees-congress.org?subject=IEES%202027%20Workshop%20or%20Tutorial%20Proposal"
+                   class="workshops-contact-btn">
+
+                    Submit Your Proposal
+                    <span>↗</span>
+
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="site-footer" id="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-col footer-about">
+
+                <a href="index.html" class="footer-brand-row">
+                    <img src="./IEES%20LOGO.png"
+                         alt="IEES 2027 logo"
+                         class="footer-logo-lg">
+                    <span>IEES'27</span>
+                </a>
+
+                <p class="footer-slogan">
+                    Support research, innovation and sustainability
+                </p>
+
+                <p class="footer-copyright">
+                    © 2027 IEES 2027. All rights reserved.
+                </p>
+
+            </div>
+
+            <div class="footer-col">
+
+                <h3>Contact</h3>
+
+                <ul class="footer-list">
+                    <li>
+                        <a href="mailto:contact@iees-congress.org">
+                            contact@iees-congress.org
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+21600000000">
+                            +216 00 000 000
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+            <div class="footer-col">
+
+                <h3>Follow us</h3>
+
+                <div class="footer-socials" aria-label="Social media links">
+                    <a href="index.html" aria-label="LinkedIn">in</a>
+                    <a href="index.html" aria-label="X">𝕏</a>
+                    <a href="index.html" aria-label="Facebook">f</a>
+                    <a href="index.html" aria-label="YouTube">▶</a>
+                </div>
+
+                <form class="footer-subscribe"
+                      action="index.html"
+                      method="get"
+                      onsubmit="return false;">
+
+                    <label for="footer-subscribe-email" class="sr-only">
+                        Subscribe for updates
+                    </label>
+
+                    <input id="footer-subscribe-email"
+                           type="email"
+                           placeholder="Subscribe for updates">
+
+                    <button type="submit">Join</button>
+
+                </form>
+
+                <div class="footer-top-wrap">
+                    <a href="#top" class="footer-back-top">
+                        Back to top ↑
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
