@@ -1,0 +1,1072 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Venue & Travel | IEES 2027</title>
+
+    <meta name="description" content="Discover the venue, travel and accommodation information for the Fifth International Congress on Energetic and Environmental Systems (IEES 2027), Monastir, Tunisia.">
+
+    <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==========================================
+           IEES 2027 — VENUE & TRAVEL
+           Shared header, footer and visual identity.
+        ========================================== */
+
+        :root {
+            --vt-green: #1CB08F;
+            --vt-dark: #064E3B;
+            --vt-deep: #065F46;
+            --vt-soft: #ECFDF5;
+            --vt-orange: #EA580C;
+            --vt-orange-soft: #FFF7ED;
+            --vt-bg: #F4FBF8;
+            --vt-white: #FFFFFF;
+            --vt-border: #D1E7DD;
+            --vt-text: #0F2922;
+            --vt-muted: #4B6B60;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .venue-travel-page {
+            min-height: 100vh;
+            background: var(--vt-bg);
+            color: var(--vt-text);
+        }
+
+        /* HERO */
+
+        .vt-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 82px 20px 88px;
+            text-align: center;
+            color: #fff;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(5, 150, 105, 0.45),
+                    rgba(4, 120, 87, 0.62)
+                ),
+                url('iees-2027-hero-background.webp.jpg')
+                center/cover no-repeat;
+            text-shadow: 0 2px 8px rgba(0,0,0,.28);
+        }
+
+        .vt-hero .eyebrow {
+            display: block;
+            margin: 0 auto 15px;
+            color: #D1FAE5;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2.6px;
+            text-transform: uppercase;
+        }
+
+        .vt-hero h1 {
+            margin: 0 0 16px;
+            color: #fff;
+            font-size: clamp(34px, 5vw, 48px);
+            line-height: 1.15;
+        }
+
+        .vt-hero p {
+            max-width: 790px;
+            margin: 0 auto;
+            color: #F0FDF4;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* MAIN CONTAINER */
+
+        .vt-container {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 54px 0 76px;
+        }
+
+        /* INTRODUCTION */
+
+        .vt-intro {
+            margin-bottom: 36px;
+            padding: 30px 32px;
+            background: var(--vt-white);
+            border: 1px solid var(--vt-border);
+            border-left: 5px solid var(--vt-green);
+            border-radius: 12px;
+            box-shadow: 0 10px 28px rgba(5,150,105,.06);
+        }
+
+        .vt-kicker {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: var(--vt-deep);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .vt-intro h2 {
+            margin: 0 0 10px;
+            color: var(--vt-dark);
+            font-size: clamp(23px, 3vw, 29px);
+        }
+
+        .vt-intro p {
+            max-width: 900px;
+            margin: 0;
+            color: var(--vt-muted);
+            font-size: 15px;
+            line-height: 1.85;
+        }
+
+        /* SECTION HEADING */
+
+        .vt-section-heading {
+            margin-bottom: 22px;
+        }
+
+        .vt-section-heading h2 {
+            margin: 0 0 8px;
+            color: var(--vt-dark);
+            font-size: clamp(23px, 3vw, 29px);
+        }
+
+        .vt-section-heading p {
+            margin: 0;
+            color: var(--vt-muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* DROPDOWN LIST */
+
+        .vt-dropdown-list {
+            display: grid;
+            gap: 17px;
+            margin-bottom: 58px;
+        }
+
+        .vt-dropdown {
+            overflow: hidden;
+            background: var(--vt-white);
+            border: 1px solid var(--vt-border);
+            border-radius: 13px;
+            box-shadow: 0 7px 22px rgba(5,150,105,.045);
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .vt-dropdown:hover {
+            border-color: #A7DCC8;
+            box-shadow: 0 10px 25px rgba(5,150,105,.09);
+        }
+
+        .vt-dropdown[open] {
+            border-color: var(--vt-green);
+            box-shadow: 0 12px 28px rgba(5,150,105,.09);
+        }
+
+        .vt-dropdown summary {
+            display: grid;
+            grid-template-columns: 60px minmax(0, 1fr) 32px;
+            align-items: center;
+            gap: 18px;
+            padding: 23px 25px;
+            cursor: pointer;
+            list-style: none;
+            background: linear-gradient(
+                105deg,
+                #FFFFFF 0%,
+                #F2FBF7 100%
+            );
+        }
+
+        .vt-dropdown summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .vt-dropdown-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            background: var(--vt-soft);
+            border: 1px solid #C5EBDD;
+            color: var(--vt-deep);
+            font-size: 16px;
+            font-weight: 900;
+        }
+
+        .vt-dropdown-label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--vt-orange);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .vt-dropdown-title {
+            display: block;
+            color: var(--vt-dark);
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+
+        .vt-dropdown-description {
+            display: block;
+            margin-top: 4px;
+            color: var(--vt-muted);
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .vt-dropdown-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--vt-orange-soft);
+            color: var(--vt-orange);
+            font-size: 21px;
+            transition: transform .2s ease,
+                        background .2s ease,
+                        color .2s ease;
+        }
+
+        .vt-dropdown[open] .vt-dropdown-icon {
+            transform: rotate(45deg);
+            background: var(--vt-green);
+            color: #fff;
+        }
+
+        .vt-dropdown-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 155px;
+            padding: 28px 24px;
+            border-top: 1px solid #E6F2EC;
+            text-align: center;
+            background: #FCFEFD;
+        }
+
+        .vt-coming-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: var(--vt-soft);
+            color: var(--vt-deep);
+            font-size: 21px;
+        }
+
+        .vt-coming-title {
+            margin: 0;
+            color: var(--vt-dark);
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .vt-coming-text {
+            max-width: 480px;
+            margin: 0;
+            color: var(--vt-muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* DISCOVER TUNISIA */
+
+        .vt-discover {
+            margin-top: 10px;
+        }
+
+        .vt-discover-heading {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .vt-discover-heading .vt-kicker {
+            margin-bottom: 8px;
+        }
+
+        .vt-discover-heading h2 {
+            margin: 0 0 10px;
+            color: var(--vt-dark);
+            font-size: clamp(25px, 3vw, 32px);
+        }
+
+        .vt-discover-heading p {
+            max-width: 720px;
+            margin: 0 auto;
+            color: var(--vt-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .vt-discover-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .vt-discover-card {
+            position: relative;
+            overflow: hidden;
+            padding: 27px 24px 28px;
+            background: var(--vt-white);
+            border: 1px solid var(--vt-border);
+            border-radius: 13px;
+            box-shadow: 0 8px 23px rgba(5,150,105,.05);
+            transition: transform .22s ease,
+                        box-shadow .22s ease,
+                        border-color .22s ease;
+        }
+
+        .vt-discover-card:hover {
+            transform: translateY(-4px);
+            border-color: #A7DCC8;
+            box-shadow: 0 13px 28px rgba(5,150,105,.10);
+        }
+
+        .vt-card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 53px;
+            height: 53px;
+            margin-bottom: 19px;
+            border-radius: 13px;
+            background: var(--vt-soft);
+            color: var(--vt-deep);
+            font-size: 25px;
+        }
+
+        .vt-discover-card:nth-child(2) .vt-card-icon {
+            background: var(--vt-orange-soft);
+            color: var(--vt-orange);
+        }
+
+        .vt-discover-card h3 {
+            margin: 0 0 10px;
+            color: var(--vt-dark);
+            font-size: 17px;
+            line-height: 1.4;
+        }
+
+        .vt-discover-card p {
+            margin: 0;
+            color: var(--vt-muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .vt-card-tag {
+            display: inline-block;
+            margin-top: 19px;
+            padding: 6px 11px;
+            border: 1px solid #C5EBDD;
+            border-radius: 30px;
+            background: var(--vt-soft);
+            color: var(--vt-deep);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* CLOSING SECTION */
+
+        .vt-closing {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            margin-top: 48px;
+            padding: 30px 32px;
+            border: 1px solid var(--vt-border);
+            border-radius: 14px;
+            background: linear-gradient(
+                115deg,
+                #EAF9F2 0%,
+                #FFFFFF 58%,
+                #FFF7ED 100%
+            );
+            box-shadow: 0 10px 26px rgba(5,150,105,.06);
+        }
+
+        .vt-closing h2 {
+            margin: 0 0 8px;
+            color: var(--vt-dark);
+            font-size: 21px;
+        }
+
+        .vt-closing p {
+            max-width: 650px;
+            margin: 0;
+            color: var(--vt-muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .vt-contact-button {
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 21px;
+            border: 1px solid var(--vt-green);
+            border-radius: 8px;
+            background: var(--vt-green);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: transform .2s ease,
+                        background .2s ease,
+                        box-shadow .2s ease;
+        }
+
+        .vt-contact-button:hover {
+            transform: translateY(-2px);
+            background: var(--vt-deep);
+            box-shadow: 0 7px 18px rgba(5,150,105,.2);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 760px) {
+            .vt-hero {
+                padding: 62px 20px 68px;
+            }
+
+            .vt-container {
+                width: min(100% - 32px, 1120px);
+                padding: 38px 0 55px;
+            }
+
+            .vt-intro {
+                padding: 25px 22px;
+            }
+
+            .vt-dropdown summary {
+                grid-template-columns: 46px minmax(0, 1fr) 27px;
+                gap: 13px;
+                padding: 18px 16px;
+            }
+
+            .vt-dropdown-number {
+                width: 44px;
+                height: 44px;
+            }
+
+            .vt-dropdown-title {
+                font-size: 16px;
+            }
+
+            .vt-discover-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .vt-discover-card {
+                padding: 23px;
+            }
+
+            .vt-closing {
+                align-items: stretch;
+                flex-direction: column;
+                padding: 25px 22px;
+            }
+
+            .vt-contact-button {
+                align-self: flex-start;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .vt-hero {
+                padding: 52px 17px 58px;
+            }
+
+            .vt-hero p {
+                font-size: 15px;
+            }
+
+            .vt-dropdown summary {
+                grid-template-columns: 40px minmax(0, 1fr) 24px;
+                gap: 10px;
+                padding: 15px 12px;
+            }
+
+            .vt-dropdown-number {
+                width: 39px;
+                height: 39px;
+                font-size: 13px;
+            }
+
+            .vt-dropdown-title {
+                font-size: 14px;
+            }
+
+            .vt-dropdown-description {
+                font-size: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- SHARED IEES HEADER — unchanged -->
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="index.html" class="logo" aria-label="IEES 2027 home">
+                <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
+            </a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+            <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </label>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+                <ul class="nav-links">
+
+                    <li>
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#iees-27" class="nav-link active"
+                           onclick="return false;" aria-expanded="false">
+                            IEES '27
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li><a href="welcome.html">Welcome message</a></li>
+                            <li><a href="committees.html">Committees</a></li>
+                            <li><a href="call-for-papers.html">Call for papers</a></li>
+                            <li><a href="topics.html">Congress topics</a></li>
+                            <li><a href="important-dates.html">Important dates</a></li>
+                            <li><a href="keynote-speakers.html">Keynote speakers</a></li>
+                            <li><a href="scientific-programme.html">Scientific programme</a></li>
+                            <li><a href="workshops-tutorials.html">Workshops and tutorials</a></li>
+                            <li><a href="social-programme.html">Social programme</a></li>
+                            <li><a href="venue-travel.html" aria-current="page">Venue and travel</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#submission" class="nav-link"
+                           onclick="return false;" aria-expanded="false">
+                            Submission
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li><a href="guidelines.html">Author guidelines and templates</a></li>
+                            <li><a href="submission.html">Submit your paper</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#publications" class="nav-link"
+                           onclick="return false;" aria-expanded="false">
+                            Publications
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li><a href="proceedings.html">Congress proceedings</a></li>
+                            <li><a href="best-paper-awards.html">Best paper awards</a></li>
+                            <li><a href="publication-partners.html">Publication partners</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#registration" class="nav-link"
+                           onclick="return false;" aria-expanded="false">
+                            Registration
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li><a href="registration-fees.html">Fees and payment terms</a></li>
+                            <li><a href="register.html">Register</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#about-iees" class="nav-link"
+                           onclick="return false;" aria-expanded="false">
+                            About IEES
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li><a href="history.html">History</a></li>
+                            <li><a href="past-events.html">Past events</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+
+                </ul>
+
+                <a href="submission.html" class="mobile-submit">
+                    Submit your paper
+                </a>
+            </nav>
+
+            <a href="submission.html" class="header-button">
+                Submit your paper <span>↗</span>
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+
+    <main class="venue-travel-page">
+
+        <!-- HERO -->
+
+        <section class="vt-hero">
+
+            <p class="eyebrow">
+                May 11–16, 2027 · Monastir, Tunisia
+            </p>
+
+            <h1>Venue &amp; Travel</h1>
+
+            <p>
+                Plan your participation in IEES 2027 and discover
+                information about the congress venue, travel,
+                accommodation and your stay in Tunisia.
+            </p>
+
+        </section>
+
+
+        <div class="vt-container">
+
+            <!-- INTRODUCTION -->
+
+            <section class="vt-intro">
+
+                <span class="vt-kicker">
+                    Plan Your Visit · IEES 2027
+                </span>
+
+                <h2>Prepare for Your Participation</h2>
+
+                <p>
+                    We look forward to welcoming participants,
+                    researchers and international guests to the
+                    Fifth International Congress on Energetic and
+                    Environmental Systems. This section will bring
+                    together the practical information needed to
+                    prepare your visit to Monastir, Tunisia.
+                </p>
+
+            </section>
+
+
+            <!-- VENUE AND TRAVEL DROPDOWNS -->
+
+            <section aria-labelledby="vt-information-heading">
+
+                <div class="vt-section-heading">
+
+                    <h2 id="vt-information-heading">
+                        Essential Information
+                    </h2>
+
+                    <p>
+                        Select a section below to access the
+                        information prepared for congress participants.
+                    </p>
+
+                </div>
+
+
+                <div class="vt-dropdown-list">
+
+                    <!-- CONGRESS VENUE -->
+
+                    <details class="vt-dropdown">
+
+                        <summary>
+
+                            <span class="vt-dropdown-number">
+                                01
+                            </span>
+
+                            <span>
+                                <span class="vt-dropdown-label">
+                                    Location &amp; Facilities
+                                </span>
+
+                                <span class="vt-dropdown-title">
+                                    Congress Venue
+                                </span>
+
+                                <span class="vt-dropdown-description">
+                                    Discover the congress location,
+                                    facilities and on-site information.
+                                </span>
+                            </span>
+
+                            <span class="vt-dropdown-icon" aria-hidden="true">
+                                +
+                            </span>
+
+                        </summary>
+
+                        <div class="vt-dropdown-content">
+
+                            <span class="vt-coming-icon" aria-hidden="true">
+                                <span>⌖</span>
+                            </span>
+
+                            <h3 class="vt-coming-title">
+                                Venue Information Coming Soon
+                            </h3>
+
+                            <p class="vt-coming-text">
+                                Details about the congress venue,
+                                location, facilities and access
+                                arrangements will be announced soon.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- TRAVEL AND ACCOMMODATION -->
+
+                    <details class="vt-dropdown">
+
+                        <summary>
+
+                            <span class="vt-dropdown-number">
+                                02
+                            </span>
+
+                            <span>
+                                <span class="vt-dropdown-label">
+                                    Travel &amp; Stay
+                                </span>
+
+                                <span class="vt-dropdown-title">
+                                    Travel &amp; Accommodation
+                                </span>
+
+                                <span class="vt-dropdown-description">
+                                    Find practical information for
+                                    travelling to Monastir and planning
+                                    your stay.
+                                </span>
+                            </span>
+
+                            <span class="vt-dropdown-icon" aria-hidden="true">
+                                +
+                            </span>
+
+                        </summary>
+
+                        <div class="vt-dropdown-content">
+
+                            <span class="vt-coming-icon" aria-hidden="true">
+                                <span>✈</span>
+                            </span>
+
+                            <h3 class="vt-coming-title">
+                                Travel Information Coming Soon
+                            </h3>
+
+                            <p class="vt-coming-text">
+                                Information about transportation,
+                                accommodation, airport access and
+                                practical travel arrangements will
+                                be available soon.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </section>
+
+
+            <!-- DISCOVER TUNISIA -->
+
+            <section class="vt-discover"
+                     aria-labelledby="vt-discover-heading">
+
+                <div class="vt-discover-heading">
+
+                    <span class="vt-kicker">
+                        Your Stay in Tunisia
+                    </span>
+
+                    <h2 id="vt-discover-heading">
+                        Discover Tunisia
+                    </h2>
+
+                    <p>
+                        Beyond the scientific programme, IEES 2027
+                        offers an opportunity to discover Tunisia,
+                        its cultural heritage, Mediterranean
+                        atmosphere and welcoming destinations.
+                    </p>
+
+                </div>
+
+
+                <div class="vt-discover-grid">
+
+                    <!-- CARD 1 -->
+
+                    <article class="vt-discover-card">
+
+                        <div class="vt-card-icon" aria-hidden="true">
+                            <span>⌖</span>
+                        </div>
+
+                        <h3>Explore Tunisia</h3>
+
+                        <p>
+                            Discover Tunisia's cultural heritage,
+                            historic sites, traditional architecture
+                            and diverse landscapes.
+                        </p>
+
+                        <span class="vt-card-tag">
+                            Culture &amp; Heritage
+                        </span>
+
+                    </article>
+
+
+                    <!-- CARD 2 -->
+
+                    <article class="vt-discover-card">
+
+                        <div class="vt-card-icon" aria-hidden="true">
+                            <span>✈</span>
+                        </div>
+
+                        <h3>Getting Around</h3>
+
+                        <p>
+                            Learn more about transportation options
+                            and useful mobility information to help
+                            plan your visit.
+                        </p>
+
+                        <span class="vt-card-tag">
+                            Transport &amp; Mobility
+                        </span>
+
+                    </article>
+
+
+                    <!-- CARD 3 -->
+
+                    <article class="vt-discover-card">
+
+                        <div class="vt-card-icon" aria-hidden="true">
+                            <span>◎</span>
+                        </div>
+
+                        <h3>Useful Information</h3>
+
+                        <p>
+                            Find practical information to help
+                            international participants prepare
+                            for their stay in Tunisia.
+                        </p>
+
+                        <span class="vt-card-tag">
+                            Visitor Information
+                        </span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONTACT SECTION -->
+
+            <section class="vt-closing">
+
+                <div>
+
+                    <h2>Need More Information?</h2>
+
+                    <p>
+                        For questions concerning the venue,
+                        travel arrangements or your participation
+                        in IEES 2027, please contact the congress
+                        organizing team.
+                    </p>
+
+                </div>
+
+                <a href="contact.html" class="vt-contact-button">
+                    Contact the Organizers <span>↗</span>
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- SHARED IEES FOOTER — unchanged -->
+
+    <footer class="site-footer" id="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-col footer-about">
+
+                <a href="index.html" class="footer-brand-row">
+
+                    <img src="./IEES%20LOGO.png"
+                         alt="IEES 2027 logo"
+                         class="footer-logo-lg">
+
+                    <span>IEES'27</span>
+
+                </a>
+
+                <p class="footer-slogan">
+                    Support research, innovation and sustainability
+                </p>
+
+                <p class="footer-copyright">
+                    © 2027 IEES 2027. All rights reserved.
+                </p>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Contact</h3>
+
+                <ul class="footer-list">
+
+                    <li>
+                        <a href="mailto:contact@iees-congress.org">
+                            contact@iees-congress.org
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="tel:+21600000000">
+                            +216 00 000 000
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Follow us</h3>
+
+                <div class="footer-socials" aria-label="Social media links">
+
+                    <a href="index.html" aria-label="LinkedIn">in</a>
+                    <a href="index.html" aria-label="X">𝕏</a>
+                    <a href="index.html" aria-label="Facebook">f</a>
+                    <a href="index.html" aria-label="YouTube">▶</a>
+
+                </div>
+
+
+                <form class="footer-subscribe"
+                      action="index.html"
+                      method="get"
+                      onsubmit="return false;">
+
+                    <label for="footer-subscribe-email" class="sr-only">
+                        Subscribe for updates
+                    </label>
+
+                    <input id="footer-subscribe-email"
+                           type="email"
+                           placeholder="Subscribe for updates">
+
+                    <button type="submit">Join</button>
+
+                </form>
+
+
+                <div class="footer-top-wrap">
+
+                    <a href="#top" class="footer-back-top">
+                        Back to top ↑
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
