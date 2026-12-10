@@ -298,6 +298,121 @@
             line-height: 1.7;
         }
 
+        /* TRAVEL INFORMATION — READABLE CONTENT */
+
+        .vt-travel-content {
+            display: block;
+            min-height: auto;
+            padding: 32px;
+            text-align: left;
+            background: #FFFFFF;
+        }
+
+        .vt-travel-intro {
+            margin: 0 0 28px;
+            color: var(--vt-muted);
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .vt-travel-section {
+            margin-bottom: 27px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #E6F2EC;
+        }
+
+        .vt-travel-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .vt-travel-section h3 {
+            margin: 0 0 13px;
+            color: var(--vt-dark);
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .vt-travel-section p {
+            margin: 0 0 13px;
+            color: var(--vt-muted);
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .vt-travel-section ul {
+            margin: 10px 0 14px;
+            padding-left: 22px;
+        }
+
+        .vt-travel-section li {
+            margin-bottom: 10px;
+            padding-left: 4px;
+            color: var(--vt-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .vt-travel-section li::marker {
+            color: var(--vt-green);
+        }
+
+        .vt-travel-section strong {
+            color: var(--vt-dark);
+        }
+
+        .vt-travel-note {
+            margin-top: 17px;
+            padding: 16px 19px;
+            border-left: 4px solid var(--vt-green);
+            border-radius: 7px;
+            background: var(--vt-soft);
+            color: var(--vt-muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .vt-map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin: 5px 0 15px;
+            padding: 12px 18px;
+            border: 1px solid var(--vt-green);
+            border-radius: 7px;
+            background: var(--vt-green);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .vt-map-link:hover {
+            transform: translateY(-2px);
+            background: var(--vt-deep);
+        }
+
+        .vt-accommodation-notice {
+            margin-top: 26px;
+            padding: 21px 23px;
+            border: 1px solid var(--vt-border);
+            border-radius: 10px;
+            background: #F7FCF9;
+        }
+
+        .vt-accommodation-notice h3 {
+            margin: 0 0 8px;
+            color: var(--vt-dark);
+            font-size: 17px;
+        }
+
+        .vt-accommodation-notice p {
+            margin: 0;
+            color: var(--vt-muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
         /* DISCOVER TUNISIA */
 
         .vt-discover {
@@ -484,6 +599,14 @@
 
             .vt-dropdown-title {
                 font-size: 16px;
+            }
+
+            .vt-travel-content {
+                padding: 24px 19px;
+            }
+
+            .vt-travel-section h3 {
+                font-size: 17px;
             }
 
             .vt-discover-grid {
@@ -813,22 +936,162 @@
 
                         </summary>
 
-                        <div class="vt-dropdown-content">
 
-                            <span class="vt-coming-icon" aria-hidden="true">
-                                <span>✈</span>
-                            </span>
+                        <!-- TRAVEL INFORMATION -->
 
-                            <h3 class="vt-coming-title">
-                                Travel Information Coming Soon
-                            </h3>
+                        <div class="vt-dropdown-content vt-travel-content">
 
-                            <p class="vt-coming-text">
-                                Information about transportation,
-                                accommodation, airport access and
-                                practical travel arrangements will
-                                be available soon.
+                            <p class="vt-travel-intro">
+                                Monastir is easily accessible through its international
+                                airport and Tunisia's main transport networks. Participants
+                                attending IEES 2027 can reach the city by direct international
+                                flights or by travelling through Tunis and continuing to
+                                Monastir by train, shared taxi (<em>louage</em>) or private
+                                transfer.
                             </p>
+
+
+                            <!-- 1. BY AIR -->
+
+                            <div class="vt-travel-section">
+
+                                <h3>1. By Air</h3>
+
+                                <p>
+                                    <strong>Monastir Habib Bourguiba International Airport
+                                    (MIR)</strong> is the most convenient arrival point for
+                                    international participants. Located close to the city,
+                                    the airport receives international and seasonal flights,
+                                    particularly from several European destinations.
+                                </p>
+
+                                <p>
+                                    Depending on the departure city and travel dates, direct
+                                    flights may be available from France, Germany, Belgium
+                                    and other European countries through airlines such as
+                                    Nouvelair, Tunisair, Transavia and Eurowings. Flight
+                                    durations from Europe generally range from 1.5 to 3 hours.
+                                </p>
+
+                                <p>
+                                    Participants who cannot find suitable direct flights to
+                                    Monastir may consider the following alternative airports:
+                                </p>
+
+                                <ul>
+                                    <li>
+                                        <strong>Tunis-Carthage International Airport (TUN):</strong>
+                                        Located approximately 160 km from Monastir.
+                                    </li>
+
+                                    <li>
+                                        <strong>Enfidha-Hammamet International Airport (NBE):</strong>
+                                        Another possible arrival point, with onward road
+                                        connections to Monastir.
+                                    </li>
+                                </ul>
+
+                            </div>
+
+
+                            <!-- 2. FROM TUNIS TO MONASTIR -->
+
+                            <div class="vt-travel-section">
+
+                                <h3>2. From Tunis to Monastir</h3>
+
+                                <p>
+                                    Participants arriving at Tunis-Carthage International
+                                    Airport can continue their journey to Monastir using
+                                    several transport options:
+                                </p>
+
+                                <ul>
+                                    <li>
+                                        <strong>By Louage (Shared Taxi):</strong>
+                                        Shared taxis departing from Moncef Bey station in
+                                        Tunis provide a convenient and relatively fast way
+                                        to reach Monastir. The journey generally costs
+                                        around <strong>13–14 TND</strong>.
+                                    </li>
+
+                                    <li>
+                                        <strong>By Train:</strong>
+                                        Train services connect Tunis with the Sahel region,
+                                        with connections to Monastir. The journey generally
+                                        takes around <strong>3 hours</strong>, with estimated
+                                        fares ranging from <strong>3–4 TND to approximately
+                                        10–13 TND</strong>, depending on the class and distance.
+                                    </li>
+
+                                    <li>
+                                        <strong>By Private Taxi or Transfer:</strong>
+                                        Private transportation can also be arranged for a
+                                        direct journey from Tunis to Monastir.
+                                    </li>
+                                </ul>
+
+                            </div>
+
+
+                            <!-- 3. FROM MONASTIR AIRPORT TO THE VENUE -->
+
+                            <div class="vt-travel-section">
+
+                                <h3>3. From Monastir Airport to the Event Venue</h3>
+
+                                <p>
+                                    Participants arriving at Monastir Habib Bourguiba
+                                    International Airport can reach the event venue by taxi.
+                                    Taxis are available near the airport, with an estimated
+                                    fare of <strong>8–12 TND</strong>, depending on the exact
+                                    destination.
+                                </p>
+
+                                <p>
+                                    For directions and the exact location of the event venue,
+                                    please consult the following map search:
+                                </p>
+
+                                <a
+                                    href="https://www.google.com/maps/search/?api=1&amp;query=IEES+2027+event+venue+Monastir+Tunisia"
+                                    class="vt-map-link"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    View the Event Venue Location – Google Maps
+                                    <span>↗</span>
+                                </a>
+
+                                <div class="vt-travel-note">
+                                    Participants are encouraged to check flight availability
+                                    and local transportation schedules in advance to ensure
+                                    a smooth journey to Monastir.
+
+                                    To ensure a smooth arrival, it is strongly recommended
+                                    to plan transportation in advance, especially for
+                                    late-night arrivals, and contact the conference
+                                    organizers if you would like suggested transfer
+                                    providers or information about approximate
+                                    transportation costs.
+                                </div>
+
+                            </div>
+
+
+                            <!-- ACCOMMODATION -->
+
+                            <div class="vt-accommodation-notice">
+
+                                <h3>Accommodation Information</h3>
+
+                                <p>
+                                    Information about recommended hotels, accommodation
+                                    options, special rates and booking arrangements for
+                                    IEES 2027 participants will be available soon.
+                                </p>
+
+                            </div>
 
                         </div>
 
