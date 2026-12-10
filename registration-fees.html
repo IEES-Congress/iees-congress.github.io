@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -692,6 +693,179 @@
                 border: 1px solid #777;
             }
         }
+    
+
+        /* ==========================================
+           REGISTRATION REFRESH — BRIGHT EMERALD THEME
+           Expandable sections + clearer fee tables.
+        ========================================== */
+        :root {
+            --reg-green: #1CB08F;
+            --reg-dark: #168A70;
+            --reg-deep: #159B7A;
+            --reg-soft: #E5F7F0;
+            --reg-orange: #F39A42;
+            --reg-orange-soft: #FFF3E5;
+            --reg-bg: #F5FBF8;
+            --reg-border: #CDEBDD;
+            --reg-text: #29483F;
+            --reg-muted: #58766C;
+        }
+
+        .registration-page { background: #F5FBF8; }
+        .registration-hero {
+            background:
+                linear-gradient(125deg, rgba(28,176,143,.78), rgba(243,154,66,.48)),
+                url('iees-2027-hero-background.webp.jpg') center/cover no-repeat;
+        }
+        .reg-intro, .reg-panel, .mode-card, .discount-card,
+        .info-card, .payment-card, .order-form, .table-wrap {
+            border-color: #CDEBDD;
+            box-shadow: 0 8px 24px rgba(28,176,143,.07);
+        }
+        .reg-kicker, .reg-intro h2, .reg-section-heading h2,
+        .subheading, .mode-card h3, .discount-card h3,
+        .info-card h3, .payment-card h3, .order-form h3,
+        .bank-details h4 { color: #159B7A; }
+
+        /* Clear, visible emerald table headings */
+        .fees-table { border-collapse: separate; border-spacing: 0; }
+        .fees-table thead th {
+            background: #1CB08F;
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .35px;
+            padding: 17px 16px;
+            border-bottom: 0;
+        }
+        .fees-table thead th:first-child { border-radius: 0; }
+        .fees-table tbody tr:nth-child(odd) { background: #F0FAF5; }
+        .fees-table tbody tr:nth-child(even) { background: #FFFFFF; }
+        .fees-table tbody th {
+            color: #287B66;
+            font-weight: 750;
+        }
+        .fees-table td { color: #557368; }
+        .fees-table tbody tr:hover { background: #E5F7F0; }
+        .fees-table th, .fees-table td { border-bottom: 1px solid #D9EEE4; }
+        .fee-placeholder {
+            background: #DDF5EA;
+            color: #168A70;
+            border: 1px solid #BCE8D4;
+            padding: 7px 10px;
+        }
+        .table-note { color: #58766C; }
+        .bank-details { background: #F0FAF5; border-color: #CDEBDD; }
+        .bank-details td:first-child { color: #168A70; }
+        .reg-notice { background: #EAF8F1; border-color: #BCE8D4; border-left-color: #1CB08F; color: #426B5D; }
+        .reg-notice strong { color: #168A70; }
+        .publication-notice { background: #FFF7ED; border-color: #F6D7B5; border-left-color: #F39A42; }
+        .publication-notice strong { color: #B96B20; }
+        .payment-highlight { background: #FFF3E5; border-left-color: #F39A42; color: #80552C; }
+        .payment-highlight strong { color: #A96522; }
+        .mode-card::before { background: #1CB08F; }
+        .mode-card.online::before { background: #F39A42; }
+        .mode-label { background: #E5F7F0; color: #168A70; }
+        .online .mode-label, .discount-tag { background: #FFF3E5; color: #B96B20; }
+        .included-grid li { background: #F5FBF8; border-color: #D9EEE4; color: #426B5D; }
+        .included-grid li::before { color: #1CB08F; }
+        .order-print-button { background: #1CB08F; color: #fff; }
+        .order-print-button:hover { background: #159B7A; }
+        .reg-cta { background: linear-gradient(115deg, #1CB08F, #70D6B5); }
+        .reg-cta p { color: #FFFFFF; }
+
+        /* Expandable content navigation */
+        .reg-accordion {
+            margin-top: 18px;
+            border: 1px solid #CDEBDD;
+            border-radius: 13px;
+            background: #FFFFFF;
+            overflow: hidden;
+            box-shadow: 0 7px 22px rgba(28,176,143,.055);
+        }
+        .reg-accordion > summary {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 23px;
+            cursor: pointer;
+            list-style: none;
+            background: #EAF8F1;
+            color: #168A70;
+            transition: background .2s ease;
+        }
+        .reg-accordion > summary::-webkit-details-marker { display: none; }
+        .reg-accordion > summary:hover,
+        .reg-accordion[open] > summary { background: #DDF5EA; }
+        .reg-accordion > summary::after {
+            content: "+";
+            display: grid;
+            place-items: center;
+            flex: 0 0 30px;
+            width: 30px;
+            height: 30px;
+            margin-left: auto;
+            border-radius: 50%;
+            background: #1CB08F;
+            color: #FFFFFF;
+            font-size: 21px;
+            line-height: 1;
+            font-weight: 500;
+        }
+        .reg-accordion[open] > summary::after { content: "−"; }
+        .reg-accordion-number {
+            display: grid;
+            place-items: center;
+            flex: 0 0 38px;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #1CB08F;
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .reg-accordion-title { display: block; color: #168A70; font-size: 17px; font-weight: 800; }
+        .reg-accordion-description { display: block; margin-top: 4px; color: #66877B; font-size: 12px; font-weight: 500; }
+        .reg-accordion-content { padding: 24px; }
+        .reg-accordion-content > .reg-section { margin-top: 0; }
+        .reg-accordion-content .reg-section-heading { margin-bottom: 20px; }
+
+        /* Individual fee options are also clickable */
+        .fee-accordion {
+            margin: 22px 0 26px;
+            border: 1px solid #CDEBDD;
+            border-radius: 11px;
+            overflow: hidden;
+            background: #FFFFFF;
+        }
+        .fee-accordion > summary {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 19px;
+            background: #E5F7F0;
+            color: #168A70;
+            cursor: pointer;
+            list-style: none;
+            font-weight: 800;
+        }
+        .fee-accordion > summary::-webkit-details-marker { display: none; }
+        .fee-accordion > summary::after { content: "+"; margin-left: auto; color: #1CB08F; font-size: 22px; }
+        .fee-accordion[open] > summary::after { content: "−"; }
+        .fee-accordion[open] > summary { background: #DDF5EA; }
+        .fee-accordion-body { padding: 18px; }
+        .fee-accordion-body .table-note { margin-top: 0; margin-bottom: 13px; }
+        .fee-accordion-body .table-wrap { box-shadow: none; }
+
+        @media (max-width: 760px) {
+            .reg-accordion > summary { padding: 16px; gap: 11px; }
+            .reg-accordion-title { font-size: 15px; }
+            .reg-accordion-content { padding: 17px; }
+            .fee-accordion-body { padding: 12px; }
+        }
+
     </style>
 </head>
 
@@ -1724,7 +1898,87 @@
     </footer>
 
 
+
+
+    <script>
+    /* IEES 2027 registration accordions */
+    document.addEventListener('DOMContentLoaded', function () {
+        const container = document.querySelector('.registration-container');
+        if (!container) return;
+
+        const descriptions = {
+            'Choose Your Participation Format': 'On-site and remote attendance options',
+            'Registration Fees': 'Explore the available registration packages and rates',
+            'Special and Reduced Registration Rates': 'Regional and international reduced-rate proposals',
+            'Accommodation and Additional Supplements': 'Room options and accompanying-person arrangements',
+            'What Does Registration Include?': 'Services and benefits included in registration',
+            'Author Registration and Paper Presentation': 'Registration requirements for accepted contributions',
+            'Publication and Proceedings': 'Publication information and proceedings updates',
+            'Payment Information': 'Payment methods and beneficiary details',
+            'Payment Confirmation': 'How to submit proof of payment',
+            'Cash Payment': 'Conditions for exceptional cash payments',
+            'Cancellation and Refund Policy': 'Cancellation and refund conditions'
+        };
+
+        const sections = Array.from(container.querySelectorAll(':scope > .reg-section'));
+        sections.forEach(function (section, index) {
+            const heading = section.querySelector('.reg-section-heading h2, h3.subheading, h2');
+            if (!heading) return;
+            const title = heading.textContent.trim().replace(/\\s+/g, ' ');
+            const details = document.createElement('details');
+            details.className = 'reg-accordion';
+            if (title === 'Registration Fees') details.open = true;
+
+            const summary = document.createElement('summary');
+            const number = document.createElement('span');
+            number.className = 'reg-accordion-number';
+            number.textContent = String(index + 1).padStart(2, '0');
+            const textWrap = document.createElement('span');
+            const titleNode = document.createElement('span');
+            titleNode.className = 'reg-accordion-title';
+            titleNode.textContent = title;
+            const descNode = document.createElement('span');
+            descNode.className = 'reg-accordion-description';
+            descNode.textContent = descriptions[title] || 'Click to view details';
+            textWrap.append(titleNode, descNode);
+            summary.append(number, textWrap);
+
+            const content = document.createElement('div');
+            content.className = 'reg-accordion-content';
+            section.parentNode.insertBefore(details, section);
+            details.append(summary, content);
+            content.appendChild(section);
+        });
+
+        /* Turn the three fee tables into their own expandable options. */
+        const feesSection = Array.from(container.querySelectorAll('.reg-section'))
+            .find(section => section.querySelector('#standard-fees'));
+        if (feesSection) {
+            const feeHeadings = Array.from(feesSection.querySelectorAll('h3.subheading'));
+            feeHeadings.forEach(function (heading, index) {
+                const feeDetails = document.createElement('details');
+                feeDetails.className = 'fee-accordion';
+                if (index === 0) feeDetails.open = true;
+                const feeSummary = document.createElement('summary');
+                feeSummary.textContent = heading.textContent.trim();
+                const feeBody = document.createElement('div');
+                feeBody.className = 'fee-accordion-body';
+                heading.parentNode.insertBefore(feeDetails, heading);
+                feeDetails.append(feeSummary, feeBody);
+                let node = heading;
+                while (node) {
+                    const next = node.nextElementSibling;
+                    if (node !== heading && node.matches('h3.subheading')) break;
+                    feeBody.appendChild(node);
+                    node = next;
+                }
+            });
+        }
+    });
+    </script>
+
     <script src="script.js"></script>
 
 </body>
 </html>
+
