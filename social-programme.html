@@ -1,820 +1,1126 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Social Programme | IEES 2027</title>
-    <meta name="description" content="Discover the social programme of the Fifth International Conference on Energy and Environmental Systems (IEES 2027).">
 
-    <link rel="icon" type="image/png" href="IEES LOGO.png">
+    <meta name="description" content="Discover the social programme of IEES 2027, including networking opportunities, cultural activities and the proposed gala dinner in Monastir, Tunisia.">
+
+    <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
     <link rel="stylesheet" href="style.css">
 
     <style>
+        /* ==========================================
+           IEES 2027 - SOCIAL PROGRAMME
+           Emerald Green Design
+        ========================================== */
+
         :root {
-            --social-primary: #047857;
-            --social-dark: #064e3b;
-            --social-mid: #059669;
-            --social-light: #d1fae5;
-            --social-pale: #ecfdf5;
-            --social-text: #263b35;
-            --social-muted: #64748b;
-            --social-border: #dcebe4;
-            --social-white: #ffffff;
+            --sp-emerald-900: #064e3b;
+            --sp-emerald-800: #065f46;
+            --sp-emerald-700: #047857;
+            --sp-emerald-600: #059669;
+            --sp-emerald-100: #d1fae5;
+            --sp-emerald-50: #ecfdf5;
+            --sp-bg: #f4fbf8;
+            --sp-white: #ffffff;
+            --sp-border: #d1e7dd;
+            --sp-text: #0f2922;
+            --sp-muted: #4b6b60;
         }
 
-        /* SOCIAL PROGRAMME PAGE */
+        html {
+            scroll-behavior: smooth;
+        }
 
         .social-page {
-            color: var(--social-text);
-            background: #fff;
+            background: var(--sp-bg);
+            color: var(--sp-text);
+            min-height: 100vh;
         }
+
+        /* HERO */
 
         .social-hero {
-            position: relative;
-            min-height: 290px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background-color: var(--sp-emerald-700);
+            background-image:
+                linear-gradient(
+                    135deg,
+                    rgba(5, 150, 105, 0.45),
+                    rgba(4, 120, 87, 0.62)
+                ),
+                url('iees-2027-hero-background.webp.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 85px 20px;
             text-align: center;
-            padding: 65px 20px;
-            background:
-                linear-gradient(rgba(6, 78, 59, 0.76), rgba(6, 78, 59, 0.76)),
-                url("iees-2027-hero-background.webp.jpg") center/cover no-repeat;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
         }
 
-        .social-hero-content {
-            max-width: 850px;
-            color: #fff;
-        }
-
-        .social-hero-content .eyebrow {
-            display: inline-block;
-            margin-bottom: 14px;
-            padding: 7px 17px;
-            border: 1px solid rgba(255,255,255,.55);
-            border-radius: 30px;
+        .social-hero .eyebrow {
+            color: var(--sp-emerald-100);
             font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 1.2px;
+            letter-spacing: 3px;
             text-transform: uppercase;
+            margin-bottom: 16px;
+            font-weight: 700;
         }
 
         .social-hero h1 {
-            margin: 0 0 15px;
-            color: #fff;
-            font-size: clamp(34px, 5vw, 52px);
-            font-weight: 750;
+            color: #ffffff;
+            font-size: clamp(34px, 5vw, 48px);
+            margin: 0 0 16px;
         }
 
         .social-hero p {
-            max-width: 700px;
+            max-width: 760px;
             margin: 0 auto;
-            color: rgba(255,255,255,.93);
-            font-size: 17px;
+            color: #f0fdf4;
             line-height: 1.8;
+            font-size: 17px;
         }
+
+        /* MAIN CONTAINER */
 
         .social-container {
-            width: min(1120px, 91%);
-            margin: auto;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 55px 25px 75px;
         }
+
+        /* INTRODUCTION */
 
         .social-intro {
-            padding: 65px 0 35px;
             text-align: center;
+            max-width: 850px;
+            margin: 0 auto 40px;
         }
 
-        .social-section-label {
-            display: inline-block;
-            margin-bottom: 12px;
-            color: var(--social-primary);
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 1.4px;
-            text-transform: uppercase;
-        }
-
-        .social-intro h2,
-        .social-section-heading h2 {
-            margin: 0 0 17px;
-            color: var(--social-dark);
-            font-size: clamp(27px, 3vw, 35px);
-            font-weight: 750;
+        .social-intro h2 {
+            color: var(--sp-emerald-800);
+            font-size: 28px;
+            margin: 0 0 14px;
         }
 
         .social-intro p {
-            max-width: 850px;
-            margin: auto;
-            color: var(--social-muted);
-            font-size: 16px;
-            line-height: 1.9;
+            color: var(--sp-muted);
+            line-height: 1.85;
+            margin: 0;
         }
 
-        /* Announcement */
+        /* GENERAL ANNOUNCEMENT */
 
         .social-announcement {
             display: flex;
             align-items: flex-start;
-            gap: 18px;
-            margin: 20px auto 60px;
-            padding: 25px 28px;
-            background: var(--social-pale);
-            border: 1px solid #b7e6d0;
-            border-left: 5px solid var(--social-mid);
+            gap: 20px;
+            background: var(--sp-white);
+            border: 1px solid var(--sp-border);
+            border-left: 5px solid var(--sp-emerald-600);
             border-radius: 12px;
+            padding: 25px 28px;
+            margin-bottom: 48px;
+            box-shadow: 0 6px 22px rgba(5, 150, 105, 0.05);
         }
 
-        .social-announcement-icon {
+        .announcement-icon {
+            width: 48px;
+            height: 48px;
             flex-shrink: 0;
-            width: 43px;
-            height: 43px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
-            background: var(--social-light);
-            color: var(--social-primary);
-            font-size: 21px;
+            background: var(--sp-emerald-50);
+            color: var(--sp-emerald-700);
+            border-radius: 10px;
+            font-size: 23px;
         }
 
-        .social-announcement h3 {
-            margin: 0 0 7px;
-            color: var(--social-dark);
+        .announcement-content h2 {
+            color: var(--sp-emerald-900);
             font-size: 19px;
+            margin: 0 0 8px;
         }
 
-        .social-announcement p {
+        .announcement-content p {
+            color: var(--sp-muted);
+            line-height: 1.8;
+            font-size: 14px;
             margin: 0;
-            color: #48645a;
-            font-size: 14.5px;
-            line-height: 1.8;
         }
 
-        /* Main social events */
+        /* SECTION HEADINGS */
 
-        .social-events {
-            padding: 15px 0 65px;
-        }
-
-        .social-section-heading {
-            margin-bottom: 32px;
+        .sp-section-heading {
             text-align: center;
+            margin-bottom: 28px;
         }
 
-        .social-section-heading p {
-            max-width: 760px;
+        .sp-section-heading h2 {
+            color: var(--sp-emerald-900);
+            font-size: 26px;
+            margin: 0 0 10px;
+        }
+
+        .sp-section-heading p {
+            color: var(--sp-muted);
+            line-height: 1.7;
             margin: 0 auto;
-            color: var(--social-muted);
-            line-height: 1.8;
+            max-width: 780px;
+            font-size: 14px;
         }
 
-        .social-event-grid {
+        /* SOCIAL ACTIVITIES */
+
+        .social-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-bottom: 48px;
         }
 
-        .social-event-card {
-            overflow: hidden;
-            background: #fff;
-            border: 1px solid var(--social-border);
-            border-radius: 15px;
-            box-shadow: 0 7px 24px rgba(6, 78, 59, 0.055);
-            transition: transform .25s ease, box-shadow .25s ease;
+        .social-card {
+            background: var(--sp-white);
+            border: 1px solid var(--sp-border);
+            border-top: 3px solid var(--sp-emerald-600);
+            border-radius: 11px;
+            padding: 24px;
+            box-shadow: 0 5px 18px rgba(5, 150, 105, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .social-event-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 13px 30px rgba(6, 78, 59, 0.11);
+        .social-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(5, 150, 105, 0.09);
         }
 
-        .social-event-top {
-            min-height: 145px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #e8f8ef, #c8f0dc);
-            color: var(--social-primary);
-        }
-
-        .social-event-top span {
-            font-size: 57px;
-        }
-
-        .social-event-content {
-            padding: 25px 27px 28px;
-        }
-
-        .social-event-tag {
+        .social-category {
             display: inline-block;
-            margin-bottom: 12px;
-            padding: 5px 11px;
-            border-radius: 20px;
-            background: var(--social-pale);
-            color: var(--social-primary);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: .6px;
+            background: var(--sp-emerald-50);
+            border: 1px solid var(--sp-border);
+            color: var(--sp-emerald-700);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
             text-transform: uppercase;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-bottom: 13px;
         }
 
-        .social-event-content h3 {
-            margin: 0 0 12px;
-            color: var(--social-dark);
-            font-size: 21px;
+        .social-card h3 {
+            color: var(--sp-emerald-900);
+            font-size: 18px;
+            line-height: 1.45;
+            margin: 0 0 11px;
         }
 
-        .social-event-content p {
-            margin: 0 0 17px;
-            color: var(--social-muted);
-            font-size: 14.5px;
+        .social-card p {
+            color: var(--sp-muted);
+            font-size: 13.5px;
             line-height: 1.8;
+            margin: 0;
         }
 
-        .social-event-details {
+        .social-card-details {
             display: grid;
             gap: 9px;
-            padding-top: 15px;
-            border-top: 1px solid #e8f0eb;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--sp-border);
         }
 
         .social-detail {
             display: flex;
             align-items: flex-start;
-            gap: 9px;
-            color: #52665d;
-            font-size: 13px;
+            gap: 10px;
+            color: var(--sp-muted);
+            font-size: 12.5px;
             line-height: 1.6;
         }
 
         .social-detail strong {
-            color: var(--social-dark);
+            color: var(--sp-emerald-900);
         }
 
         .social-detail-icon {
-            color: var(--social-primary);
+            color: var(--sp-emerald-700);
             font-size: 15px;
+            flex-shrink: 0;
         }
 
-        /* Gala dinner featured section */
+        /* GALA DINNER FEATURE */
 
-        .social-gala {
-            margin: 5px 0 70px;
-            overflow: hidden;
+        .gala-section {
             display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            border-radius: 17px;
-            background: var(--social-dark);
-            box-shadow: 0 12px 32px rgba(6, 78, 59, .13);
+            grid-template-columns: 0.85fr 1.15fr;
+            overflow: hidden;
+            background: var(--sp-white);
+            border: 1px solid var(--sp-border);
+            border-radius: 12px;
+            margin-bottom: 48px;
+            box-shadow: 0 6px 22px rgba(5, 150, 105, 0.05);
         }
 
-        .social-gala-visual {
+        .gala-visual {
             min-height: 330px;
+            background-color: var(--sp-emerald-700);
+            background-image:
+                linear-gradient(
+                    135deg,
+                    rgba(5, 150, 105, 0.35),
+                    rgba(4, 78, 59, 0.65)
+                ),
+                url('iees-2027-hero-background.webp.jpg');
+            background-size: cover;
+            background-position: center;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 35px;
-            background:
-                linear-gradient(rgba(4, 120, 87, .32), rgba(6, 78, 59, .52)),
-                url("iees-2027-hero-background.webp.jpg") center/cover no-repeat;
+            color: #ffffff;
+            text-align: center;
+            padding: 25px;
         }
 
-        .social-gala-visual span {
-            font-size: 85px;
-            filter: drop-shadow(0 5px 12px rgba(0,0,0,.2));
+        .gala-visual-content {
+            max-width: 270px;
         }
 
-        .social-gala-content {
-            padding: 43px 42px;
-            color: #fff;
+        .gala-icon {
+            font-size: 64px;
+            display: block;
+            margin-bottom: 17px;
         }
 
-        .social-gala-content .social-event-tag {
-            background: rgba(255,255,255,.14);
-            color: #c8f5dc;
+        .gala-visual h3 {
+            color: #ffffff;
+            font-size: 23px;
+            margin: 0 0 8px;
         }
 
-        .social-gala-content h2 {
-            margin: 0 0 16px;
-            color: #fff;
-            font-size: 29px;
-        }
-
-        .social-gala-content p {
-            margin: 0 0 20px;
-            color: rgba(255,255,255,.83);
-            font-size: 14.5px;
-            line-height: 1.9;
-        }
-
-        .social-gala-info {
-            display: grid;
-            gap: 12px;
-            padding-top: 18px;
-            border-top: 1px solid rgba(255,255,255,.2);
-        }
-
-        .social-gala-info div {
-            display: flex;
-            gap: 11px;
-            align-items: flex-start;
-            color: rgba(255,255,255,.9);
-            font-size: 13.5px;
-            line-height: 1.6;
-        }
-
-        .social-gala-info strong {
-            color: #fff;
-        }
-
-        /* Participation information */
-
-        .social-participation {
-            margin-bottom: 65px;
-            padding: 35px;
-            border: 1px solid var(--social-border);
-            border-radius: 15px;
-            background: #fbfefc;
-        }
-
-        .social-participation h2 {
-            margin: 0 0 14px;
-            color: var(--social-dark);
-            font-size: 25px;
-        }
-
-        .social-participation > p {
-            margin: 0 0 22px;
-            color: var(--social-muted);
-            font-size: 14.5px;
-            line-height: 1.8;
-        }
-
-        .social-participation-list {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 13px 25px;
-        }
-
-        .social-participation-item {
-            display: flex;
-            gap: 11px;
-            align-items: flex-start;
-            color: #52665d;
-            font-size: 14px;
+        .gala-visual p {
+            color: #ecfdf5;
+            font-size: 13px;
             line-height: 1.7;
+            margin: 0;
         }
 
-        .social-check {
-            flex-shrink: 0;
-            color: var(--social-primary);
-            font-weight: 800;
+        .gala-content {
+            padding: 32px;
         }
 
-        /* Bottom contact section */
+        .gala-content .social-category {
+            margin-bottom: 12px;
+        }
 
-        .social-contact {
-            margin-bottom: 70px;
-            padding: 42px 25px;
-            border-radius: 15px;
-            background: var(--social-pale);
+        .gala-content h2 {
+            color: var(--sp-emerald-900);
+            font-size: 24px;
+            margin: 0 0 13px;
+        }
+
+        .gala-content > p {
+            color: var(--sp-muted);
+            font-size: 13.5px;
+            line-height: 1.85;
+            margin: 0 0 17px;
+        }
+
+        .gala-details {
+            background: var(--sp-emerald-50);
+            border: 1px solid var(--sp-border);
+            border-radius: 8px;
+            padding: 16px;
+            display: grid;
+            gap: 11px;
+        }
+
+        .gala-details .social-detail {
+            font-size: 13px;
+        }
+
+        /* LOCAL EXPERIENCE */
+
+        .experience-section {
+            margin-bottom: 48px;
+        }
+
+        .experience-box {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .experience-item {
+            background: var(--sp-white);
+            border: 1px solid var(--sp-border);
+            border-radius: 10px;
+            padding: 21px;
             text-align: center;
         }
 
+        .experience-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 13px;
+            background: var(--sp-emerald-50);
+            border-radius: 10px;
+            font-size: 23px;
+        }
+
+        .experience-item h3 {
+            color: var(--sp-emerald-900);
+            font-size: 15px;
+            margin: 0 0 8px;
+        }
+
+        .experience-item p {
+            color: var(--sp-muted);
+            font-size: 12.5px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* PRACTICAL INFORMATION */
+
+        .social-information {
+            background: var(--sp-white);
+            border: 1px solid var(--sp-border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 45px;
+            box-shadow: 0 6px 22px rgba(5, 150, 105, 0.04);
+        }
+
+        .social-information h2 {
+            color: var(--sp-emerald-900);
+            font-size: 23px;
+            margin: 0 0 13px;
+        }
+
+        .social-information > p {
+            color: var(--sp-muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0 0 22px;
+        }
+
+        .information-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .information-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: var(--sp-bg);
+            border: 1px solid var(--sp-border);
+            border-radius: 8px;
+        }
+
+        .information-number {
+            width: 27px;
+            height: 27px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--sp-emerald-700);
+            color: #ffffff;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .information-item h3 {
+            color: var(--sp-emerald-900);
+            font-size: 13px;
+            margin: 2px 0 5px;
+        }
+
+        .information-item p {
+            color: var(--sp-muted);
+            font-size: 12.5px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* BOTTOM CONTACT */
+
+        .social-contact {
+            background: var(--sp-emerald-50);
+            border: 1px solid var(--sp-border);
+            border-radius: 12px;
+            padding: 35px 30px;
+            text-align: center;
+            margin-top: 42px;
+        }
+
         .social-contact h2 {
+            color: var(--sp-emerald-900);
+            font-size: 23px;
             margin: 0 0 12px;
-            color: var(--social-dark);
-            font-size: 27px;
         }
 
         .social-contact p {
-            max-width: 720px;
-            margin: 0 auto 23px;
-            color: #526b60;
-            font-size: 14.5px;
+            color: var(--sp-muted);
+            max-width: 740px;
+            margin: 0 auto 20px;
+            font-size: 14px;
             line-height: 1.8;
         }
 
-        .social-contact-button {
-            display: inline-block;
-            padding: 13px 27px;
+        .social-contact-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: var(--sp-emerald-700);
+            color: #ffffff;
+            padding: 11px 22px;
             border-radius: 7px;
-            background: var(--social-primary);
-            color: #fff;
-            font-size: 14px;
-            font-weight: 650;
+            font-size: 13px;
+            font-weight: 700;
             text-decoration: none;
-            transition: background .2s ease, transform .2s ease;
+            transition: background-color 0.2s ease;
         }
 
-        .social-contact-button:hover {
-            background: var(--social-dark);
-            color: #fff;
-            transform: translateY(-2px);
+        .social-contact-btn:hover {
+            background: var(--sp-emerald-800);
         }
 
-        @media (max-width: 760px) {
+        /* RESPONSIVE */
+
+        @media (max-width: 780px) {
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gala-section {
+                grid-template-columns: 1fr;
+            }
+
+            .gala-visual {
+                min-height: 240px;
+            }
+
+            .experience-box {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
             .social-hero {
-                min-height: 250px;
-                padding: 50px 18px;
+                padding: 60px 20px;
             }
 
-            .social-event-grid {
-                grid-template-columns: 1fr;
+            .social-container {
+                padding: 40px 18px 55px;
             }
 
-            .social-gala {
-                grid-template-columns: 1fr;
-            }
-
-            .social-gala-visual {
-                min-height: 190px;
-            }
-
-            .social-gala-content {
-                padding: 30px 25px;
-            }
-
-            .social-participation-list {
-                grid-template-columns: 1fr;
+            .social-intro h2 {
+                font-size: 24px;
             }
 
             .social-announcement {
-                padding: 20px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .social-intro {
-                padding-top: 45px;
+                padding: 20px 17px;
+                gap: 13px;
             }
 
-            .social-event-content {
-                padding: 22px;
+            .announcement-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 19px;
             }
 
-            .social-participation {
-                padding: 25px 20px;
+            .social-card {
+                padding: 21px;
+            }
+
+            .gala-content {
+                padding: 23px 19px;
+            }
+
+            .social-information {
+                padding: 23px 18px;
+            }
+
+            .information-grid {
+                grid-template-columns: 1fr;
             }
 
             .social-contact {
-                padding: 32px 20px;
+                padding: 28px 18px;
             }
         }
     </style>
 </head>
 
-<body>
+<body id="top">
 
-    <!-- HEADER: Keep consistent with the other IEES 2027 pages -->
+    <!-- ==========================================
+         HEADER
+         EXACTLY RETAINED FROM WORKSHOPS PAGE
+    ========================================== -->
+
     <header class="site-header">
         <div class="header-container">
 
-            <a href="index.html" class="logo">
-                <img src="IEES LOGO.png" alt="IEES 2027 Logo">
+            <a href="index.html" class="logo" aria-label="IEES 2027 home">
+                <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
             </a>
 
-            <button class="menu-toggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
 
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
+            <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
 
-                    <li class="dropdown">
-                        <a href="#">IEES '27</a>
+            <nav class="main-navigation" aria-label="Main navigation">
+                <ul class="nav-links">
+
+                    <li>
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#iees-27" class="nav-link active" onclick="return false;" aria-expanded="false">IEES '27</a>
                         <ul class="dropdown-menu">
-                            <li><a href="welcome.html">Welcome Message</a></li>
+                            <li><a href="welcome.html">Welcome message</a></li>
                             <li><a href="committees.html">Committees</a></li>
-                            <li><a href="call-for-papers.html">Call for Papers</a></li>
-                            <li><a href="congress-topics.html">Congress Topics</a></li>
-                            <li><a href="important-dates.html">Important Dates</a></li>
-                            <li><a href="keynote-speakers.html">Keynote Speakers</a></li>
-                            <li><a href="scientific-programme.html">Scientific Programme</a></li>
-                            <li><a href="workshops-tutorials.html">Workshops and Tutorials</a></li>
-                            <li><a href="social-programme.html" class="active">Social Programme</a></li>
-                            <li><a href="venue-travel.html">Venue and Travel</a></li>
+                            <li><a href="call-for-papers.html">Call for papers</a></li>
+                            <li><a href="topics.html">Congress topics</a></li>
+                            <li><a href="important-dates.html">Important dates</a></li>
+                            <li><a href="keynote-speakers.html">Keynote speakers</a></li>
+                            <li><a href="scientific-programme.html">Scientific programme</a></li>
+                            <li><a href="workshops-tutorials.html">Workshops and tutorials</a></li>
+                            <li><a href="social-programme.html">Social programme</a></li>
+                            <li><a href="venue-travel.html">Venue and travel</a></li>
                         </ul>
                     </li>
 
-                    <li class="dropdown">
-                        <a href="#">Submission</a>
+                    <li class="nav-dropdown">
+                        <a href="#submission" class="nav-link" onclick="return false;" aria-expanded="false">Submission</a>
                         <ul class="dropdown-menu">
-                            <li><a href="author-guidelines.html">Author Guidelines and Templates</a></li>
-                            <li><a href="submit-paper.html">Submit Your Paper</a></li>
+                            <li><a href="guidelines.html">Author guidelines and templates</a></li>
+                            <li><a href="submission.html">Submit your paper</a></li>
                         </ul>
                     </li>
 
-                    <li class="dropdown">
-                        <a href="#">Publications</a>
+                    <li class="nav-dropdown">
+                        <a href="#publications" class="nav-link" onclick="return false;" aria-expanded="false">Publications</a>
                         <ul class="dropdown-menu">
-                            <li><a href="proceedings.html">Congress Proceedings</a></li>
-                            <li><a href="best-paper-awards.html">Best Paper Awards</a></li>
-                            <li><a href="publication-partners.html">Publication Partners</a></li>
+                            <li><a href="proceedings.html">Congress proceedings</a></li>
+                            <li><a href="best-paper-awards.html">Best paper awards</a></li>
+                            <li><a href="publication-partners.html">Publication partners</a></li>
                         </ul>
                     </li>
 
-                    <li class="dropdown">
-                        <a href="#">Registration</a>
+                    <li class="nav-dropdown">
+                        <a href="#registration" class="nav-link" onclick="return false;" aria-expanded="false">Registration</a>
                         <ul class="dropdown-menu">
-                            <li><a href="registration-fees.html">Fees and Payment Terms</a></li>
+                            <li><a href="registration-fees.html">Fees and payment terms</a></li>
                             <li><a href="register.html">Register</a></li>
                         </ul>
                     </li>
 
-                    <li class="dropdown">
-                        <a href="#">About IEES</a>
+                    <li class="nav-dropdown">
+                        <a href="#about-iees" class="nav-link" onclick="return false;" aria-expanded="false">About IEES</a>
                         <ul class="dropdown-menu">
                             <li><a href="history.html">History</a></li>
-                            <li><a href="past-events.html">Past Events</a></li>
+                            <li><a href="past-events.html">Past events</a></li>
                         </ul>
                     </li>
 
-                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+
                 </ul>
+
+                <a href="submission.html" class="mobile-submit">
+                    Submit your paper
+                </a>
             </nav>
 
-            <a href="submit-paper.html" class="header-cta">Submit Your Paper</a>
+            <a href="submission.html" class="header-button">
+                Submit your paper <span>↗</span>
+            </a>
+
         </div>
     </header>
 
 
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
     <main class="social-page">
 
         <!-- HERO -->
+
         <section class="social-hero">
-            <div class="social-hero-content">
-                <span class="eyebrow">IEES 2027 · Beyond the Scientific Sessions</span>
-                <h1>Social Programme</h1>
-                <p>
-                    Discover opportunities to connect, exchange ideas and experience
-                    the cultural atmosphere of the IEES 2027 Congress.
-                </p>
+
+            <div class="eyebrow">
+                Fifth Edition · IEES 2027
             </div>
-        </section>
 
+            <h1>Social Programme</h1>
 
-        <!-- INTRODUCTION -->
-        <section class="social-intro social-container">
-            <span class="social-section-label">Connect · Discover · Celebrate</span>
-            <h2>More Than a Scientific Meeting</h2>
             <p>
-                IEES 2027 aims to bring together researchers, academics, professionals
-                and industry representatives in an environment that encourages both
-                scientific exchange and personal interaction. Alongside the technical
-                programme, social activities will provide opportunities to develop
-                professional connections, discover the host region and enjoy moments
-                of relaxation with fellow participants.
+                Discover the cultural atmosphere of the host region,
+                connect with fellow participants and enjoy memorable
+                moments beyond the scientific sessions.
             </p>
+
         </section>
 
 
         <div class="social-container">
 
+            <!-- INTRODUCTION -->
+
+            <section class="social-intro">
+
+                <h2>Experience IEES Beyond the Conference</h2>
+
+                <p>
+                    The social programme of IEES 2027 is designed to
+                    complement the scientific activities by offering
+                    participants opportunities to meet, exchange ideas
+                    and discover the local culture. Alongside the
+                    technical sessions, proposed social activities will
+                    encourage networking, friendship and international
+                    collaboration in a welcoming atmosphere.
+                </p>
+
+            </section>
+
+
             <!-- ANNOUNCEMENT -->
+
             <section class="social-announcement">
-                <div class="social-announcement-icon">i</div>
-                <div>
-                    <h3>Social Programme – Details to Be Announced</h3>
-                    <p>
-                        The social programme is currently under preparation.
-                        Information about activities, dates, venues, participation
-                        conditions and registration procedures will be published
-                        on this page as soon as it is confirmed.
-                    </p>
+
+                <div class="announcement-icon" aria-hidden="true">
+                    <span>i</span>
                 </div>
+
+                <div class="announcement-content">
+
+                    <h2>Social Programme – Coming Soon</h2>
+
+                    <p>
+                        The detailed social programme is currently
+                        under preparation. Information about confirmed
+                        activities, dates, venues, participation
+                        conditions and registration procedures will
+                        be published on this page. Please visit this
+                        section regularly for the latest updates.
+                    </p>
+
+                </div>
+
             </section>
 
 
             <!-- PROPOSED ACTIVITIES -->
-            <section class="social-events">
 
-                <div class="social-section-heading">
-                    <span class="social-section-label">Meet and Interact</span>
-                    <h2>Planned Social Activities</h2>
+            <section>
+
+                <div class="sp-section-heading">
+
+                    <h2>Social Activities</h2>
+
                     <p>
-                        The following activities are proposed for IEES 2027.
-                        The final programme and availability will be confirmed
-                        by the Organizing Committee.
+                        The following activities are proposed as part
+                        of the IEES 2027 social programme. The final
+                        schedule will be confirmed by the Organizing
+                        Committee.
                     </p>
-                </div>
-
-                <div class="social-event-grid">
-
-                    <!-- Welcome Reception -->
-                    <article class="social-event-card">
-                        <div class="social-event-top">
-                            <span>🥂</span>
-                        </div>
-
-                        <div class="social-event-content">
-                            <span class="social-event-tag">Proposed Activity</span>
-                            <h3>Welcome Reception</h3>
-
-                            <p>
-                                Begin the congress in a friendly and welcoming
-                                atmosphere. The reception will offer participants
-                                an opportunity to meet the Organizing Committee,
-                                connect with colleagues and establish new
-                                professional contacts.
-                            </p>
-
-                            <div class="social-event-details">
-                                <div class="social-detail">
-                                    <span class="social-detail-icon">📅</span>
-                                    <span><strong>Date:</strong> To be announced</span>
-                                </div>
-                                <div class="social-detail">
-                                    <span class="social-detail-icon">📍</span>
-                                    <span><strong>Venue:</strong> To be announced</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-
-                    <!-- Cultural Activity -->
-                    <article class="social-event-card">
-                        <div class="social-event-top">
-                            <span>🏛️</span>
-                        </div>
-
-                        <div class="social-event-content">
-                            <span class="social-event-tag">Proposed Activity</span>
-                            <h3>Cultural Discovery</h3>
-
-                            <p>
-                                Discover the local heritage, traditions and
-                                distinctive character of the host region through
-                                a cultural activity designed to introduce
-                                participants to the surrounding area.
-                            </p>
-
-                            <div class="social-event-details">
-                                <div class="social-detail">
-                                    <span class="social-detail-icon">📅</span>
-                                    <span><strong>Date:</strong> To be announced</span>
-                                </div>
-                                <div class="social-detail">
-                                    <span class="social-detail-icon">📍</span>
-                                    <span><strong>Location:</strong> To be announced</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-
-                    <!-- Networking -->
-                    <article class="social-event-card">
-                        <div class="social-event-top">
-                            <span>🤝</span>
-                        </div>
-
-                        <div class="social-event-content">
-                            <span class="social-event-tag">Proposed Activity</span>
-                            <h3>Networking Gathering</h3>
-
-                            <p>
-                                Strengthen the connections established during
-                                the scientific sessions. This informal gathering
-                                will encourage discussions, future collaborations
-                                and exchanges between participants from different
-                                research and professional backgrounds.
-                            </p>
-
-                            <div class="social-event-details">
-                                <div class="social-detail">
-                                    <span class="social-detail-icon">📅</span>
-                                    <span><strong>Date:</strong> To be announced</span>
-                                </div>
-                                <div class="social-detail">
-                                    <span class="social-detail-icon">📍</span>
-                                    <span><strong>Venue:</strong> To be announced</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-
-                    <!-- Gala Dinner -->
-                    <article class="social-event-card">
-                        <div class="social-event-top">
-                            <span>🍽️</span>
-                        </div>
-
-                        <div class="social-event-content">
-                            <span class="social-event-tag">Proposed Activity</span>
-                            <h3>IEES 2027 Gala Dinner</h3>
-
-                            <p>
-                                Enjoy an evening of conviviality and hospitality
-                                with fellow congress participants. The gala dinner
-                                is envisioned as a special occasion combining
-                                local gastronomy, cultural atmosphere and
-                                opportunities for informal networking.
-                            </p>
-
-                            <div class="social-event-details">
-                                <div class="social-detail">
-                                    <span class="social-detail-icon">📅</span>
-                                    <span><strong>Date:</strong> To be announced</span>
-                                </div>
-                                <div class="social-detail">
-                                    <span class="social-detail-icon">📍</span>
-                                    <span><strong>Venue:</strong> To be announced</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
 
                 </div>
+
+
+                <div class="social-grid">
+
+                    <!-- WELCOME RECEPTION -->
+
+                    <article class="social-card">
+
+                        <span class="social-category">
+                            Welcome Event
+                        </span>
+
+                        <h3>Welcome Reception</h3>
+
+                        <p>
+                            Start the congress in a friendly atmosphere.
+                            The welcome reception will provide an
+                            opportunity for participants to meet the
+                            Organizing Committee, connect with other
+                            attendees and establish new professional
+                            relationships.
+                        </p>
+
+                        <div class="social-card-details">
+
+                            <div class="social-detail">
+                                <span class="social-detail-icon">📅</span>
+                                <span><strong>Date:</strong> To be announced</span>
+                            </div>
+
+                            <div class="social-detail">
+                                <span class="social-detail-icon">📍</span>
+                                <span><strong>Venue:</strong> To be announced</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- CULTURAL DISCOVERY -->
+
+                    <article class="social-card">
+
+                        <span class="social-category">
+                            Cultural Activity
+                        </span>
+
+                        <h3>Cultural Discovery</h3>
+
+                        <p>
+                            Discover the cultural heritage and
+                            traditions of the host region through
+                            a proposed guided visit or cultural
+                            activity. Participants will have the
+                            opportunity to experience the local
+                            atmosphere and heritage.
+                        </p>
+
+                        <div class="social-card-details">
+
+                            <div class="social-detail">
+                                <span class="social-detail-icon">📅</span>
+                                <span><strong>Date:</strong> To be announced</span>
+                            </div>
+
+                            <div class="social-detail">
+                                <span class="social-detail-icon">📍</span>
+                                <span><strong>Location:</strong> To be announced</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- NETWORKING -->
+
+                    <article class="social-card">
+
+                        <span class="social-category">
+                            Professional Networking
+                        </span>
+
+                        <h3>Networking Gathering</h3>
+
+                        <p>
+                            An informal opportunity for researchers,
+                            academics and professionals to exchange
+                            experiences, discuss common interests
+                            and explore possibilities for future
+                            scientific and industrial collaborations.
+                        </p>
+
+                        <div class="social-card-details">
+
+                            <div class="social-detail">
+                                <span class="social-detail-icon">📅</span>
+                                <span><strong>Date:</strong> To be announced</span>
+                            </div>
+
+                            <div class="social-detail">
+                                <span class="social-detail-icon">📍</span>
+                                <span><strong>Venue:</strong> To be announced</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- GALA DINNER -->
+
+                    <article class="social-card">
+
+                        <span class="social-category">
+                            Special Evening
+                        </span>
+
+                        <h3>IEES 2027 Gala Dinner</h3>
+
+                        <p>
+                            Enjoy a special evening bringing together
+                            congress participants in a pleasant setting.
+                            The proposed gala dinner will celebrate
+                            scientific collaboration and offer an
+                            opportunity to discover local gastronomy
+                            and hospitality.
+                        </p>
+
+                        <div class="social-card-details">
+
+                            <div class="social-detail">
+                                <span class="social-detail-icon">📅</span>
+                                <span><strong>Date:</strong> To be announced</span>
+                            </div>
+
+                            <div class="social-detail">
+                                <span class="social-detail-icon">📍</span>
+                                <span><strong>Venue:</strong> To be announced</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
             </section>
 
 
             <!-- FEATURED GALA DINNER -->
-            <section class="social-gala">
 
-                <div class="social-gala-visual">
-                    <span>🍽️</span>
+            <section class="gala-section">
+
+                <div class="gala-visual">
+
+                    <div class="gala-visual-content">
+
+                        <span class="gala-icon">🍽️</span>
+
+                        <h3>Gala Dinner</h3>
+
+                        <p>
+                            An evening of hospitality,
+                            culture and conviviality.
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div class="social-gala-content">
-                    <span class="social-event-tag">Special Evening</span>
+
+                <div class="gala-content">
+
+                    <span class="social-category">
+                        Highlight of the Social Programme
+                    </span>
+
                     <h2>The IEES 2027 Gala Dinner</h2>
 
                     <p>
-                        The Gala Dinner is envisioned as one of the highlights
-                        of the IEES 2027 social programme. It will bring together
-                        congress participants in a relaxed setting to celebrate
-                        the spirit of scientific collaboration and international
-                        exchange.
+                        The Gala Dinner is envisioned as one of the
+                        highlights of the IEES 2027 social programme.
+                        It will bring together participants, speakers
+                        and members of the scientific community in
+                        a relaxed and welcoming environment.
                     </p>
 
                     <p>
-                        Participants will have the opportunity to enjoy local
-                        culinary traditions, share experiences and build
-                        lasting connections beyond the conference sessions.
+                        Beyond the scientific discussions, this
+                        special evening will offer an opportunity
+                        to share experiences, enjoy local culinary
+                        traditions and strengthen the international
+                        connections established during the congress.
                     </p>
 
-                    <div class="social-gala-info">
-                        <div>
-                            <span>📅</span>
+                    <div class="gala-details">
+
+                        <div class="social-detail">
+                            <span class="social-detail-icon">📅</span>
                             <span><strong>Date:</strong> To be announced</span>
                         </div>
 
-                        <div>
-                            <span>📍</span>
-                            <span><strong>Location:</strong> To be announced</span>
+                        <div class="social-detail">
+                            <span class="social-detail-icon">📍</span>
+                            <span><strong>Venue:</strong> To be announced</span>
                         </div>
 
-                        <div>
-                            <span>🎟️</span>
-                            <span><strong>Participation:</strong> Details and conditions
-                            will be communicated with the registration information.</span>
+                        <div class="social-detail">
+                            <span class="social-detail-icon">🎟️</span>
+                            <span>
+                                <strong>Participation:</strong>
+                                Registration conditions and any
+                                additional fees will be communicated
+                                once confirmed.
+                            </span>
                         </div>
+
                     </div>
+
                 </div>
 
             </section>
 
 
-            <!-- PARTICIPATION INFORMATION -->
-            <section class="social-participation">
+            <!-- LOCAL EXPERIENCE -->
 
-                <span class="social-section-label">Useful Information</span>
+            <section class="experience-section">
+
+                <div class="sp-section-heading">
+
+                    <h2>Discover the Local Experience</h2>
+
+                    <p>
+                        IEES 2027 also offers an opportunity to
+                        discover the cultural and social character
+                        of its host destination.
+                    </p>
+
+                </div>
+
+
+                <div class="experience-box">
+
+                    <article class="experience-item">
+
+                        <div class="experience-icon">🏛️</div>
+
+                        <h3>Culture and Heritage</h3>
+
+                        <p>
+                            Discover local traditions, historical
+                            sites and the cultural heritage
+                            of the region.
+                        </p>
+
+                    </article>
+
+
+                    <article class="experience-item">
+
+                        <div class="experience-icon">🍽️</div>
+
+                        <h3>Local Gastronomy</h3>
+
+                        <p>
+                            Experience regional culinary traditions
+                            and the hospitality of the host
+                            destination.
+                        </p>
+
+                    </article>
+
+
+                    <article class="experience-item">
+
+                        <div class="experience-icon">🤝</div>
+
+                        <h3>International Connections</h3>
+
+                        <p>
+                            Meet researchers and professionals
+                            from different countries and develop
+                            new connections.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- PRACTICAL INFORMATION -->
+
+            <section class="social-information">
+
                 <h2>Participation and Practical Information</h2>
 
                 <p>
-                    Further information will be provided once the social
-                    activities have been finalized. Participants are encouraged
-                    to consult this page regularly for updates.
+                    Further details concerning the social activities
+                    will be communicated once the programme has been
+                    finalized. Participants are invited to consult
+                    this page and the registration section for updates.
                 </p>
 
-                <div class="social-participation-list">
+                <div class="information-grid">
 
-                    <div class="social-participation-item">
-                        <span class="social-check">✓</span>
-                        <span>Final dates and schedules of social activities will be announced.</span>
+                    <div class="information-item">
+
+                        <span class="information-number">01</span>
+
+                        <div>
+                            <h3>Dates and Schedule</h3>
+                            <p>
+                                The dates and schedules of each
+                                social activity will be announced.
+                            </p>
+                        </div>
+
                     </div>
 
-                    <div class="social-participation-item">
-                        <span class="social-check">✓</span>
-                        <span>Venues and transportation arrangements will be communicated when confirmed.</span>
+
+                    <div class="information-item">
+
+                        <span class="information-number">02</span>
+
+                        <div>
+                            <h3>Venues and Transportation</h3>
+                            <p>
+                                Information about locations and
+                                transportation arrangements will
+                                be provided when confirmed.
+                            </p>
+                        </div>
+
                     </div>
 
-                    <div class="social-participation-item">
-                        <span class="social-check">✓</span>
-                        <span>Any additional fees or participation conditions will be specified in advance.</span>
+
+                    <div class="information-item">
+
+                        <span class="information-number">03</span>
+
+                        <div>
+                            <h3>Registration and Fees</h3>
+                            <p>
+                                Participation conditions and any
+                                additional fees will be specified
+                                in advance.
+                            </p>
+                        </div>
+
                     </div>
 
-                    <div class="social-participation-item">
-                        <span class="social-check">✓</span>
-                        <span>Registration and booking procedures will be detailed on the Registration page.</span>
+
+                    <div class="information-item">
+
+                        <span class="information-number">04</span>
+
+                        <div>
+                            <h3>Programme Updates</h3>
+                            <p>
+                                Any changes or additional activities
+                                will be announced through the
+                                official IEES website.
+                            </p>
+                        </div>
+
                     </div>
 
                 </div>
@@ -822,21 +1128,25 @@
             </section>
 
 
-            <!-- BOTTOM CONTACT SECTION -->
+            <!-- BOTTOM CONTACT -->
+
             <section class="social-contact">
-                <span class="social-section-label">Stay Informed</span>
 
                 <h2>Join Us Beyond the Scientific Sessions</h2>
 
                 <p>
                     We look forward to welcoming you to IEES 2027.
-                    For questions about the social programme or participation
-                    arrangements, please contact the Organizing Committee.
+                    For further information about the social
+                    programme, activities or participation
+                    arrangements, please contact the Organizing
+                    Committee.
                 </p>
 
-                <a href="contact.html" class="social-contact-button">
+                <a href="contact.html" class="social-contact-btn">
                     Contact the Organizing Committee
+                    <span>↗</span>
                 </a>
+
             </section>
 
         </div>
@@ -844,47 +1154,87 @@
     </main>
 
 
-    <!-- FOOTER: Keep consistent with the other IEES 2027 pages -->
-    <footer class="site-footer">
+    <!-- ==========================================
+         FOOTER
+         EXACTLY RETAINED FROM WORKSHOPS PAGE
+    ========================================== -->
 
-        <div class="footer-container">
+    <footer class="site-footer" id="site-footer">
 
-            <div class="footer-main">
+        <div class="footer-main">
 
-                <div class="footer-brand">
-                    <img src="IEES LOGO.png" alt="IEES 2027 Logo">
+            <div class="footer-col footer-about">
 
-                    <h3>IEES'27</h3>
+                <a href="index.html" class="footer-brand-row">
+                    <img src="./IEES%20LOGO.png"
+                         alt="IEES 2027 logo"
+                         class="footer-logo-lg">
+                    <span>IEES'27</span>
+                </a>
 
-                    <p>
-                        International Congress on Energetic and Environmental Systems
-                    </p>
-                </div>
+                <p class="footer-slogan">
+                    Support research, innovation and sustainability
+                </p>
 
-                <div class="footer-contact">
-                    <h4>Contact</h4>
-                    <p>Email: contact@iees-congress.org</p>
-                    <p>Phone: +216 00 000 000</p>
-                </div>
-
-                <div class="footer-links">
-                    <h4>Quick Links</h4>
-                    <a href="scientific-programme.html">Scientific Programme</a>
-                    <a href="workshops-tutorials.html">Workshops and Tutorials</a>
-                    <a href="social-programme.html">Social Programme</a>
-                    <a href="registration-fees.html">Registration</a>
-                </div>
-
-                <div class="footer-newsletter">
-                    <h4>Stay Updated</h4>
-                    <p>Follow IEES 2027 for the latest congress announcements.</p>
-                    <a href="contact.html">Get in Touch</a>
-                </div>
+                <p class="footer-copyright">
+                    © 2027 IEES 2027. All rights reserved.
+                </p>
 
             </div>
 
-            <div class="footer-bottom">
-                <p>© 2027 IEES. All Rights Reserved.</p>
+            <div class="footer-col">
+
+                <h3>Contact</h3>
+
+                <ul class="footer-list">
+                    <li>
+                        <a href="mailto:contact@iees-congress.org">
+                            contact@iees-congress.org
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+21600000000">
+                            +216 00 000 000
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+            <div class="footer-col">
+
+                <h3>Follow us</h3>
+
+                <div class="footer-socials" aria-label="Social media links">
+                    <a href="index.html" aria-label="LinkedIn">in</a>
+                    <a href="index.html" aria-label="X">𝕏</a>
+                    <a href="index.html" aria-label="Facebook">f</a>
+                    <a href="index.html" aria-label="YouTube">▶</a>
+                </div>
+
+                <form class="footer-subscribe"
+                      action="index.html"
+                      method="get"
+                      onsubmit="return false;">
+
+                    <label for="footer-subscribe-email" class="sr-only">
+                        Subscribe for updates
+                    </label>
+
+                    <input id="footer-subscribe-email"
+                           type="email"
+                           placeholder="Subscribe for updates">
+
+                    <button type="submit">Join</button>
+
+                </form>
+
+                <div class="footer-top-wrap">
+                    <a href="#top" class="footer-back-top">
+                        Back to top ↑
+                    </a>
+                </div>
+
             </div>
 
         </div>
