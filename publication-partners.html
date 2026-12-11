@@ -1103,53 +1103,93 @@
     </main>
 
 
-    <!-- ==========================================
+   <!-- ==========================================
          FOOTER
-    =========================================== -->
+    ========================================== -->
 
-    <footer class="site-footer">
+    <footer class="site-footer" id="site-footer">
 
-        <div class="footer-container">
+        <div class="footer-main">
 
-            <div class="footer-brand">
-                <a href="index.html" aria-label="IEES 2027 home">
-                    <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
+            <div class="footer-col footer-about">
+
+                <a href="index.html" class="footer-brand-row">
+                    <img src="./IEES%20LOGO.png"
+                         alt="IEES 2027 logo"
+                         class="footer-logo-lg">
+                    <span>IEES'27</span>
                 </a>
 
-                <p>
-                    Fifth International Congress on Energetic and
-                    Environmental Systems.
+                <p class="footer-slogan">
+                    Support research, innovation and sustainability
                 </p>
 
-                <span>May 11–16, 2027 · Monastir, Tunisia</span>
+                <p class="footer-copyright">
+                    © 2027 IEES 2027. All rights reserved.
+                </p>
+
             </div>
 
-            <div class="footer-links">
-                <h3>Quick Links</h3>
-                <a href="index.html">Home</a>
-                <a href="topics.html">Congress Topics</a>
-                <a href="submission.html">Submission</a>
-                <a href="registration-fees.html">Registration</a>
-                <a href="contact.html">Contact</a>
+            <div class="footer-col">
+
+                <h3>Contact</h3>
+
+                <ul class="footer-list">
+                    <li>
+                        <a href="mailto:contact@iees-congress.org">
+                            contact@iees-congress.org
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+21600000000">
+                            +216 00 000 000
+                        </a>
+                    </li>
+                </ul>
+
             </div>
 
-            <div class="footer-links">
-                <h3>Publications</h3>
-                <a href="proceedings.html">Congress Proceedings</a>
-                <a href="best-paper-awards.html">Best Paper Awards</a>
-                <a href="publication-partners.html">Publication Opportunities</a>
+            <div class="footer-col">
+
+                <h3>Follow us</h3>
+
+                <div class="footer-socials" aria-label="Social media links">
+                    <a href="index.html" aria-label="LinkedIn">in</a>
+                    <a href="index.html" aria-label="X">𝕏</a>
+                    <a href="index.html" aria-label="Facebook">f</a>
+                    <a href="index.html" aria-label="YouTube">▶</a>
+                </div>
+
+                <form class="footer-subscribe"
+                      action="index.html"
+                      method="get"
+                      onsubmit="return false;">
+
+                    <label for="footer-subscribe-email" class="sr-only">
+                        Subscribe for updates
+                    </label>
+
+                    <input id="footer-subscribe-email"
+                           type="email"
+                           placeholder="Subscribe for updates">
+
+                    <button type="submit">Join</button>
+
+                </form>
+
+                <div class="footer-top-wrap">
+                    <a href="#top" class="footer-back-top">
+                        Back to top ↑
+                    </a>
+                </div>
+
             </div>
 
-        </div>
-
-        <div class="footer-bottom">
-            <p>
-                © 2027 IEES – International Congress on Energetic and
-                Environmental Systems. All rights reserved.
-            </p>
         </div>
 
     </footer>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
