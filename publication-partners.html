@@ -7,43 +7,45 @@
 
     <title>Publication Partners | IEES 2027</title>
 
-    <meta name="description" content="Explore publication opportunities and journal information for the Fifth International Congress on Energetic and Environmental Systems (IEES 2027).">
+    <meta name="description" content="Explore suggested scientific journals and publication opportunities for the Fifth International Congress on Energetic and Environmental Systems — IEES 2027.">
 
     <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
     <link rel="stylesheet" href="style.css">
 
     <style>
         :root {
-            --pp-green: #1CB08F;
-            --pp-dark: #064E3B;
-            --pp-deep: #065F46;
-            --pp-soft: #ECFDF5;
-            --pp-orange: #EA580C;
-            --pp-orange-soft: #FFF7ED;
-            --pp-bg: #F4FBF8;
-            --pp-white: #FFFFFF;
-            --pp-border: #D1E7DD;
-            --pp-text: #0F2922;
-            --pp-muted: #4B6B60;
+            --pub-green: #1CB08F;
+            --pub-dark: #08785F;
+            --pub-deep: #075B49;
+            --pub-light: #EAF8F3;
+            --pub-text: #263B35;
+            --pub-muted: #687B74;
+            --pub-border: #DCEAE4;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         html {
             scroll-behavior: smooth;
         }
 
-        .publication-page {
-            min-height: 100vh;
-            background: var(--pp-bg);
-            color: var(--pp-text);
+        body {
+            margin: 0;
+            color: var(--pub-text);
+            background: #fff;
         }
 
-        /* HERO */
+        /* ==========================================
+           HERO
+        ========================================== */
 
-        .pp-hero {
+        .publication-hero {
             position: relative;
             isolation: isolate;
             overflow: hidden;
-            padding: 82px 20px 88px;
+            padding: 88px 24px 82px;
             text-align: center;
             color: #fff;
             background:
@@ -52,458 +54,531 @@
                     rgba(5, 150, 105, 0.45),
                     rgba(4, 120, 87, 0.62)
                 ),
-                url('iees-2027-hero-background.webp.jpg')
-                center/cover no-repeat;
-            text-shadow: 0 2px 8px rgba(0,0,0,.28);
+                url("iees-2027-hero-background.webp.jpg") center/cover no-repeat;
         }
 
-        .pp-hero .eyebrow {
-            display: block;
-            margin: 0 auto 15px;
-            color: #D1FAE5;
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 2.6px;
-            text-transform: uppercase;
+        .publication-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(
+                180deg,
+                rgba(0, 0, 0, 0.04),
+                rgba(0, 0, 0, 0.12)
+            );
         }
 
-        .pp-hero h1 {
-            margin: 0 0 16px;
-            color: #fff;
-            font-size: clamp(34px, 5vw, 48px);
-            line-height: 1.15;
-        }
-
-        .pp-hero p {
-            max-width: 790px;
-            margin: 0 auto;
-            color: #F0FDF4;
-            font-size: 17px;
-            line-height: 1.8;
-        }
-
-        /* MAIN CONTAINER */
-
-        .pp-container {
-            width: min(1120px, calc(100% - 40px));
-            margin: 0 auto;
-            padding: 54px 0 76px;
-        }
-
-        .pp-kicker {
+        .publication-hero .eyebrow {
             display: inline-block;
-            margin-bottom: 10px;
-            color: var(--pp-deep);
-            font-size: 12px;
-            font-weight: 800;
+            margin-bottom: 15px;
+            font-size: 13px;
+            font-weight: 700;
             letter-spacing: 1.8px;
             text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.9);
         }
 
-        /* INTRODUCTION */
-
-        .pp-intro {
-            margin-bottom: 48px;
-            padding: 30px 32px;
-            background: var(--pp-white);
-            border: 1px solid var(--pp-border);
-            border-left: 5px solid var(--pp-green);
-            border-radius: 12px;
-            box-shadow: 0 10px 28px rgba(5,150,105,.06);
+        .publication-hero h1 {
+            margin: 0 0 17px;
+            font-size: clamp(34px, 5vw, 54px);
+            line-height: 1.15;
+            font-weight: 800;
+            color: #fff;
         }
 
-        .pp-intro h2 {
-            margin: 0 0 12px;
-            color: var(--pp-dark);
-            font-size: clamp(23px, 3vw, 29px);
+        .publication-hero p {
+            max-width: 760px;
+            margin: 0 auto;
+            font-size: 17px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.94);
         }
 
-        .pp-intro p {
-            max-width: 950px;
+        /* ==========================================
+           MAIN CONTAINER
+        ========================================== */
+
+        .publication-container {
+            width: min(1160px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 65px 0 85px;
+        }
+
+        .publication-intro {
+            max-width: 850px;
+            margin: 0 auto 55px;
+            text-align: center;
+        }
+
+        .publication-kicker {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: var(--pub-dark);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .publication-intro h2,
+        .publication-section-heading h2 {
+            margin: 0 0 16px;
+            color: #173B30;
+            font-size: clamp(25px, 3vw, 34px);
+            line-height: 1.3;
+        }
+
+        .publication-intro p {
             margin: 0;
-            color: var(--pp-muted);
-            font-size: 15px;
+            color: var(--pub-muted);
+            font-size: 16px;
             line-height: 1.85;
         }
 
-        /* SECTION HEADINGS */
+        /* ==========================================
+           JOURNAL CARDS
+        ========================================== */
 
-        .pp-section {
-            margin-top: 58px;
+        .publication-section-heading {
+            margin-bottom: 27px;
+            text-align: center;
         }
 
-        .pp-section-heading {
-            margin-bottom: 25px;
-        }
-
-        .pp-section-heading h2 {
-            margin: 0 0 9px;
-            color: var(--pp-dark);
-            font-size: clamp(24px, 3vw, 30px);
-        }
-
-        .pp-section-heading p {
-            max-width: 850px;
+        .publication-section-heading p {
             margin: 0;
-            color: var(--pp-muted);
+            color: var(--pub-muted);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .journal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .journal-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 29px 25px 25px;
+            border: 1px solid var(--pub-border);
+            border-radius: 17px;
+            background: #fff;
+            box-shadow: 0 8px 28px rgba(20, 75, 55, 0.055);
+            transition: transform 0.25s ease, box-shadow 0.25s ease,
+                        border-color 0.25s ease;
+        }
+
+        .journal-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(28, 176, 143, 0.55);
+            box-shadow: 0 15px 34px rgba(20, 75, 55, 0.11);
+        }
+
+        .journal-topline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 23px;
+        }
+
+        .journal-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: var(--pub-light);
+            color: var(--pub-dark);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .quartile-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 12px;
+            border: 1px solid #B9E8D3;
+            border-radius: 30px;
+            background: #E8F8EF;
+            color: #13734D;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .quartile-badge span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #168653;
+            color: #fff;
+            font-size: 12px;
+        }
+
+        .journal-card h3 {
+            min-height: 65px;
+            margin: 0 0 13px;
+            color: #173B30;
+            font-size: 20px;
+            line-height: 1.45;
+        }
+
+        .journal-publisher {
+            margin: 0 0 17px;
+            color: var(--pub-dark);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .journal-description {
+            flex-grow: 1;
+            margin: 0 0 22px;
+            color: var(--pub-muted);
             font-size: 14px;
             line-height: 1.8;
         }
 
-        /* JOURNAL GRID */
+        .journal-relevance {
+            margin: 0 0 23px;
+            padding: 15px;
+            border-radius: 11px;
+            background: #F5FAF7;
+        }
 
-        .pp-journal-grid {
+        .journal-relevance strong {
+            display: block;
+            margin-bottom: 7px;
+            color: #315C4C;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .journal-relevance p {
+            margin: 0;
+            color: #61766D;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .journal-metric {
+            margin: -7px 0 20px;
+            color: #72847C;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .journal-actions {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 23px;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: auto;
         }
 
-        .pp-journal-card {
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            background: var(--pp-white);
-            border: 1px solid var(--pp-border);
-            border-radius: 14px;
-            box-shadow: 0 8px 24px rgba(5,150,105,.055);
-            transition: transform .22s ease,
-                        box-shadow .22s ease,
-                        border-color .22s ease;
-        }
-
-        .pp-journal-card:hover {
-            transform: translateY(-5px);
-            border-color: #A7DCC8;
-            box-shadow: 0 14px 30px rgba(5,150,105,.11);
-        }
-
-        .pp-journal-image {
+        .journal-button {
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 290px;
-            padding: 22px;
-            background: #F1F8F4;
-            border-bottom: 1px solid var(--pp-border);
+            gap: 8px;
+            min-height: 45px;
+            padding: 11px 15px;
+            border: 1px solid var(--pub-green);
+            border-radius: 8px;
+            background: var(--pub-green);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 750;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.2s ease, border-color 0.2s ease,
+                        transform 0.2s ease;
         }
 
-        .pp-journal-image img {
-            display: block;
-            max-width: 100%;
-            width: auto;
-            height: 245px;
-            object-fit: contain;
-            box-shadow: 0 8px 18px rgba(0,0,0,.12);
-            transition: transform .25s ease;
+        .journal-button:hover {
+            transform: translateY(-2px);
+            border-color: var(--pub-dark);
+            background: var(--pub-dark);
+            color: #fff;
         }
 
-        .pp-journal-card:hover .pp-journal-image img {
-            transform: scale(1.025);
+        .journal-button.secondary {
+            border-color: #CFE4DA;
+            background: #fff;
+            color: var(--pub-dark);
         }
 
-        .pp-journal-body {
+        .journal-button.secondary:hover {
+            border-color: var(--pub-green);
+            background: var(--pub-light);
+            color: var(--pub-deep);
+        }
+
+        /* ==========================================
+           NOTE
+        ========================================== */
+
+        .publication-note {
             display: flex;
-            flex: 1;
-            flex-direction: column;
-            padding: 23px 23px 25px;
+            gap: 15px;
+            align-items: flex-start;
+            margin: 30px 0 75px;
+            padding: 20px 22px;
+            border: 1px solid #D8EDE3;
+            border-left: 4px solid var(--pub-green);
+            border-radius: 10px;
+            background: #F5FBF7;
         }
 
-        .pp-journal-number {
-            display: inline-block;
-            align-self: flex-start;
-            margin-bottom: 12px;
-            padding: 6px 11px;
-            border: 1px solid #C5EBDD;
-            border-radius: 30px;
-            background: var(--pp-soft);
-            color: var(--pp-deep);
-            font-size: 11px;
+        .publication-note-icon {
+            flex: 0 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #DDF4E8;
+            color: var(--pub-dark);
+            font-size: 16px;
             font-weight: 800;
-            letter-spacing: .7px;
         }
 
-        .pp-journal-body h3 {
-            margin: 0 0 11px;
-            color: var(--pp-dark);
-            font-size: 19px;
-            line-height: 1.45;
-        }
-
-        .pp-journal-body p {
-            margin: 0 0 17px;
-            color: var(--pp-muted);
+        .publication-note p {
+            margin: 0;
+            color: #5E7168;
             font-size: 13px;
             line-height: 1.8;
         }
 
-        .pp-journal-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            margin-top: auto;
+        .publication-note strong {
+            color: #315C4C;
         }
 
-        .pp-journal-tags span {
-            padding: 6px 9px;
-            border-radius: 5px;
-            background: var(--pp-orange-soft);
-            color: #9A3412;
-            font-size: 10px;
-            font-weight: 700;
+        /* ==========================================
+           CONGRESS TOPICS BUTTON
+        ========================================== */
+
+        .topics-link-section {
+            margin: 0 0 78px;
+            padding: 35px 25px;
+            border: 1px solid var(--pub-border);
+            border-radius: 16px;
+            background: linear-gradient(135deg, #F3FBF7, #FFFFFF);
+            text-align: center;
         }
 
-        /* PUBLICATION PROCESS */
+        .topics-link-section h2 {
+            margin: 0 0 10px;
+            color: #173B30;
+            font-size: 25px;
+        }
 
-        .pp-process-grid {
+        .topics-link-section p {
+            max-width: 680px;
+            margin: 0 auto 22px;
+            color: var(--pub-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .topics-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 13px 24px;
+            border-radius: 8px;
+            background: var(--pub-green);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 750;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .topics-button:hover {
+            transform: translateY(-2px);
+            background: var(--pub-dark);
+            color: #fff;
+        }
+
+        /* ==========================================
+           PUBLICATION PROCESS
+        ========================================== */
+
+        .process-section {
+            margin-top: 0;
+        }
+
+        .process-heading {
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .process-heading h2 {
+            margin: 0 0 12px;
+            color: #173B30;
+            font-size: clamp(25px, 3vw, 34px);
+        }
+
+        .process-heading p {
+            max-width: 750px;
+            margin: 0 auto;
+            color: var(--pub-muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .process-list {
+            position: relative;
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 13px;
+            gap: 15px;
         }
 
-        .pp-process-card {
+        .process-step {
             position: relative;
-            padding: 22px 17px;
+            padding: 23px 17px;
+            border: 1px solid var(--pub-border);
+            border-radius: 13px;
             background: #fff;
-            border: 1px solid var(--pp-border);
-            border-radius: 11px;
-            box-shadow: 0 6px 18px rgba(5,150,105,.045);
+            box-shadow: 0 5px 20px rgba(20, 75, 55, 0.045);
         }
 
-        .pp-process-number {
+        .process-number {
             display: flex;
             align-items: center;
             justify-content: center;
             width: 39px;
             height: 39px;
-            margin-bottom: 15px;
-            border-radius: 10px;
-            background: var(--pp-soft);
-            color: var(--pp-deep);
+            margin-bottom: 17px;
+            border-radius: 11px;
+            background: var(--pub-light);
+            color: var(--pub-dark);
             font-size: 14px;
-            font-weight: 900;
+            font-weight: 800;
         }
 
-        .pp-process-card h3 {
-            margin: 0 0 9px;
-            color: var(--pp-dark);
+        .process-step h3 {
+            min-height: 48px;
+            margin: 0 0 10px;
+            color: #244C3D;
             font-size: 15px;
             line-height: 1.5;
         }
 
-        .pp-process-card p {
-            margin: 0;
-            color: var(--pp-muted);
+        .process-step p {
+            min-height: 75px;
+            margin: 0 0 17px;
+            color: var(--pub-muted);
             font-size: 12px;
-            line-height: 1.75;
-        }
-
-        /* CONGRESS TRACKS */
-
-        .pp-track-box {
-            padding: 29px 30px;
-            background: #fff;
-            border: 1px solid var(--pp-border);
-            border-radius: 13px;
-            box-shadow: 0 8px 23px rgba(5,150,105,.045);
-        }
-
-        .pp-track-box > p {
-            margin: 0 0 22px;
-            color: var(--pp-muted);
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        .pp-track-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        .pp-track-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 15px;
-            border: 1px solid #DCEFE5;
-            border-radius: 8px;
-            background: #F8FCFA;
-        }
-
-        .pp-track-code {
-            display: flex;
-            flex: 0 0 57px;
-            align-items: center;
-            justify-content: center;
-            min-height: 37px;
-            border-radius: 7px;
-            background: var(--pp-soft);
-            color: var(--pp-deep);
-            font-size: 12px;
-            font-weight: 900;
-        }
-
-        .pp-track-item span:last-child {
-            color: var(--pp-text);
-            font-size: 12px;
-            font-weight: 700;
-            line-height: 1.5;
-        }
-
-        /* IMPORTANT NOTICE */
-
-        .pp-notice {
-            margin-top: 40px;
-            padding: 24px 27px;
-            border: 1px solid #F3D4BD;
-            border-left: 5px solid var(--pp-orange);
-            border-radius: 11px;
-            background: var(--pp-orange-soft);
-        }
-
-        .pp-notice h3 {
-            margin: 0 0 9px;
-            color: #9A3412;
-            font-size: 17px;
-        }
-
-        .pp-notice p {
-            margin: 0;
-            color: #7C3A1D;
-            font-size: 13px;
-            line-height: 1.85;
-        }
-
-        /* CONTACT SECTION */
-
-        .pp-closing {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 25px;
-            margin-top: 48px;
-            padding: 30px 32px;
-            border: 1px solid var(--pp-border);
-            border-radius: 14px;
-            background: linear-gradient(
-                115deg,
-                #EAF9F2 0%,
-                #FFFFFF 58%,
-                #FFF7ED 100%
-            );
-            box-shadow: 0 10px 26px rgba(5,150,105,.06);
-        }
-
-        .pp-closing h2 {
-            margin: 0 0 8px;
-            color: var(--pp-dark);
-            font-size: 21px;
-        }
-
-        .pp-closing p {
-            max-width: 650px;
-            margin: 0;
-            color: var(--pp-muted);
-            font-size: 14px;
             line-height: 1.7;
         }
 
-        .pp-contact-button {
-            display: inline-flex;
-            flex: 0 0 auto;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            padding: 13px 21px;
-            border: 1px solid var(--pp-green);
-            border-radius: 8px;
-            background: var(--pp-green);
-            color: #fff;
-            font-size: 14px;
-            font-weight: 800;
-            text-decoration: none;
-            transition: transform .2s ease,
-                        background .2s ease;
+        .process-date {
+            display: block;
+            padding-top: 12px;
+            border-top: 1px solid var(--pub-border);
+            color: var(--pub-dark);
+            font-size: 12px;
+            font-weight: 750;
+            line-height: 1.6;
         }
 
-        .pp-contact-button:hover {
-            transform: translateY(-2px);
-            background: var(--pp-deep);
+        .process-date span {
+            display: block;
+            margin-bottom: 3px;
+            color: #84958D;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
         }
 
-        /* RESPONSIVE */
+        .process-disclaimer {
+            margin: 22px 0 0;
+            color: #7B8C84;
+            font-size: 12px;
+            line-height: 1.7;
+            text-align: center;
+        }
 
-        @media (max-width: 900px) {
-            .pp-process-grid {
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 1000px) {
+            .journal-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
-            .pp-journal-grid {
-                gap: 15px;
-            }
-
-            .pp-track-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+            .process-list {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
             }
         }
 
-        @media (max-width: 760px) {
-            .pp-hero {
-                padding: 62px 20px 68px;
+        @media (max-width: 650px) {
+            .publication-hero {
+                padding: 68px 20px;
             }
 
-            .pp-container {
-                width: min(100% - 32px, 1120px);
-                padding: 38px 0 55px;
-            }
-
-            .pp-intro {
-                padding: 25px 22px;
-            }
-
-            .pp-journal-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .pp-journal-image {
-                min-height: 270px;
-            }
-
-            .pp-journal-image img {
-                height: 230px;
-            }
-
-            .pp-track-box {
-                padding: 23px 19px;
-            }
-
-            .pp-track-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .pp-closing {
-                align-items: stretch;
-                flex-direction: column;
-                padding: 25px 22px;
-            }
-
-            .pp-contact-button {
-                align-self: flex-start;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .pp-process-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .pp-hero {
-                padding: 52px 17px 58px;
-            }
-
-            .pp-hero p {
+            .publication-hero p {
                 font-size: 15px;
+            }
+
+            .publication-container {
+                width: min(100% - 30px, 540px);
+                padding: 48px 0 65px;
+            }
+
+            .journal-grid {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .journal-card {
+                padding: 24px 21px;
+            }
+
+            .journal-card h3 {
+                min-height: auto;
+            }
+
+            .process-list {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .process-step {
+                padding: 20px;
+            }
+
+            .process-step h3,
+            .process-step p {
+                min-height: auto;
+            }
+
+            .publication-note {
+                padding: 17px;
+            }
+
+            .topics-link-section {
+                padding: 28px 19px;
             }
         }
 
@@ -515,7 +590,7 @@
             *,
             *::before,
             *::after {
-                transition-duration: .01ms !important;
+                transition-duration: 0.01ms !important;
             }
         }
     </style>
@@ -523,7 +598,9 @@
 
 <body id="top">
 
-    <!-- SHARED IEES HEADER -->
+    <!-- ==========================================
+         SHARED IEES HEADER
+    =========================================== -->
 
     <header class="site-header">
         <div class="header-container">
@@ -535,7 +612,9 @@
             <input type="checkbox" id="menu-toggle" class="menu-toggle">
 
             <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
-                <span></span><span></span><span></span>
+                <span></span>
+                <span></span>
+                <span></span>
             </label>
 
             <nav class="main-navigation" aria-label="Main navigation">
@@ -550,7 +629,6 @@
                            onclick="return false;" aria-expanded="false">
                             IEES '27
                         </a>
-
                         <ul class="dropdown-menu">
                             <li><a href="welcome.html">Welcome message</a></li>
                             <li><a href="committees.html">Committees</a></li>
@@ -570,7 +648,6 @@
                            onclick="return false;" aria-expanded="false">
                             Submission
                         </a>
-
                         <ul class="dropdown-menu">
                             <li><a href="guidelines.html">Author guidelines and templates</a></li>
                             <li><a href="submission.html">Submit your paper</a></li>
@@ -579,10 +656,9 @@
 
                     <li class="nav-dropdown">
                         <a href="#publications" class="nav-link active"
-                           onclick="return false;" aria-expanded="false">
+                           onclick="return false;" aria-expanded="true">
                             Publications
                         </a>
-
                         <ul class="dropdown-menu">
                             <li><a href="proceedings.html">Congress proceedings</a></li>
                             <li><a href="best-paper-awards.html">Best paper awards</a></li>
@@ -595,7 +671,6 @@
                            onclick="return false;" aria-expanded="false">
                             Registration
                         </a>
-
                         <ul class="dropdown-menu">
                             <li><a href="registration-fees.html">Fees and payment terms</a></li>
                             <li><a href="register.html">Register</a></li>
@@ -607,7 +682,6 @@
                            onclick="return false;" aria-expanded="false">
                             About IEES
                         </a>
-
                         <ul class="dropdown-menu">
                             <li><a href="history.html">History</a></li>
                             <li><a href="past-events.html">Past events</a></li>
@@ -620,9 +694,7 @@
 
                 </ul>
 
-                <a href="submission.html" class="mobile-submit">
-                    Submit your paper
-                </a>
+                <a href="submission.html" class="mobile-submit">Submit your paper</a>
             </nav>
 
             <a href="submission.html" class="header-button">
@@ -633,113 +705,110 @@
     </header>
 
 
-    <!-- PAGE CONTENT -->
-
     <main class="publication-page">
 
-        <!-- HERO -->
+        <!-- ==========================================
+             HERO
+        =========================================== -->
 
-        <section class="pp-hero">
-
-            <p class="eyebrow">
-                Fifth Edition · IEES 2027
-            </p>
-
-            <h1>Publication Partners</h1>
-
+        <section class="publication-hero">
+            <span class="eyebrow">Fifth Edition · May 11–16, 2027 · Monastir, Tunisia</span>
+            <h1>Publication Opportunities</h1>
             <p>
-                Discover publication opportunities associated with
-                IEES 2027 and explore the journals relevant to the
-                congress themes and scientific contributions.
+                Discover selected scientific journals whose research scope
+                aligns with the themes and scientific interests of IEES 2027.
             </p>
-
         </section>
 
 
-        <div class="pp-container">
+        <div class="publication-container">
 
-            <!-- INTRODUCTION -->
+            <!-- ==========================================
+                 INTRODUCTION
+            =========================================== -->
 
-            <section class="pp-intro">
+            <section class="publication-intro">
+                <span class="publication-kicker">Scientific Publishing · IEES 2027</span>
 
-                <span class="pp-kicker">
-                    Scientific Dissemination · IEES 2027
-                </span>
-
-                <h2>Disseminating Research and Scientific Contributions</h2>
+                <h2>Explore Potential Publication Outlets</h2>
 
                 <p>
-                    IEES 2027 aims to provide researchers, academics,
-                    engineers and professionals with opportunities to
-                    present their scientific contributions and share
-                    recent advances in energetic and environmental systems.
-                    In addition to the congress proceedings, selected
-                    contributions may be considered for publication in
-                    relevant scientific journals, subject to the journals'
-                    editorial policies and independent peer-review procedures.
+                    Authors presenting their research at IEES 2027 may explore
+                    the following scientific journals as potential publication
+                    destinations, depending on the subject, originality,
+                    scientific quality and editorial requirements of each journal.
+                    All submissions remain subject to the journal's independent
+                    peer-review and editorial decision-making processes.
                 </p>
-
             </section>
 
 
-            <!-- JOURNAL PARTNERS -->
+            <!-- ==========================================
+                 JOURNAL SELECTION
+            =========================================== -->
 
-            <section class="pp-section" id="journal-partners">
+            <section aria-labelledby="journals-heading">
 
-                <div class="pp-section-heading">
-
-                    <span class="pp-kicker">
-                        Scientific Journals
-                    </span>
-
-                    <h2>Journal Publication Opportunities</h2>
-
+                <div class="publication-section-heading">
+                    <h2 id="journals-heading">Selected Scientific Journals</h2>
                     <p>
-                        The following journal covers identify the
-                        publication outlets being presented in connection
-                        with the congress. Further information about the
-                        journals and applicable publication arrangements
-                        will be provided as they are confirmed.
+                        Three international journals covering thermal engineering,
+                        energy conversion and environmental sustainability.
                     </p>
-
                 </div>
 
 
-                <div class="pp-journal-grid">
+                <div class="journal-grid">
 
                     <!-- JOURNAL 1 -->
 
-                    <article class="pp-journal-card">
+                    <article class="journal-card">
 
-                        <div class="pp-journal-image">
-                            <img
-                                src="./EURO%201.png"
-                                alt="Journal cover 1"
-                                loading="lazy">
+                        <div class="journal-topline">
+                            <span class="journal-number">01</span>
+
+                            <span class="quartile-badge">
+                                <span>Q1</span>
+                                SJR · 2025
+                            </span>
                         </div>
 
-                        <div class="pp-journal-body">
+                        <h3>Applied Thermal Engineering</h3>
 
-                            <span class="pp-journal-number">
-                                JOURNAL 01
-                            </span>
+                        <p class="journal-publisher">Elsevier</p>
 
-                            <h3>Journal Publication Opportunity</h3>
+                        <p class="journal-description">
+                            An international journal publishing research on
+                            thermal processes, energy production, storage and
+                            utilization, with a strong emphasis on engineering
+                            applications and thermal systems.
+                        </p>
 
+                        <div class="journal-relevance">
+                            <strong>Relevant IEES research areas</strong>
                             <p>
-                                A potential publication outlet for
-                                scientific contributions addressing
-                                relevant developments in energy systems,
-                                engineering applications and sustainable
-                                technologies.
+                                Thermal systems, heat transfer, refrigeration,
+                                cooling technologies, heat pumps, energy efficiency,
+                                renewable thermal energy and power systems.
                             </p>
+                        </div>
 
-                            <div class="pp-journal-tags">
-                                <span>Energy Systems</span>
-                                <span>Engineering</span>
-                                <span>Research</span>
-                            </div>
+                        <p class="journal-metric">
+                            2025 SCImago Journal Rank: 1.556 · Q1
+                        </p>
 
+                        <div class="journal-actions">
+                            <a class="journal-button"
+                               href="https://www.sciencedirect.com/journal/applied-thermal-engineering"
+                               target="_blank" rel="noopener noreferrer">
+                                Visit Official Journal ↗
+                            </a>
+
+                            <a class="journal-button secondary"
+                               href="https://www.scimagojr.com/journalsearch.php?q=13688&tip=sid"
+                               target="_blank" rel="noopener noreferrer">
+                                Check SJR Ranking ↗
+                            </a>
                         </div>
 
                     </article>
@@ -747,36 +816,53 @@
 
                     <!-- JOURNAL 2 -->
 
-                    <article class="pp-journal-card">
+                    <article class="journal-card">
 
-                        <div class="pp-journal-image">
-                            <img
-                                src="./EURO%202.png"
-                                alt="Journal cover 2"
-                                loading="lazy">
+                        <div class="journal-topline">
+                            <span class="journal-number">02</span>
+
+                            <span class="quartile-badge">
+                                <span>Q1</span>
+                                SJR · 2025
+                            </span>
                         </div>
 
-                        <div class="pp-journal-body">
+                        <h3>Energy Conversion and Management</h3>
 
-                            <span class="pp-journal-number">
-                                JOURNAL 02
-                            </span>
+                        <p class="journal-publisher">Elsevier</p>
 
-                            <h3>Journal Publication Opportunity</h3>
+                        <p class="journal-description">
+                            A leading journal dedicated to original contributions
+                            and comprehensive technical research on energy
+                            generation, conversion, utilization, storage,
+                            conservation and management.
+                        </p>
 
+                        <div class="journal-relevance">
+                            <strong>Relevant IEES research areas</strong>
                             <p>
-                                A potential publication outlet for
-                                contributions related to thermal sciences,
-                                energy conversion, applied engineering
-                                and technological innovation.
+                                Renewable energy, energy conversion systems,
+                                thermodynamic cycles, power generation, energy
+                                storage, process optimization and sustainability.
                             </p>
+                        </div>
 
-                            <div class="pp-journal-tags">
-                                <span>Thermal Sciences</span>
-                                <span>Energy Conversion</span>
-                                <span>Innovation</span>
-                            </div>
+                        <p class="journal-metric">
+                            2025 SCImago Journal Rank: 2.600 · Q1
+                        </p>
 
+                        <div class="journal-actions">
+                            <a class="journal-button"
+                               href="https://www.sciencedirect.com/journal/energy-conversion-and-management"
+                               target="_blank" rel="noopener noreferrer">
+                                Visit Official Journal ↗
+                            </a>
+
+                            <a class="journal-button secondary"
+                               href="https://www.scimagojr.com/journalsearch.php?q=29372&tip=sid"
+                               target="_blank" rel="noopener noreferrer">
+                                Check SJR Ranking ↗
+                            </a>
                         </div>
 
                     </article>
@@ -784,36 +870,54 @@
 
                     <!-- JOURNAL 3 -->
 
-                    <article class="pp-journal-card">
+                    <article class="journal-card">
 
-                        <div class="pp-journal-image">
-                            <img
-                                src="./EURO%203.png"
-                                alt="Journal cover 3"
-                                loading="lazy">
-                        </div>
+                        <div class="journal-topline">
+                            <span class="journal-number">03</span>
 
-                        <div class="pp-journal-body">
-
-                            <span class="pp-journal-number">
-                                JOURNAL 03
+                            <span class="quartile-badge">
+                                <span>Q1</span>
+                                SJR · 2025
                             </span>
+                        </div>
 
-                            <h3>Journal Publication Opportunity</h3>
+                        <h3>Journal of Cleaner Production</h3>
 
+                        <p class="journal-publisher">Elsevier</p>
+
+                        <p class="journal-description">
+                            An interdisciplinary journal addressing cleaner
+                            production, environmental research and sustainable
+                            practices across industrial, technological and
+                            energy-related activities.
+                        </p>
+
+                        <div class="journal-relevance">
+                            <strong>Relevant IEES research areas</strong>
                             <p>
-                                A potential publication outlet for
-                                contributions addressing environmental
-                                systems, sustainability, materials and
-                                multidisciplinary engineering research.
+                                Sustainable energy systems, environmental
+                                performance, resource efficiency, cleaner
+                                technologies, industrial sustainability and
+                                environmental assessment.
                             </p>
+                        </div>
 
-                            <div class="pp-journal-tags">
-                                <span>Environment</span>
-                                <span>Sustainability</span>
-                                <span>Engineering</span>
-                            </div>
+                        <p class="journal-metric">
+                            2025 SCImago Journal Rank: 2.019 · Q1
+                        </p>
 
+                        <div class="journal-actions">
+                            <a class="journal-button"
+                               href="https://www.sciencedirect.com/journal/journal-of-cleaner-production"
+                               target="_blank" rel="noopener noreferrer">
+                                Visit Official Journal ↗
+                            </a>
+
+                            <a class="journal-button secondary"
+                               href="https://www.scimagojr.com/journalsearch.php?q=19167&tip=sid"
+                               target="_blank" rel="noopener noreferrer">
+                                Check SJR Ranking ↗
+                            </a>
                         </div>
 
                     </article>
@@ -823,211 +927,174 @@
             </section>
 
 
-            <!-- PUBLICATION PROCESS -->
+            <!-- ==========================================
+                 PUBLICATION NOTE
+            =========================================== -->
 
-            <section class="pp-section">
+            <aside class="publication-note">
 
-                <div class="pp-section-heading">
-
-                    <span class="pp-kicker">
-                        From Congress to Publication
-                    </span>
-
-                    <h2>Publication Process</h2>
-
-                    <p>
-                        The publication pathway may involve several
-                        stages, from the initial congress submission
-                        to the independent editorial assessment of
-                        an extended manuscript.
-                    </p>
-
-                </div>
-
-
-                <div class="pp-process-grid">
-
-                    <article class="pp-process-card">
-                        <div class="pp-process-number">01</div>
-                        <h3>Congress Submission</h3>
-                        <p>
-                            Authors submit their contributions
-                            according to the IEES 2027 submission
-                            guidelines.
-                        </p>
-                    </article>
-
-                    <article class="pp-process-card">
-                        <div class="pp-process-number">02</div>
-                        <h3>Scientific Evaluation</h3>
-                        <p>
-                            Submissions undergo the congress
-                            scientific evaluation and review
-                            procedures.
-                        </p>
-                    </article>
-
-                    <article class="pp-process-card">
-                        <div class="pp-process-number">03</div>
-                        <h3>Selection</h3>
-                        <p>
-                            Suitable contributions may be
-                            considered for possible journal
-                            publication opportunities.
-                        </p>
-                    </article>
-
-                    <article class="pp-process-card">
-                        <div class="pp-process-number">04</div>
-                        <h3>Extended Manuscript</h3>
-                        <p>
-                            Authors may be invited to prepare
-                            an extended manuscript in accordance
-                            with journal requirements.
-                        </p>
-                    </article>
-
-                    <article class="pp-process-card">
-                        <div class="pp-process-number">05</div>
-                        <h3>Journal Peer Review</h3>
-                        <p>
-                            Manuscripts are assessed independently
-                            by the journal through its editorial
-                            and peer-review process.
-                        </p>
-                    </article>
-
-                </div>
-
-            </section>
-
-
-            <!-- CONGRESS TRACKS -->
-
-            <section class="pp-section">
-
-                <div class="pp-section-heading">
-
-                    <span class="pp-kicker">
-                        Scientific Scope
-                    </span>
-
-                    <h2>Relevant Congress Topics</h2>
-
-                    <p>
-                        IEES 2027 covers nine scientific tracks.
-                        The relevance of a contribution to a particular
-                        journal will depend on its subject, scope and
-                        the journal's editorial requirements.
-                    </p>
-
-                </div>
-
-
-                <div class="pp-track-box">
-
-                    <p>
-                        The following tracks represent the scientific
-                        areas covered by the congress. Authors should
-                        consult the official Congress Topics page for
-                        the complete descriptions of each track.
-                    </p>
-
-                    <div class="pp-track-grid">
-
-                        <div class="pp-track-item">
-                            <span class="pp-track-code">RESD</span>
-                            <span>Scientific Track 01</span>
-                        </div>
-
-                        <div class="pp-track-item">
-                            <span class="pp-track-code">HEFCFT</span>
-                            <span>Scientific Track 02</span>
-                        </div>
-
-                        <div class="pp-track-item">
-                            <span class="pp-track-code">SESEM</span>
-                            <span>Scientific Track 03</span>
-                        </div>
-
-                        <div class="pp-track-item">
-                            <span class="pp-track-code">AIDSTE</span>
-                            <span>Scientific Track 04</span>
-                        </div>
-
-                        <div class="pp-track-item">
-                            <span class="pp-track-code">AMNFM</span>
-                            <span>Scientific Track 05</span>
-                        </div>
-
-                        <div class="pp-track-item">
-                            <span class="pp-track-code">MMMM</span>
-                            <span>Scientific Track 06</span>
-                        </div>
-
-                        <div class="pp-track-item">
-                            <span class="pp-track-code">FMTH</span>
-                            <span>Scientific Track 07</span>
-                        </div>
-
-                        <div class="pp-track-item">
-                            <span class="pp-track-code">BBBM</span>
-                            <span>Scientific Track 08</span>
-                        </div>
-
-                        <div class="pp-track-item">
-                            <span class="pp-track-code">WRESCE</span>
-                            <span>Scientific Track 09</span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- IMPORTANT PUBLICATION NOTICE -->
-
-            <section class="pp-notice">
-
-                <h3>Important Publication Information</h3>
+                <span class="publication-note-icon">i</span>
 
                 <p>
-                    Participation in IEES 2027, acceptance of a
-                    congress paper or presentation at the event
-                    does not automatically guarantee publication
-                    in a journal. Any journal publication opportunity
-                    is subject to the relevant journal's scope,
-                    editorial policies, independent peer review,
-                    acceptance decision and applicable publication
-                    conditions. Further details will be communicated
-                    when the arrangements are confirmed.
+                    <strong>Important information:</strong>
+                    The journals listed above are suggested publication outlets
+                    selected according to their scientific scope and relevance
+                    to IEES 2027. Their inclusion on this page does not constitute
+                    a confirmed partnership, a special issue agreement or a
+                    guarantee of publication. Authors must consult each journal's
+                    official aims and scope, submission guidelines and publication
+                    policies before submitting a manuscript. Journal quartiles
+                    may change between ranking editions.
                 </p>
+
+            </aside>
+
+
+            <!-- ==========================================
+                 CONGRESS TOPICS BUTTON
+            =========================================== -->
+
+            <section class="topics-link-section">
+
+                <h2>Find the Right Research Track</h2>
+
+                <p>
+                    Explore the scientific scope of IEES 2027 and identify the
+                    thematic track most closely related to your research before
+                    preparing your manuscript.
+                </p>
+
+                <a href="topics.html" class="topics-button">
+                    Explore Congress Topics <span>↗</span>
+                </a>
 
             </section>
 
 
-            <!-- CONTACT SECTION -->
+            <!-- ==========================================
+                 PUBLICATION PROCESS
+            =========================================== -->
 
-            <section class="pp-closing">
+            <section class="process-section" aria-labelledby="process-heading">
 
-                <div>
+                <div class="process-heading">
+                    <span class="publication-kicker">From Submission to Publication</span>
 
-                    <h2>Need More Information?</h2>
+                    <h2 id="process-heading">Publication Process</h2>
 
                     <p>
-                        For questions concerning publication
-                        opportunities, journal arrangements or
-                        scientific contributions, please contact
-                        the IEES 2027 organizing team.
+                        The following outline presents the anticipated stages
+                        associated with the congress publication process.
+                        Detailed dates and arrangements will be announced
+                        by the organizing committee.
                     </p>
+                </div>
+
+
+                <div class="process-list">
+
+                    <article class="process-step">
+
+                        <span class="process-number">01</span>
+
+                        <h3>Paper Submission</h3>
+
+                        <p>
+                            Authors prepare and submit their manuscripts
+                            according to the IEES 2027 submission guidelines.
+                        </p>
+
+                        <div class="process-date">
+                            <span>Planned date</span>
+                            Date: To be announced
+                        </div>
+
+                    </article>
+
+
+                    <article class="process-step">
+
+                        <span class="process-number">02</span>
+
+                        <h3>Scientific Review</h3>
+
+                        <p>
+                            Submitted contributions undergo scientific
+                            evaluation by the congress review process.
+                        </p>
+
+                        <div class="process-date">
+                            <span>Planned date</span>
+                            Date: To be announced
+                        </div>
+
+                    </article>
+
+
+                    <article class="process-step">
+
+                        <span class="process-number">03</span>
+
+                        <h3>Conference Presentation</h3>
+
+                        <p>
+                            Accepted contributions are presented during
+                            the IEES 2027 scientific programme.
+                        </p>
+
+                        <div class="process-date">
+                            <span>Planned date</span>
+                            May 11–16, 2027
+                        </div>
+
+                    </article>
+
+
+                    <article class="process-step">
+
+                        <span class="process-number">04</span>
+
+                        <h3>Journal Submission</h3>
+
+                        <p>
+                            Authors may prepare and submit suitable
+                            manuscripts to the relevant journals independently.
+                        </p>
+
+                        <div class="process-date">
+                            <span>Planned date</span>
+                            Date: To be announced
+                        </div>
+
+                    </article>
+
+
+                    <article class="process-step">
+
+                        <span class="process-number">05</span>
+
+                        <h3>Journal Peer Review</h3>
+
+                        <p>
+                            Manuscripts submitted to journals follow their
+                            own editorial screening and peer-review procedures.
+                        </p>
+
+                        <div class="process-date">
+                            <span>Planned date</span>
+                            Date: To be announced
+                        </div>
+
+                    </article>
 
                 </div>
 
-                <a href="contact.html" class="pp-contact-button">
-                    Contact the Organizers <span>↗</span>
-                </a>
+                <p class="process-disclaimer">
+                    Dates and arrangements are provisional and will be updated
+                    following confirmation by the organizing committee.
+                    Journal publication decisions remain independent of the
+                    congress review and presentation process.
+                </p>
 
             </section>
 
@@ -1036,106 +1103,53 @@
     </main>
 
 
-    <!-- SHARED IEES FOOTER -->
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
 
-    <footer class="site-footer" id="site-footer">
+    <footer class="site-footer">
 
-        <div class="footer-main">
+        <div class="footer-container">
 
-            <div class="footer-col footer-about">
-
-                <a href="index.html" class="footer-brand-row">
-
-                    <img src="./IEES%20LOGO.png"
-                         alt="IEES 2027 logo"
-                         class="footer-logo-lg">
-
-                    <span>IEES'27</span>
-
+            <div class="footer-brand">
+                <a href="index.html" aria-label="IEES 2027 home">
+                    <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
                 </a>
 
-                <p class="footer-slogan">
-                    Support research, innovation and sustainability
+                <p>
+                    Fifth International Congress on Energetic and
+                    Environmental Systems.
                 </p>
 
-                <p class="footer-copyright">
-                    © 2027 IEES 2027. All rights reserved.
-                </p>
-
+                <span>May 11–16, 2027 · Monastir, Tunisia</span>
             </div>
 
-
-            <div class="footer-col">
-
-                <h3>Contact</h3>
-
-                <ul class="footer-list">
-
-                    <li>
-                        <a href="mailto:contact@iees-congress.org">
-                            contact@iees-congress.org
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="tel:+21600000000">
-                            +216 00 000 000
-                        </a>
-                    </li>
-
-                </ul>
-
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="topics.html">Congress Topics</a>
+                <a href="submission.html">Submission</a>
+                <a href="registration-fees.html">Registration</a>
+                <a href="contact.html">Contact</a>
             </div>
 
-
-            <div class="footer-col">
-
-                <h3>Follow us</h3>
-
-                <div class="footer-socials" aria-label="Social media links">
-
-                    <a href="index.html" aria-label="LinkedIn">in</a>
-                    <a href="index.html" aria-label="X">𝕏</a>
-                    <a href="index.html" aria-label="Facebook">f</a>
-                    <a href="index.html" aria-label="YouTube">▶</a>
-
-                </div>
-
-
-                <form class="footer-subscribe"
-                      action="index.html"
-                      method="get"
-                      onsubmit="return false;">
-
-                    <label for="footer-subscribe-email" class="sr-only">
-                        Subscribe for updates
-                    </label>
-
-                    <input id="footer-subscribe-email"
-                           type="email"
-                           placeholder="Subscribe for updates">
-
-                    <button type="submit">Join</button>
-
-                </form>
-
-
-                <div class="footer-top-wrap">
-
-                    <a href="#top" class="footer-back-top">
-                        Back to top ↑
-                    </a>
-
-                </div>
-
+            <div class="footer-links">
+                <h3>Publications</h3>
+                <a href="proceedings.html">Congress Proceedings</a>
+                <a href="best-paper-awards.html">Best Paper Awards</a>
+                <a href="publication-partners.html">Publication Opportunities</a>
             </div>
 
         </div>
 
+        <div class="footer-bottom">
+            <p>
+                © 2027 IEES – International Congress on Energetic and
+                Environmental Systems. All rights reserved.
+            </p>
+        </div>
+
     </footer>
-
-
-    <script src="script.js"></script>
 
 </body>
 </html>
