@@ -1,369 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Conference Committees | IEES 2027</title>
-
-    <meta name="description" content="Meet the institutional leadership, congress chairs, organizing, scientific, technical review, and publication committees of IEES 2027.">
-
+    <meta name="description" content="Conference chairs, organizing committee and scientific committee of IEES 2027.">
     <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
     <link rel="stylesheet" href="style.css">
-
     <style>
-        /* ==========================================
-           IEES 2027 - COMMITTEES PAGE (EMERALD)
-        ========================================== */
-
         :root {
-            --emerald-900: #064e3b;
-            --emerald-800: #065f46;
-            --emerald-700: #047857;
-            --emerald-600: #059669;
-            --emerald-100: #d1fae5;
-            --emerald-50: #ecfdf5;
-            --surface-bg: #f4fbf8;
-            --surface-card: #ffffff;
-            --border-soft: #d1e7dd;
-            --text-dark: #0f2922;
-            --text-muted: #4b6b60;
+            --iees-green: #1CB08F;
+            --iees-deep: #075b49;
+            --iees-dark: #123b32;
+            --iees-muted: #60766f;
+            --iees-pale: #eaf7f1;
+            --iees-border: #d7eae1;
         }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        .committees-page {
-            background: var(--surface-bg);
-            color: var(--text-dark);
-            min-height: 100vh;
-        }
-
+        html { scroll-behavior: smooth; }
+        .committees-page { background: #f4faf7; color: var(--iees-dark); min-height: 100vh; }
         .committees-hero {
-            background-color: var(--emerald-700);
-            background-image: linear-gradient(135deg, rgba(5, 150, 105, 0.45), rgba(4, 120, 87, 0.62)), url('iees-2027-hero-background.webp.jpg');
-            background-size: cover;
-            background-position: center;
-            color: #ffffff;
-            padding: 85px 20px;
-            text-align: center;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            position: relative; isolation: isolate; overflow: hidden;
+            padding: 82px 20px 78px; text-align: left; color: #fff;
+            background: linear-gradient(115deg, #063f35 0%, #08745b 58%, #1cb08f 100%);
         }
-
-        .committees-hero .eyebrow {
-            color: var(--emerald-100);
-            font-size: 13px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 16px;
-            font-weight: 700;
+        .committees-hero::before, .committees-hero::after {
+            content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
         }
-
-        .committees-hero h1 {
-            color: #ffffff;
-            font-size: clamp(34px, 5vw, 48px);
-            margin: 0 0 16px;
+        .committees-hero::before { width: 420px; height: 420px; right: -95px; top: -235px; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 0 0 34px rgba(255,255,255,.035), 0 0 0 70px rgba(255,255,255,.025); }
+        .committees-hero::after { width: 180px; height: 180px; right: 18%; bottom: -145px; background: rgba(255,255,255,.07); }
+        .committees-hero > * { width: min(1080px, calc(100% - 0px)); margin-left: auto; margin-right: auto; }
+        .committees-hero .eyebrow { margin-top: 0; margin-bottom: 14px; color: #baf4df; font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+        .committees-hero h1 { margin-top: 0; margin-bottom: 0; color: #fff; font-size: clamp(36px,5vw,54px); font-weight: 800; letter-spacing: -.8px; }
+        .committees-hero p { max-width: 650px; margin-top: 14px; margin-bottom: 0; margin-left: max(calc((100% - 1080px)/2), 0px); color: rgba(255,255,255,.88); line-height: 1.8; font-size: 16px; }
+        .committees-container { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 64px 0 82px; }
+        .committee-section { margin: 0 0 68px; scroll-margin-top: 90px; }
+        .committee-section:last-child { margin-bottom: 0; }
+        .committee-section-header { margin: 0 0 26px; padding: 0 0 13px; border: 0; position: relative; }
+        .committee-section-header::after { content: ""; display: block; width: 66px; height: 4px; margin-top: 14px; border-radius: 10px; background: linear-gradient(90deg, var(--iees-green), #a4e6ce); }
+        .committee-section-header h2 { margin: 0; color: #064d3f; font-size: clamp(25px,3vw,32px); line-height: 1.2; font-weight: 800; letter-spacing: -.45px; }
+        .committee-roles { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+        .committee-role { min-width: 0; position: relative; overflow: hidden; padding: 25px 23px 24px; background: #fff; border: 1px solid #dcece4; border-radius: 18px 18px 18px 5px; box-shadow: 0 10px 28px rgba(7,91,73,.055); transition: transform .2s ease, box-shadow .2s ease; }
+        .committee-role::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, #1cb08f, #8ad9bd); }
+        .committee-role:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(7,91,73,.11); }
+        .committee-role h3 { margin: 0 0 12px; color: #08735a; font-size: 17px; font-weight: 800; }
+        .committee-role p { margin: 4px 0; color: var(--iees-muted); font-size: 14px; line-height: 1.6; }
+        .committee-role .placeholder-line { color: #244c41; font-weight: 750; }
+        .committee-members { margin-top: 24px; padding: 25px; background: #eaf7f1; border: 1px solid #d4eade; border-radius: 20px; }
+        .committee-members h3 { margin: 0 0 16px; color: #075b49; font-size: 19px; font-weight: 800; }
+        .explore-committee { border: 0; border-radius: 12px; overflow: hidden; }
+        .explore-committee summary { cursor: pointer; list-style: none; padding: 16px 20px; color: #fff; background: #08765c; font-size: 14px; font-weight: 750; transition: background .2s ease; }
+        .explore-committee summary:hover { background: #065b49; }
+        .explore-committee summary::-webkit-details-marker { display: none; }
+        .explore-committee summary::after { content: "+"; float: right; color: #c8f6e5; font-size: 21px; line-height: 1; }
+        .explore-committee[open] summary::after { content: "−"; }
+        .explore-committee-content { padding: 18px 0 0; }
+        .people-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+        .person-card { position: relative; padding: 18px 18px 17px 22px; border: 1px solid #dcece4; border-radius: 13px; background: #fff; }
+        .person-card::before { content: ""; position: absolute; left: 0; top: 17px; bottom: 17px; width: 3px; border-radius: 4px; background: var(--iees-green); }
+        .person-card h4 { margin: 0 0 6px; color: #075b49; font-size: 15px; font-weight: 800; }
+        .person-card p { margin: 2px 0; color: var(--iees-muted); font-size: 13px; line-height: 1.55; }
+        .person-card .country { color: #0b9876; font-weight: 750; }
+        @media (max-width: 850px) { .committee-roles, .people-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+        @media (max-width: 560px) {
+            .committees-hero { padding: 62px 20px; text-align: left; }
+            .committees-hero > * { width: 100%; }
+            .committees-hero p { margin-left: 0; }
+            .committees-container { width: min(100% - 30px,1080px); padding: 45px 0 58px; }
+            .committee-roles, .people-grid { grid-template-columns: 1fr; }
+            .committee-members { padding: 17px; }
         }
-
-        .committees-hero p {
-            max-width: 750px;
-            margin: 0 auto;
-            color: #f0fdf4;
-            line-height: 1.8;
-            font-size: 17px;
-        }
-
-        .committees-container {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 55px 25px 75px;
-        }
-        /* ==========================================
-           COMMITTEE SECTIONS
-        ========================================== */
-
-        .committee-section {
-            scroll-margin-top: 90px;
-            margin-bottom: 65px;
-        }
-
-        .committee-section-header {
-            border-bottom: 2px solid var(--border-soft);
-            padding-bottom: 16px;
-            margin-bottom: 28px;
-        }
-
-        .committee-section-header h2 {
-            color: var(--emerald-900);
-            font-size: 30px;
-            margin: 8px 0;
-        }
-
-        .committee-section-header p {
-            color: var(--text-muted);
-            line-height: 1.75;
-            max-width: 850px;
-            margin: 0;
-        }
-
-        /* ==========================================
-           MEMBER AND ROLE CARDS
-        ========================================== */
-
-        .committee-roles {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-bottom: 24px;
-        }
-
-        .committee-role {
-            background: var(--surface-card);
-            padding: 24px 20px;
-            border-radius: 10px;
-            border: 1px solid var(--border-soft);
-            border-top: 3px solid var(--emerald-600);
-            box-shadow: 0 5px 18px rgba(5, 150, 105, 0.05);
-        }
-
-        .committee-role h3 {
-            color: var(--emerald-900);
-            font-size: 18px;
-            margin: 0 0 8px;
-        }
-
-        .committee-role p {
-            color: var(--text-muted);
-            font-size: 14px;
-            line-height: 1.7;
-            margin: 0;
-        }
-
-        .committee-members {
-            background: var(--surface-card);
-            border: 1px solid var(--border-soft);
-            border-radius: 10px;
-            padding: 28px;
-            margin-top: 24px;
-            box-shadow: 0 5px 18px rgba(5, 150, 105, 0.04);
-        }
-
-        .committee-members h3 {
-            color: var(--emerald-900);
-            font-size: 21px;
-            margin: 0 0 10px;
-        }
-
-        .committee-members > p {
-            color: var(--text-muted);
-            line-height: 1.7;
-            margin: 0 0 20px;
-        }
-
-        /* ==========================================
-           PERSON CARDS
-        ========================================== */
-
-        .people-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-
-        .person-card {
-            background: var(--emerald-50);
-            border: 1px solid var(--border-soft);
-            border-radius: 8px;
-            padding: 18px 20px;
-        }
-
-        .person-card h4 {
-            color: var(--emerald-900);
-            font-size: 16px;
-            margin: 0 0 6px;
-        }
-
-        .person-card p {
-            color: var(--text-muted);
-            font-size: 13px;
-            line-height: 1.65;
-            margin: 2px 0;
-        }
-
-        .person-card .country {
-            color: var(--emerald-700);
-            font-weight: 700;
-            margin-top: 8px;
-        }
-
-        /* ==========================================
-           EXPLORE COMMITTEE ACCORDION
-        ========================================== */
-
-        .explore-committee {
-            margin-top: 18px;
-            border: 1px solid var(--border-soft);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .explore-committee summary {
-            list-style: none;
-            cursor: pointer;
-            background: var(--emerald-700);
-            color: #ffffff;
-            padding: 16px 22px;
-            font-weight: 600;
-            font-size: 14px;
-            transition: background-color 0.25s ease;
-        }
-
-        .explore-committee summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .explore-committee summary::after {
-            content: "+";
-            float: right;
-            font-size: 20px;
-            line-height: 1;
-        }
-
-        .explore-committee[open] summary::after {
-            content: "−";
-        }
-
-        .explore-committee summary:hover {
-            background: var(--emerald-800);
-        }
-
-        .explore-committee-content {
-            padding: 24px;
-            background: var(--surface-card);
-        }
-        /* ==========================================
-           RESPONSIVE DESIGN
-        ========================================== */
-
-        @media (max-width: 900px) {
-            .committee-roles,
-            .people-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 600px) {
-            .committees-hero {
-                padding: 60px 20px;
-            }
-
-            .committee-roles,
-            .people-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .committees-container {
-                padding: 40px 18px 55px;
-            }
-
-            .committee-members {
-                padding: 20px;
-            }
-
-            .committee-section-header h2 {
-                font-size: 25px;
-            }
-        }
-
-        /* Institutional recognition and partner logo area */
-        .institutional-note {
-            color: var(--text-muted);
-            line-height: 1.75;
-            margin: 0 0 24px;
-            max-width: 900px;
-        }
-
-        .institutional-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
-        }
-
-        .institution-card {
-            background: #fff;
-            border: 1px solid var(--border-soft);
-            border-radius: 12px;
-            padding: 22px;
-            text-align: center;
-            box-shadow: 0 5px 18px rgba(5, 150, 105, 0.045);
-        }
-
-        .institution-logo {
-            width: 100%;
-            height: 112px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 16px;
-            padding: 12px;
-            border: 1px dashed #9bcdb8;
-            border-radius: 9px;
-            background: #fbfefc;
-            color: var(--emerald-700);
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: .04em;
-        }
-
-        .institution-logo img {
-            max-width: 100%;
-            max-height: 88px;
-            object-fit: contain;
-        }
-
-        .institution-card h3 {
-            color: var(--emerald-900);
-            font-size: 17px;
-            margin: 0 0 7px;
-        }
-
-        .institution-card p {
-            color: var(--text-muted);
-            font-size: 13px;
-            line-height: 1.65;
-            margin: 0;
-        }
-
-        .placeholder-line {
-            color: #668278;
-            font-style: italic;
-        }
-
-        .committee-role .role-detail {
-            margin-top: 8px;
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-
-        @media (max-width: 900px) {
-            .institutional-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-
-        @media (max-width: 600px) {
-            .institutional-grid { grid-template-columns: 1fr; }
-        }
-
     </style>
 </head>
-
 <body id="top">
-
-    <!-- ==========================================
-         HEADER
-    ========================================== -->
-
     <header class="site-header">
         <div class="header-container">
 
@@ -453,291 +161,73 @@
         </div>
     </header>
 
-    <!-- ==========================================
-         MAIN CONTENT
-    ========================================== -->
 
     <main class="committees-page">
-
         <section class="committees-hero">
             <div class="eyebrow">Fifth Edition · IEES 2027</div>
             <h1>Conference Committees</h1>
-            <p>
-                Meet the institutional authorities, conference leadership and international
-                academic teams contributing to the organization, scientific quality and
-                successful delivery of the Fifth International Congress on Energetic and
-                Environmental Systems.
-            </p>
+            <p>Meet the chairs and international academic teams supporting the organization and scientific programme of IEES 2027.</p>
         </section>
 
         <div class="committees-container">
-
-<!-- 01. UNDER THE AUSPICES OF -->
-            <section class="committee-section" id="auspices">
-                <div class="committee-section-header">
-<h2>Under the Auspices of</h2>
-                </div>
-
+            <section class="committee-section" id="patronage">
+                <div class="committee-section-header"><h2>With the Support of</h2></div>
                 <div class="committee-roles">
-                    <article class="committee-role">
-<h3>President of the University</h3>
-                        <p class="placeholder-line">Name and official title to be confirmed</p>
-                        <p class="role-detail">University of Gabès · Tunisia</p>
-                    </article>
-                    <article class="committee-role">
-<h3>Director of the Doctoral School</h3>
-                        <p class="placeholder-line">Name and official title to be confirmed</p>
-                        <p class="role-detail">University of Gabès · Tunisia</p>
-                    </article>
-                    <article class="committee-role">
-<h3>Director of the Host Institution</h3>
-                        <p class="placeholder-line">Name and official title to be confirmed</p>
-                        <p class="role-detail">Host institution · Tunisia</p>
-                    </article>
+                    <article class="committee-role"><h3>President of the University</h3><p class="placeholder-line">Name to be announced</p><p>University · Country</p></article>
+                    <article class="committee-role"><h3>Vice-President of the University</h3><p class="placeholder-line">Name to be announced</p><p>University · Country</p></article>
+                    <article class="committee-role"><h3>Director of the Host Institution</h3><p class="placeholder-line">Name to be announced</p><p>Institution · Country</p></article>
+                    <article class="committee-role"><h3>Director of the Doctoral School</h3><p class="placeholder-line">Name to be announced</p><p>Doctoral School · Country</p></article>
                 </div>
-                <p class="institutional-note">
-                    Names and titles in this section should be published only after the
-                    relevant authorities have formally confirmed their endorsement.
-                </p>
             </section>
 
-            <!-- 02. CONFERENCE CHAIRS -->
             <section class="committee-section" id="chairs">
-                <div class="committee-section-header">
-<h2>Conference Chairs</h2>
-                </div>
+                <div class="committee-section-header"><h2>Conference Chairs</h2></div>
                 <div class="committee-roles">
-                    <article class="committee-role">
-<h3>Honorary Chair</h3>
-                        <p class="placeholder-line">Name to be announced</p>
-                        <p class="role-detail">Institution / University · Country</p>
-                    </article>
-                    <article class="committee-role">
-<h3>General Chair</h3>
-                        <p class="placeholder-line">Name to be announced</p>
-                        <p class="role-detail">Institution / University · Country</p>
-                    </article>
-                    <article class="committee-role">
-<h3>General Co-Chairs</h3>
-                        <p class="placeholder-line">Names to be announced</p>
-                        <p class="role-detail">Institutions / Universities · Countries</p>
-                    </article>
+                    <article class="committee-role"><h3>General Chair</h3><p class="placeholder-line">Name to be announced</p><p>Institution / University · Country</p></article>
+                    <article class="committee-role"><h3>Honorary Chair</h3><p class="placeholder-line">Name to be announced</p><p>Institution / University · Country</p></article>
+                    <article class="committee-role"><h3>Co-Chairs</h3><p class="placeholder-line">Names to be announced</p><p>Institutions / Universities · Countries</p></article>
                 </div>
             </section>
 
-            <!-- 03. ORGANIZING COMMITTEE -->
             <section class="committee-section" id="organizing">
-                <div class="committee-section-header">
-<h2>Organizing Committee</h2>
-                </div>
+                <div class="committee-section-header"><h2>Organizing Committee</h2></div>
                 <div class="committee-roles">
-                    <article class="committee-role">
-<h3>Organizing Committee Chair</h3>
-                        <p class="placeholder-line">Name to be announced</p>
-                        <p class="role-detail">Institution / University · Country</p>
-                    </article>
-                    <article class="committee-role">
-<h3>Organizing Committee Co-Chairs</h3>
-                        <p class="placeholder-line">Names to be announced</p>
-                        <p class="role-detail">Institutions / Universities · Countries</p>
-                    </article>
-                    <article class="committee-role">
-<h3>Committee Members</h3>
-                        <p class="placeholder-line">Members to be announced</p>
-                        <p class="role-detail">Institutions / Universities · Countries</p>
-                    </article>
+                    <article class="committee-role"><h3>Chair</h3><p class="placeholder-line">Name to be announced</p><p>Institution / University · Country</p></article>
+                    <article class="committee-role"><h3>Co-Chairs</h3><p class="placeholder-line">Names to be announced</p><p>Institutions / Universities · Countries</p></article>
                 </div>
                 <div class="committee-members">
                     <h3>Organizing Committee Members</h3>
                     <details class="explore-committee">
-                        <summary>View Committee Members</summary>
-                        <div class="explore-committee-content">
-                            <div class="people-grid">
-                                <article class="person-card">
-                                    <h4 class="placeholder-line">Member name</h4>
-                                    <p>Responsibility / Role</p>
-                                    <p>Institution / University</p>
-                                    <p class="country">Country</p>
-                                </article>
-                                <article class="person-card">
-                                    <h4 class="placeholder-line">Member name</h4>
-                                    <p>Responsibility / Role</p>
-                                    <p>Institution / University</p>
-                                    <p class="country">Country</p>
-                                </article>
-                                <article class="person-card">
-                                    <h4 class="placeholder-line">Member name</h4>
-                                    <p>Responsibility / Role</p>
-                                    <p>Institution / University</p>
-                                    <p class="country">Country</p>
-                                </article>
-                            </div>
-                        </div>
+                        <summary>View Organizing Committee Members</summary>
+                        <div class="explore-committee-content"><div class="people-grid">
+                            <article class="person-card"><h4>Member name</h4><p class="country">Country</p></article>
+                            <article class="person-card"><h4>Member name</h4><p class="country">Country</p></article>
+                            <article class="person-card"><h4>Member name</h4><p class="country">Country</p></article>
+                        </div></div>
                     </details>
                 </div>
             </section>
 
-            <!-- 04. SCIENTIFIC COMMITTEE -->
             <section class="committee-section" id="scientific">
-                <div class="committee-section-header">
-<h2>Scientific Committee</h2>
-                </div>
+                <div class="committee-section-header"><h2>Scientific Committee</h2></div>
                 <div class="committee-roles">
-                    <article class="committee-role">
-<h3>Scientific Committee Chair</h3>
-                        <p class="placeholder-line">Name to be announced</p>
-                        <p class="role-detail">Institution / University · Country</p>
-                    </article>
-                    <article class="committee-role">
-<h3>Scientific Committee Co-Chairs</h3>
-                        <p class="placeholder-line">Names to be announced</p>
-                        <p class="role-detail">Institutions / Universities · Countries</p>
-                    </article>
-                    <article class="committee-role">
-<h3>Scientific Committee Members</h3>
-                        <p class="placeholder-line">International members to be announced</p>
-                        <p class="role-detail">Institutions / Universities · Countries</p>
-                    </article>
+                    <article class="committee-role"><h3>Chair</h3><p class="placeholder-line">Name to be announced</p><p>Institution / University · Country</p></article>
+                    <article class="committee-role"><h3>Co-Chairs</h3><p class="placeholder-line">Names to be announced</p><p>Institutions / Universities · Countries</p></article>
                 </div>
                 <div class="committee-members">
-                    <h3>International Scientific Committee</h3>
+                    <h3>Scientific Committee Members</h3>
                     <details class="explore-committee">
                         <summary>View Scientific Committee Members</summary>
-                        <div class="explore-committee-content">
-                            <div class="people-grid">
-                                <article class="person-card">
-                                    <h4 class="placeholder-line">Member name</h4>
-                                    <p>Research field / Expertise</p>
-                                    <p>Institution / University</p>
-                                    <p class="country">Country</p>
-                                </article>
-                                <article class="person-card">
-                                    <h4 class="placeholder-line">Member name</h4>
-                                    <p>Research field / Expertise</p>
-                                    <p>Institution / University</p>
-                                    <p class="country">Country</p>
-                                </article>
-                                <article class="person-card">
-                                    <h4 class="placeholder-line">Member name</h4>
-                                    <p>Research field / Expertise</p>
-                                    <p>Institution / University</p>
-                                    <p class="country">Country</p>
-                                </article>
-                            </div>
-                        </div>
+                        <div class="explore-committee-content"><div class="people-grid">
+                            <article class="person-card"><h4>Member name</h4><p class="country">Country</p></article>
+                            <article class="person-card"><h4>Member name</h4><p class="country">Country</p></article>
+                            <article class="person-card"><h4>Member name</h4><p class="country">Country</p></article>
+                        </div></div>
                     </details>
                 </div>
             </section>
-
-            <!-- 05. TECHNICAL PROGRAMME, PEER REVIEW AND PUBLICATIONS -->
-            <section class="committee-section" id="technical-publications">
-                <div class="committee-section-header">
-<h2>Technical Programme, Peer Review and Publications Committee</h2>
-                </div>
-                <div class="committee-roles">
-                    <article class="committee-role">
-<h3>Technical Programme Coordination</h3>
-                        <p>Development of the technical sessions, thematic tracks and session schedule.</p>
-                    </article>
-                    <article class="committee-role">
-<h3>Peer Review Coordination</h3>
-                        <p>Coordination of reviewer assignments, evaluation procedures and review follow-up.</p>
-                    </article>
-                    <article class="committee-role">
-<h3>Publications Coordination</h3>
-                        <p>Proceedings preparation, author instructions and liaison with publication partners.</p>
-                    </article>
-                </div>
-                <div class="committee-members">
-                    <h3>Committee Leadership and Members</h3>
-                    <div class="people-grid">
-                        <article class="person-card">
-                            <h4 class="placeholder-line">Technical Programme Chair</h4>
-                            <p>Name to be announced</p>
-                            <p>Institution / University</p>
-                            <p class="country">Country</p>
-                        </article>
-                        <article class="person-card">
-                            <h4 class="placeholder-line">Peer Review Coordinator</h4>
-                            <p>Name to be announced</p>
-                            <p>Institution / University</p>
-                            <p class="country">Country</p>
-                        </article>
-                        <article class="person-card">
-                            <h4 class="placeholder-line">Publications Chair</h4>
-                            <p>Name to be announced</p>
-                            <p>Institution / University</p>
-                            <p class="country">Country</p>
-                        </article>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 06. INSTITUTIONAL PARTNERS AND SUPPORTING INSTITUTIONS -->
-            <section class="committee-section" id="partners">
-                <div class="committee-section-header">
-<h2>Institutional Partners and Supporting Institutions</h2>
-                </div>
-
-                <div class="institutional-grid">
-                    <article class="institution-card">
-                        <div class="institution-logo">
-                            <span>LOGO PLACEHOLDER</span>
-                        </div>
-                        <h3>University of Gabès</h3>
-                        <p>Host university · Tunisia</p>
-                    </article>
-                    <article class="institution-card">
-                        <div class="institution-logo">
-                            <span>LOGO PLACEHOLDER</span>
-                        </div>
-                        <h3>Doctoral School</h3>
-                        <p>University of Gabès · Tunisia</p>
-                    </article>
-                    <article class="institution-card">
-                        <div class="institution-logo">
-                            <span>LOGO PLACEHOLDER</span>
-                        </div>
-                        <h3>Host Institution</h3>
-                        <p>Institutional partner · Tunisia</p>
-                    </article>
-                    <article class="institution-card">
-                        <div class="institution-logo">
-                            <span>LOGO PLACEHOLDER</span>
-                        </div>
-                        <h3>Partner Institution</h3>
-                        <p>University / Research Centre · Country</p>
-                    </article>
-                    <article class="institution-card">
-                        <div class="institution-logo">
-                            <span>LOGO PLACEHOLDER</span>
-                        </div>
-                        <h3>Partner Institution</h3>
-                        <p>University / Research Centre · Country</p>
-                    </article>
-                    <article class="institution-card">
-                        <div class="institution-logo">
-                            <span>LOGO PLACEHOLDER</span>
-                        </div>
-                        <h3>Supporting Organization</h3>
-                        <p>Institution / Organization · Country</p>
-                    </article>
-                </div>
-                <p class="institutional-note" style="margin-top:20px;">
-                    To add a logo, replace the “LOGO PLACEHOLDER” text inside an
-                    <code>.institution-logo</code> block with an image, for example:
-                    <code>&lt;img src="images/university-logo.png" alt="University name logo"&gt;</code>.
-                    Keep the image file in your website repository and update the path as needed.
-                </p>
-            </section>
-
-</div>
+        </div>
     </main>
-
-    <!-- ==========================================
-         FOOTER
-    ========================================== -->
-
     <footer class="site-footer" id="site-footer">
         <div class="footer-main">
 
@@ -785,5 +275,4 @@
 
     <script src="script.js"></script>
 </body>
-
 </html>
