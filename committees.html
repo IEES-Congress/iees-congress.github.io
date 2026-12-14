@@ -80,73 +80,6 @@
             margin: 0 auto;
             padding: 55px 25px 75px;
         }
-
-        .committee-intro {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto 42px;
-        }
-
-        .committee-intro h2 {
-            color: var(--emerald-800);
-            font-size: 28px;
-            margin: 0 0 14px;
-        }
-
-        .committee-intro p {
-            line-height: 1.8;
-            color: var(--text-muted);
-            margin: 0;
-        }
-
-        /* ==========================================
-           SECTION NAVIGATION
-        ========================================== */
-
-        .committee-navigation {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-bottom: 65px;
-        }
-
-        .committee-nav-card {
-            background: var(--surface-card);
-            border: 1px solid var(--border-soft);
-            border-radius: 10px;
-            padding: 22px;
-            text-decoration: none;
-            color: var(--text-dark);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.05);
-        }
-
-        .committee-nav-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--emerald-600);
-            box-shadow: 0 12px 26px rgba(5, 150, 105, 0.12);
-        }
-
-        .committee-nav-card .number {
-            color: var(--emerald-600);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1.8px;
-        }
-
-        .committee-nav-card h3 {
-            font-size: 18px;
-            margin: 10px 0 8px;
-            color: var(--emerald-900);
-        }
-
-        .committee-nav-card p {
-            font-size: 13px;
-            line-height: 1.65;
-            color: var(--text-muted);
-            margin: 0;
-        }
-
         /* ==========================================
            COMMITTEE SECTIONS
         ========================================== */
@@ -160,14 +93,6 @@
             border-bottom: 2px solid var(--border-soft);
             padding-bottom: 16px;
             margin-bottom: 28px;
-        }
-
-        .committee-section-header .section-label {
-            color: var(--emerald-600);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
         }
 
         .committee-section-header h2 {
@@ -201,16 +126,6 @@
             border: 1px solid var(--border-soft);
             border-top: 3px solid var(--emerald-600);
             box-shadow: 0 5px 18px rgba(5, 150, 105, 0.05);
-        }
-
-        .committee-role .role-label {
-            display: block;
-            color: var(--emerald-600);
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1.4px;
-            font-weight: 700;
-            margin-bottom: 10px;
         }
 
         .committee-role h3 {
@@ -328,37 +243,11 @@
             padding: 24px;
             background: var(--surface-card);
         }
-
-        /* ==========================================
-           FINAL MESSAGE
-        ========================================== */
-
-        .committee-note {
-            background: var(--emerald-50);
-            border: 1px solid var(--border-soft);
-            border-radius: 10px;
-            padding: 35px 30px;
-            text-align: center;
-        }
-
-        .committee-note h2 {
-            color: var(--emerald-900);
-            margin: 0 0 12px;
-        }
-
-        .committee-note p {
-            color: var(--text-muted);
-            line-height: 1.8;
-            margin: 0 auto;
-            max-width: 760px;
-        }
-
         /* ==========================================
            RESPONSIVE DESIGN
         ========================================== */
 
         @media (max-width: 900px) {
-            .committee-navigation,
             .committee-roles,
             .people-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -370,7 +259,6 @@
                 padding: 60px 20px;
             }
 
-            .committee-navigation,
             .committee-roles,
             .people-grid {
                 grid-template-columns: 1fr;
@@ -584,78 +472,25 @@
 
         <div class="committees-container">
 
-            <section class="committee-intro">
-                <h2>The People and Institutions Behind IEES 2027</h2>
-                <p>
-                    IEES 2027 brings together academic leaders, researchers and professionals
-                    from partner institutions. The committees below reflect the congress's
-                    institutional support, scientific expertise and organizational responsibilities.
-                    Committee membership and institutional affiliations will be updated as
-                    confirmations are received.
-                </p>
-            </section>
-
-            <nav class="committee-navigation" aria-label="Committee sections">
-                <a href="#auspices" class="committee-nav-card">
-                    <div class="number">01 / INSTITUTIONAL RECOGNITION</div>
-                    <h3>Under the Auspices of</h3>
-                    <p>Institutional authorities and academic leadership.</p>
-                </a>
-                <a href="#chairs" class="committee-nav-card">
-                    <div class="number">02 / CONGRESS LEADERSHIP</div>
-                    <h3>Conference Chairs</h3>
-                    <p>Honorary Chair, General Chair and Co-Chairs.</p>
-                </a>
-                <a href="#organizing" class="committee-nav-card">
-                    <div class="number">03 / ORGANIZATION</div>
-                    <h3>Organizing Committee</h3>
-                    <p>Coordination and delivery of congress activities.</p>
-                </a>
-                <a href="#scientific" class="committee-nav-card">
-                    <div class="number">04 / SCIENTIFIC EXPERTISE</div>
-                    <h3>Scientific Committee</h3>
-                    <p>Scientific guidance and academic expertise.</p>
-                </a>
-                <a href="#technical-publications" class="committee-nav-card">
-                    <div class="number">05 / PROGRAMME & PUBLICATIONS</div>
-                    <h3>Technical Programme, Peer Review and Publications</h3>
-                    <p>Paper evaluation, programme development and publication coordination.</p>
-                </a>
-                <a href="#partners" class="committee-nav-card">
-                    <div class="number">06 / INSTITUTIONAL PARTNERSHIPS</div>
-                    <h3>Institutional Partners and Supporting Institutions</h3>
-                    <p>Universities, doctoral schools, laboratories and partner institutions.</p>
-                </a>
-            </nav>
-
-            <!-- 01. UNDER THE AUSPICES OF -->
+<!-- 01. UNDER THE AUSPICES OF -->
             <section class="committee-section" id="auspices">
                 <div class="committee-section-header">
-                    <div class="section-label">Section 01</div>
-                    <h2>Under the Auspices of</h2>
-                    <p>
-                        IEES 2027 gratefully acknowledges the institutional authorities and
-                        academic leaders whose formal endorsement contributes to the standing
-                        and visibility of the congress.
-                    </p>
+<h2>Under the Auspices of</h2>
                 </div>
 
                 <div class="committee-roles">
                     <article class="committee-role">
-                        <span class="role-label">University Authority</span>
-                        <h3>President of the University</h3>
+<h3>President of the University</h3>
                         <p class="placeholder-line">Name and official title to be confirmed</p>
                         <p class="role-detail">University of Gabès · Tunisia</p>
                     </article>
                     <article class="committee-role">
-                        <span class="role-label">Doctoral Education</span>
-                        <h3>Director of the Doctoral School</h3>
+<h3>Director of the Doctoral School</h3>
                         <p class="placeholder-line">Name and official title to be confirmed</p>
                         <p class="role-detail">University of Gabès · Tunisia</p>
                     </article>
                     <article class="committee-role">
-                        <span class="role-label">Host Institution</span>
-                        <h3>Director of the Host Institution</h3>
+<h3>Director of the Host Institution</h3>
                         <p class="placeholder-line">Name and official title to be confirmed</p>
                         <p class="role-detail">Host institution · Tunisia</p>
                     </article>
@@ -669,29 +504,21 @@
             <!-- 02. CONFERENCE CHAIRS -->
             <section class="committee-section" id="chairs">
                 <div class="committee-section-header">
-                    <div class="section-label">Section 02</div>
-                    <h2>Conference Chairs</h2>
-                    <p>
-                        The Conference Chairs provide overall academic direction and
-                        strategic leadership for IEES 2027.
-                    </p>
+<h2>Conference Chairs</h2>
                 </div>
                 <div class="committee-roles">
                     <article class="committee-role">
-                        <span class="role-label">Honorary Leadership</span>
-                        <h3>Honorary Chair</h3>
+<h3>Honorary Chair</h3>
                         <p class="placeholder-line">Name to be announced</p>
                         <p class="role-detail">Institution / University · Country</p>
                     </article>
                     <article class="committee-role">
-                        <span class="role-label">Overall Leadership</span>
-                        <h3>General Chair</h3>
+<h3>General Chair</h3>
                         <p class="placeholder-line">Name to be announced</p>
                         <p class="role-detail">Institution / University · Country</p>
                     </article>
                     <article class="committee-role">
-                        <span class="role-label">Congress Leadership</span>
-                        <h3>General Co-Chairs</h3>
+<h3>General Co-Chairs</h3>
                         <p class="placeholder-line">Names to be announced</p>
                         <p class="role-detail">Institutions / Universities · Countries</p>
                     </article>
@@ -701,40 +528,27 @@
             <!-- 03. ORGANIZING COMMITTEE -->
             <section class="committee-section" id="organizing">
                 <div class="committee-section-header">
-                    <div class="section-label">Section 03</div>
-                    <h2>Organizing Committee</h2>
-                    <p>
-                        The Organizing Committee coordinates the operational, administrative
-                        and logistical aspects of the congress, helping ensure a smooth
-                        experience for speakers, authors and participants.
-                    </p>
+<h2>Organizing Committee</h2>
                 </div>
                 <div class="committee-roles">
                     <article class="committee-role">
-                        <span class="role-label">Committee Leadership</span>
-                        <h3>Organizing Committee Chair</h3>
+<h3>Organizing Committee Chair</h3>
                         <p class="placeholder-line">Name to be announced</p>
                         <p class="role-detail">Institution / University · Country</p>
                     </article>
                     <article class="committee-role">
-                        <span class="role-label">Committee Coordination</span>
-                        <h3>Organizing Committee Co-Chairs</h3>
+<h3>Organizing Committee Co-Chairs</h3>
                         <p class="placeholder-line">Names to be announced</p>
                         <p class="role-detail">Institutions / Universities · Countries</p>
                     </article>
                     <article class="committee-role">
-                        <span class="role-label">Organization and Support</span>
-                        <h3>Committee Members</h3>
+<h3>Committee Members</h3>
                         <p class="placeholder-line">Members to be announced</p>
                         <p class="role-detail">Institutions / Universities · Countries</p>
                     </article>
                 </div>
                 <div class="committee-members">
                     <h3>Organizing Committee Members</h3>
-                    <p>
-                        The complete list of committee members, including their institutional
-                        affiliations and assigned responsibilities, will be published here.
-                    </p>
                     <details class="explore-committee">
                         <summary>View Committee Members</summary>
                         <div class="explore-committee-content">
@@ -766,40 +580,27 @@
             <!-- 04. SCIENTIFIC COMMITTEE -->
             <section class="committee-section" id="scientific">
                 <div class="committee-section-header">
-                    <div class="section-label">Section 04</div>
-                    <h2>Scientific Committee</h2>
-                    <p>
-                        The Scientific Committee contributes to the academic direction of
-                        IEES 2027, supports the scientific scope of the congress and brings
-                        together expertise across energy, environmental and related disciplines.
-                    </p>
+<h2>Scientific Committee</h2>
                 </div>
                 <div class="committee-roles">
                     <article class="committee-role">
-                        <span class="role-label">Scientific Leadership</span>
-                        <h3>Scientific Committee Chair</h3>
+<h3>Scientific Committee Chair</h3>
                         <p class="placeholder-line">Name to be announced</p>
                         <p class="role-detail">Institution / University · Country</p>
                     </article>
                     <article class="committee-role">
-                        <span class="role-label">Scientific Coordination</span>
-                        <h3>Scientific Committee Co-Chairs</h3>
+<h3>Scientific Committee Co-Chairs</h3>
                         <p class="placeholder-line">Names to be announced</p>
                         <p class="role-detail">Institutions / Universities · Countries</p>
                     </article>
                     <article class="committee-role">
-                        <span class="role-label">International Expertise</span>
-                        <h3>Scientific Committee Members</h3>
+<h3>Scientific Committee Members</h3>
                         <p class="placeholder-line">International members to be announced</p>
                         <p class="role-detail">Institutions / Universities · Countries</p>
                     </article>
                 </div>
                 <div class="committee-members">
                     <h3>International Scientific Committee</h3>
-                    <p>
-                        The list of confirmed experts will be added as appointments are finalized.
-                        Members will be identified by their academic affiliation and country.
-                    </p>
                     <details class="explore-committee">
                         <summary>View Scientific Committee Members</summary>
                         <div class="explore-committee-content">
@@ -831,37 +632,24 @@
             <!-- 05. TECHNICAL PROGRAMME, PEER REVIEW AND PUBLICATIONS -->
             <section class="committee-section" id="technical-publications">
                 <div class="committee-section-header">
-                    <div class="section-label">Section 05</div>
-                    <h2>Technical Programme, Peer Review and Publications Committee</h2>
-                    <p>
-                        This committee coordinates the technical programme and the manuscript
-                        evaluation workflow, and supports the preparation of congress
-                        proceedings and publication-related activities.
-                    </p>
+<h2>Technical Programme, Peer Review and Publications Committee</h2>
                 </div>
                 <div class="committee-roles">
                     <article class="committee-role">
-                        <span class="role-label">Scientific Programme</span>
-                        <h3>Technical Programme Coordination</h3>
+<h3>Technical Programme Coordination</h3>
                         <p>Development of the technical sessions, thematic tracks and session schedule.</p>
                     </article>
                     <article class="committee-role">
-                        <span class="role-label">Manuscript Evaluation</span>
-                        <h3>Peer Review Coordination</h3>
+<h3>Peer Review Coordination</h3>
                         <p>Coordination of reviewer assignments, evaluation procedures and review follow-up.</p>
                     </article>
                     <article class="committee-role">
-                        <span class="role-label">Editorial and Proceedings</span>
-                        <h3>Publications Coordination</h3>
+<h3>Publications Coordination</h3>
                         <p>Proceedings preparation, author instructions and liaison with publication partners.</p>
                     </article>
                 </div>
                 <div class="committee-members">
                     <h3>Committee Leadership and Members</h3>
-                    <p>
-                        The appointed chairs, coordinators and committee members will be
-                        listed here once confirmed.
-                    </p>
                     <div class="people-grid">
                         <article class="person-card">
                             <h4 class="placeholder-line">Technical Programme Chair</h4>
@@ -888,14 +676,7 @@
             <!-- 06. INSTITUTIONAL PARTNERS AND SUPPORTING INSTITUTIONS -->
             <section class="committee-section" id="partners">
                 <div class="committee-section-header">
-                    <div class="section-label">Section 06</div>
-                    <h2>Institutional Partners and Supporting Institutions</h2>
-                    <p>
-                        IEES 2027 acknowledges the universities, doctoral schools, higher
-                        education institutions, research laboratories and partner organizations
-                        contributing to the congress. Institutional logos can be added in the
-                        spaces below once permission and official logo files are available.
-                    </p>
+<h2>Institutional Partners and Supporting Institutions</h2>
                 </div>
 
                 <div class="institutional-grid">
@@ -950,17 +731,7 @@
                 </p>
             </section>
 
-            <section class="committee-note">
-                <h2>Working Together for IEES 2027</h2>
-                <p>
-                    The success of IEES 2027 relies on the commitment of its institutional
-                    partners, chairs, committee members, reviewers and participants. We
-                    gratefully acknowledge their contribution to advancing research,
-                    innovation and collaboration in energetic and environmental systems.
-                </p>
-            </section>
-
-        </div>
+</div>
     </main>
 
     <!-- ==========================================
