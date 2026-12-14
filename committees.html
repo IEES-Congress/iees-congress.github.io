@@ -1,19 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Congress Committees | IEES 2027</title>
-
-    <meta name="description" content="Discover the institutional leadership, congress chairs, organizing committee, international scientific committee, technical programme, peer review and publications teams of IEES 2027.">
-
-    <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
-    <link rel="stylesheet" href="style.css">
-
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IEES 2027 Committees | Congress Leadership</title>
+<meta content="Explore the leadership and committees of the Fifth International Congress on Energetic and Environmental Systems (IEES 2027)." name="description"/>
+<link href="./IEES%20LOGO.png" rel="icon" type="image/png"/>
+<link href="style.css" rel="stylesheet"/>
+<style>
         /* ==========================================
            IEES 2027 - COMMITTEES PAGE (EMERALD)
         ========================================== */
@@ -44,11 +38,7 @@
 
         .committees-hero {
             background-color: var(--emerald-700);
-            background-image: linear-gradient(
-                135deg,
-                rgba(5, 150, 105, 0.45),
-                rgba(4, 120, 87, 0.62)
-            ), url('iees-2027-hero-background.webp.jpg');
+            background-image: linear-gradient(135deg, rgba(5, 150, 105, 0.45), rgba(4, 120, 87, 0.62)), url('iees-2027-hero-background.webp.jpg');
             background-size: cover;
             background-position: center;
             color: #ffffff;
@@ -85,25 +75,6 @@
             margin: 0 auto;
             padding: 55px 25px 75px;
         }
-
-        .committee-intro {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto 42px;
-        }
-
-        .committee-intro h2 {
-            color: var(--emerald-800);
-            font-size: 28px;
-            margin: 0 0 14px;
-        }
-
-        .committee-intro p {
-            line-height: 1.8;
-            color: var(--text-muted);
-            margin: 0;
-        }
-
         /* ==========================================
            COMMITTEE SECTIONS
         ========================================== */
@@ -114,16 +85,9 @@
         }
 
         .committee-section-header {
+            border-bottom: 2px solid var(--border-soft);
             padding-bottom: 16px;
             margin-bottom: 28px;
-        }
-
-        .committee-section-header .section-label {
-            color: var(--emerald-600);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
         }
 
         .committee-section-header h2 {
@@ -157,15 +121,6 @@
             border: 1px solid var(--border-soft);
             border-top: 3px solid var(--emerald-600);
             box-shadow: 0 5px 18px rgba(5, 150, 105, 0.05);
-            transition: transform 0.25s ease,
-                        box-shadow 0.25s ease,
-                        border-color 0.25s ease;
-        }
-
-        .committee-role:hover {
-            transform: translateY(-4px);
-            border-color: var(--emerald-600);
-            box-shadow: 0 12px 25px rgba(5, 150, 105, 0.11);
         }
 
         .committee-role h3 {
@@ -188,13 +143,6 @@
             padding: 28px;
             margin-top: 24px;
             box-shadow: 0 5px 18px rgba(5, 150, 105, 0.04);
-            transition: box-shadow 0.25s ease,
-                        border-color 0.25s ease;
-        }
-
-        .committee-members:hover {
-            border-color: #a7d9c2;
-            box-shadow: 0 9px 24px rgba(5, 150, 105, 0.08);
         }
 
         .committee-members h3 {
@@ -224,17 +172,6 @@
             border: 1px solid var(--border-soft);
             border-radius: 8px;
             padding: 18px 20px;
-            transition: transform 0.25s ease,
-                        background-color 0.25s ease,
-                        border-color 0.25s ease,
-                        box-shadow 0.25s ease;
-        }
-
-        .person-card:hover {
-            transform: translateY(-3px);
-            background: #f0fdf6;
-            border-color: #9bcdb8;
-            box-shadow: 0 8px 18px rgba(5, 150, 105, 0.08);
         }
 
         .person-card h4 {
@@ -300,25 +237,42 @@
         .explore-committee-content {
             padding: 24px;
             background: var(--surface-card);
-            animation: committeeReveal 0.3s ease;
         }
-
-        @keyframes committeeReveal {
-            from {
-                opacity: 0;
-                transform: translateY(-6px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         /* ==========================================
-           INSTITUTIONAL PARTNERS
+           RESPONSIVE DESIGN
         ========================================== */
 
+        @media (max-width: 900px) {
+            .committee-roles,
+            .people-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .committees-hero {
+                padding: 60px 20px;
+            }
+
+            .committee-roles,
+            .people-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .committees-container {
+                padding: 40px 18px 55px;
+            }
+
+            .committee-members {
+                padding: 20px;
+            }
+
+            .committee-section-header h2 {
+                font-size: 25px;
+            }
+        }
+
+        /* Institutional recognition and partner logo area */
         .institutional-note {
             color: var(--text-muted);
             line-height: 1.75;
@@ -339,15 +293,6 @@
             padding: 22px;
             text-align: center;
             box-shadow: 0 5px 18px rgba(5, 150, 105, 0.045);
-            transition: transform 0.25s ease,
-                        box-shadow 0.25s ease,
-                        border-color 0.25s ease;
-        }
-
-        .institution-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--emerald-600);
-            box-shadow: 0 12px 24px rgba(5, 150, 105, 0.10);
         }
 
         .institution-logo {
@@ -397,650 +342,494 @@
             font-size: 13px;
         }
 
-        /* ==========================================
-           FINAL MESSAGE
-        ========================================== */
-
-        .committee-note {
-            background: var(--emerald-50);
-            border: 1px solid var(--border-soft);
-            border-radius: 10px;
-            padding: 35px 30px;
-            text-align: center;
-        }
-
-        .committee-note h2 {
-            color: var(--emerald-900);
-            margin: 0 0 12px;
-        }
-
-        .committee-note p {
-            color: var(--text-muted);
-            line-height: 1.8;
-            margin: 0 auto;
-            max-width: 760px;
-        }
-
-        /* ==========================================
-           RESPONSIVE DESIGN
-        ========================================== */
-
         @media (max-width: 900px) {
-            .committee-roles,
-            .people-grid,
-            .institutional-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            .institutional-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
         @media (max-width: 600px) {
-            .committees-hero {
-                padding: 60px 20px;
-            }
-
-            .committee-roles,
-            .people-grid,
-            .institutional-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .committees-container {
-                padding: 40px 18px 55px;
-            }
-
-            .committee-members {
-                padding: 20px;
-            }
-
-            .committee-section-header h2 {
-                font-size: 25px;
-            }
+            .institutional-grid { grid-template-columns: 1fr; }
         }
 
+    
+
+        /* ==========================================
+           DROPDOWN COMMITTEE ACCORDIONS
+           Inspired by the IEES Congress Topics layout
+        ========================================== */
+        .committee-dropdown {
+            overflow: hidden;
+            margin: 0 0 15px;
+            padding: 0;
+            background: var(--surface-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.045);
+            transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+        }
+        .committee-dropdown:hover {
+            border-color: #A7DCC8;
+            box-shadow: 0 10px 25px rgba(5, 150, 105, .09);
+            transform: translateY(-2px);
+        }
+        .committee-dropdown[open] {
+            border-color: var(--emerald-600);
+            box-shadow: 0 12px 28px rgba(5, 150, 105, .10);
+        }
+        .committee-dropdown-summary {
+            display: grid;
+            grid-template-columns: 52px minmax(0, 1fr) 30px;
+            align-items: center;
+            gap: 17px;
+            padding: 21px 24px;
+            cursor: pointer;
+            list-style: none;
+            background: linear-gradient(105deg, #FFFFFF 0%, #F2FBF7 100%);
+        }
+        .committee-dropdown-summary::-webkit-details-marker { display: none; }
+        .committee-dropdown-summary::marker { content: ""; }
+        .committee-dropdown-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border: 1px solid #C5EBDD;
+            border-radius: 11px;
+            background: var(--emerald-50);
+            color: var(--emerald-800);
+            font-size: 14px;
+            font-weight: 900;
+        }
+        .committee-dropdown-title {
+            color: var(--emerald-900);
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+        .committee-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            background: #FFF7ED;
+            color: #EA580C;
+            font-size: 21px;
+            font-weight: 500;
+            transition: transform .2s ease, background .2s ease, color .2s ease;
+        }
+        .committee-dropdown[open] .committee-dropdown-toggle {
+            transform: rotate(45deg);
+            background: var(--emerald-600);
+            color: #fff;
+        }
+        .committee-dropdown > .committee-roles,
+        .committee-dropdown > .committee-members,
+        .committee-dropdown > .institutional-grid,
+        .committee-dropdown > .institutional-note {
+            margin-left: 25px;
+            margin-right: 25px;
+        }
+        .committee-dropdown > .committee-roles { margin-top: 22px; }
+        .committee-dropdown > .committee-members { margin-bottom: 25px; }
+        .committee-dropdown > .institutional-grid { margin-top: 22px; }
+        .committee-dropdown > .institutional-note { margin-bottom: 25px; }
+        .committee-dropdown > .committee-roles:last-child,
+        .committee-dropdown > .institutional-grid:last-child { margin-bottom: 25px; }
+        .committee-dropdown .committee-members { margin-top: 0; }
+        .committee-dropdown .people-grid { padding-top: 4px; }
+        @media (max-width: 760px) {
+            .committee-dropdown-summary { grid-template-columns: 44px minmax(0, 1fr) 27px; gap: 12px; padding: 17px 16px; }
+            .committee-dropdown-number { width: 42px; height: 42px; }
+            .committee-dropdown-title { font-size: 15px; }
+            .committee-dropdown > .committee-roles,
+            .committee-dropdown > .committee-members,
+            .committee-dropdown > .institutional-grid,
+            .committee-dropdown > .institutional-note { margin-left: 15px; margin-right: 15px; }
+        }
+        @media (max-width: 420px) {
+            .committee-dropdown-summary { grid-template-columns: 38px minmax(0, 1fr) 25px; gap: 10px; padding: 15px 12px; }
+            .committee-dropdown-number { width: 37px; height: 37px; font-size: 12px; }
+            .committee-dropdown-title { font-size: 14px; }
+        }
         @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            .committee-role,
-            .person-card,
-            .institution-card,
-            .committee-members,
-            .explore-committee summary {
-                transition: none;
-            }
-
-            .explore-committee-content {
-                animation: none;
-            }
+            .committee-dropdown, .committee-dropdown-toggle { transition-duration: .01ms !important; }
         }
-
-    </style>
+</style>
 </head>
-
 <body id="top">
-
-    <!-- ==========================================
+<!-- ==========================================
          HEADER
     ========================================== -->
-
-    <header class="site-header">
-        <div class="header-container">
-
-            <a href="index.html" class="logo" aria-label="IEES 2027 home">
-                <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
-            </a>
-
-            <input type="checkbox" id="menu-toggle" class="menu-toggle">
-
-            <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
-
-            <nav class="main-navigation" aria-label="Main navigation">
-                <ul class="nav-links">
-
-                    <li>
-                        <a href="index.html" class="nav-link">Home</a>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#iees-27" class="nav-link active" onclick="return false;" aria-expanded="false">IEES '27</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="welcome.html">Welcome message</a></li>
-                            <li><a href="committees.html">Committees</a></li>
-                            <li><a href="call-for-papers.html">Call for papers</a></li>
-                            <li><a href="topics.html">Congress topics</a></li>
-                            <li><a href="important-dates.html">Important dates</a></li>
-                            <li><a href="keynote-speakers.html">Keynote speakers</a></li>
-                            <li><a href="scientific-programme.html">Scientific programme</a></li>
-                            <li><a href="workshops-tutorials.html">Workshops and tutorials</a></li>
-                            <li><a href="social-programme.html">Social programme</a></li>
-                            <li><a href="venue-travel.html">Venue and travel</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#submission" class="nav-link" onclick="return false;" aria-expanded="false">Submission</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="guidelines.html">Author guidelines and templates</a></li>
-                            <li><a href="submission.html">Submit your paper</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#publications" class="nav-link" onclick="return false;" aria-expanded="false">Publications</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="proceedings.html">Congress proceedings</a></li>
-                            <li><a href="best-paper-awards.html">Best paper awards</a></li>
-                            <li><a href="publication-partners.html">Publication partners</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#registration" class="nav-link" onclick="return false;" aria-expanded="false">Registration</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="registration-fees.html">Fees and payment terms</a></li>
-                            <li><a href="register.html">Register</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#about-iees" class="nav-link" onclick="return false;" aria-expanded="false">About IEES</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="history.html">History</a></li>
-                            <li><a href="past-events.html">Past events</a></li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a href="contact.html" class="nav-link">Contact</a>
-                    </li>
-
-                </ul>
-
-                <a href="submission.html" class="mobile-submit">
+<header class="site-header">
+<div class="header-container">
+<a aria-label="IEES 2027 home" class="logo" href="index.html">
+<img alt="IEES 2027 logo" src="./IEES%20LOGO.png"/>
+</a>
+<input class="menu-toggle" id="menu-toggle" type="checkbox"/>
+<label aria-label="Toggle navigation" class="menu-button" for="menu-toggle">
+<span></span>
+<span></span>
+<span></span>
+</label>
+<nav aria-label="Main navigation" class="main-navigation">
+<ul class="nav-links">
+<li>
+<a class="nav-link" href="index.html">Home</a>
+</li>
+<li class="nav-dropdown">
+<a aria-expanded="false" class="nav-link active" href="#iees-27" onclick="return false;">IEES '27</a>
+<ul class="dropdown-menu">
+<li><a href="welcome.html">Welcome message</a></li>
+<li><a href="committees.html">Committees</a></li>
+<li><a href="call-for-papers.html">Call for papers</a></li>
+<li><a href="topics.html">Congress topics</a></li>
+<li><a href="important-dates.html">Important dates</a></li>
+<li><a href="keynote-speakers.html">Keynote speakers</a></li>
+<li><a href="scientific-programme.html">Scientific programme</a></li>
+<li><a href="workshops-tutorials.html">Workshops and tutorials</a></li>
+<li><a href="social-programme.html">Social programme</a></li>
+<li><a href="venue-travel.html">Venue and travel</a></li>
+</ul>
+</li>
+<li class="nav-dropdown">
+<a aria-expanded="false" class="nav-link" href="#submission" onclick="return false;">Submission</a>
+<ul class="dropdown-menu">
+<li><a href="guidelines.html">Author guidelines and templates</a></li>
+<li><a href="submission.html">Submit your paper</a></li>
+</ul>
+</li>
+<li class="nav-dropdown">
+<a aria-expanded="false" class="nav-link" href="#publications" onclick="return false;">Publications</a>
+<ul class="dropdown-menu">
+<li><a href="proceedings.html">Congress proceedings</a></li>
+<li><a href="best-paper-awards.html">Best paper awards</a></li>
+<li><a href="publication-partners.html">Publication partners</a></li>
+</ul>
+</li>
+<li class="nav-dropdown">
+<a aria-expanded="false" class="nav-link" href="#registration" onclick="return false;">Registration</a>
+<ul class="dropdown-menu">
+<li><a href="registration-fees.html">Fees and payment terms</a></li>
+<li><a href="register.html">Register</a></li>
+</ul>
+</li>
+<li class="nav-dropdown">
+<a aria-expanded="false" class="nav-link" href="#about-iees" onclick="return false;">About IEES</a>
+<ul class="dropdown-menu">
+<li><a href="history.html">History</a></li>
+<li><a href="past-events.html">Past events</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="contact.html">Contact</a>
+</li>
+</ul>
+<a class="mobile-submit" href="submission.html">
                     Submit your paper
                 </a>
-            </nav>
-
-            <a href="submission.html" class="header-button">
+</nav>
+<a class="header-button" href="submission.html">
                 Submit your paper <span>↗</span>
-            </a>
-
-        </div>
-    </header>
-
-    <!-- ==========================================
+</a>
+</div>
+</header>
+<!-- ==========================================
          MAIN CONTENT
     ========================================== -->
-
-    <main class="committees-page">
-
-        <section class="committees-hero">
-            <div class="eyebrow">Fifth Edition · IEES 2027</div>
-            <h1>Congress Committees</h1>
-            <p>
-                The Fifth International Congress on Energetic and Environmental Systems
-                brings together institutional representatives and academic experts
-                committed to the organization, scientific excellence and successful
-                delivery of IEES 2027.
+<main class="committees-page">
+<section class="committees-hero">
+<div class="eyebrow">Fifth Edition · IEES 2027</div>
+<h1>IEES 2027 Committees</h1>
+<p>
+                Meet the institutional authorities, conference leadership and academic teams
+                contributing to the organization and scientific quality of the Fifth International
+                Congress on Energetic and Environmental Systems.
             </p>
-        </section>
-
-        <div class="committees-container">
-
-            <section class="committee-intro">
-                <h2>Congress Leadership and Committees</h2>
-                <p>
-                    The congress is supported by a network of institutional leaders,
-                    organizing teams and international experts. Together, these
-                    committees oversee the preparation of the event, the development
-                    of its scientific programme, the evaluation of submitted
-                    contributions and the coordination of publication activities.
-                </p>
-            </section>
-
-            <!-- 01. INSTITUTIONAL SUPPORT -->
-
-            <section class="committee-section" id="auspices">
-                <div class="committee-section-header">
-                    <h2>With the Support of</h2>
-                </div>
-
-                <div class="committee-roles">
-
-                    <article class="committee-role">
-                        <h3>President of the University</h3>
-                        <p class="placeholder-line">Name and official title to be confirmed</p>
-                        <p class="role-detail">University of Gabès · Tunisia</p>
-                    </article>
-
-                    <article class="committee-role">
-                        <h3>Director of the Doctoral School</h3>
-                        <p class="placeholder-line">Name and official title to be confirmed</p>
-                        <p class="role-detail">University of Gabès · Tunisia</p>
-                    </article>
-
-                    <article class="committee-role">
-                        <h3>Director of the Host Institution</h3>
-                        <p class="placeholder-line">Name and official title to be confirmed</p>
-                        <p class="role-detail">Host institution · Tunisia</p>
-                    </article>
-
-                </div>
-
-                <p class="institutional-note">
-                    The names and official titles of institutional representatives
-                    will be published following confirmation by the relevant
-                    authorities.
-                </p>
-            </section>
-
-            <!-- 02. CONGRESS CHAIRS -->
-
-            <section class="committee-section" id="chairs">
-                <div class="committee-section-header">
-                    <h2>Congress Chairs</h2>
-                    <p>
-                        The Congress Chairs provide overall guidance and leadership
-                        for the preparation and implementation of IEES 2027.
-                    </p>
-                </div>
-
-                <div class="committee-roles">
-
-                    <article class="committee-role">
-                        <h3>Honorary Chair</h3>
-                        <p class="placeholder-line">Name to be announced</p>
-                        <p class="role-detail">Institution / University · Country</p>
-                    </article>
-
-                    <article class="committee-role">
-                        <h3>General Chair</h3>
-                        <p class="placeholder-line">Name to be announced</p>
-                        <p class="role-detail">Institution / University · Country</p>
-                    </article>
-
-                    <article class="committee-role">
-                        <h3>General Co-Chairs</h3>
-                        <p class="placeholder-line">Names to be announced</p>
-                        <p class="role-detail">Institutions / Universities · Countries</p>
-                    </article>
-
-                </div>
-            </section>
-
-            <!-- 03. ORGANIZING COMMITTEE -->
-
-            <section class="committee-section" id="organizing">
-                <div class="committee-section-header">
-                    <h2>Organizing Committee</h2>
-                    <p>
-                        The Organizing Committee coordinates the administrative,
-                        logistical and operational arrangements required for the
-                        successful delivery of the congress.
-                    </p>
-                </div>
-
-                <div class="committee-roles">
-
-                    <article class="committee-role">
-                        <h3>Organizing Committee Chairs</h3>
-                        <p class="placeholder-line">Name to be announced</p>
-                        <p class="role-detail">Institution / University · Country</p>
-                    </article>
-
-                    <article class="committee-role">
-                        <h3>Organizing Committee Co-Chairs</h3>
-                        <p class="placeholder-line">Names to be announced</p>
-                        <p class="role-detail">Institutions / Universities · Countries</p>
-                    </article>
-
-                </div>
-
-                <div class="committee-members">
-                    <h3>Organizing Committee Members</h3>
-
-                    <details class="explore-committee">
-                        <summary>Explore Committee Members</summary>
-
-                        <div class="explore-committee-content">
-                            <div class="people-grid">
-
-                                <article class="person-card">
-                                    <h4 class="placeholder-line">Member name</h4>
-                                    <p class="country">Country</p>
-                                </article>
-
-                                <article class="person-card">
-                                    <h4 class="placeholder-line">Member name</h4>
-                                    <p class="country">Country</p>
-                                </article>
-
-                                <article class="person-card">
-                                    <h4 class="placeholder-line">Member name</h4>
-                                    <p class="country">Country</p>
-                                </article>
-
-                            </div>
-                        </div>
-                    </details>
-                </div>
-            </section>
-
-            <!-- 04. SCIENTIFIC COMMITTEE -->
-
-            <section class="committee-section" id="scientific">
-                <div class="committee-section-header">
-                    <h2>Scientific Committee</h2>
-                    <p>
-                        The Scientific Committee brings together international
-                        academic expertise to support the scientific scope,
-                        relevance and quality of the congress.
-                    </p>
-                </div>
-
-                <div class="committee-roles">
-
-                    <article class="committee-role">
-                        <h3>Scientific Committee Chair</h3>
-                        <p class="placeholder-line">Name to be announced</p>
-                        <p class="role-detail">Institution / University · Country</p>
-                    </article>
-
-                    <article class="committee-role">
-                        <h3>Scientific Committee Co-Chairs</h3>
-                        <p class="placeholder-line">Names to be announced</p>
-                        <p class="role-detail">Institutions / Universities · Countries</p>
-                    </article>
-
-                </div>
-
-                <div class="committee-members">
-                    <h3>International Scientific Committee</h3>
-
-                    <details class="explore-committee">
-                        <summary>Explore Scientific Committee Members</summary>
-
-                        <div class="explore-committee-content">
-                            <div class="people-grid">
-
-                                <article class="person-card">
-                                    <h4 class="placeholder-line">Member name</h4>
-                                    <p class="country">Country</p>
-                                </article>
-
-                                <article class="person-card">
-                                    <h4 class="placeholder-line">Member name</h4>
-                                    <p class="country">Country</p>
-                                </article>
-
-                                <article class="person-card">
-                                    <h4 class="placeholder-line">Member name</h4>
-                                    <p class="country">Country</p>
-                                </article>
-
-                            </div>
-                        </div>
-                    </details>
-                </div>
-            </section>
-
-            <!-- 05. TECHNICAL PROGRAMME, PEER REVIEW AND PUBLICATIONS -->
-
-            <section class="committee-section" id="technical-publications">
-
-                <div class="committee-section-header">
-                    <h2>Technical Programme, Peer Review and Publications</h2>
-                    <p>
-                        Dedicated teams contribute to the scientific programme,
-                        the assessment of submitted papers and the preparation
-                        of congress publications.
-                    </p>
-                </div>
-
-                <!-- TECHNICAL PROGRAMME COMMITTEE -->
-
-                <div class="committee-members">
-                    <h3>Technical Programme Committee</h3>
-
-                    <div class="committee-roles">
-
-                        <article class="committee-role">
-                            <h3>Technical Programme Coordination</h3>
-                            <p>
-                                Oversees the development of the scientific programme,
-                                thematic sessions and congress schedule, ensuring
-                                coherence across the different subject areas.
-                            </p>
-                        </article>
-
-                    </div>
-
-                    <div class="people-grid">
-
-                        <article class="person-card">
-                            <h4 class="placeholder-line">Technical Programme Chair</h4>
-                            <p>Name to be announced</p>
-                            <p>Institution / University</p>
-                            <p class="country">Country</p>
-                        </article>
-
-                    </div>
-                </div>
-
-                <!-- PEER REVIEW COMMITTEE -->
-
-                <div class="committee-members">
-                    <h3>Peer Review Committee</h3>
-
-                    <div class="committee-roles">
-
-                        <article class="committee-role">
-                            <h3>Peer Review Coordination</h3>
-                            <p>
-                                Coordinates the evaluation process, including
-                                reviewer assignments, assessment procedures,
-                                review follow-up and the communication of
-                                evaluation outcomes.
-                            </p>
-                        </article>
-
-                    </div>
-
-                    <div class="people-grid">
-
-                        <article class="person-card">
-                            <h4 class="placeholder-line">Peer Review Coordinator</h4>
-                            <p>Name to be announced</p>
-                            <p>Institution / University</p>
-                            <p class="country">Country</p>
-                        </article>
-
-                    </div>
-                </div>
-
-                <!-- PUBLICATIONS COMMITTEE -->
-
-                <div class="committee-members">
-                    <h3>Publications Committee</h3>
-
-                    <div class="committee-roles">
-
-                        <article class="committee-role">
-                            <h3>Publications Coordination</h3>
-                            <p>
-                                Coordinates publication-related activities,
-                                including author instructions, proceedings
-                                preparation, editorial follow-up and liaison
-                                with publication partners.
-                            </p>
-                        </article>
-
-                    </div>
-
-                    <div class="people-grid">
-
-                        <article class="person-card">
-                            <h4 class="placeholder-line">Publications Chair</h4>
-                            <p>Name to be announced</p>
-                            <p>Institution / University</p>
-                            <p class="country">Country</p>
-                        </article>
-
-                    </div>
-                </div>
-
-            </section>
-
-            <!-- 06. INSTITUTIONAL PARTNERS AND SUPPORTING INSTITUTIONS -->
-
-            <section class="committee-section" id="partners">
-                <div class="committee-section-header">
-                    <h2>Institutional Partners and Supporting Institutions</h2>
-                    <p>
-                        IEES 2027 acknowledges the contribution of the academic
-                        institutions, research organizations and partners
-                        supporting the congress.
-                    </p>
-                </div>
-
-                <div class="institutional-grid">
-
-                    <article class="institution-card">
-                        <div class="institution-logo">
-                            <span>LOGO PLACEHOLDER</span>
-                        </div>
-                        <h3>University of Gabès</h3>
-                        <p>Host university · Tunisia</p>
-                    </article>
-
-                    <article class="institution-card">
-                        <div class="institution-logo">
-                            <span>LOGO PLACEHOLDER</span>
-                        </div>
-                        <h3>Doctoral School</h3>
-                        <p>University of Gabès · Tunisia</p>
-                    </article>
-
-                    <article class="institution-card">
-                        <div class="institution-logo">
-                            <span>LOGO PLACEHOLDER</span>
-                        </div>
-                        <h3>Host Institution</h3>
-                        <p>Institutional partner · Tunisia</p>
-                    </article>
-
-                    <article class="institution-card">
-                        <div class="institution-logo">
-                            <span>LOGO PLACEHOLDER</span>
-                        </div>
-                        <h3>Partner Institution</h3>
-                        <p>University / Research Centre · Country</p>
-                    </article>
-
-                    <article class="institution-card">
-                        <div class="institution-logo">
-                            <span>LOGO PLACEHOLDER</span>
-                        </div>
-                        <h3>Partner Institution</h3>
-                        <p>University / Research Centre · Country</p>
-                    </article>
-
-                    <article class="institution-card">
-                        <div class="institution-logo">
-                            <span>LOGO PLACEHOLDER</span>
-                        </div>
-                        <h3>Supporting Organization</h3>
-                        <p>Institution / Organization · Country</p>
-                    </article>
-
-                </div>
-
-                <p class="institutional-note" style="margin-top:20px;">
+</section>
+<div class="committees-container">
+<!-- 01. UNDER THE AUSPICES OF -->
+<details class="committee-section committee-dropdown" id="auspices"><summary class="committee-dropdown-summary"><span class="committee-dropdown-number">01</span><span class="committee-dropdown-title">With the Support of</span><span aria-hidden="true" class="committee-dropdown-toggle">+</span></summary>
+
+<div class="committee-roles">
+<article class="committee-role">
+<h3>President of the University</h3>
+<p class="placeholder-line">Name and official title to be confirmed</p>
+<p class="role-detail">University of Gabès · Tunisia</p>
+</article>
+<article class="committee-role">
+<h3>Director of the Doctoral School</h3>
+<p class="placeholder-line">Name and official title to be confirmed</p>
+<p class="role-detail">University of Gabès · Tunisia</p>
+</article>
+<article class="committee-role">
+<h3>Director of the Host Institution</h3>
+<p class="placeholder-line">Name and official title to be confirmed</p>
+<p class="role-detail">Host institution · Tunisia</p>
+</article>
+</div>
+</details>
+<!-- 02. CONFERENCE CHAIRS -->
+<details class="committee-section committee-dropdown" id="chairs"><summary class="committee-dropdown-summary"><span class="committee-dropdown-number">02</span><span class="committee-dropdown-title">Conference Chairs</span><span aria-hidden="true" class="committee-dropdown-toggle">+</span></summary>
+
+<div class="committee-roles">
+<article class="committee-role">
+<h3>Honorary Chair</h3>
+<p class="placeholder-line">Name to be announced</p>
+<p class="role-detail">Institution / University · Country</p>
+</article>
+<article class="committee-role">
+<h3>General Chair</h3>
+<p class="placeholder-line">Name to be announced</p>
+<p class="role-detail">Institution / University · Country</p>
+</article>
+<article class="committee-role">
+<h3>General Co-Chairs</h3>
+<p class="placeholder-line">Names to be announced</p>
+<p class="role-detail">Institutions / Universities · Countries</p>
+</article>
+</div>
+</details>
+<!-- 03. ORGANIZING COMMITTEE -->
+<details class="committee-section committee-dropdown" id="organizing"><summary class="committee-dropdown-summary"><span class="committee-dropdown-number">03</span><span class="committee-dropdown-title">Organizing Committee</span><span aria-hidden="true" class="committee-dropdown-toggle">+</span></summary>
+
+<div class="committee-roles">
+<article class="committee-role">
+<h3>Organizing Committee Chair</h3>
+<p class="placeholder-line">Name to be announced</p>
+<p class="role-detail">Institution / University · Country</p>
+</article>
+<article class="committee-role">
+<h3>Organizing Committee Co-Chairs</h3>
+<p class="placeholder-line">Names to be announced</p>
+<p class="role-detail">Institutions / Universities · Countries</p>
+</article>
+<article class="committee-role">
+<h3>Committee Members</h3>
+<p class="placeholder-line">Members to be announced</p>
+<p class="role-detail">Institutions / Universities · Countries</p>
+</article>
+</div>
+<div class="committee-members">
+<h3>Organizing Committee Members</h3>
+
+
+<div class="explore-committee-content">
+<div class="people-grid">
+<article class="person-card">
+<h4 class="placeholder-line">Member name</h4>
+<p class="country">Country</p>
+</article>
+<article class="person-card">
+<h4 class="placeholder-line">Member name</h4>
+<p class="country">Country</p>
+</article>
+<article class="person-card">
+<h4 class="placeholder-line">Member name</h4>
+<p class="country">Country</p>
+</article>
+</div>
+</div>
+
+</div>
+</details>
+<!-- 04. SCIENTIFIC COMMITTEE -->
+<details class="committee-section committee-dropdown" id="scientific"><summary class="committee-dropdown-summary"><span class="committee-dropdown-number">04</span><span class="committee-dropdown-title">Scientific Committee</span><span aria-hidden="true" class="committee-dropdown-toggle">+</span></summary>
+
+<div class="committee-roles">
+<article class="committee-role">
+<h3>Scientific Committee Chair</h3>
+<p class="placeholder-line">Name to be announced</p>
+<p class="role-detail">Institution / University · Country</p>
+</article>
+<article class="committee-role">
+<h3>Scientific Committee Co-Chairs</h3>
+<p class="placeholder-line">Names to be announced</p>
+<p class="role-detail">Institutions / Universities · Countries</p>
+</article>
+<article class="committee-role">
+<h3>Scientific Committee Members</h3>
+<p class="placeholder-line">International members to be announced</p>
+<p class="role-detail">Institutions / Universities · Countries</p>
+</article>
+</div>
+<div class="committee-members">
+<h3>International Scientific Committee</h3>
+
+
+<div class="explore-committee-content">
+<div class="people-grid">
+<article class="person-card">
+<h4 class="placeholder-line">Member name</h4>
+<p class="country">Country</p>
+</article>
+<article class="person-card">
+<h4 class="placeholder-line">Member name</h4>
+<p class="country">Country</p>
+</article>
+<article class="person-card">
+<h4 class="placeholder-line">Member name</h4>
+<p class="country">Country</p>
+</article>
+</div>
+</div>
+
+</div>
+</details>
+<!-- 05. TECHNICAL PROGRAMME COMMITTEE -->
+<details class="committee-section committee-dropdown" id="technical-programme"><summary class="committee-dropdown-summary"><span class="committee-dropdown-number">05</span><span class="committee-dropdown-title">Technical Programme Committee</span><span aria-hidden="true" class="committee-dropdown-toggle">+</span></summary>
+
+<div class="committee-roles">
+<article class="committee-role">
+<h3>Technical Programme Chair</h3>
+<p class="placeholder-line">Name to be announced</p>
+</article>
+<article class="committee-role">
+<h3>Technical Programme Co-Chairs</h3>
+<p class="placeholder-line">Names to be announced</p>
+</article>
+<article class="committee-role">
+<h3>Technical Programme Members</h3>
+<p class="placeholder-line">Members to be announced</p>
+</article>
+</div>
+</details>
+<!-- 06. PEER REVIEW COMMITTEE -->
+<details class="committee-section committee-dropdown" id="peer-review"><summary class="committee-dropdown-summary"><span class="committee-dropdown-number">06</span><span class="committee-dropdown-title">Peer Review Committee</span><span aria-hidden="true" class="committee-dropdown-toggle">+</span></summary>
+
+<div class="committee-roles">
+<article class="committee-role">
+<h3>Peer Review Chair</h3>
+<p class="placeholder-line">Name to be announced</p>
+</article>
+<article class="committee-role">
+<h3>Peer Review Co-Chairs</h3>
+<p class="placeholder-line">Names to be announced</p>
+</article>
+<article class="committee-role">
+<h3>Peer Review Committee Members</h3>
+<p class="placeholder-line">Members to be announced</p>
+</article>
+</div>
+</details>
+<!-- 07. PUBLICATIONS COMMITTEE -->
+<details class="committee-section committee-dropdown" id="publications"><summary class="committee-dropdown-summary"><span class="committee-dropdown-number">07</span><span class="committee-dropdown-title">Publications Committee</span><span aria-hidden="true" class="committee-dropdown-toggle">+</span></summary>
+
+<div class="committee-roles">
+<article class="committee-role">
+<h3>Publications Chair</h3>
+<p class="placeholder-line">Name to be announced</p>
+</article>
+<article class="committee-role">
+<h3>Publications Co-Chairs</h3>
+<p class="placeholder-line">Names to be announced</p>
+</article>
+<article class="committee-role">
+<h3>Publications Committee Members</h3>
+<p class="placeholder-line">Members to be announced</p>
+</article>
+</div>
+</details>
+<!-- 08. INSTITUTIONAL PARTNERS AND SUPPORTING INSTITUTIONS -->
+<details class="committee-section committee-dropdown" id="partners"><summary class="committee-dropdown-summary"><span class="committee-dropdown-number">08</span><span class="committee-dropdown-title">Institutional Partners and Supporting Institutions</span><span aria-hidden="true" class="committee-dropdown-toggle">+</span></summary>
+
+<div class="institutional-grid">
+<article class="institution-card">
+<div class="institution-logo">
+<span>LOGO PLACEHOLDER</span>
+</div>
+<h3>University of Gabès</h3>
+<p>Host university · Tunisia</p>
+</article>
+<article class="institution-card">
+<div class="institution-logo">
+<span>LOGO PLACEHOLDER</span>
+</div>
+<h3>Doctoral School</h3>
+<p>University of Gabès · Tunisia</p>
+</article>
+<article class="institution-card">
+<div class="institution-logo">
+<span>LOGO PLACEHOLDER</span>
+</div>
+<h3>Host Institution</h3>
+<p>Institutional partner · Tunisia</p>
+</article>
+<article class="institution-card">
+<div class="institution-logo">
+<span>LOGO PLACEHOLDER</span>
+</div>
+<h3>Partner Institution</h3>
+<p>University / Research Centre · Country</p>
+</article>
+<article class="institution-card">
+<div class="institution-logo">
+<span>LOGO PLACEHOLDER</span>
+</div>
+<h3>Partner Institution</h3>
+<p>University / Research Centre · Country</p>
+</article>
+<article class="institution-card">
+<div class="institution-logo">
+<span>LOGO PLACEHOLDER</span>
+</div>
+<h3>Supporting Organization</h3>
+<p>Institution / Organization · Country</p>
+</article>
+</div>
+<p class="institutional-note" style="margin-top:20px;">
                     To add a logo, replace the “LOGO PLACEHOLDER” text inside an
                     <code>.institution-logo</code> block with an image, for example:
                     <code>&lt;img src="images/university-logo.png" alt="University name logo"&gt;</code>.
                     Keep the image file in your website repository and update the path as needed.
                 </p>
-            </section>
-
-            <!-- AUTHOR GUIDELINES -->
-
-            <section class="committee-note">
-                <p>
-                    For information on manuscript preparation, formatting
-                    requirements and submission procedures, please consult
-                    the official author guidelines.
-                </p>
-
-                <a href="guidelines.html" class="header-button" style="display:inline-flex; margin-top:22px;">
-                    View Author Guidelines <span>↗</span>
-                </a>
-            </section>
-
-        </div>
-    </main>
-
-    <!-- ==========================================
+</details>
+</div>
+</main>
+<!-- ==========================================
          FOOTER
     ========================================== -->
-
-    <footer class="site-footer" id="site-footer">
-        <div class="footer-main">
-
-            <div class="footer-col footer-about">
-                <a href="index.html" class="footer-brand-row">
-                    <img src="./IEES%20LOGO.png" alt="IEES 2027 logo" class="footer-logo-lg">
-                    <span>IEES'27</span>
-                </a>
-
-                <p class="footer-slogan">
+<footer class="site-footer" id="site-footer">
+<div class="footer-main">
+<div class="footer-col footer-about">
+<a class="footer-brand-row" href="index.html">
+<img alt="IEES 2027 logo" class="footer-logo-lg" src="./IEES%20LOGO.png"/>
+<span>IEES'27</span>
+</a>
+<p class="footer-slogan">
                     Support research, innovation and sustainability
                 </p>
-
-                <p class="footer-copyright">
+<p class="footer-copyright">
                     © 2027 IEES 2027. All rights reserved.
                 </p>
-            </div>
-
-            <div class="footer-col">
-                <h3>Contact</h3>
-
-                <ul class="footer-list">
-                    <li><a href="mailto:contact@iees-congress.org">contact@iees-congress.org</a></li>
-                    <li><a href="tel:+21600000000">+216 00 000 000</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-col">
-                <h3>Follow us</h3>
-
-                <div class="footer-socials" aria-label="Social media links">
-                    <a href="index.html" aria-label="LinkedIn">in</a>
-                    <a href="index.html" aria-label="X">𝕏</a>
-                    <a href="index.html" aria-label="Facebook">f</a>
-                    <a href="index.html" aria-label="YouTube">▶</a>
-                </div>
-
-                <form class="footer-subscribe" action="index.html" method="get" onsubmit="return false;">
-                    <label for="footer-subscribe-email" class="sr-only">Subscribe for updates</label>
-                    <input id="footer-subscribe-email" type="email" placeholder="Subscribe for updates">
-                    <button type="submit">Join</button>
-                </form>
-
-                <div class="footer-top-wrap">
-                    <a href="#top" class="footer-back-top">Back to top ↑</a>
-                </div>
-            </div>
-
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-
+</div>
+<div class="footer-col">
+<h3>Contact</h3>
+<ul class="footer-list">
+<li><a href="mailto:contact@iees-congress.org">contact@iees-congress.org</a></li>
+<li><a href="tel:+21600000000">+216 00 000 000</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h3>Follow us</h3>
+<div aria-label="Social media links" class="footer-socials">
+<a aria-label="LinkedIn" href="index.html">in</a>
+<a aria-label="X" href="index.html">𝕏</a>
+<a aria-label="Facebook" href="index.html">f</a>
+<a aria-label="YouTube" href="index.html">▶</a>
+</div>
+<form action="index.html" class="footer-subscribe" method="get" onsubmit="return false;">
+<label class="sr-only" for="footer-subscribe-email">Subscribe for updates</label>
+<input id="footer-subscribe-email" placeholder="Subscribe for updates" type="email"/>
+<button type="submit">Join</button>
+</form>
+<div class="footer-top-wrap">
+<a class="footer-back-top" href="#top">Back to top ↑</a>
+</div>
+</div>
+</div>
+</footer>
+<script src="script.js"></script>
 </body>
 </html>
