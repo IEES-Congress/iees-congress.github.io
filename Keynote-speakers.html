@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,7 +15,7 @@
 
     <style>
         /* ==========================================
-           IEES 2027 - KEYNOTE SPEAKERS PAGE (EMERALD)
+           IEES 2027 - KEYNOTE SPEAKERS PAGE
         ========================================== */
 
         :root {
@@ -45,7 +46,14 @@
 
         .keynotes-hero {
             background-color: var(--emerald-700);
-            background-image: linear-gradient(135deg, rgba(5, 150, 105, 0.45), rgba(4, 120, 87, 0.62)), url('iees-2027-hero-background.webp.jpg');
+            background-image:
+                linear-gradient(
+                    135deg,
+                    rgba(5, 150, 105, 0.45),
+                    rgba(4, 120, 87, 0.62)
+                ),
+                url('iees-2027-hero-background.webp.jpg');
+
             background-size: cover;
             background-position: center;
             color: #ffffff;
@@ -139,7 +147,7 @@
             color: #ffffff;
         }
 
-        /* SPEAKER CARD (CLICKABLE HEADER + HIDDEN RESUME) */
+        /* SPEAKER CARDS */
 
         .speaker-accordion-item {
             scroll-margin-top: 90px;
@@ -303,7 +311,7 @@
             transform: rotate(180deg);
         }
 
-        /* HIDDEN EXPANDABLE DRAWER */
+        /* EXPANDABLE DRAWER */
 
         .speaker-collapse-panel {
             display: none;
@@ -319,7 +327,7 @@
             padding: 24px 28px 28px;
         }
 
-        /* LECTURE RESUME BOX */
+        /* LECTURE RESUME */
 
         .lecture-box {
             background: var(--emerald-50);
@@ -419,7 +427,7 @@
             border-radius: 6px;
         }
 
-        /* SEPARATED ACADEMIC PROFILE BAR */
+        /* ACADEMIC PROFILES */
 
         .speaker-profiles-bar {
             display: flex;
@@ -544,6 +552,18 @@
             .speaker-details-inner {
                 padding: 20px 16px 22px;
             }
+
+            .speaker-header-info h2 {
+                font-size: 18px;
+            }
+
+            .speaker-preview-title {
+                font-size: 13px;
+            }
+
+            .speaker-profiles-bar {
+                align-items: flex-start;
+            }
         }
     </style>
 </head>
@@ -654,14 +674,15 @@
         <section class="keynotes-hero">
 
             <div class="eyebrow">
-                Fifth Edition · IEES 2027 
+                Fifth Edition · IEES 2027
             </div>
 
             <h1>Keynote Speakers</h1>
 
             <p>
-               Discover distinguished researchers and experts sharing
-                their insights on renewable energy, sustainable technologies, and environmental innovation.
+                Discover distinguished researchers and experts sharing
+                their insights on renewable energy, sustainable technologies,
+                and environmental innovation.
             </p>
 
         </section>
@@ -671,16 +692,14 @@
             <!-- INTRODUCTION -->
 
             <section class="keynotes-intro">
-
                 <h2>Meet Our Experts</h2>
-
             </section>
 
             <!-- TOOLBAR -->
 
             <div class="speakers-toolbar">
-                <p class="speakers-toolbar-hint">
-                </p>
+                <p class="speakers-toolbar-hint"></p>
+
                 <button type="button" class="toggle-all-btn" id="toggle-all-speakers">
                     Expand All Resumes
                 </button>
@@ -690,19 +709,28 @@
 
             <article class="speaker-accordion-item" id="speaker-01">
 
-                <div class="speaker-summary-header" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-speaker-01">
+                <div class="speaker-summary-header" role="button" tabindex="0"
+                    aria-expanded="false" aria-controls="panel-speaker-01">
+
                     <div class="speaker-portrait-frame">
-                        <img class="speaker-photo-img" src="./key%201.jpg" data-base="./key%201" alt="Prof. Hatem Dhaouadi portrait">
+                        <img class="speaker-photo-img"
+                            src="./key%201.jpg"
+                            data-base="./key%201"
+                            alt="Prof. Hatem Dhaouadi portrait">
+
                         <div class="speaker-photo-number">01</div>
                         <div class="speaker-photo-caption">Keynote</div>
                     </div>
 
                     <div class="speaker-header-info">
                         <span class="speaker-role-tag">Keynote Speaker</span>
+
                         <h2>Prof. Hatem Dhaouadi</h2>
+
                         <p class="speaker-affiliation">
                             IEES Keynote Speaker · Affiliation & Country
                         </p>
+
                         <p class="speaker-preview-title">
                             <span>Lecture:</span>
                             Keynote Lecture Title — Update with Confirmed Speaker Title
@@ -713,6 +741,7 @@
                         <span class="btn-text">Show Resume</span>
                         <span class="expand-chevron">▼</span>
                     </button>
+
                 </div>
 
                 <div class="speaker-collapse-panel" id="panel-speaker-01">
@@ -720,13 +749,18 @@
 
                         <div class="lecture-box">
                             <span class="lecture-label">Keynote Lecture</span>
+
                             <p class="lecture-title">
                                 Keynote Lecture Title — Update with Confirmed Speaker Title
                             </p>
+
                             <h3 class="lecture-resume-heading">Lecture Resume</h3>
+
                             <p class="lecture-resume-text">
-                                Add the summary/abstract of this keynote lecture here once the speaker confirms the final title and abstract.
+                                Add the summary/abstract of this keynote lecture here
+                                once the speaker confirms the final title and abstract.
                             </p>
+
                             <ul class="lecture-highlights">
                                 <li>Main topic and technical context of the presentation.</li>
                                 <li>Key methods, findings, or system approaches discussed.</li>
@@ -735,11 +769,13 @@
                         </div>
 
                         <h3 class="speaker-bio-heading">Biography</h3>
+
                         <p class="speaker-bio">
                             Add Prof. Hatem Dhaouadi's biography and affiliation details here.
                         </p>
 
                         <span class="speaker-keywords-label">Keywords</span>
+
                         <div class="speaker-keywords">
                             <span>Energy Systems</span>
                             <span>Environmental Engineering</span>
@@ -748,12 +784,16 @@
 
                         <div class="speaker-profiles-bar">
                             <span class="speaker-profiles-title">Academic Profiles</span>
+
                             <div class="speaker-links">
                                 <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">RG</span> ResearchGate <span>↗</span>
+                                    <span class="profile-tag-pill">RG</span>
+                                    ResearchGate <span>↗</span>
                                 </a>
+
                                 <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">GS</span> Google Scholar <span>↗</span>
+                                    <span class="profile-tag-pill">GS</span>
+                                    Google Scholar <span>↗</span>
                                 </a>
                             </div>
                         </div>
@@ -767,19 +807,28 @@
 
             <article class="speaker-accordion-item" id="speaker-02">
 
-                <div class="speaker-summary-header" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-speaker-02">
+                <div class="speaker-summary-header" role="button" tabindex="0"
+                    aria-expanded="false" aria-controls="panel-speaker-02">
+
                     <div class="speaker-portrait-frame">
-                        <img class="speaker-photo-img" src="./key%202.jpg" data-base="./key%202" alt="Dr. Salah Jellali portrait">
+                        <img class="speaker-photo-img"
+                            src="./key%202.jpg"
+                            data-base="./key%202"
+                            alt="Dr. Salah Jellali portrait">
+
                         <div class="speaker-photo-number">02</div>
                         <div class="speaker-photo-caption">Keynote</div>
                     </div>
 
                     <div class="speaker-header-info">
                         <span class="speaker-role-tag">Keynote Speaker</span>
+
                         <h2>Dr. Salah Jellali</h2>
+
                         <p class="speaker-affiliation">
                             IEES Keynote Speaker · Affiliation & Country
                         </p>
+
                         <p class="speaker-preview-title">
                             <span>Lecture:</span>
                             Keynote Lecture Title — Update with Confirmed Speaker Title
@@ -790,6 +839,7 @@
                         <span class="btn-text">Show Resume</span>
                         <span class="expand-chevron">▼</span>
                     </button>
+
                 </div>
 
                 <div class="speaker-collapse-panel" id="panel-speaker-02">
@@ -797,13 +847,18 @@
 
                         <div class="lecture-box">
                             <span class="lecture-label">Keynote Lecture</span>
+
                             <p class="lecture-title">
                                 Keynote Lecture Title — Update with Confirmed Speaker Title
                             </p>
+
                             <h3 class="lecture-resume-heading">Lecture Resume</h3>
+
                             <p class="lecture-resume-text">
-                                Add the summary/abstract of this keynote lecture here once the speaker confirms the final title and abstract.
+                                Add the summary/abstract of this keynote lecture here
+                                once the speaker confirms the final title and abstract.
                             </p>
+
                             <ul class="lecture-highlights">
                                 <li>Main topic and technical context of the presentation.</li>
                                 <li>Key methods, findings, or system approaches discussed.</li>
@@ -812,11 +867,13 @@
                         </div>
 
                         <h3 class="speaker-bio-heading">Biography</h3>
+
                         <p class="speaker-bio">
                             Add Dr. Salah Jellali's biography and affiliation details here.
                         </p>
 
                         <span class="speaker-keywords-label">Keywords</span>
+
                         <div class="speaker-keywords">
                             <span>Environmental Systems</span>
                             <span>Process Engineering</span>
@@ -825,12 +882,16 @@
 
                         <div class="speaker-profiles-bar">
                             <span class="speaker-profiles-title">Academic Profiles</span>
+
                             <div class="speaker-links">
                                 <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">RG</span> ResearchGate <span>↗</span>
+                                    <span class="profile-tag-pill">RG</span>
+                                    ResearchGate <span>↗</span>
                                 </a>
+
                                 <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">GS</span> Google Scholar <span>↗</span>
+                                    <span class="profile-tag-pill">GS</span>
+                                    Google Scholar <span>↗</span>
                                 </a>
                             </div>
                         </div>
@@ -844,19 +905,28 @@
 
             <article class="speaker-accordion-item" id="speaker-03">
 
-                <div class="speaker-summary-header" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-speaker-03">
+                <div class="speaker-summary-header" role="button" tabindex="0"
+                    aria-expanded="false" aria-controls="panel-speaker-03">
+
                     <div class="speaker-portrait-frame">
-                        <img class="speaker-photo-img" src="./key%203.jpg" data-base="./key%203" alt="Prof. Muthanna Al-Dahhan portrait">
+                        <img class="speaker-photo-img"
+                            src="./key%203.jpg"
+                            data-base="./key%203"
+                            alt="Prof. Muthanna Al-Dahhan portrait">
+
                         <div class="speaker-photo-number">03</div>
                         <div class="speaker-photo-caption">Keynote</div>
                     </div>
 
                     <div class="speaker-header-info">
                         <span class="speaker-role-tag">Keynote Speaker</span>
+
                         <h2>Prof. Muthanna Al-Dahhan</h2>
+
                         <p class="speaker-affiliation">
                             IEES Keynote Speaker · Affiliation & Country
                         </p>
+
                         <p class="speaker-preview-title">
                             <span>Lecture:</span>
                             Keynote Lecture Title — Update with Confirmed Speaker Title
@@ -867,6 +937,7 @@
                         <span class="btn-text">Show Resume</span>
                         <span class="expand-chevron">▼</span>
                     </button>
+
                 </div>
 
                 <div class="speaker-collapse-panel" id="panel-speaker-03">
@@ -874,13 +945,18 @@
 
                         <div class="lecture-box">
                             <span class="lecture-label">Keynote Lecture</span>
+
                             <p class="lecture-title">
                                 Keynote Lecture Title — Update with Confirmed Speaker Title
                             </p>
+
                             <h3 class="lecture-resume-heading">Lecture Resume</h3>
+
                             <p class="lecture-resume-text">
-                                Add the summary/abstract of this keynote lecture here once the speaker confirms the final title and abstract.
+                                Add the summary/abstract of this keynote lecture here
+                                once the speaker confirms the final title and abstract.
                             </p>
+
                             <ul class="lecture-highlights">
                                 <li>Main topic and technical context of the presentation.</li>
                                 <li>Key methods, findings, or system approaches discussed.</li>
@@ -889,11 +965,13 @@
                         </div>
 
                         <h3 class="speaker-bio-heading">Biography</h3>
+
                         <p class="speaker-bio">
                             Add Prof. Muthanna Al-Dahhan's biography and affiliation details here.
                         </p>
 
                         <span class="speaker-keywords-label">Keywords</span>
+
                         <div class="speaker-keywords">
                             <span>Multiphase Systems</span>
                             <span>Reaction Engineering</span>
@@ -902,12 +980,16 @@
 
                         <div class="speaker-profiles-bar">
                             <span class="speaker-profiles-title">Academic Profiles</span>
+
                             <div class="speaker-links">
                                 <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">RG</span> ResearchGate <span>↗</span>
+                                    <span class="profile-tag-pill">RG</span>
+                                    ResearchGate <span>↗</span>
                                 </a>
+
                                 <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">GS</span> Google Scholar <span>↗</span>
+                                    <span class="profile-tag-pill">GS</span>
+                                    Google Scholar <span>↗</span>
                                 </a>
                             </div>
                         </div>
@@ -921,19 +1003,28 @@
 
             <article class="speaker-accordion-item" id="speaker-04">
 
-                <div class="speaker-summary-header" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-speaker-04">
+                <div class="speaker-summary-header" role="button" tabindex="0"
+                    aria-expanded="false" aria-controls="panel-speaker-04">
+
                     <div class="speaker-portrait-frame">
-                        <img class="speaker-photo-img" src="./key%204.jpg" data-base="./key%204" alt="Prof. Toufik Boushaki portrait">
+                        <img class="speaker-photo-img"
+                            src="./key%204.jpg"
+                            data-base="./key%204"
+                            alt="Prof. Toufik Boushaki portrait">
+
                         <div class="speaker-photo-number">04</div>
                         <div class="speaker-photo-caption">Keynote</div>
                     </div>
 
                     <div class="speaker-header-info">
                         <span class="speaker-role-tag">Keynote Speaker</span>
+
                         <h2>Prof. Toufik Boushaki</h2>
+
                         <p class="speaker-affiliation">
                             IEES Keynote Speaker · Affiliation & Country
                         </p>
+
                         <p class="speaker-preview-title">
                             <span>Lecture:</span>
                             Keynote Lecture Title — Update with Confirmed Speaker Title
@@ -944,6 +1035,7 @@
                         <span class="btn-text">Show Resume</span>
                         <span class="expand-chevron">▼</span>
                     </button>
+
                 </div>
 
                 <div class="speaker-collapse-panel" id="panel-speaker-04">
@@ -951,13 +1043,18 @@
 
                         <div class="lecture-box">
                             <span class="lecture-label">Keynote Lecture</span>
+
                             <p class="lecture-title">
                                 Keynote Lecture Title — Update with Confirmed Speaker Title
                             </p>
+
                             <h3 class="lecture-resume-heading">Lecture Resume</h3>
+
                             <p class="lecture-resume-text">
-                                Add the summary/abstract of this keynote lecture here once the speaker confirms the final title and abstract.
+                                Add the summary/abstract of this keynote lecture here
+                                once the speaker confirms the final title and abstract.
                             </p>
+
                             <ul class="lecture-highlights">
                                 <li>Main topic and technical context of the presentation.</li>
                                 <li>Key methods, findings, or system approaches discussed.</li>
@@ -966,11 +1063,13 @@
                         </div>
 
                         <h3 class="speaker-bio-heading">Biography</h3>
+
                         <p class="speaker-bio">
                             Add Prof. Toufik Boushaki's biography and affiliation details here.
                         </p>
 
                         <span class="speaker-keywords-label">Keywords</span>
+
                         <div class="speaker-keywords">
                             <span>Thermal Engineering</span>
                             <span>Energy Conversion</span>
@@ -979,12 +1078,16 @@
 
                         <div class="speaker-profiles-bar">
                             <span class="speaker-profiles-title">Academic Profiles</span>
+
                             <div class="speaker-links">
                                 <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">RG</span> ResearchGate <span>↗</span>
+                                    <span class="profile-tag-pill">RG</span>
+                                    ResearchGate <span>↗</span>
                                 </a>
+
                                 <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">GS</span> Google Scholar <span>↗</span>
+                                    <span class="profile-tag-pill">GS</span>
+                                    Google Scholar <span>↗</span>
                                 </a>
                             </div>
                         </div>
@@ -997,148 +1100,264 @@
             <!-- CLOSING NOTE -->
 
             <section class="keynotes-note">
+
                 <h2>Knowledge. Innovation. Collaboration.</h2>
+
                 <p>
                     Join leading researchers and professionals at IEES 2027 in Monastir
                     to exchange ideas, explore scientific advances, and contribute to the
                     development of sustainable energy and environmental solutions.
                 </p>
+
             </section>
 
         </div>
 
     </main>
- <!-- ==========================================
+
+    <!-- ==========================================
          FOOTER
     ========================================== -->
 
     <footer class="site-footer" id="site-footer">
+
         <div class="footer-main">
 
             <div class="footer-col footer-about">
+
                 <a href="index.html" class="footer-brand-row">
                     <img src="./IEES%20LOGO.png" alt="IEES 2027 logo" class="footer-logo-lg">
                     <span>IEES'27</span>
                 </a>
+
                 <p class="footer-slogan">
                     Support research, innovation and sustainability
                 </p>
+
                 <p class="footer-copyright">
                     © 2027 IEES 2027. All rights reserved.
                 </p>
+
             </div>
 
             <div class="footer-col">
+
                 <h3>Contact</h3>
+
                 <ul class="footer-list">
-                    <li><a href="mailto:contact@iees-congress.org">contact@iees-congress.org</a></li>
-                    <li><a href="tel:+21600000000">+216 00 000 000</a></li>
+                    <li>
+                        <a href="mailto:contact@iees-congress.org">
+                            contact@iees-congress.org
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="tel:+21600000000">
+                            +216 00 000 000
+                        </a>
+                    </li>
                 </ul>
+
             </div>
 
             <div class="footer-col">
+
                 <h3>Follow us</h3>
+
                 <div class="footer-socials" aria-label="Social media links">
                     <a href="index.html" aria-label="LinkedIn">in</a>
                     <a href="index.html" aria-label="X">𝕏</a>
                     <a href="index.html" aria-label="Facebook">f</a>
                     <a href="index.html" aria-label="YouTube">▶</a>
                 </div>
+
                 <form class="footer-subscribe" action="index.html" method="get" onsubmit="return false;">
-                    <label for="footer-subscribe-email" class="sr-only">Subscribe for updates</label>
-                    <input id="footer-subscribe-email" type="email" placeholder="Subscribe for updates">
+
+                    <label for="footer-subscribe-email" class="sr-only">
+                        Subscribe for updates
+                    </label>
+
+                    <input
+                        id="footer-subscribe-email"
+                        type="email"
+                        placeholder="Subscribe for updates">
+
                     <button type="submit">Join</button>
+
                 </form>
+
                 <div class="footer-top-wrap">
-                    <a href="#top" class="footer-back-top">Back to top ↑</a>
+                    <a href="#top" class="footer-back-top">
+                        Back to top ↑
+                    </a>
                 </div>
+
             </div>
 
         </div>
+
     </footer>
 
-    <script src="script.js"></script>
-</body>
-
-</html>
-
+    <!-- ==========================================
+         KEYNOTE SPEAKERS JAVASCRIPT
+    ========================================== -->
 
     <script>
-        // Automatically resolve file extension (.jpg, .jpeg, .png, .webp) for key 1..key 4
-        document.querySelectorAll('.speaker-photo-img').forEach(function (img) {
-            const extensions = ['.jpg', '.jpeg', '.png', '.webp'];
-            let attempt = 1;
-            const base = img.getAttribute('data-base');
+        document.addEventListener('DOMContentLoaded', function () {
 
-            img.addEventListener('error', function () {
-                if (attempt < extensions.length) {
-                    img.src = base + extensions[attempt];
-                    attempt++;
-                } else {
-                    img.style.display = 'none';
-                }
-            });
-        });
+            /* --------------------------------------
+               1. AUTOMATIC IMAGE EXTENSION DETECTION
+            -------------------------------------- */
 
-        // Toggle individual speaker resume drawer
-        function setSpeakerOpen(item, open) {
-            const header = item.querySelector('.speaker-summary-header');
-            const btnText = item.querySelector('.speaker-expand-btn .btn-text');
-            item.classList.toggle('is-open', open);
-            if (header) {
-                header.setAttribute('aria-expanded', open ? 'true' : 'false');
-            }
-            if (btnText) {
-                btnText.textContent = open ? 'Hide Resume' : 'Show Resume';
-            }
-        }
+            document.querySelectorAll('.speaker-photo-img').forEach(function (img) {
 
-        document.querySelectorAll('.speaker-accordion-item').forEach(function (item) {
-            const header = item.querySelector('.speaker-summary-header');
-            const btn = item.querySelector('.speaker-expand-btn');
+                const extensions = ['.jpg', '.jpeg', '.png', '.webp'];
+                let attempt = 1;
+                const base = img.getAttribute('data-base');
 
-            function toggleItem(e) {
-                if (e && e.target.closest('a')) return;
-                const willOpen = !item.classList.contains('is-open');
-                setSpeakerOpen(item, willOpen);
-            }
+                img.addEventListener('error', function () {
 
-            if (header) {
-                header.addEventListener('click', toggleItem);
-                header.addEventListener('keydown', function (e) {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        toggleItem(e);
+                    if (attempt < extensions.length) {
+                        img.src = base + extensions[attempt];
+                        attempt++;
+                    } else {
+                        img.style.display = 'none';
                     }
-                });
-            }
 
-            if (btn) {
-                btn.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    toggleItem(e);
                 });
-            }
-        });
 
-        // Expand / Collapse all speaker resumes
-        const toggleAllBtn = document.getElementById('toggle-all-speakers');
-        if (toggleAllBtn) {
-            toggleAllBtn.addEventListener('click', function () {
-                const items = Array.from(document.querySelectorAll('.speaker-accordion-item'));
-                const allOpen = items.every(function (el) {
-                    return el.classList.contains('is-open');
-                });
-                const nextState = !allOpen;
-                items.forEach(function (el) {
-                    setSpeakerOpen(el, nextState);
-                });
-                toggleAllBtn.textContent = nextState ? 'Collapse All Resumes' : 'Expand All Resumes';
             });
-        }
+
+
+            /* --------------------------------------
+               2. OPEN / CLOSE INDIVIDUAL SPEAKER
+            -------------------------------------- */
+
+            function setSpeakerOpen(item, open) {
+
+                const header = item.querySelector('.speaker-summary-header');
+                const btnText = item.querySelector('.speaker-expand-btn .btn-text');
+                const panel = item.querySelector('.speaker-collapse-panel');
+
+                item.classList.toggle('is-open', open);
+
+                if (header) {
+                    header.setAttribute('aria-expanded', open ? 'true' : 'false');
+                }
+
+                if (panel) {
+                    panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+                }
+
+                if (btnText) {
+                    btnText.textContent = open ? 'Hide Resume' : 'Show Resume';
+                }
+
+            }
+
+
+            /* --------------------------------------
+               3. INDIVIDUAL ACCORDION FUNCTIONALITY
+            -------------------------------------- */
+
+            document.querySelectorAll('.speaker-accordion-item').forEach(function (item) {
+
+                const header = item.querySelector('.speaker-summary-header');
+                const btn = item.querySelector('.speaker-expand-btn');
+
+                function toggleItem(e) {
+
+                    if (e && e.target.closest('a')) return;
+
+                    const willOpen = !item.classList.contains('is-open');
+
+                    setSpeakerOpen(item, willOpen);
+
+                }
+
+                if (header) {
+
+                    header.addEventListener('click', function (e) {
+
+                        // The button has its own click handler.
+                        if (e.target.closest('.speaker-expand-btn')) return;
+
+                        toggleItem(e);
+
+                    });
+
+                    header.addEventListener('keydown', function (e) {
+
+                        // Prevent double toggling when the button receives keyboard input.
+                        if (e.target !== header) return;
+
+                        if (e.key === 'Enter' || e.key === ' ') {
+
+                            e.preventDefault();
+                            toggleItem(e);
+
+                        }
+
+                    });
+
+                }
+
+                if (btn) {
+
+                    btn.addEventListener('click', function (e) {
+
+                        e.stopPropagation();
+                        toggleItem(e);
+
+                    });
+
+                }
+
+                // Initialize all speakers as closed.
+                setSpeakerOpen(item, false);
+
+            });
+
+
+            /* --------------------------------------
+               4. EXPAND ALL / COLLAPSE ALL
+            -------------------------------------- */
+
+            const toggleAllBtn = document.getElementById('toggle-all-speakers');
+
+            if (toggleAllBtn) {
+
+                toggleAllBtn.addEventListener('click', function () {
+
+                    const items = Array.from(
+                        document.querySelectorAll('.speaker-accordion-item')
+                    );
+
+                    if (items.length === 0) return;
+
+                    const allOpen = items.every(function (item) {
+                        return item.classList.contains('is-open');
+                    });
+
+                    const nextState = !allOpen;
+
+                    items.forEach(function (item) {
+                        setSpeakerOpen(item, nextState);
+                    });
+
+                    toggleAllBtn.textContent = nextState
+                        ? 'Collapse All Resumes'
+                        : 'Expand All Resumes';
+
+                });
+
+            }
+
+        });
     </script>
+
+    <!-- Main website JavaScript: included only once -->
     <script src="script.js"></script>
 
 </body>
-
 </html>
