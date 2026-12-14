@@ -12,75 +12,50 @@
     <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
     <link rel="stylesheet" href="style.css">
 
-    <!-- TARGET AUDIENCE: ADDITIONAL STYLING ONLY -->
+    <!-- TARGET AUDIENCE STYLING -->
     <style>
-        .welcome-target-audience {
-            margin: 35px 0 30px;
+        .audience-paragraph {
+            line-height: 1.9;
+            margin-top: 18px;
+            margin-bottom: 22px;
         }
 
-        .welcome-target-audience h2 {
-            color: var(--emerald-800, #065f46);
-            font-size: 25px;
-            margin: 0 0 10px;
+        .audience-highlight {
+            display: inline;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
         }
 
-        .welcome-target-audience .audience-intro {
-            color: var(--text-muted, #4b6b60);
-            line-height: 1.75;
-            margin: 0 0 20px;
+        .audience-academic {
+            color: #047857;
+            background: rgba(5, 150, 105, 0.09);
         }
 
-        .welcome-audience-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
+        .audience-industry {
+            color: #2563eb;
+            background: rgba(37, 99, 235, 0.08);
         }
 
-        .welcome-audience-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-height: 70px;
-            padding: 15px 16px;
-            background: var(--surface-bg, #f4fbf8);
-            border: 1px solid var(--border-soft, #d1e7dd);
-            border-radius: 9px;
-            color: var(--text-dark, #0f2922);
-            font-size: 14px;
-            font-weight: 650;
-            line-height: 1.5;
-            transition: transform 0.2s ease, border-color 0.2s ease,
-                        box-shadow 0.2s ease;
+        .audience-stakeholders {
+            color: #a16207;
+            background: rgba(202, 138, 4, 0.10);
         }
 
-        .welcome-audience-item:hover {
-            transform: translateY(-3px);
-            border-color: var(--emerald-600, #059669);
-            box-shadow: 0 5px 16px rgba(5, 150, 105, 0.09);
+        .audience-students {
+            color: #7c3aed;
+            background: rgba(124, 58, 237, 0.08);
         }
 
-        .welcome-audience-dot {
-            flex-shrink: 0;
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            background: var(--emerald-600, #059669);
-            box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.10);
-        }
-
-        @media (max-width: 780px) {
-            .welcome-audience-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 480px) {
-            .welcome-audience-grid {
-                grid-template-columns: 1fr;
+        @media (max-width: 600px) {
+            .audience-paragraph {
+                line-height: 1.85;
             }
 
-            .welcome-target-audience h2 {
-                font-size: 22px;
+            .audience-highlight {
+                padding: 1px 3px;
             }
         }
     </style>
@@ -179,14 +154,25 @@
 
 <main>
 
+    <!-- HERO SECTION -->
+
     <section class="page-hero" id="iees27-hero" style="background-image: linear-gradient(135deg, rgba(5, 150, 105, 0.35), rgba(4, 120, 87, 0.45)), url('iees-2027-hero-background.webp.jpg'); background-size: cover; background-position: center; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);">
+
         <p class="eyebrow">Fifth Edition <span>·</span> IEES 2027</p>
+
         <h1>Welcome to IEES</h1>
+
         <p>
             Welcome to the International Congress on Energetic and Environmental Systems
         </p>
-        <p>Shaping a Sustainable Energy and Environmental Future</p>
+
+        <p>
+            Shaping a Sustainable Energy and Environmental Future
+        </p>
+
     </section>
+
+    <!-- WELCOME MESSAGE -->
 
     <section class="page-content" id="welcome-letter">
         <div class="content-card">
@@ -199,59 +185,31 @@
                 On behalf of the Organizing Committees, it is our pleasure to cordially invite you to take part in the <strong>5th International Congress on Energetic and Environmental Systems (IEES 2027)</strong>, taking place from <strong>May 11 to May 16, 2027</strong>, in <strong>Monastir, Tunisia</strong>.
             </p>
 
-            <p>
-                Building on the momentum of its previous editions, IEES 2027 serves as a dedicated international platform for presenting and discussing recent breakthroughs, engineering solutions, and scientific research in energetic and environmental systems across the world (see <a href="topics.html">Congress Topics</a>). The congress welcomes original research contributions for peer-reviewed publication in indexed conference proceedings (see <a href="proceedings.html">Congress Proceedings</a>) and dedicated special issues of collaborating international journals (see <a href="publication-partners.html">Publication Partners</a>).
+            <!-- CONGRESS DESCRIPTION AND TARGET AUDIENCE -->
+
+            <p class="audience-paragraph">
+                Building on the momentum of its previous editions, IEES 2027 serves as a dedicated international platform for presenting and discussing recent breakthroughs, engineering solutions, and scientific research in energetic and environmental systems. It brings together a diverse community of
+                <span class="audience-highlight audience-academic">academics, researchers and junior and senior scientists</span>,
+                <span class="audience-highlight audience-industry">engineers and industry professionals</span>,
+                <span class="audience-highlight audience-stakeholders">policymakers, stakeholders and entrepreneurs</span>,
+                as well as
+                <span class="audience-highlight audience-students">postgraduate students, including PhD and Master's candidates</span>,
+                fostering interdisciplinary exchange and strengthening collaboration between academia, research institutions, industry, and the wider professional community (see <a href="topics.html">Congress Topics</a>).
             </p>
+
+            <!-- PUBLICATION OPPORTUNITIES -->
+
+            <p>
+                The congress welcomes original research contributions for peer-reviewed publication in indexed conference proceedings (see <a href="proceedings.html">Congress Proceedings</a>) and dedicated special issues of collaborating international journals (see <a href="publication-partners.html">Publication Partners</a>).
+            </p>
+
+            <!-- PARTICIPATION -->
 
             <p>
                 Your participation, whether in person or virtually, will enrich the scientific dialogue through technical presentations, keynote exchanges, and collaborative networking with peers from academia and industry (see <a href="scientific-programme.html">Scientific Programme</a> and <a href="keynote-speakers.html">Keynote Speakers</a>).
             </p>
 
-            <!-- TARGET AUDIENCE: NEW SECTION -->
-
-            <section class="welcome-target-audience" aria-labelledby="welcome-audience-heading">
-
-                <h2 id="welcome-audience-heading">Target Audience</h2>
-
-                <p class="audience-intro">
-                    IEES 2027 welcomes participants from academia, research institutions, industry, and the wider scientific and professional community, including:
-                </p>
-
-                <div class="welcome-audience-grid">
-
-                    <div class="welcome-audience-item">
-                        <span class="welcome-audience-dot"></span>
-                        <span>Industry Executives &amp; Engineers</span>
-                    </div>
-
-                    <div class="welcome-audience-item">
-                        <span class="welcome-audience-dot"></span>
-                        <span>Junior &amp; Senior Scientists</span>
-                    </div>
-
-                    <div class="welcome-audience-item">
-                        <span class="welcome-audience-dot"></span>
-                        <span>Stakeholders &amp; Policy Makers</span>
-                    </div>
-
-                    <div class="welcome-audience-item">
-                        <span class="welcome-audience-dot"></span>
-                        <span>Professionals &amp; Academics</span>
-                    </div>
-
-                    <div class="welcome-audience-item">
-                        <span class="welcome-audience-dot"></span>
-                        <span>Start-ups &amp; Entrepreneurs</span>
-                    </div>
-
-                    <div class="welcome-audience-item">
-                        <span class="welcome-audience-dot"></span>
-                        <span>PhD &amp; Master's Students</span>
-                    </div>
-
-                </div>
-
-            </section>
+            <!-- CLOSING -->
 
             <p>
                 We would be honored by your presence and contribution to making IEES 2027 a meaningful and memorable gathering in Monastir.
@@ -265,6 +223,8 @@
                 <strong>The IEES'27 Organizing Committees</strong>
             </p>
 
+            <!-- QUICK LINKS -->
+
             <div class="programme-links" id="explore-more">
                 <a href="call-for-papers.html">Call for papers <span>→</span></a>
                 <a href="topics.html">Congress topics <span>→</span></a>
@@ -276,6 +236,8 @@
 
 </main>
 
+<!-- FOOTER -->
+
 <footer class="site-footer" id="site-footer">
     <div class="footer-main">
 
@@ -284,9 +246,11 @@
                 <img src="./IEES%20LOGO.png" alt="IEES 2027 logo" class="footer-logo-lg">
                 <span>IEES'27</span>
             </a>
+
             <p class="footer-slogan">
                 Support research, innovation and sustainability
             </p>
+
             <p class="footer-copyright">
                 © 2027 IEES 2027. All rights reserved.
             </p>
@@ -302,17 +266,20 @@
 
         <div class="footer-col">
             <h3>Follow us</h3>
+
             <div class="footer-socials" aria-label="Social media links">
                 <a href="index.html" aria-label="LinkedIn">in</a>
                 <a href="index.html" aria-label="X">𝕏</a>
                 <a href="index.html" aria-label="Facebook">f</a>
                 <a href="index.html" aria-label="YouTube">▶</a>
             </div>
+
             <form class="footer-subscribe" action="index.html" method="get" onsubmit="return false;">
                 <label for="footer-subscribe-email" class="sr-only">Subscribe for updates</label>
                 <input id="footer-subscribe-email" type="email" placeholder="Subscribe for updates">
                 <button type="submit">Join</button>
             </form>
+
             <div class="footer-top-wrap">
                 <a href="#top" class="footer-back-top">Back to top ↑</a>
             </div>
@@ -322,5 +289,6 @@
 </footer>
 
 <script src="script.js"></script>
+
 </body>
 </html>
