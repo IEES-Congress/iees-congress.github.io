@@ -44,10 +44,10 @@
         .committee-index a { display:inline-flex; align-items:center; padding:9px 14px; border:1px solid var(--iees-line); border-radius:30px; background:#fff; color:var(--iees-deep); text-decoration:none; font-size:12px; font-weight:700; transition:.2s ease; }
         .committee-index a:hover { border-color:var(--iees-green); background:var(--iees-mint); transform:translateY(-2px); }
         .committee-section { scroll-margin-top:100px; margin:0 0 64px; }
-        .section-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:23px; padding-bottom:16px; border-bottom:1px solid var(--iees-line); }
+        .section-heading { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,420px); align-items:center; column-gap:28px; row-gap:12px; margin-bottom:23px; padding-bottom:16px; border-bottom:1px solid var(--iees-line); }
         .section-heading .section-kicker { display:block; color:var(--iees-green); font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; margin-bottom:7px; }
         .section-heading h2 { color:var(--iees-forest); font-size:clamp(23px,3vw,30px); line-height:1.2; margin:0; }
-        .section-heading p { max-width:420px; color:var(--iees-muted); font-size:13px; line-height:1.65; margin:0; }
+        .section-heading p { max-width:420px; justify-self:end; text-align:right; color:var(--iees-muted); font-size:13px; line-height:1.7; margin:0; }
         .support-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
         .support-card { position:relative; background:#fff; border:1px solid var(--iees-line); border-radius:12px; padding:23px 22px 21px; box-shadow:0 8px 24px rgba(11,73,52,.035); }
         .support-card::before { content:""; position:absolute; left:0; top:18px; bottom:18px; width:3px; border-radius:0 4px 4px 0; background:var(--iees-bright); }
@@ -69,7 +69,7 @@
         .panel-top p { color:var(--iees-muted); font-size:12px; margin:0; }
         .panel-count { flex:0 0 auto; border-radius:30px; background:var(--iees-mint); color:var(--iees-deep); padding:7px 11px; font-size:10px; font-weight:800; letter-spacing:.5px; }
         .committee-people { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding:20px 22px 22px; }
-        .person-entry { display:flex; align-items:flex-start; gap:12px; padding:14px; border:1px solid #e5f0ea; border-radius:9px; background:#fbfefc; min-width:0; }
+        .person-entry { display:flex; align-items:center; gap:0; padding:16px 18px; border:1px solid #e5f0ea; border-radius:9px; background:#fbfefc; min-width:0; }
         .person-mark { display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px; border-radius:9px; background:var(--iees-mint); color:var(--iees-green); font-size:12px; font-weight:800; }
         .person-entry h4 { color:var(--iees-forest); font-size:13px; line-height:1.4; margin:1px 0 4px; }
         .person-entry p { color:var(--iees-muted); font-size:11px; line-height:1.5; margin:0; }
@@ -98,7 +98,7 @@
         .committee-cta p { max-width:670px; color:rgba(255,255,255,.82); font-size:13px; line-height:1.7; margin:0; }
         .committee-cta a { display:inline-flex; align-items:center; gap:9px; flex:0 0 auto; padding:12px 17px; border-radius:7px; background:#fff; color:var(--iees-forest); text-decoration:none; font-size:12px; font-weight:800; transition:transform .2s ease; }
         .committee-cta a:hover { transform:translateY(-2px); }
-        @media(max-width:900px) { .support-grid,.leadership-grid,.committee-people,.technical-grid,.institution-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .section-heading { align-items:flex-start; flex-direction:column; } }
+        @media(max-width:900px) { .support-grid,.leadership-grid,.committee-people,.technical-grid,.institution-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .section-heading { grid-template-columns:1fr; align-items:start; } .section-heading p { justify-self:start; text-align:left; max-width:100%; } }
         @media(max-width:600px) { .committees-hero { padding:66px 20px 62px; } .committees-container { width:calc(100% - 32px); padding:42px 0 55px; } .committee-index { justify-content:flex-start; margin-bottom:45px; } .support-grid,.leadership-grid,.committee-people,.technical-grid,.institution-grid { grid-template-columns:1fr; } .panel-top { align-items:flex-start; padding:18px; } .committee-people,.accordion-content { padding:15px; } .committee-accordion summary { padding:16px 18px; } .committee-cta { align-items:flex-start; flex-direction:column; padding:24px 21px; } .institution-card { min-height:100px; } }
     </style>
 </head>
@@ -247,12 +247,12 @@
             <div class="committee-panel">
                 <div class="panel-top"><div><h3>Organizing Committee Members</h3><p>Committee members and their institutional affiliations.</p></div><span class="panel-count">MEMBERS DIRECTORY</span></div>
                 <details class="committee-accordion"><summary>Explore Organizing Committee Members</summary><div class="accordion-content"><p class="accordion-note">The following entries are editable placeholders. Add each confirmed member's name, institution and country before publication.</p><div class="committee-people">
-                    <article class="person-entry"><span class="person-mark">01</span><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">02</span><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">03</span><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">04</span><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">05</span><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">06</span><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
                 </div></div></details>
             </div>
         </section>
@@ -267,21 +267,21 @@
             <div class="committee-panel">
                 <div class="panel-top"><div><h3>International Scientific Committee</h3><p>Researchers and academic experts contributing to the congress themes.</p></div><span class="panel-count">INTERNATIONAL NETWORK</span></div>
                 <details class="committee-accordion"><summary>Explore Scientific Committee Members</summary><div class="accordion-content"><p class="accordion-note">Add confirmed committee members below. The country and institutional affiliation should be checked with each member before the website is published.</p><div class="committee-people">
-                    <article class="person-entry"><span class="person-mark">01</span><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">02</span><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">03</span><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">04</span><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">05</span><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">06</span><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">07</span><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">08</span><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">09</span><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
+                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
                 </div></div></details>
             </div>
         </section>
 
         <section class="committee-section" id="technical-committee">
-            <div class="section-heading"><div><span class="section-kicker">Programme and editorial coordination</span><h2>Technical Programme, Peer Review and Publications Committee</h2></div></div>
+            <div class="section-heading"><div><span class="section-kicker">Programme and editorial coordination</span><h2>Technical Programme, Peer Review and Publications Committee</h2></div><p>Coordinating the technical sessions, peer-review process and publication activities to ensure a coherent and high-quality congress programme.</p></div>
             <div class="technical-grid">
                 <article class="technical-card"><span class="num">01</span><h3>Technical Programme</h3><p>Coordination of thematic tracks, technical sessions, session chairs and the overall scientific programme.</p></article>
                 <article class="technical-card"><span class="num">02</span><h3>Peer Review</h3><p>Coordination of reviewer assignments, evaluation procedures, review follow-up and consistency of assessment.</p></article>
