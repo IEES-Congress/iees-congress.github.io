@@ -8,7 +8,7 @@
 
     <title>Congress Committees | IEES 2027</title>
 
-    <meta name="description" content="Meet the institutional leadership, congress chairs, organizing, scientific, technical review, and publication committees of IEES 2027.">
+    <meta name="description" content="Discover the institutional leadership, congress chairs, organizing committee, international scientific committee, technical programme, peer review and publications teams of IEES 2027.">
 
     <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
     <link rel="stylesheet" href="style.css">
@@ -44,7 +44,11 @@
 
         .committees-hero {
             background-color: var(--emerald-700);
-            background-image: linear-gradient(135deg, rgba(5, 150, 105, 0.45), rgba(4, 120, 87, 0.62)), url('iees-2027-hero-background.webp.jpg');
+            background-image: linear-gradient(
+                135deg,
+                rgba(5, 150, 105, 0.45),
+                rgba(4, 120, 87, 0.62)
+            ), url('iees-2027-hero-background.webp.jpg');
             background-size: cover;
             background-position: center;
             color: #ffffff;
@@ -96,54 +100,6 @@
 
         .committee-intro p {
             line-height: 1.8;
-            color: var(--text-muted);
-            margin: 0;
-        }
-
-        /* ==========================================
-           SECTION NAVIGATION
-        ========================================== */
-
-        .committee-navigation {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-bottom: 65px;
-        }
-
-        .committee-nav-card {
-            background: var(--surface-card);
-            border: 1px solid var(--border-soft);
-            border-radius: 10px;
-            padding: 22px;
-            text-decoration: none;
-            color: var(--text-dark);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.05);
-        }
-
-        .committee-nav-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--emerald-600);
-            box-shadow: 0 12px 26px rgba(5, 150, 105, 0.12);
-        }
-
-        .committee-nav-card .number {
-            color: var(--emerald-600);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1.8px;
-        }
-
-        .committee-nav-card h3 {
-            font-size: 18px;
-            margin: 10px 0 8px;
-            color: var(--emerald-900);
-        }
-
-        .committee-nav-card p {
-            font-size: 13px;
-            line-height: 1.65;
             color: var(--text-muted);
             margin: 0;
         }
@@ -201,6 +157,15 @@
             border: 1px solid var(--border-soft);
             border-top: 3px solid var(--emerald-600);
             box-shadow: 0 5px 18px rgba(5, 150, 105, 0.05);
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease,
+                        border-color 0.25s ease;
+        }
+
+        .committee-role:hover {
+            transform: translateY(-4px);
+            border-color: var(--emerald-600);
+            box-shadow: 0 12px 25px rgba(5, 150, 105, 0.11);
         }
 
         .committee-role h3 {
@@ -223,6 +188,13 @@
             padding: 28px;
             margin-top: 24px;
             box-shadow: 0 5px 18px rgba(5, 150, 105, 0.04);
+            transition: box-shadow 0.25s ease,
+                        border-color 0.25s ease;
+        }
+
+        .committee-members:hover {
+            border-color: #a7d9c2;
+            box-shadow: 0 9px 24px rgba(5, 150, 105, 0.08);
         }
 
         .committee-members h3 {
@@ -252,6 +224,17 @@
             border: 1px solid var(--border-soft);
             border-radius: 8px;
             padding: 18px 20px;
+            transition: transform 0.25s ease,
+                        background-color 0.25s ease,
+                        border-color 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .person-card:hover {
+            transform: translateY(-3px);
+            background: #f0fdf6;
+            border-color: #9bcdb8;
+            box-shadow: 0 8px 18px rgba(5, 150, 105, 0.08);
         }
 
         .person-card h4 {
@@ -317,69 +300,24 @@
         .explore-committee-content {
             padding: 24px;
             background: var(--surface-card);
+            animation: committeeReveal 0.3s ease;
+        }
+
+        @keyframes committeeReveal {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* ==========================================
-           FINAL MESSAGE
+           INSTITUTIONAL PARTNERS
         ========================================== */
-
-        .committee-note {
-            background: var(--emerald-50);
-            border: 1px solid var(--border-soft);
-            border-radius: 10px;
-            padding: 35px 30px;
-            text-align: center;
-        }
-
-        .committee-note h2 {
-            color: var(--emerald-900);
-            margin: 0 0 12px;
-        }
-
-        .committee-note p {
-            color: var(--text-muted);
-            line-height: 1.8;
-            margin: 0 auto;
-            max-width: 760px;
-        }
-
-        /* ==========================================
-           RESPONSIVE DESIGN
-        ========================================== */
-
-        @media (max-width: 900px) {
-            .committee-navigation,
-            .committee-roles,
-            .people-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 600px) {
-            .committees-hero {
-                padding: 60px 20px;
-            }
-
-            .committee-navigation,
-            .committee-roles,
-            .people-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .committees-container {
-                padding: 40px 18px 55px;
-            }
-
-            .committee-members {
-                padding: 20px;
-            }
-
-            .committee-section-header h2 {
-                font-size: 25px;
-            }
-        }
-
-        /* Institutional recognition and partner logo area */
 
         .institutional-note {
             color: var(--text-muted);
@@ -401,6 +339,15 @@
             padding: 22px;
             text-align: center;
             box-shadow: 0 5px 18px rgba(5, 150, 105, 0.045);
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease,
+                        border-color 0.25s ease;
+        }
+
+        .institution-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--emerald-600);
+            box-shadow: 0 12px 24px rgba(5, 150, 105, 0.10);
         }
 
         .institution-logo {
@@ -450,15 +397,81 @@
             font-size: 13px;
         }
 
+        /* ==========================================
+           FINAL MESSAGE
+        ========================================== */
+
+        .committee-note {
+            background: var(--emerald-50);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 35px 30px;
+            text-align: center;
+        }
+
+        .committee-note h2 {
+            color: var(--emerald-900);
+            margin: 0 0 12px;
+        }
+
+        .committee-note p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin: 0 auto;
+            max-width: 760px;
+        }
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+        ========================================== */
+
         @media (max-width: 900px) {
+            .committee-roles,
+            .people-grid,
             .institutional-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 600px) {
+            .committees-hero {
+                padding: 60px 20px;
+            }
+
+            .committee-roles,
+            .people-grid,
             .institutional-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .committees-container {
+                padding: 40px 18px 55px;
+            }
+
+            .committee-members {
+                padding: 20px;
+            }
+
+            .committee-section-header h2 {
+                font-size: 25px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .committee-role,
+            .person-card,
+            .institution-card,
+            .committee-members,
+            .explore-committee summary {
+                transition: none;
+            }
+
+            .explore-committee-content {
+                animation: none;
             }
         }
 
@@ -570,24 +583,31 @@
             <div class="eyebrow">Fifth Edition · IEES 2027</div>
             <h1>Congress Committees</h1>
             <p>
-                Meet the institutional authorities, congress leadership and international
-                academic teams contributing to the organization, scientific quality and
-                successful delivery of the Fifth International Congress on Energetic and
-                Environmental Systems.
+                The Fifth International Congress on Energetic and Environmental Systems
+                brings together institutional representatives and academic experts
+                committed to the organization, scientific excellence and successful
+                delivery of IEES 2027.
             </p>
         </section>
 
         <div class="committees-container">
 
             <section class="committee-intro">
-                <h2>People and Institutions Behind IEES 2027</h2>
+                <h2>Congress Leadership and Committees</h2>
+                <p>
+                    The congress is supported by a network of institutional leaders,
+                    organizing teams and international experts. Together, these
+                    committees oversee the preparation of the event, the development
+                    of its scientific programme, the evaluation of submitted
+                    contributions and the coordination of publication activities.
+                </p>
             </section>
 
-            <!-- 01. UNDER THE AUSPICES OF -->
+            <!-- 01. INSTITUTIONAL SUPPORT -->
 
             <section class="committee-section" id="auspices">
                 <div class="committee-section-header">
-                    <h2>Under the Auspices of</h2>
+                    <h2>With the Support of</h2>
                 </div>
 
                 <div class="committee-roles">
@@ -613,8 +633,9 @@
                 </div>
 
                 <p class="institutional-note">
-                    Names and titles in this section should be published only after the
-                    relevant authorities have formally confirmed their endorsement.
+                    The names and official titles of institutional representatives
+                    will be published following confirmation by the relevant
+                    authorities.
                 </p>
             </section>
 
@@ -623,6 +644,10 @@
             <section class="committee-section" id="chairs">
                 <div class="committee-section-header">
                     <h2>Congress Chairs</h2>
+                    <p>
+                        The Congress Chairs provide overall guidance and leadership
+                        for the preparation and implementation of IEES 2027.
+                    </p>
                 </div>
 
                 <div class="committee-roles">
@@ -653,6 +678,11 @@
             <section class="committee-section" id="organizing">
                 <div class="committee-section-header">
                     <h2>Organizing Committee</h2>
+                    <p>
+                        The Organizing Committee coordinates the administrative,
+                        logistical and operational arrangements required for the
+                        successful delivery of the congress.
+                    </p>
                 </div>
 
                 <div class="committee-roles">
@@ -706,6 +736,11 @@
             <section class="committee-section" id="scientific">
                 <div class="committee-section-header">
                     <h2>Scientific Committee</h2>
+                    <p>
+                        The Scientific Committee brings together international
+                        academic expertise to support the scientific scope,
+                        relevance and quality of the congress.
+                    </p>
                 </div>
 
                 <div class="committee-roles">
@@ -760,6 +795,11 @@
 
                 <div class="committee-section-header">
                     <h2>Technical Programme, Peer Review and Publications</h2>
+                    <p>
+                        Dedicated teams contribute to the scientific programme,
+                        the assessment of submitted papers and the preparation
+                        of congress publications.
+                    </p>
                 </div>
 
                 <!-- TECHNICAL PROGRAMME COMMITTEE -->
@@ -772,7 +812,9 @@
                         <article class="committee-role">
                             <h3>Technical Programme Coordination</h3>
                             <p>
-                                Development of the technical sessions, thematic tracks and session schedule.
+                                Oversees the development of the scientific programme,
+                                thematic sessions and congress schedule, ensuring
+                                coherence across the different subject areas.
                             </p>
                         </article>
 
@@ -800,7 +842,10 @@
                         <article class="committee-role">
                             <h3>Peer Review Coordination</h3>
                             <p>
-                                Coordination of reviewer assignments, evaluation procedures and review follow-up.
+                                Coordinates the evaluation process, including
+                                reviewer assignments, assessment procedures,
+                                review follow-up and the communication of
+                                evaluation outcomes.
                             </p>
                         </article>
 
@@ -828,7 +873,10 @@
                         <article class="committee-role">
                             <h3>Publications Coordination</h3>
                             <p>
-                                Proceedings preparation, author instructions and liaison with publication partners.
+                                Coordinates publication-related activities,
+                                including author instructions, proceedings
+                                preparation, editorial follow-up and liaison
+                                with publication partners.
                             </p>
                         </article>
 
@@ -853,6 +901,11 @@
             <section class="committee-section" id="partners">
                 <div class="committee-section-header">
                     <h2>Institutional Partners and Supporting Institutions</h2>
+                    <p>
+                        IEES 2027 acknowledges the contribution of the academic
+                        institutions, research organizations and partners
+                        supporting the congress.
+                    </p>
                 </div>
 
                 <div class="institutional-grid">
@@ -919,8 +972,9 @@
 
             <section class="committee-note">
                 <p>
-                    Consult the author guidelines for information on manuscript preparation,
-                    formatting requirements and submission procedures.
+                    For information on manuscript preparation, formatting
+                    requirements and submission procedures, please consult
+                    the official author guidelines.
                 </p>
 
                 <a href="guidelines.html" class="header-button" style="display:inline-flex; margin-top:22px;">
