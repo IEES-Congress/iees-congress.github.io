@@ -398,3 +398,72 @@ label { display: block; margin-bottom: 7px; color: var(--ink); font-weight: 650;
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     .hero-section::before { animation: none; }
 }
+
+
+/* =========================================================
+   IEES 2027 — HOMEPAGE REFINEMENTS
+   Inspired by the clear congress hierarchy of FutureEnergy 2027.
+   ========================================================= */
+.site-header { border-bottom-color: rgba(28,176,143,.18); }
+.header-container { gap: 20px; }
+.logo { max-width: 125px; }
+.logo img { max-width: 116px; max-height: 79px; }
+.nav-links { gap: clamp(14px, 1.7vw, 27px); }
+.nav-link { min-height: 50px; font-size: 14.5px; font-weight: 750; letter-spacing: -.01em; }
+.nav-link::after { bottom: 0; height: 3px; border-radius: 3px 3px 0 0; }
+.dropdown-menu { min-width: 238px; padding: 9px 0 11px; border-top-width: 4px; border-radius: 0 0 12px 12px; box-shadow: 0 20px 42px rgba(8,55,42,.15); }
+.dropdown-menu a { padding: 12px 21px; font-size: 14px; }
+.dropdown-menu a:hover, .dropdown-menu a:focus-visible { padding-left: 26px; background: #F0FAF5; }
+.header-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.header-button { min-height: 45px; padding: 0 17px; border-radius: 6px; font-size: 13px; }
+.header-submit { border-color: var(--green-700); background: var(--green-700); }
+.header-register { border-color: var(--orange); background: var(--orange); color: #FFF; }
+.header-register:hover { border-color: #A96022; background: #A96022; box-shadow: 0 8px 20px rgba(199,123,54,.2); }
+.header-register span { color: #FFE4C6; }
+.hero-content { width: min(100%, 1120px); }
+.hero-content h1 { max-width: 1080px; font-size: clamp(2.65rem, 5.1vw, 4.7rem); letter-spacing: -.048em; }
+.hero-title-emerald { color: #76E0BE; }
+.hero-buttons { gap: 14px; }
+.hero-buttons .button { min-width: 188px; min-height: 54px; }
+.button-primary { color: #063D31; }
+.button-glass { border-color: rgba(255,255,255,.72); }
+.button-outline-light { flex: 0 0 auto; border-color: rgba(255,255,255,.72); background: transparent; color: #FFF; }
+.button-outline-light:hover { border-color: var(--orange-light); background: rgba(199,123,54,.2); }
+.submission-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 11px; }
+.site-footer { border-top: 3px solid var(--orange); background: #064B3D; }
+.footer-main { display: flex; min-height: 105px; align-items: center; justify-content: space-between; gap: 24px; padding-top: 17px; padding-bottom: 17px; }
+.footer-brand-row { gap: 12px; margin: 0; font-size: 12px; line-height: 1.35; }
+.footer-brand-row img { max-width: 57px; max-height: 53px; }
+.footer-email { color: #DDF7EC; font-size: 13px; font-weight: 700; }
+.footer-email:hover { color: var(--orange-light); }
+.footer-socials { display: flex; align-items: center; gap: 9px; }
+.footer-socials a { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; color: #FFF; font-family: Arial, sans-serif; font-size: 15px; font-weight: 800; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+.footer-socials a:hover { transform: translateY(-2px); border-color: var(--orange-light); background: var(--orange); }
+.footer-bottom { padding: 10px 0; border-top: 1px solid rgba(255,255,255,.16); }
+.footer-bottom .container { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+.footer-bottom span { color: rgba(255,255,255,.72); font-size: 11px; }
+.mobile-nav-actions { display: none; }
+@media (max-width: 1100px) {
+    .header-container { gap: 13px; }
+    .nav-links { gap: 12px; }
+    .nav-link { font-size: 13px; }
+    .header-button { padding-inline: 12px; font-size: 12px; }
+}
+@media (max-width: 900px) {
+    .header-actions { display: none; }
+    .mobile-nav-actions { display: flex; gap: 9px; margin-top: 14px; }
+    .mobile-submit, .mobile-register { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 8px; padding: 0 17px; border: 1px solid var(--green-700); border-radius: 6px; background: var(--green-700); color: #FFF; font-size: 13px; font-weight: 800; }
+    .mobile-register { border-color: var(--orange); background: var(--orange); }
+    .main-navigation { padding: 13px 20px 20px; }
+    .nav-link { min-height: 46px; font-size: 14.5px; }
+    .dropdown-menu a { padding: 10px 14px; font-size: 13.5px; }
+    .footer-main { min-height: 96px; }
+}
+@media (max-width: 600px) {
+    .hero-content h1 { font-size: clamp(2.2rem, 8.6vw, 3.15rem); }
+    .hero-buttons { width: min(100%, 340px); }
+    .submission-actions { width: 100%; flex-direction: column; }
+    .submission-actions .button { width: 100%; }
+    .footer-main { min-height: 0; flex-direction: column; align-items: flex-start; gap: 14px; padding-top: 25px; padding-bottom: 22px; }
+    .footer-bottom .container { align-items: flex-start; flex-direction: column; gap: 4px; }
+}
