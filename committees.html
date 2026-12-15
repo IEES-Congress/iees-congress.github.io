@@ -78,7 +78,7 @@
         }
         .section-heading h2 {
             color:var(--iees-forest);
-            font-size:clamp(27px,3vw,34px);
+            font-size:clamp(24px,2.55vw,30px);
             font-weight:750;
             letter-spacing:-.55px;
             line-height:1.2;
@@ -129,8 +129,8 @@
             display:flex;
             flex-direction:column;
             align-items:flex-start;
-            min-height:178px;
-            padding:24px 25px 22px;
+            min-height:0;
+            padding:16px 18px 15px;
             background:#fff;
             border:1px solid #dcebe3;
             border-radius:14px;
@@ -151,32 +151,37 @@
             align-items:center;
             max-width:100%;
             width:max-content;
-            padding:5px 10px;
-            margin:0 0 13px;
+            padding:4px 9px;
+            margin:0 0 8px;
+            border:1px solid #d0e5d9;
             border-radius:999px;
-            background:var(--iees-mint);
-            color:var(--iees-deep);
-            font-size:10px;
+            background:#e0efe7;
+            color:#064e3b;
+            font-size:9px;
             font-weight:800;
-            letter-spacing:1px;
-            line-height:1.4;
+            letter-spacing:.9px;
+            line-height:1.35;
         }
         .committee-leadership-grid .leader-card h3 {
             color:var(--iees-forest);
-            font-size:21px;
+            font-size:18px;
             font-weight:750;
-            line-height:1.3;
-            margin:0 0 7px;
+            line-height:1.28;
+            margin:0 0 3px;
         }
         .committee-leadership-grid .leader-card .affiliation {
             color:var(--iees-muted);
-            font-size:13px;
-            line-height:1.65;
+            font-size:11.5px;
+            line-height:1.45;
             margin:0;
         }
         .committee-leadership-grid .leader-card .name-pending {
-            font-size:12px;
-            margin:0 0 7px;
+            font-size:11px;
+            line-height:1.4;
+            margin:0 0 4px;
+        }
+        .committee-leadership-grid .leader-card .name-pending:empty {
+            display:none;
         }
         .committee-panel { background:#fff; border:1px solid var(--iees-line); border-radius:14px; overflow:hidden; box-shadow:0 8px 26px rgba(11,73,52,.035); }
         .panel-top { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:21px 24px; border-bottom:1px solid var(--iees-line); }
@@ -333,33 +338,33 @@
 
         <section class="committee-section" id="institutional-support">
             <div class="section-heading"><div><span class="section-kicker">Institutional framework</span><h2>With the Support of</h2></div><p>Institutional support and official representation for the organization of IEES 2027.</p></div>
-            <div class="support-grid">
-<article class="leader-card featured"><p class="role">Honorary Chair</p><h3>Prof. Mehrez Romdhane</h3><p class="name-pending">Suggested candidate · subject to confirmation</p><p class="affiliation">University of Gabès · Tunisia</p></article>
-                 <article class="leader-card featured"><p class="role">Honorary Chair</p><h3>Prof. Mehrez Romdhane</h3><p class="name-pending"><p class="affiliation">University of Gabès · Tunisia</article>
-                <article class="leader-card featured"><p class="role">General Chair</p><h3>Prof. Abdelmajid Jemni</h3><p class="name-pending"></p><p class="affiliation">University of Monastir · Tunisia</p></article>
-                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Mohamed Slim Abbes</h3><p class="name-pending"></p><p class="affiliation">University of Sfax · Tunisia</p></article>
-                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Ahmed Bellaji</h3><p class="name-pending"></p><p class="affiliation">University of Monastir · Tunisia</p></article>
-                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Hatem Mhiri</h3><p class="name-pending"></p><p class="affiliation">University of Monastir · Tunisia</p></article>
+            <div class="support-grid committee-leadership-grid">
+<article class="leader-card featured"><p class="role">Honorary Chair</p><h3>Prof. Mehrez Romdhane</h3><p class="affiliation">University of Gabès · Tunisia</p></article>
+                <article class="leader-card featured"><p class="role">General Chair</p><h3>Prof. Abdelmajid Jemni</h3><p class="affiliation">University of Monastir · Tunisia</p></article>
+                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Mohamed Slim Abbes</h3><p class="affiliation">University of Sfax · Tunisia</p></article>
+                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Ahmed Bellaji</h3><p class="affiliation">University of Monastir · Tunisia</p></article>
+                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Hatem Mhiri</h3><p class="affiliation">University of Monastir · Tunisia</p></article>
             </div>
         </section>
 
         <section class="committee-section" id="congress-chairs">
             <div class="section-heading"><div><span class="section-kicker">Congress leadership</span><h2>Congress Chairs</h2></div><p>Academic leadership guiding the overall vision and strategic direction of the congress.</p></div>
             <div class="leadership-grid committee-leadership-grid">
-                <article class="leader-card featured"><p class="role">Honorary Chair</p><h3>Prof. Mehrez Romdhane</h3><p class="name-pending"><p class="affiliation">University of Gabès · Tunisia</article>
-                <article class="leader-card featured"><p class="role">General Chair</p><h3>Prof. Abdelmajid Jemni</h3><p class="name-pending"></p><p class="affiliation">University of Monastir · Tunisia</p></article>
-                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Mohamed Slim Abbes</h3><p class="name-pending"></p><p class="affiliation">University of Sfax · Tunisia</p></article>
-                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Ahmed Bellaji</h3><p class="name-pending"></p><p class="affiliation">University of Monastir · Tunisia</p></article>
-                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Hatem Mhiri</h3><p class="name-pending"></p><p class="affiliation">University of Monastir · Tunisia</p></article>
+                <article class="leader-card featured"><p class="role">Honorary Chair</p><h3>Prof. Mehrez Romdhane</h3><p class="affiliation">University of Gabès · Tunisia</p></article>
+                <article class="leader-card featured"><p class="role">General Chair</p><h3>Prof. Abdelmajid Jemni</h3><p class="affiliation">University of Monastir · Tunisia</p></article>
+                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Mohamed Slim Abbes</h3><p class="affiliation">University of Sfax · Tunisia</p></article>
+                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Ahmed Bellaji</h3><p class="affiliation">University of Monastir · Tunisia</p></article>
+                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Hatem Mhiri</h3><p class="affiliation">University of Monastir · Tunisia</p></article>
+                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Mouldi Chrigui</h3><p class="affiliation">National Engineering School of Gabès · Tunisia</p></article>
             </div>
         </section>
 
         <section class="committee-section" id="organizing-committee">
             <div class="section-heading"><div><span class="section-kicker">Congress coordination</span><h2>Organizing Committee</h2></div><p>Responsible for the practical coordination, participant experience and on-site delivery of IEES 2027.</p></div>
             <div class="leadership-grid committee-leadership-grid" style="margin-bottom:18px;">
-                <article class="leader-card featured"><p class="role">Organizing Committee Chair</p><h3>Name to be confirmed</h3><p class="affiliation">Institution / University · Country</p></article>
-                <article class="leader-card"><p class="role">Organizing Committee Co-Chair</p><h3>Name to be confirmed</h3><p class="affiliation">Institution / University · Country</p></article>
-                <article class="leader-card"><p class="role">Organizing Committee Co-Chair</p><h3>Name to be confirmed</h3><p class="affiliation">Institution / University · Country</p></article>
+                <article class="leader-card featured"><p class="role">Organizing Committee Chair</p><h3>Dr. Khaled Souaissa</h3><p class="affiliation">National Engineering School of Gabès · University of Gabès, Tunisia</p></article>
+                <article class="leader-card"><p class="role">Organizing Committee Co-Chair</p><h3>Dr. Hanen Nouri</h3><p class="affiliation">National Engineering School of Gabès · University of Gabès, Tunisia</p></article>
+                <article class="leader-card"><p class="role">Organizing Committee Co-Chair</p><h3>Dr. Rafaa Saaidia</h3><p class="affiliation">University of Gafsa · Tunisia</p></article>
             </div>
             <div class="committee-panel">
                 <div class="panel-top"><div><h3>Organizing Committee Members</h3><p>Committee members and their institutional affiliations.</p></div><span class="panel-count">MEMBERS DIRECTORY</span></div>
