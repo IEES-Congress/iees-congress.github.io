@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,6 +14,8 @@
 </head>
 
 <body id="top">
+
+<!-- HEADER -->
 
 <header class="site-header">
     <div class="header-container">
@@ -32,59 +35,83 @@
         <nav class="main-navigation" aria-label="Main navigation">
             <ul class="nav-links">
 
-                <li>
-                    <a href="index.html" class="nav-link active">Home</a>
+                <!-- HOME -->
+                <li class="nav-dropdown">
+                    <a href="#home" class="nav-link"
+                       onclick="return false;" aria-expanded="false">
+                        Home
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li><a href="welcome.html">Welcome</a></li>
+                        <li><a href="iees-series.html">IEES Series</a></li>
+                        <li><a href="sponsors.html">Sponsors</a></li>
+                    </ul>
                 </li>
 
+                <!-- IEES 2027 -->
                 <li class="nav-dropdown">
-                    <a href="#iees-27" class="nav-link" onclick="return false;" aria-expanded="false">IEES '27</a>
+                    <a href="#iees-27" class="nav-link"
+                       onclick="return false;" aria-expanded="false">
+                        IEES '27
+                    </a>
+
                     <ul class="dropdown-menu">
-                        <li><a href="welcome.html">Welcome message</a></li>
                         <li><a href="committees.html">Committees</a></li>
-                        <li><a href="call-for-papers.html">Call for papers</a></li>
-                        <li><a href="topics.html">Congress topics</a></li>
-                        <li><a href="important-dates.html">Important dates</a></li>
-                        <li><a href="keynote-speakers.html">Keynote speakers</a></li>
-                        <li><a href="scientific-programme.html">Scientific programme</a></li>
-                        <li><a href="workshops-tutorials.html">Workshops and tutorials</a></li>
-                        <li><a href="social-programme.html">Social programme</a></li>
-                        <li><a href="venue-travel.html">Venue and travel</a></li>
+                        <li><a href="topics.html">Tracks</a></li>
+                        <li><a href="keynote-speakers.html">Speakers</a></li>
+                        <li><a href="scientific-programme.html">Programme</a></li>
+                        <li><a href="workshops-tutorials.html">Workshops</a></li>
+                        <li><a href="venue-travel.html">Venue</a></li>
                     </ul>
                 </li>
 
+                <!-- SUBMISSION -->
                 <li class="nav-dropdown">
-                    <a href="#submission" class="nav-link" onclick="return false;" aria-expanded="false">Submission</a>
+                    <a href="#submission" class="nav-link"
+                       onclick="return false;" aria-expanded="false">
+                        Submission
+                    </a>
+
                     <ul class="dropdown-menu">
-                        <li><a href="guidelines.html">Author guidelines and templates</a></li>
-                        <li><a href="submission.html">Submit your paper</a></li>
+                        <li><a href="guidelines.html">Guidelines</a></li>
+                        <li><a href="submission.html">Submit</a></li>
                     </ul>
                 </li>
 
+                <!-- PUBLICATIONS -->
                 <li class="nav-dropdown">
-                    <a href="#publications" class="nav-link" onclick="return false;" aria-expanded="false">Publications</a>
+                    <a href="#publications" class="nav-link"
+                       onclick="return false;" aria-expanded="false">
+                        Publications
+                    </a>
+
                     <ul class="dropdown-menu">
-                        <li><a href="proceedings.html">Congress proceedings</a></li>
-                        <li><a href="best-paper-awards.html">Best paper awards</a></li>
-                        <li><a href="publication-partners.html">Publication partners</a></li>
+                        <li><a href="proceedings.html">Proceedings</a></li>
+                        <li><a href="best-paper-awards.html">Paper Awards</a></li>
+                        <li><a href="publication-partners.html">Journal Partners</a></li>
                     </ul>
                 </li>
 
+                <!-- REGISTRATION -->
                 <li class="nav-dropdown">
-                    <a href="#registration" class="nav-link" onclick="return false;" aria-expanded="false">Registration</a>
+                    <a href="#registration" class="nav-link"
+                       onclick="return false;" aria-expanded="false">
+                        Registration
+                    </a>
+
                     <ul class="dropdown-menu">
-                        <li><a href="registration-fees.html">Fees and payment terms</a></li>
+                        <li><a href="registration-fees.html">Fees &amp; Payment</a></li>
                         <li><a href="register.html">Register</a></li>
                     </ul>
                 </li>
 
-                <li class="nav-dropdown">
-                    <a href="#about-iees" class="nav-link" onclick="return false;" aria-expanded="false">About IEES</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="history.html">History</a></li>
-                        <li><a href="past-events.html">Past events</a></li>
-                    </ul>
+                <!-- IEES ARCHIVE -->
+                <li>
+                    <a href="archive.html" class="nav-link">IEES Archive</a>
                 </li>
 
+                <!-- CONTACT -->
                 <li>
                     <a href="contact.html" class="nav-link">Contact</a>
                 </li>
@@ -106,7 +133,7 @@
 
 <main>
 
-    <!-- Hero banner -->
+    <!-- HERO BANNER -->
 
     <section class="hero-section">
         <div class="hero-overlay"></div>
@@ -123,10 +150,11 @@
             </h1>
 
             <p class="hero-description">
-               IEES 2027 : A global forum for clean energy, sustainable technologies, and engineering innovation.
+                IEES 2027 : A global forum for clean energy, sustainable technologies, and engineering innovation.
             </p>
 
             <div class="hero-buttons">
+
                 <a href="call-for-papers.html" class="button button-orange">
                     Call for Papers <span>↗</span>
                 </a>
@@ -142,11 +170,13 @@
                 <a href="important-dates.html" class="button button-outline">
                     Important Dates <span>↗</span>
                 </a>
+
             </div>
 
         </div>
 
         <div class="hero-bottom-line" aria-label="Congress date and location">
+
             <div class="hero-info-item">
                 <svg class="hero-info-icon" viewBox="0 0 24 24" aria-hidden="true">
                     <rect x="3" y="5" width="18" height="16" rx="2"></rect>
@@ -162,13 +192,15 @@
                 </svg>
                 <span>Monastir, Tunisia</span>
             </div>
+
         </div>
     </section>
 
 
-    <!-- Welcome section -->
+    <!-- WELCOME SECTION -->
 
     <section class="intro-section section-padding">
+
         <div class="section-heading">
             <p class="section-kicker">Welcome to IEES 2027</p>
             <h2>Connecting research, innovation and sustainability</h2>
@@ -176,7 +208,9 @@
         </div>
 
         <div class="intro-content">
+
             <div class="intro-text">
+
                 <p>
                     The Fifth International Congress on Energetic and
                     Environmental Systems (IEES 2027) aims to provide an
@@ -195,25 +229,35 @@
                 <a href="welcome.html" class="text-link">
                     Discover the congress <span>→</span>
                 </a>
+
             </div>
 
             <div class="intro-highlight">
+
                 <span class="highlight-number">05</span>
+
                 <div class="highlight-line"></div>
+
                 <h3>Fifth edition</h3>
+
                 <p>
                     Continuing the IEES tradition of scientific exchange
                     and collaboration.
                 </p>
+
                 <span class="highlight-watermark">IEES</span>
+
             </div>
+
         </div>
+
     </section>
 
 
-    <!-- Congress highlights -->
+    <!-- CONGRESS HIGHLIGHTS -->
 
     <section class="glance-section">
+
         <div class="glance-container">
 
             <article class="glance-item">
@@ -241,20 +285,27 @@
             </article>
 
         </div>
+
     </section>
 
 
-    <!-- Congress topics -->
+    <!-- CONGRESS TOPICS -->
 
     <section class="topics-section section-padding">
+
         <div class="section-heading">
+
             <p class="section-kicker">Research and scientific exchange</p>
+
             <h2>Explore the congress topics</h2>
+
             <p>
                 IEES 2027 welcomes contributions across a broad range of
                 energy, engineering and environmental research fields.
             </p>
+
             <div class="heading-decoration"></div>
+
         </div>
 
         <div class="topics-grid">
@@ -328,26 +379,35 @@
         </div>
 
         <div class="section-bottom-link">
+
             <a href="topics.html" class="button button-green">
                 View all congress topics <span>→</span>
             </a>
+
         </div>
+
     </section>
 
 
-    <!-- Important information -->
+    <!-- IMPORTANT INFORMATION -->
 
     <section class="information-section section-padding">
+
         <div class="information-container">
 
             <div class="section-heading">
+
                 <p class="section-kicker">Plan your participation</p>
+
                 <h2>Everything you need for IEES 2027</h2>
+
                 <p>
                     Explore essential information for authors,
                     participants and visitors.
                 </p>
+
                 <div class="heading-decoration"></div>
+
             </div>
 
             <div class="information-grid">
@@ -385,25 +445,36 @@
                 </a>
 
             </div>
+
         </div>
+
     </section>
 
 
-    <!-- Scientific programme -->
+    <!-- SCIENTIFIC PROGRAMME -->
 
     <section class="programme-section section-padding">
+
         <div class="programme-content">
 
             <div class="programme-visual">
+
                 <div class="programme-visual-inner">
+
                     <p>IEES 2027</p>
+
                     <div class="programme-symbol">E<span>+</span></div>
+
                     <span>Science · Technology · Sustainability</span>
+
                 </div>
+
             </div>
 
             <div class="programme-text">
+
                 <p class="section-kicker">Be part of the discussion</p>
+
                 <h2>Scientific programme and activities</h2>
 
                 <p>
@@ -413,6 +484,7 @@
                 </p>
 
                 <div class="programme-links">
+
                     <a href="scientific-programme.html">
                         Scientific programme <span>→</span>
                     </a>
@@ -424,118 +496,189 @@
                     <a href="social-programme.html">
                         Social programme <span>→</span>
                     </a>
+
                 </div>
+
             </div>
 
         </div>
+
     </section>
 
 
-    <!-- Call for papers -->
+    <!-- CALL FOR PAPERS -->
 
     <section class="submission-banner">
+
         <div class="submission-banner-content">
+
             <div>
+
                 <p class="section-kicker">Call for scientific contributions</p>
+
                 <h2>Share your research. <span>Shape the future.</span></h2>
+
                 <p>
                     Researchers and professionals are invited to contribute
                     to the scientific exchange at IEES 2027.
                 </p>
+
             </div>
 
             <a href="submission.html" class="button button-white">
                 Submit your paper <span>↗</span>
             </a>
+
         </div>
+
     </section>
 
 
-    <!-- Sponsors and partners -->
+    <!-- SPONSORS AND PARTNERS -->
 
     <section class="partners-section section-padding">
+
         <div class="section-heading">
+
             <p class="section-kicker">Collaboration and support</p>
+
             <h2>Our sponsors and partners</h2>
+
             <p>
                 We value the support of academic institutions,
                 scientific organizations and industry partners.
             </p>
+
             <div class="heading-decoration"></div>
+
         </div>
 
         <div class="partners-placeholder">
+
             <div class="partner-placeholder-card">Institutional partner</div>
             <div class="partner-placeholder-card">Scientific partner</div>
             <div class="partner-placeholder-card">Industry partner</div>
             <div class="partner-placeholder-card">Supporting organization</div>
+
         </div>
 
         <p class="partners-note">
             Partner and sponsor information will be announced.
         </p>
+
     </section>
 
 
-    <!-- Contact -->
+    <!-- CONTACT -->
 
     <section class="contact-strip">
+
         <div class="contact-strip-content">
+
             <div>
+
                 <p class="section-kicker">Stay connected</p>
+
                 <h2>Have a question about IEES 2027?</h2>
-                <p>Contact the congress organizing team for further information.</p>
+
+                <p>
+                    Contact the congress organizing team for further information.
+                </p>
+
             </div>
 
             <a href="contact.html" class="button button-green">
                 Contact us <span>→</span>
             </a>
+
         </div>
+
     </section>
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer class="site-footer" id="site-footer">
+
     <div class="footer-main">
 
         <div class="footer-col footer-about">
+
             <a href="index.html" class="footer-brand-row">
                 <img src="./IEES%20LOGO.png" alt="IEES 2027 logo" class="footer-logo-lg">
                 <span>IEES'27</span>
             </a>
+
             <p class="footer-slogan">
                 Support research, innovation and sustainability
             </p>
+
             <p class="footer-copyright">
                 © 2027 IEES 2027. All rights reserved.
             </p>
+
         </div>
 
+
         <div class="footer-col">
+
             <h3>Contact</h3>
+
             <ul class="footer-list">
-                <li><a href="mailto:contact@iees-congress.org">contact@iees-congress.org</a></li>
-                <li><a href="tel:+21600000000">+216 00 000 000</a></li>
+                <li>
+                    <a href="mailto:contact@iees-congress.org">
+                        contact@iees-congress.org
+                    </a>
+                </li>
+
+                <li>
+                    <a href="tel:+21600000000">
+                        +216 00 000 000
+                    </a>
+                </li>
             </ul>
+
         </div>
 
+
         <div class="footer-col">
+
             <h3>Follow us</h3>
+
             <div class="footer-socials" aria-label="Social media links">
                 <a href="index.html" aria-label="LinkedIn">in</a>
                 <a href="index.html" aria-label="X">𝕏</a>
                 <a href="index.html" aria-label="Facebook">f</a>
                 <a href="index.html" aria-label="YouTube">▶</a>
             </div>
+
             <form class="footer-subscribe" action="index.html" method="get" onsubmit="return false;">
-                <label for="footer-subscribe-email" class="sr-only">Subscribe for updates</label>
-                <input id="footer-subscribe-email" type="email" placeholder="Subscribe for updates">
+
+                <label for="footer-subscribe-email" class="sr-only">
+                    Subscribe for updates
+                </label>
+
+                <input
+                    id="footer-subscribe-email"
+                    type="email"
+                    placeholder="Subscribe for updates"
+                >
+
                 <button type="submit">Join</button>
+
             </form>
+
             <div class="footer-top-wrap">
                 <a href="#top" class="footer-back-top">Back to top ↑</a>
             </div>
+
         </div>
 
     </div>
+
 </footer>
+
+</body>
+</html>
