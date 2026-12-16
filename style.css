@@ -1779,3 +1779,128 @@ label { display: block; margin-bottom: 7px; color: var(--ink); font-weight: 650;
 @media (prefers-reduced-motion: reduce) {
     .nav-link, .nav-link::before, .dropdown-menu { transition: none !important; }
 }
+
+
+/* =========================================================
+   IEES 2027 — TYPOGRAPHY CALIBRATION (NAVIGATION + HERO)
+   Scale and weight tuned to the Future Energy 2027 reference.
+========================================================= */
+@media (min-width: 1201px) {
+    .header-container {
+        min-height: 88px;
+        width: min(1500px, calc(100% - 80px));
+        gap: clamp(20px, 2vw, 34px);
+    }
+    .logo { width: 112px; max-width: 112px; min-width: 96px; }
+    .logo img { max-width: 104px; max-height: 78px; }
+    .nav-links { gap: clamp(8px, .9vw, 16px); }
+    .nav-link {
+        min-height: 44px;
+        padding: 9px 9px;
+        font-family: "Outfit", "DM Sans", sans-serif;
+        font-size: 17px;
+        font-weight: 750;
+        letter-spacing: -.025em;
+        text-transform: uppercase;
+    }
+    .header-button {
+        min-height: 48px;
+        padding-inline: 20px;
+        font-size: 15.5px;
+        font-weight: 750;
+    }
+}
+
+.hero-congress .hero-edition-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 19px;
+    padding: 8px 14px 8px 12px;
+    border: 1px solid rgba(233,183,127,.52);
+    border-radius: 999px;
+    background: rgba(4,43,34,.58);
+    color: #F4D3AD;
+    font-family: "Outfit", "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: .075em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    box-shadow: 0 5px 18px rgba(0,0,0,.10);
+    backdrop-filter: blur(8px);
+}
+.hero-edition-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: #E9B77F;
+    box-shadow: 0 0 0 4px rgba(233,183,127,.14);
+}
+.hero-edition-separator { color: #E9B77F; }
+
+@media (min-width: 1201px) {
+    .hero-layout {
+        width: min(1500px, calc(100% - 80px));
+        grid-template-columns: minmax(0, 1.8fr) minmax(270px, .68fr);
+        gap: clamp(38px, 4.5vw, 76px);
+    }
+    .hero-congress .hero-content { max-width: 1040px; }
+    .hero-congress .hero-content h1,
+    .hero-congress .hero-content h1.hero-title-white {
+        max-width: 1080px;
+        margin-bottom: 24px;
+        font-family: "Outfit", "Manrope", sans-serif;
+        font-size: clamp(68px, 4.5vw, 76px);
+        font-weight: 850;
+        line-height: 1.055;
+        letter-spacing: -.052em;
+        text-wrap: balance;
+    }
+    .hero-congress .hero-description-accent {
+        max-width: 850px;
+        font-family: "Outfit", "DM Sans", sans-serif;
+        font-size: 28px;
+        font-weight: 650;
+        line-height: 1.42;
+        letter-spacing: -.025em;
+    }
+    .hero-congress .hero-info-item { font-size: 18px; }
+    .hero-congress .hero-resource-buttons .button {
+        min-height: 60px;
+        padding-inline: 25px;
+        font-size: 16px;
+    }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+    .nav-link { font-size: 15px; font-weight: 750; text-transform: uppercase; }
+    .header-button { font-size: 14px; }
+    .hero-congress .hero-content h1,
+    .hero-congress .hero-content h1.hero-title-white {
+        font-size: clamp(52px, 5.2vw, 64px);
+        line-height: 1.06;
+    }
+    .hero-congress .hero-description-accent { font-size: 22px; }
+}
+@media (max-width: 900px) {
+    .hero-congress .hero-edition-label { margin-bottom: 16px; font-size: 11px; }
+    .hero-congress .hero-content h1,
+    .hero-congress .hero-content h1.hero-title-white {
+        font-size: clamp(44px, 7vw, 62px);
+        line-height: 1.07;
+    }
+    .hero-congress .hero-description-accent { font-size: clamp(17px, 2.4vw, 21px); }
+}
+@media (max-width: 600px) {
+    .hero-congress .hero-edition-label {
+        gap: 7px; margin-bottom: 14px; padding: 7px 10px;
+        font-size: 10px; letter-spacing: .045em;
+    }
+    .hero-congress .hero-content h1,
+    .hero-congress .hero-content h1.hero-title-white {
+        font-size: clamp(36px, 9.6vw, 48px);
+        line-height: 1.08;
+    }
+    .hero-congress .hero-description-accent { font-size: 17px; line-height: 1.5; }
+}
