@@ -995,35 +995,45 @@ label { display: block; margin-bottom: 7px; color: var(--ink); font-weight: 650;
     .update-feature-card { padding: 22px 19px; }
 }
 /* =========================================================
-   IEES 2027 — FINAL HOMEPAGE ALIGNMENT
-   Applied to the approved index.html structure.
+   IEES 2027 — REFINED HEADER & HERO CARD SCALE
+   Typography and proportions tuned against the supplied
+   IEES reference screenshot and FutureEnergy-2027 header.
 ========================================================= */
-
-/* Navigation: refined editorial typography, no active underline. */
 :root {
-    --header-height: 88px;
+    --content: 1440px;
+    --header-height: 82px;
 }
+
+/* Navigation: more balanced, compact and legible at desktop size */
+.site-header {
+    min-height: var(--header-height);
+    background: rgba(255,255,255,.98);
+    border-bottom: 1px solid rgba(218,231,224,.9);
+    box-shadow: 0 3px 16px rgba(12,52,40,.055);
+}
+.header-container {
+    min-height: var(--header-height);
+    gap: clamp(20px, 2.1vw, 34px);
+}
+.logo { max-width: 140px; }
+.logo img { max-width: 128px; max-height: 66px; }
+.main-navigation { justify-content: center; }
 .nav-links {
-    gap: clamp(15px, 1.65vw, 27px);
+    gap: clamp(17px, 1.65vw, 27px);
 }
+.nav-links > li { min-height: var(--header-height); }
 .nav-link {
-    min-height: 44px;
+    min-height: 42px;
     padding: 7px 0;
-    color: #29483E;
-    font-size: 13.5px;
+    color: #263E36;
+    font-family: "Manrope", "DM Sans", sans-serif;
+    font-size: clamp(13px, .92vw, 14.5px);
     font-weight: 700;
-    letter-spacing: .005em;
-    transition: color .22s ease, opacity .22s ease;
+    letter-spacing: -.018em;
+    transition: color .2s ease, opacity .2s ease;
 }
-.nav-link::after,
-.nav-link:hover::after,
-.nav-link:focus-visible::after,
-.nav-link.active::after,
-.nav-dropdown:hover > .nav-link::after,
-.nav-dropdown:focus-within > .nav-link::after {
-    display: none;
-    transform: none;
-}
+/* Remove the old underline; use a clean colour shift instead. */
+.nav-link::after { display: none !important; }
 .nav-link:hover,
 .nav-link:focus-visible,
 .nav-link.active,
@@ -1031,256 +1041,164 @@ label { display: block; margin-bottom: 7px; color: var(--ink); font-weight: 650;
 .nav-dropdown:focus-within > .nav-link {
     color: var(--green-700);
 }
-.nav-link:focus-visible,
-.dropdown-menu a:focus-visible {
-    outline: 2px solid var(--orange-light);
-    outline-offset: 5px;
+.header-button {
+    min-height: 45px;
+    padding: 0 20px;
+    border-radius: 6px;
+    font-family: "Manrope", "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -.01em;
 }
 .dropdown-menu {
-    top: calc(100% - 2px);
     min-width: 225px;
     padding: 9px 0;
-    border-top: 2px solid var(--orange);
-    border-radius: 0 0 10px 10px;
-    box-shadow: 0 18px 42px rgba(8,55,42,.15);
+    border-top-width: 2px;
+    border-radius: 0 0 9px 9px;
+    box-shadow: 0 16px 34px rgba(8,55,42,.14);
 }
 .dropdown-menu a {
-    padding: 11px 19px;
+    padding: 10px 18px;
+    font-family: "DM Sans", sans-serif;
     font-size: 13.5px;
     font-weight: 600;
 }
 .dropdown-menu a:hover,
-.dropdown-menu a:focus-visible {
-    padding-left: 23px;
-    background: #F0F8F4;
-}
+.dropdown-menu a:focus-visible { padding-left: 23px; }
 
-/* Hero title and subtitle: white headline with warm logo accent. */
-.hero-congress .hero-content h1,
-.hero-congress .hero-title-white,
-.hero-congress .hero-title-emerald {
-    color: #FFFFFF !important;
-}
-.hero-congress .hero-title-emerald {
-    display: inline;
-}
-.hero-congress .hero-description,
-.hero-congress .hero-description-accent {
-    max-width: 710px;
-    color: #E9B477;
-    font-size: clamp(1.08rem, 1.55vw, 1.28rem);
-    font-weight: 650;
-    line-height: 1.65;
-}
-.hero-congress .hero-content h1 {
-    text-wrap: balance;
-    text-shadow: 0 3px 24px rgba(0,0,0,.2);
-}
-
-/* Hero resource buttons and their inline SVG icons. */
-.hero-congress .hero-resource-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-}
-.hero-congress .hero-resource-buttons .button {
-    min-height: 52px;
-    gap: 10px;
-    padding: 12px 19px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 750;
-}
-.hero-button-icon {
-    width: 18px;
-    height: 18px;
-    flex: 0 0 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-.button-arrow {
-    margin-left: 2px;
-    color: var(--orange-light);
-    font-size: 15px;
-    transition: transform .2s ease;
-}
-.hero-resource-buttons .button:hover .button-arrow {
-    transform: translate(2px, -2px);
-}
-.hero-congress .hero-resource-buttons .button-primary {
-    background: var(--green);
-    border-color: var(--green);
-    color: #063B30;
-}
-.hero-congress .hero-resource-buttons .button-primary .button-arrow {
-    color: #075341;
-}
-.hero-congress .hero-resource-buttons .button-glass {
-    background: rgba(255,255,255,.075);
-    border-color: rgba(255,255,255,.45);
-    color: #FFFFFF;
-}
-.hero-congress .hero-resource-buttons .button-glass:hover {
-    border-color: var(--orange-light);
-    background: rgba(199,123,54,.2);
-}
-
-/* Nine clickable track marks: icons only, aligned to the far right. */
-.hero-topic-panel.hero-topic-icons-only {
+/* Hero topic tiles: compact 3 × 3 icon grid like the supplied image. */
+.hero-topic-panel {
     display: grid;
-    width: min(100%, 310px);
-    max-width: 310px;
+    width: min(100%, 350px);
+    max-width: 350px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 11px;
-    justify-self: end;
-    align-content: center;
-    padding: 0;
+    gap: 10px;
+    padding-top: 0;
 }
-.hero-topic-icons-only .hero-topic-heading {
-    display: none;
-}
-.hero-topic-icons-only .hero-topic-chip {
+.hero-topic-heading { display: none; }
+.hero-topic-chip {
     display: flex;
     min-width: 0;
-    min-height: 76px;
+    min-height: 83px;
+    aspect-ratio: 1.25 / 1;
     align-items: center;
     justify-content: center;
     padding: 10px;
-    border: 1px solid rgba(225,244,235,.22);
+    border: 1px solid rgba(191,230,213,.17);
+    border-radius: 14px;
+    background: rgba(3,43,35,.76);
+    box-shadow: 0 7px 20px rgba(0,0,0,.12);
+    backdrop-filter: blur(10px);
+    transition: transform .22s ease, background .22s ease, border-color .22s ease;
+}
+.hero-topic-chip:hover {
+    transform: translateY(-3px);
+    border-color: rgba(231,183,126,.55);
+    background: rgba(5,74,58,.9);
+}
+.hero-topic-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border: 1px solid rgba(231,183,126,.28);
     border-radius: 13px;
-    background: rgba(3,39,31,.58);
-    box-shadow: 0 8px 22px rgba(0,0,0,.11);
-    backdrop-filter: blur(8px);
-    transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+    background: rgba(28,176,143,.14);
+    color: #E9B77F;
+    font-size: 1.28rem;
 }
-.hero-topic-icons-only .hero-topic-chip:hover,
-.hero-topic-icons-only .hero-topic-chip:focus-visible {
-    transform: translateY(-4px);
-    border-color: rgba(231,183,126,.85);
-    background: rgba(8,91,70,.88);
-    box-shadow: 0 13px 26px rgba(0,0,0,.18);
+.hero-topic-chip > span:nth-child(2),
+.hero-topic-chip b { display: none; }
+
+/* Bottom highlights card: wider, taller and more proportionate. */
+.hero-statbar {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    min-height: 116px;
+    padding: 18px 30px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 19px 19px 0 0;
+    background: rgba(18,23,21,.93);
+    box-shadow: 0 -8px 30px rgba(0,0,0,.13);
+    backdrop-filter: blur(15px);
 }
-.hero-topic-icons-only .hero-topic-icon {
-    width: 43px;
-    height: 43px;
-    margin: 0;
-    border: 1px solid rgba(231,183,126,.3);
-    border-radius: 12px;
-    background: rgba(28,176,143,.16);
-    color: #F0BD83;
-    font-size: 1.3rem;
-    font-weight: 800;
+.hero-stat-item {
+    min-height: 62px;
+    gap: 15px;
+    padding-inline: 16px;
 }
-.hero-topic-icons-only .hero-topic-chip:focus-visible {
-    outline: 2px solid #E9B477;
-    outline-offset: 3px;
+.hero-stat-icon {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    background: rgba(255,255,255,.095);
+    color: #E9B77F;
+    font-size: 1.28rem;
+}
+.hero-stat-item strong {
+    font-size: 1.08rem;
+    letter-spacing: -.025em;
+}
+.hero-stat-item small {
+    margin-top: 4px;
+    font-size: 11.5px;
 }
 
-/* Keep event details crisp and visually balanced. */
-.hero-congress .hero-event-details {
-    gap: 18px;
-    margin-top: 27px;
-}
-.hero-congress .hero-info-item {
-    color: rgba(255,255,255,.94);
-    font-size: 13.5px;
-    font-weight: 700;
-}
-.hero-congress .hero-info-icon {
-    color: #E9B477;
-    border-color: rgba(233,180,119,.65);
-}
-.hero-congress .hero-detail-divider {
-    background: rgba(255,255,255,.28);
-}
-
-/* Responsive refinements. */
-@media (max-width: 1100px) {
-    .nav-links { gap: 12px; }
-    .nav-link { font-size: 12.5px; }
-    .hero-layout {
-        grid-template-columns: minmax(0, 1.45fr) minmax(220px, .65fr);
-        gap: 30px;
-    }
-    .hero-topic-panel.hero-topic-icons-only {
-        width: min(100%, 250px);
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-    }
-    .hero-topic-icons-only .hero-topic-chip { min-height: 65px; }
+@media (max-width: 1200px) {
+    :root { --content: 100%; }
+    .header-container { gap: 18px; }
+    .nav-links { gap: 15px; }
+    .nav-link { font-size: 13px; }
+    .logo { max-width: 112px; }
+    .logo img { max-width: 105px; }
+    .header-button { padding-inline: 14px; font-size: 12px; }
 }
 @media (max-width: 900px) {
-    .nav-links { gap: 0; }
-    .nav-link { font-size: 14px; }
-    .hero-layout {
-        grid-template-columns: 1fr;
-        gap: 28px;
-    }
-    .hero-congress .hero-content { max-width: 780px; }
-    .hero-topic-panel.hero-topic-icons-only {
-        width: min(100%, 420px);
-        max-width: 420px;
-        grid-template-columns: repeat(9, minmax(0, 1fr));
+    :root { --header-height: 74px; }
+    .header-container { min-height: var(--header-height); }
+    .main-navigation { padding: 13px 20px 20px; }
+    .nav-link { min-height: 44px; font-size: 14px; }
+    .hero-topic-panel {
+        width: min(100%, 390px);
+        max-width: 390px;
+        grid-template-columns: repeat(3, minmax(0,1fr));
         justify-self: start;
-        gap: 8px;
+        gap: 10px;
     }
-    .hero-topic-icons-only .hero-topic-chip {
-        min-height: 52px;
-        padding: 5px;
-        border-radius: 10px;
-    }
-    .hero-topic-icons-only .hero-topic-icon {
-        width: 34px;
-        height: 34px;
-        border-radius: 9px;
-        font-size: 1.05rem;
+    .hero-topic-chip { min-height: 82px; }
+    .hero-statbar {
+        min-height: 108px;
+        padding: 15px 18px;
+        border-radius: 0;
     }
 }
 @media (max-width: 600px) {
-    .hero-congress .hero-content h1 {
-        font-size: clamp(2.25rem, 9vw, 3.2rem);
-        line-height: 1.1;
-    }
-    .hero-congress .hero-description,
-    .hero-congress .hero-description-accent {
-        font-size: 1rem;
-        line-height: 1.6;
-    }
-    .hero-congress .hero-event-details {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-    }
-    .hero-congress .hero-detail-divider { display: none; }
-    .hero-congress .hero-resource-buttons {
-        width: 100%;
-        align-items: stretch;
-        flex-direction: column;
-    }
-    .hero-congress .hero-resource-buttons .button { width: 100%; }
-    .hero-topic-panel.hero-topic-icons-only {
+    .logo { max-width: 100px; }
+    .logo img { max-width: 94px; max-height: 58px; }
+    .hero-topic-panel {
         width: 100%;
         max-width: 360px;
-        grid-template-columns: repeat(9, minmax(0, 1fr));
-        gap: 5px;
+        grid-template-columns: repeat(3, minmax(0,1fr));
+        gap: 8px;
     }
-    .hero-topic-icons-only .hero-topic-chip {
-        min-height: 43px;
-        padding: 3px;
+    .hero-topic-chip {
+        min-height: 72px;
+        aspect-ratio: 1.15 / 1;
+        border-radius: 11px;
     }
-    .hero-topic-icons-only .hero-topic-icon {
-        width: 29px;
-        height: 29px;
-        font-size: .9rem;
+    .hero-topic-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        font-size: 1.12rem;
     }
-}
-@media (max-width: 380px) {
-    .hero-topic-panel.hero-topic-icons-only { gap: 3px; }
-    .hero-topic-icons-only .hero-topic-chip { min-height: 39px; }
-    .hero-topic-icons-only .hero-topic-icon { width: 26px; height: 26px; font-size: .82rem; }
+    .hero-statbar {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 8px 0;
+        padding: 14px 10px;
+    }
+    .hero-stat-item { gap: 9px; padding: 7px 8px; }
+    .hero-stat-icon { width: 37px; height: 37px; flex-basis: 37px; font-size: 1.05rem; }
+    .hero-stat-item strong { font-size: .9rem; }
+    .hero-stat-item small { font-size: 10px; }
 }
