@@ -9,7 +9,7 @@
     <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -88,10 +88,8 @@
         <div class="hero-overlay"></div>
         <div class="container hero-layout">
             <div class="hero-content">
-                <div class="hero-eyebrow"><span class="eyebrow-dot"></span> International Congress · IEES 2027</div>
-                <p class="hero-pretitle">IEES 2027 · MONASTIR, TUNISIA</p>
-                <h1>International Congress on <span class="hero-title-emerald">Energetic and Environmental Systems</span></h1>
-                <p class="hero-description">A global forum for clean energy, sustainable technologies and engineering innovation.</p>
+                <h1 class="hero-title-white">International Congress on<br>Energetic and Environmental Systems</h1>
+                <p class="hero-description hero-description-accent">A global forum for clean energy, sustainable technologies and engineering innovation.</p>
                 <div class="hero-event-details">
                     <div class="hero-info-item">
                         <svg class="hero-info-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
@@ -103,20 +101,35 @@
                         <span>Monastir, Tunisia</span>
                     </div>
                 </div>
-                <div class="hero-buttons">
-                    <a href="submission.html" class="button button-primary">Submit your paper <span>↗</span></a>
-                    <a href="register.html" class="button button-glass">Register now <span>↗</span></a>
-                    <a href="welcome.html" class="button button-glass button-hero-more">Explore the congress <span>→</span></a>
+                <div class="hero-buttons hero-resource-buttons">
+                    <a href="./IEES_2027_Call_for_Papers.pdf" class="button button-primary" download>
+                        <svg class="hero-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v4h14v-4"/></svg>
+                        <span>Download CFP</span>
+                        <span class="button-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a href="guidelines.html" class="button button-glass">
+                        <svg class="hero-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h5M9 13h6M9 17h6"/></svg>
+                        <span>Author Guidelines</span>
+                        <span class="button-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a href="topics.html" class="button button-glass button-hero-more">
+                        <svg class="hero-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z"/></svg>
+                        <span>Explore Congress Tracks</span>
+                        <span class="button-arrow" aria-hidden="true">→</span>
+                    </a>
                 </div>
             </div>
 
-            <aside class="hero-topic-panel" aria-label="Congress themes">
-                <p class="hero-topic-heading">Explore our research fields</p>
-                <a href="topics.html" class="hero-topic-chip"><span class="hero-topic-icon">☀</span><span>Renewable Energy Systems</span><b>↗</b></a>
-                <a href="topics.html" class="hero-topic-chip"><span class="hero-topic-icon">H₂</span><span>Hydrogen and Fuel Cells</span><b>↗</b></a>
-                <a href="topics.html" class="hero-topic-chip"><span class="hero-topic-icon">ϟ</span><span>Thermal and Energy Systems</span><b>↗</b></a>
-                <a href="topics.html" class="hero-topic-chip"><span class="hero-topic-icon">◈</span><span>Materials and Nanotechnology</span><b>↗</b></a>
-                <a href="topics.html" class="hero-topic-chip"><span class="hero-topic-icon">⌘</span><span>AI and Smart Technologies</span><b>↗</b></a>
+            <aside class="hero-topic-panel hero-topic-icons-only" aria-label="Explore the nine congress tracks">
+                <a href="topics.html" class="hero-topic-chip" aria-label="RESD congress track" title="RESD"><span class="hero-topic-icon">☀</span></a>
+                <a href="topics.html" class="hero-topic-chip" aria-label="HEFCFT congress track" title="HEFCFT"><span class="hero-topic-icon">H₂</span></a>
+                <a href="topics.html" class="hero-topic-chip" aria-label="SESEM congress track" title="SESEM"><span class="hero-topic-icon">ϟ</span></a>
+                <a href="topics.html" class="hero-topic-chip" aria-label="AIDSTE congress track" title="AIDSTE"><span class="hero-topic-icon">AI</span></a>
+                <a href="topics.html" class="hero-topic-chip" aria-label="AMNFM congress track" title="AMNFM"><span class="hero-topic-icon">◈</span></a>
+                <a href="topics.html" class="hero-topic-chip" aria-label="MMMM congress track" title="MMMM"><span class="hero-topic-icon">⚙</span></a>
+                <a href="topics.html" class="hero-topic-chip" aria-label="FMTH congress track" title="FMTH"><span class="hero-topic-icon">≋</span></a>
+                <a href="topics.html" class="hero-topic-chip" aria-label="BBBM congress track" title="BBBM"><span class="hero-topic-icon">⌂</span></a>
+                <a href="topics.html" class="hero-topic-chip" aria-label="WRESCE congress track" title="WRESCE"><span class="hero-topic-icon">♻</span></a>
             </aside>
         </div>
 
