@@ -1202,3 +1202,270 @@ label { display: block; margin-bottom: 7px; color: var(--ink); font-weight: 650;
     .hero-stat-item strong { font-size: .9rem; }
     .hero-stat-item small { font-size: 10px; }
 }
+
+/* =========================================================
+   IEES 2027 — FINAL NAVIGATION & HOMEPAGE HERO POLISH
+   Matched to the current index.html structure.
+========================================================= */
+
+/* Navigation: refined typography and a restrained hover response. */
+.site-header {
+    background: rgba(255,255,255,.985);
+    border-bottom-color: rgba(220,233,226,.92);
+    box-shadow: 0 4px 18px rgba(12,52,40,.045);
+}
+.nav-links {
+    gap: clamp(15px, 1.55vw, 25px);
+}
+.nav-link {
+    position: relative;
+    min-height: 44px;
+    padding: 7px 1px;
+    color: #263F37;
+    font-family: "Manrope", "DM Sans", sans-serif;
+    font-size: clamp(13px, .9vw, 14.25px);
+    font-weight: 700;
+    letter-spacing: -.025em;
+    transition: color .22s ease, transform .22s ease;
+}
+.nav-link::after { display: none !important; }
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.active,
+.nav-dropdown:hover > .nav-link,
+.nav-dropdown:focus-within > .nav-link {
+    color: var(--green-700);
+    transform: translateY(-1px);
+}
+.nav-link:focus-visible {
+    outline: 2px solid rgba(28,176,143,.45);
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+.dropdown-menu {
+    top: calc(100% - 2px);
+    min-width: 228px;
+    padding: 8px 0;
+    border: 1px solid #E0EBE5;
+    border-top: 2px solid var(--green);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 17px 38px rgba(8,55,42,.14);
+    transform: translate(-50%, 12px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+}
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu {
+    transform: translate(-50%, 0);
+}
+.dropdown-menu a {
+    padding: 11px 19px;
+    color: #29463C;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: color .18s ease, background .18s ease, padding .18s ease;
+}
+.dropdown-menu a:hover,
+.dropdown-menu a:focus-visible {
+    padding-left: 24px;
+    color: var(--green-800);
+    background: #F0F8F4;
+}
+.header-button {
+    min-height: 44px;
+    padding-inline: 17px;
+    border-radius: 6px;
+    font-family: "Manrope", "DM Sans", sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+}
+
+/* Hero title and subtitle: white headline, warm logo-inspired accent. */
+.hero-congress .hero-title-white,
+.hero-congress .hero-content h1.hero-title-white {
+    color: #FFF !important;
+}
+.hero-congress .hero-description-accent {
+    color: #E9B77F !important;
+    font-size: clamp(1.02rem, 1.42vw, 1.19rem);
+    font-weight: 600;
+    line-height: 1.65;
+}
+
+/* Nine linked track symbols: compact, aligned grid on the right. */
+.hero-congress .hero-topic-panel.hero-topic-icons-only {
+    display: grid;
+    width: min(100%, 350px);
+    max-width: 350px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+    justify-self: end;
+    align-self: center;
+    padding: 0;
+}
+.hero-congress .hero-topic-icons-only .hero-topic-heading { display: none; }
+.hero-congress .hero-topic-icons-only .hero-topic-chip {
+    display: flex;
+    min-width: 0;
+    min-height: 82px;
+    aspect-ratio: 1.22 / 1;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border: 1px solid rgba(231,183,126,.23);
+    border-radius: 13px;
+    background: rgba(3,43,35,.76);
+    box-shadow: 0 8px 22px rgba(0,0,0,.13);
+    backdrop-filter: blur(10px);
+    transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.hero-congress .hero-topic-icons-only .hero-topic-chip:hover,
+.hero-congress .hero-topic-icons-only .hero-topic-chip:focus-visible {
+    transform: translateY(-4px);
+    border-color: rgba(231,183,126,.72);
+    background: rgba(5,74,58,.93);
+    box-shadow: 0 13px 26px rgba(0,0,0,.2);
+}
+.hero-congress .hero-topic-icons-only .hero-topic-icon {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(231,183,126,.3);
+    border-radius: 13px;
+    background: rgba(28,176,143,.15);
+    color: #F0C18D;
+    font-family: "Manrope", "DM Sans", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+.hero-congress .hero-topic-icons-only .hero-topic-chip > span:nth-child(2),
+.hero-congress .hero-topic-icons-only .hero-topic-chip b { display: none; }
+
+/* Resource buttons: consistent icon sizing and balanced spacing. */
+.hero-congress .hero-resource-buttons {
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 11px;
+    margin-top: 29px;
+}
+.hero-congress .hero-resource-buttons .button {
+    min-height: 52px;
+    gap: 10px;
+    padding: 12px 17px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.hero-button-icon {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.button-arrow {
+    margin-left: 2px;
+    font-size: 13px;
+    opacity: .78;
+    transition: transform .2s ease, opacity .2s ease;
+}
+.hero-resource-buttons .button:hover .button-arrow {
+    transform: translate(2px, -2px);
+    opacity: 1;
+}
+.hero-congress .button-primary {
+    color: #063D31;
+}
+.hero-congress .button-glass {
+    color: #FFF;
+}
+.hero-congress .button-hero-more {
+    border-color: rgba(231,183,126,.65);
+    color: #F1C18D;
+}
+
+/* Tablet and mobile adaptations. */
+@media (max-width: 1100px) {
+    .nav-links { gap: 12px; }
+    .nav-link { font-size: 12.5px; }
+    .header-button { padding-inline: 13px; }
+    .hero-layout { gap: 34px; grid-template-columns: minmax(0, 1.45fr) minmax(230px, .7fr); }
+    .hero-congress .hero-topic-panel.hero-topic-icons-only { max-width: 300px; gap: 9px; }
+    .hero-congress .hero-topic-icons-only .hero-topic-chip { min-height: 72px; }
+    .hero-congress .hero-topic-icons-only .hero-topic-icon { width: 43px; height: 43px; flex-basis: 43px; }
+}
+@media (max-width: 900px) {
+    .nav-links { gap: 0; }
+    .nav-link { font-size: 14px; }
+    .hero-layout { grid-template-columns: 1fr; gap: 30px; }
+    .hero-congress .hero-content { max-width: 760px; }
+    .hero-congress .hero-topic-panel.hero-topic-icons-only {
+        width: min(100%, 430px);
+        max-width: 430px;
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        gap: 8px;
+        justify-self: start;
+    }
+    .hero-congress .hero-topic-icons-only .hero-topic-chip {
+        min-height: 52px;
+        aspect-ratio: 1 / 1;
+        padding: 5px;
+        border-radius: 10px;
+    }
+    .hero-congress .hero-topic-icons-only .hero-topic-icon {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        border-radius: 9px;
+        font-size: 1rem;
+    }
+    .hero-congress .hero-resource-buttons { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+    .hero-congress .hero-content h1 { font-size: clamp(2.25rem, 9vw, 3.15rem); }
+    .hero-congress .hero-description-accent { font-size: .98rem; }
+    .hero-congress .hero-resource-buttons {
+        width: 100%;
+        max-width: 390px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .hero-congress .hero-resource-buttons .button {
+        width: 100%;
+        min-height: 50px;
+        justify-content: flex-start;
+        padding-inline: 17px;
+    }
+    .hero-congress .hero-resource-buttons .button-arrow { margin-left: auto; }
+    .hero-congress .hero-topic-panel.hero-topic-icons-only {
+        width: 100%;
+        max-width: 390px;
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        gap: 5px;
+    }
+    .hero-congress .hero-topic-icons-only .hero-topic-chip {
+        min-height: 39px;
+        padding: 3px;
+        border-radius: 8px;
+    }
+    .hero-congress .hero-topic-icons-only .hero-topic-icon {
+        width: 27px;
+        height: 27px;
+        flex-basis: 27px;
+        border-radius: 7px;
+        font-size: .82rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nav-link,
+    .dropdown-menu,
+    .hero-topic-chip,
+    .button-arrow { transition: none !important; }
+}
