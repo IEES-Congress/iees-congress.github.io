@@ -1988,3 +1988,73 @@ body{font-family:"Inter","DM Sans",sans-serif}
 @media(max-width:900px){:root{--header-height:74px}.nav-link,.dropdown-menu a{font-size:15px!important}.dropdown-menu a{opacity:1;transform:none;padding:9px 12px}.dropdown-menu{border:0;border-left:2px solid var(--o-500);transform:none;padding:4px 0 8px 12px}.nav-dropdown>.nav-link::before{margin-left:auto}.hero-section.hero-congress{max-height:none;padding:50px 0 0}}
 @media(max-width:600px){.site-footer .footer-main{grid-template-columns:1fr;gap:30px}.back-to-top{right:16px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+
+/* =========================================================
+   IEES 2027 — NAV UPDATE: NO ARROW, NO UNDERLINE
+   New effect: soft pill background that fades + scales in.
+   Keep this block LAST so it overrides everything above.
+========================================================= */
+
+/* 1. Kill the underline */
+.nav-link::after,
+.nav-dropdown > .nav-link::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* 2. Link base */
+.nav-link,
+.nav-dropdown > .nav-link {
+    position: relative;
+    isolation: isolate;
+    padding: 9px 15px;
+    border-radius: 999px;
+    transition: color .3s var(--ease), transform .3s var(--ease);
+}
+
+/* 3. Replace the arrow with a hidden pill background */
+.nav-link::before,
+.nav-dropdown > .nav-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    order: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--e-50), var(--e-100));
+    opacity: 0;
+    transform: scale(.82);
+    transition: opacity .3s var(--ease), transform .4s var(--ease);
+}
+
+/* 4. Hover / active / open dropdown state */
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.active,
+.nav-dropdown:hover > .nav-link,
+.nav-dropdown:focus-within > .nav-link {
+    color: var(--e-700);
+    transform: translateY(-1px);
+}
+.nav-link:hover::before,
+.nav-link:focus-visible::before,
+.nav-link.active::before,
+.nav-dropdown:hover > .nav-link::before,
+.nav-dropdown:focus-within > .nav-link::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* 5. Mobile: keep it neat */
+@media (max-width: 900px) {
+    .nav-link,
+    .nav-dropdown > .nav-link { padding: 9px 12px; border-radius: 10px; }
+    .nav-link::before,
+    .nav-dropdown > .nav-link::before { border-radius: 10px; margin: 0; }
+    .nav-dropdown:hover > .nav-link::before { transform: scale(1); }
+}
