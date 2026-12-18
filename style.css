@@ -2304,3 +2304,149 @@ body{font-family:"Inter","DM Sans",sans-serif}
         border-right: 0;
     }
 }
+
+
+/* =========================================================
+   IEES 2027 — GLOBAL TYPE SCALE (LARGER TEXT)
+   Keep this block LAST. Raises every text size ~12–18%.
+   To tune globally, scale the values below up or down.
+========================================================= */
+
+/* Base */
+body { font-size: 17.5px; line-height: 1.75; }
+p { font-size: 17.5px; line-height: 1.8; }
+h2 { font-size: clamp(2.2rem, 3.5vw, 3.3rem); }
+h3 { font-size: 1.3rem; }
+.section-kicker { font-size: .86rem; letter-spacing: .14em; }
+.text-link { font-size: 17px; }
+
+/* Header and navigation */
+.nav-link, .dropdown-menu a { font-size: 16px !important; }
+.nav-link, .nav-dropdown > .nav-link { padding: 9px 12px; }
+.dropdown-menu { min-width: 260px; }
+.dropdown-menu a { padding: 12px 16px; }
+.header-button { font-size: 15px; min-height: 48px; padding-inline: 21px; }
+.mobile-submit, .mobile-register { font-size: 15px; min-height: 48px; }
+
+/* Hero */
+.hero-congress .hero-edition-label { font-size: 14.5px; }
+.hero-congress .hero-content h1,
+.hero-congress .hero-content h1.hero-title-white { font-size: clamp(2.6rem, 4.8vw, 4.3rem); }
+.hero-congress .hero-description-accent { font-size: clamp(1.15rem, 1.65vw, 1.45rem); max-width: 700px; }
+.hero-congress .hero-info-item { font-size: 18px; }
+.hero-congress .hero-resource-buttons .button { font-size: 16px; min-height: 58px; padding-inline: 24px; }
+.hero-congress .hero-topic-icons-only .hero-topic-icon { font-size: 1.45rem; }
+.hero-section.hero-congress .hero-stat-item strong { font-size: 1.25rem; }
+.hero-section.hero-congress .hero-stat-item small { font-size: 14px; }
+.hero-section.hero-congress .hero-stat-icon { width: 46px; height: 46px; flex-basis: 46px; font-size: 1.3rem; }
+
+/* Buttons */
+.button { font-size: 16px; min-height: 54px; }
+
+/* Intro */
+.edition-label { font-size: .82rem; }
+.edition-caption { font-size: 15px; max-width: 225px; }
+.glance-item h3 { font-size: 1.2rem; }
+.glance-item p { font-size: 15.5px; }
+.glance-index { font-size: 1.85rem; }
+
+/* Track cards */
+.topic-number { font-size: .86rem; }
+.topic-card h3 { font-size: 1.28rem; }
+.topic-card p { font-size: 16px; line-height: 1.7; }
+.topic-icon { font-size: 1.7rem; }
+.topic-icon-text { font-size: 1.2rem; }
+.topic-card { min-height: 290px; }
+
+/* About / audience / speakers / publications */
+.about-event-copy p, .audience-intro > p:not(.section-kicker), .publication-preview-lead,
+.deadlines-preview-layout > div:first-child > p:not(.section-kicker),
+.venue-preview-copy > p:not(.section-kicker) { font-size: 1.1rem; }
+.about-event-copy .about-event-lead { font-size: 1.3rem; }
+.about-event-tags span { font-size: .9rem; padding: 10px 15px; }
+.audience-item > span { font-size: .9rem; }
+.audience-item h3 { font-size: 1.22rem; }
+.audience-item p { font-size: 1rem; }
+.speaker-status, .update-feature-label { font-size: .78rem; }
+.speaker-announcement h3 { font-size: 1.55rem; }
+.speaker-announcement p { font-size: 1.02rem; }
+.speaker-announcement-mark { font-size: 1.45rem; }
+.publication-preview-cards > a > span { font-size: .88rem; }
+.publication-preview-cards h3 { font-size: 1.18rem; }
+.publication-preview-cards p { font-size: 1rem; }
+
+/* Programme overview, dates, venue, updates */
+.programme-day-number { font-size: .8rem; }
+.programme-days h3 { font-size: 1.22rem; }
+.programme-days p { font-size: 1rem; }
+.programme-disclaimer { font-size: .92rem; }
+.deadline-notice strong { font-size: 1.15rem; }
+.deadline-notice p { font-size: 1rem; }
+.venue-preview-image span { font-size: .85rem; }
+.venue-facts span { font-size: .92rem; padding: 10px 14px; }
+.update-feature-card h3 { font-size: clamp(1.3rem, 2.2vw, 1.75rem); }
+.update-feature-card p { font-size: 1rem; }
+
+/* Information cards */
+.information-label { font-size: .76rem; }
+.information-card h3 { font-size: 1.22rem; }
+.information-card p { font-size: 15.5px; line-height: 1.65; }
+.information-card { min-height: 275px; }
+.information-icon { font-size: 1.55rem; }
+
+/* Programme block */
+.programme-art-kicker { font-size: .86rem; }
+.programme-art-caption { font-size: .8rem; }
+.programme-links a { font-size: 16.5px; padding-block: 16px; }
+
+/* CTA, partners, contact */
+.submission-banner p:not(.section-kicker) { font-size: 1.08rem; }
+.partner-placeholder-card { font-size: 15px; }
+.partners-note { font-size: 14px; }
+.contact-strip p:not(.section-kicker) { font-size: 16.5px; }
+.contact-strip h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+
+/* Footer */
+.footer-left .footer-brand-row { font-size: 17.5px; }
+.footer-left .footer-about,
+.footer-left .footer-action { font-size: 16px; }
+.footer-right .footer-copy { font-size: 14.5px; }
+.footer-right .footer-socials a { width: 32px; height: 32px; }
+.footer-right .footer-socials a svg { width: 16px; height: 16px; }
+
+/* Forms, tables, inner pages */
+label { font-size: 16px; }
+input, textarea, select { font-size: 16px; padding: 14px 16px; }
+th, td { font-size: 16px; }
+.page-content li { font-size: 17px; }
+
+/* Narrower laptops: keep the larger nav from wrapping */
+@media (max-width: 1320px) {
+    .nav-link, .dropdown-menu a { font-size: 15px !important; }
+    .nav-link, .nav-dropdown > .nav-link { padding: 9px 9px; }
+    .header-button { font-size: 14px; padding-inline: 16px; }
+}
+@media (max-width: 1100px) {
+    .nav-link, .dropdown-menu a { font-size: 14.5px !important; }
+    .nav-link, .nav-dropdown > .nav-link { padding: 9px 7px; }
+}
+
+/* Mobile: still bigger than before, but proportionate */
+@media (max-width: 900px) {
+    .nav-link, .dropdown-menu a { font-size: 16.5px !important; }
+    .nav-link, .nav-dropdown > .nav-link { padding: 10px 12px; }
+}
+@media (max-width: 600px) {
+    body, p { font-size: 16.5px; }
+    h2 { font-size: clamp(1.9rem, 7.5vw, 2.4rem); }
+    .hero-congress .hero-edition-label { font-size: 11.5px; }
+    .hero-congress .hero-content h1,
+    .hero-congress .hero-content h1.hero-title-white { font-size: clamp(2.2rem, 9.6vw, 3rem); }
+    .hero-congress .hero-description-accent { font-size: 1.1rem; }
+    .hero-congress .hero-info-item { font-size: 15px; }
+    .hero-congress .hero-resource-buttons .button { font-size: 15px; }
+    .hero-section.hero-congress .hero-stat-item strong { font-size: 1.05rem; }
+    .hero-section.hero-congress .hero-stat-item small { font-size: 12.5px; }
+    .topic-card p, .information-card p { font-size: 15.5px; }
+    .topic-card, .information-card { min-height: 0; }
+}
