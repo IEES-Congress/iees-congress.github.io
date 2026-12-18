@@ -2058,3 +2058,105 @@ body{font-family:"Inter","DM Sans",sans-serif}
     .nav-dropdown > .nav-link::before { border-radius: 10px; margin: 0; }
     .nav-dropdown:hover > .nav-link::before { transform: scale(1); }
 }
+/* Compact footer matching image_08c18d.jpg while keeping IEES palette */
+.site-footer {
+    padding: 28px 0 32px;
+    background: #064B3D;
+    border-top: 3px solid var(--orange);
+}
+.footer-compact {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+}
+.footer-left {
+    max-width: 780px;
+}
+.footer-left .footer-brand-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding-left: 14px;
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
+    margin-bottom: 14px;
+    font-family: "Manrope", "DM Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #FFFFFF;
+}
+.footer-left .footer-brand-row img {
+    width: 36px;
+    height: 36px;
+    max-width: 36px;
+    max-height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.footer-left .footer-about {
+    max-width: none;
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.88);
+}
+.footer-left .footer-action {
+    margin: 0 0 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.86);
+}
+.footer-left .footer-action:last-child {
+    margin-bottom: 0;
+}
+.footer-left .footer-action a {
+    color: var(--orange-light);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.footer-left .footer-action a:hover {
+    color: #FFFFFF;
+}
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+.footer-right .footer-socials {
+    gap: 8px;
+}
+.footer-right .footer-socials a {
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--orange);
+    color: #06352B;
+}
+.footer-right .footer-socials a svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+}
+.footer-right .footer-socials a:hover {
+    background: var(--orange-light);
+    transform: translateY(-2px);
+}
+.footer-right .footer-copy {
+    margin: 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.86);
+}
+@media (max-width: 760px) {
+    .footer-compact {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    .footer-right {
+        align-items: flex-start;
+    }
+}
