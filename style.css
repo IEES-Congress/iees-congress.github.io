@@ -2448,14 +2448,14 @@ th, td { font-size: 15px; }
 
 /* =========================================================
    IEES 2027 — HOME: WELCOME, WHO SHOULD ATTEND, IEES SERIES
-   Welcome uses a soft mint-to-ivory gradient; the letter sits on the
+   Welcome uses the same ivory as the tracks section; the letter sits on the
    same container margins as every other section.
 ========================================================= */
 .welcome-section, .audience-section, .series-section, .partners-section { scroll-margin-top: 96px; }
 .series-section { background: #FFF; }
 
-/* Welcome: soft mint (same as the stat bar) fading to the ivory of the tracks section */
-.welcome-section { background: linear-gradient(180deg, #DFF2EA 0%, #EDF7F2 45%, #F8FAF8 100%); }
+/* Welcome: same flat ivory as the "Explore the congress tracks" section */
+.welcome-section { background: var(--ivory); }
 .welcome-section .section-kicker { color: var(--green-700); font-size: .875rem; }
 .welcome-letter p { max-width: none; margin-bottom: 20px; color: #4B6159; font-size: 1.0625rem; line-height: 1.8; text-align: justify; hyphens: none; }
 .welcome-letter .welcome-salutation,
