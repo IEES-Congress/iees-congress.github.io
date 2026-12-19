@@ -2458,14 +2458,13 @@ th, td { font-size: 15px; }
 /* Welcome: letter (left) + cards (right) */
 .welcome-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: start; gap: clamp(32px, 5vw, 64px); }
 .welcome-letter { min-width: 0; }
-.welcome-letter .welcome-heading { position: relative; margin: 0 0 28px; padding-left: 20px; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: clamp(2rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
-.welcome-letter .welcome-heading::before { content: ""; position: absolute; top: .1em; bottom: .1em; left: 0; width: 5px; border-radius: 4px; background: linear-gradient(var(--green), var(--green-700)); }
-.welcome-letter p { max-width: none; margin: 0 0 18px; color: #4B6159; font-size: 1.0625rem; line-height: 1.8; text-align: justify; hyphens: none; }
+.welcome-letter h2 { margin: 0 0 22px; color: #123C32; font-family: "Manrope", sans-serif; font-size: clamp(1.9rem, 2.8vw, 2.5rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.18; }
+.welcome-letter p { max-width: none; margin: 0 0 18px; color: #5B6F68; font-size: 1.0625rem; line-height: 1.85; text-align: justify; hyphens: none; }
 .welcome-letter .welcome-salutation,
-.welcome-letter p.welcome-lead { font-family: "DM Sans", "Segoe UI", Arial, sans-serif; font-size: 1.2rem; font-weight: 600; letter-spacing: 0; line-height: 1.7; }
+.welcome-letter p.welcome-lead { font-size: 1.15rem; font-weight: 650; letter-spacing: 0; line-height: 1.75; }
 .welcome-letter .welcome-salutation { margin-bottom: 8px; color: var(--green-700); font-weight: 650; text-align: left; }
 .welcome-letter p.welcome-lead { color: #244A40; }
-.welcome-letter strong { color: #123C32; font-weight: 800; }
+.welcome-letter strong { color: #123C32; font-weight: 700; }
 .welcome-signature { margin: 26px 0 30px; }
 .welcome-letter .welcome-signature p { text-align: left; }
 .welcome-letter .welcome-regards { margin: 0 0 4px; color: var(--muted); font-style: italic; }
@@ -2475,11 +2474,19 @@ th, td { font-size: 15px; }
 .welcome-card { overflow: hidden; border: 1px solid #CFE5DB; border-radius: 16px; background: #FFF; box-shadow: 0 14px 34px rgba(13,65,50,.08); }
 .welcome-card-head { display: flex; align-items: center; gap: 12px; padding: 16px 22px; background: linear-gradient(135deg, #076F5B, #087F68); }
 .welcome-card-head svg { width: 24px; height: 24px; flex: 0 0 24px; fill: none; stroke: #FFF; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.welcome-card-head h3 { margin: 0; color: #FFF; font-family: "Manrope", sans-serif; font-size: 1rem; font-weight: 800; letter-spacing: .04em; line-height: 1.3; text-transform: uppercase; }
+.welcome-card-head h3 { margin: 0; color: #FFF; font-family: "Manrope", sans-serif; font-size: 1.1rem; font-weight: 800; letter-spacing: 0; line-height: 1.3; text-transform: none; }
 .welcome-card-body { padding: 22px; }
-.welcome-news-label { display: inline-block; margin-bottom: 8px; color: var(--orange); font-size: .875rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-.welcome-card-body h4 { margin: 0 0 8px; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.1rem; font-weight: 800; }
-.welcome-card-body > p { margin: 0 0 14px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.welcome-news-list { margin-bottom: 4px; }
+.welcome-news-item { padding: 16px 0; border-bottom: 1px solid #E3EEE9; }
+.welcome-news-item:first-child { padding-top: 0; }
+.welcome-news-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 6px; }
+.welcome-news-title h4 { margin: 0; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.05rem; font-weight: 800; }
+.welcome-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .875rem; font-weight: 700; line-height: 1.3; }
+.pill-orange { background: #FCE9D2; color: #A4571A; }
+.pill-green { background: #DDF3EA; color: #087F68; }
+.pill-grey { background: #E8EDEF; color: #4A5A63; }
+.welcome-news-item p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.welcome-news-list + .text-link { margin-top: 14px; }
 .welcome-flyer-body { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 22px; }
 .welcome-flyer-preview { display: block; overflow: hidden; border: 1px solid #CFE5DB; border-radius: 10px; box-shadow: 0 10px 24px rgba(13,65,50,.14); transition: transform .25s ease, box-shadow .25s ease; }
 .welcome-flyer-preview:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(13,65,50,.2); }
@@ -2509,7 +2516,8 @@ th, td { font-size: 15px; }
 }
 @media (max-width: 600px) {
     .welcome-letter p, .welcome-letter p.welcome-lead { text-align: left; }
-    .welcome-letter .welcome-salutation, .welcome-letter p.welcome-lead { font-size: 1.1rem; }
+    .welcome-letter .welcome-salutation, .welcome-letter p.welcome-lead { font-size: 1.05rem; }
+    .welcome-letter h2 { font-size: clamp(1.65rem, 7vw, 2.05rem); }
     .welcome-flyer-body { grid-template-columns: 1fr; }
     .welcome-flyer-preview { max-width: 200px; margin-inline: auto; }
     .welcome-card-head { padding: 14px 18px; }
