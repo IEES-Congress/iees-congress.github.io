@@ -164,37 +164,39 @@
                 <h3 class="welcome-dates-heading" id="welcome-dates-title">Important dates</h3>
                 <ul class="welcome-dates-grid">
                     <li class="welcome-date-card">
-                        <span class="welcome-date-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></span>
-                        <div><span class="welcome-date-label">Notification of acceptance</span><span class="welcome-date">31 January 2027</span></div>
+                        <span class="welcome-date-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+                        <div><span class="welcome-date-label">Acceptance notification</span><span class="welcome-date">01 January 2027</span></div>
                     </li>
                     <li class="welcome-date-card">
                         <span class="welcome-date-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg></span>
-                        <div><span class="welcome-date-label">Full paper submission</span><span class="welcome-date">31 May 2027</span></div>
+                        <div><span class="welcome-date-label">Full paper submission</span><span class="welcome-date">01 February 2027</span></div>
                     </li>
                     <li class="welcome-date-card">
-                        <span class="welcome-date-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
-                        <div><span class="welcome-date-label">Deadline of fees' payment</span><span class="welcome-date">15 February 2027</span></div>
+                        <span class="welcome-date-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+                        <div><span class="welcome-date-label">Registration deadline</span><span class="welcome-date">01 March 2027</span></div>
                     </li>
                     <li class="welcome-date-card">
-                        <span class="welcome-date-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-                        <div><span class="welcome-date-label">ECOMAT 2.0 conference</span><span class="welcome-date">22–24 March 2027</span></div>
+                        <span class="welcome-date-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
+                        <div><span class="welcome-date-label">IEES Congress</span><span class="welcome-date">01–03 June 2027</span></div>
                     </li>
                 </ul>
             </div>
+        </div>
+    </section>
 
-            <!-- WHO SHOULD ATTEND (part of the Welcome) -->
-            <div class="audience-layout welcome-attend" id="who-should-attend">
-                <div class="audience-intro">
-                    <p class="section-kicker">Join the IEES community</p>
-                    <h2>Who should <span class="heading-green">attend?</span></h2>
-                    <p>IEES 2027 welcomes contributions and participation from a multidisciplinary community working across energy, engineering and environmental systems.</p>
-                </div>
-                <div class="audience-list">
-                    <div class="audience-item"><span>01</span><div><h3>Researchers and academics</h3><p>University faculty, research scientists and academic teams.</p></div></div>
-                    <div class="audience-item"><span>02</span><div><h3>Engineers and practitioners</h3><p>Professionals developing, designing and applying engineering solutions.</p></div></div>
-                    <div class="audience-item"><span>03</span><div><h3>Graduate and doctoral students</h3><p>Master’s students, PhD candidates and early-career researchers.</p></div></div>
-                    <div class="audience-item"><span>04</span><div><h3>Industry and institutions</h3><p>Companies, public organizations and technology stakeholders.</p></div></div>
-                </div>
+    <!-- WHO SHOULD ATTEND -->
+    <section class="audience-section section-padding" id="who-should-attend">
+        <div class="container audience-layout">
+            <div class="audience-intro">
+                <p class="section-kicker">Join the IEES community</p>
+                <h2>Who should <span class="heading-green">attend?</span></h2>
+                <p>IEES 2027 welcomes contributions and participation from a multidisciplinary community working across energy, engineering and environmental systems.</p>
+            </div>
+            <div class="audience-list">
+                <div class="audience-item"><span>01</span><div><h3>Researchers and academics</h3><p>University faculty, research scientists and academic teams.</p></div></div>
+                <div class="audience-item"><span>02</span><div><h3>Engineers and practitioners</h3><p>Professionals developing, designing and applying engineering solutions.</p></div></div>
+                <div class="audience-item"><span>03</span><div><h3>Graduate and doctoral students</h3><p>Master’s students, PhD candidates and early-career researchers.</p></div></div>
+                <div class="audience-item"><span>04</span><div><h3>Industry and institutions</h3><p>Companies, public organizations and technology stakeholders.</p></div></div>
             </div>
         </div>
     </section>
@@ -477,8 +479,4 @@
         });
     });
     document.querySelectorAll('.dropdown-menu a, .mobile-submit, .mobile-register, .main-navigation > .nav-links > li:not(.nav-dropdown) > .nav-link').forEach(link => {
-        link.addEventListener('click', () => { if (menuToggle) menuToggle.checked = false; });
-    });
-</script>
-</body>
-</html>
+        link.addEventListener('click', () => { if (menuToggle) menuToggle.ch
