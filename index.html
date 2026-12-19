@@ -484,4 +484,17 @@
             if (window.matchMedia('(max-width: 900px)').matches) {
                 const menu = link.nextElementSibling;
                 if (menu) {
-    
+                    event.preventDefault();
+                    const isOpen = menu.classList.contains('is-open');
+                    document.querySelectorAll('.dropdown-menu').forEach(item => item.classList.remove('is-open'));
+                    if (!isOpen) menu.classList.add('is-open');
+                }
+            }
+        });
+    });
+    document.querySelectorAll('.dropdown-menu a, .mobile-submit, .mobile-register, .main-navigation > .nav-links > li:not(.nav-dropdown) > .nav-link').forEach(link => {
+        link.addEventListener('click', () => { if (menuToggle) menuToggle.checked = false; });
+    });
+</script>
+</body>
+</html>
