@@ -2459,16 +2459,16 @@ th, td { font-size: 15px; }
 .welcome-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: start; gap: clamp(32px, 5vw, 64px); }
 .welcome-letter { min-width: 0; }
 .welcome-letter h2 { margin: 0 0 22px; color: #123C32; font-family: "Manrope", sans-serif; font-size: clamp(1.9rem, 2.8vw, 2.5rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.18; }
-.welcome-letter p { max-width: none; margin: 0 0 18px; color: #5B6F68; font-size: 1.0625rem; line-height: 1.85; text-align: justify; hyphens: none; }
-.welcome-letter .welcome-salutation,
+.welcome-letter p:not(.section-kicker) { max-width: none; margin: 0 0 18px; color: #5B6F68; font-size: 1.0625rem; line-height: 1.85; text-align: justify; hyphens: none; }
+.welcome-letter p.welcome-salutation,
 .welcome-letter p.welcome-lead { font-size: 1.15rem; font-weight: 650; letter-spacing: 0; line-height: 1.75; }
-.welcome-letter .welcome-salutation { margin-bottom: 8px; color: var(--green-700); font-weight: 650; text-align: left; }
+.welcome-letter p.welcome-salutation { margin-bottom: 8px; color: var(--green-700); font-weight: 650; text-align: left; }
 .welcome-letter p.welcome-lead { color: #244A40; }
 .welcome-letter strong { color: #123C32; font-weight: 700; }
 .welcome-signature { margin: 26px 0 30px; }
 .welcome-letter .welcome-signature p { text-align: left; }
-.welcome-letter .welcome-regards { margin: 0 0 4px; color: var(--muted); font-style: italic; }
-.welcome-letter .welcome-signed { margin: 0; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.15rem; font-weight: 800; }
+.welcome-letter p.welcome-regards { margin: 0 0 4px; color: var(--muted); font-style: italic; }
+.welcome-letter p.welcome-signed { margin: 0; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.15rem; font-weight: 800; }
 
 .welcome-side { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .welcome-card { overflow: hidden; border: 1px solid #CFE5DB; border-radius: 16px; background: #FFF; box-shadow: 0 14px 34px rgba(13,65,50,.08); }
@@ -2485,6 +2485,7 @@ th, td { font-size: 15px; }
 .pill-orange { background: #FCE9D2; color: #A4571A; }
 .pill-green { background: #DDF3EA; color: #087F68; }
 .pill-grey { background: #E8EDEF; color: #4A5A63; }
+.pill-amber { background: #FFF0C7; color: #8A5A00; }
 .welcome-news-item p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
 .welcome-news-list + .text-link { margin-top: 14px; }
 .welcome-flyer-body { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 22px; }
@@ -2499,7 +2500,7 @@ th, td { font-size: 15px; }
 .welcome-audience-button { margin-top: 4px; }
 
 /* Who should attend: no divider lines */
-#who-should-attend .section-kicker, .deadlines-preview-section .section-kicker { font-size: .875rem; }
+.welcome-section .section-kicker, #who-should-attend .section-kicker, .deadlines-preview-section .section-kicker { font-size: .875rem; }
 #who-should-attend .audience-list { border-top: 0; }
 #who-should-attend .audience-item { padding: 14px 0; border-bottom: 0; }
 
@@ -2516,7 +2517,7 @@ th, td { font-size: 15px; }
 }
 @media (max-width: 600px) {
     .welcome-letter p, .welcome-letter p.welcome-lead { text-align: left; }
-    .welcome-letter .welcome-salutation, .welcome-letter p.welcome-lead { font-size: 1.05rem; }
+    .welcome-letter p.welcome-salutation, .welcome-letter p.welcome-lead { font-size: 1.05rem; }
     .welcome-letter h2 { font-size: clamp(1.65rem, 7vw, 2.05rem); }
     .welcome-flyer-body { grid-template-columns: 1fr; }
     .welcome-flyer-preview { max-width: 200px; margin-inline: auto; }
@@ -2549,7 +2550,7 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
 .button, .header-button { font-size: 14.5px; }
 
 /* Welcome heading follows the small editorial kicker used by section headings */
-.welcome-letter > .section-kicker { margin-bottom: 13px; }
+.welcome-letter > .section-kicker { margin-bottom: 15px; }
 .welcome-letter h2 { margin-bottom: 22px; }
 .welcome-audience-button { margin-top: 5px; }
 
