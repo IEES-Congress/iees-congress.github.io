@@ -2603,3 +2603,24 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
     .dates-item { min-height: 88px; padding: 15px; }
     .dates-item p { font-size: 1rem; }
 }
+/* =========================================================
+   IEES SERIES — photo + text (inspired by the RSEGP series section)
+========================================================= */
+.series-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: stretch; gap: clamp(32px, 6vw, 80px); }
+.series-photo { position: relative; min-height: 380px; margin: 0; overflow: hidden; border-radius: 18px; background: linear-gradient(145deg, #064B3D, #087F68 60%, #1CB08F); box-shadow: 0 22px 50px rgba(13,65,50,.18); }
+.series-photo::after { content: ""; position: absolute; right: -70px; bottom: -70px; width: 260px; height: 260px; border-radius: 50%; background: rgba(255,255,255,.08); }
+.series-photo img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+.series-photo-badge { position: absolute; top: 18px; left: 18px; z-index: 2; padding: 8px 16px; border-radius: 999px; background: var(--orange); box-shadow: 0 8px 18px rgba(199,123,54,.3); color: #FFF; font-size: .875rem; font-weight: 800; letter-spacing: .04em; }
+.series-copy { align-self: center; min-width: 0; }
+.series-section .section-kicker { font-size: .875rem; }
+.series-copy h2 { margin: 0 0 22px; color: #123C32; font-family: "Manrope", sans-serif; font-size: clamp(1.9rem, 2.8vw, 2.5rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.18; }
+.series-copy p:not(.section-kicker) { margin: 0 0 18px; color: #5B6F68; font-size: 1.0625rem; line-height: 1.85; }
+.series-copy p.series-lead { color: #244A40; font-size: 1.15rem; font-weight: 650; line-height: 1.75; }
+.series-copy .about-event-tags { margin-top: 24px; }
+@media (max-width: 900px) {
+    .series-layout { grid-template-columns: 1fr; }
+    .series-photo { min-height: 280px; }
+}
+@media (max-width: 600px) {
+    .series-copy h2 { font-size: clamp(1.65rem, 7vw, 2.05rem); }
+}
