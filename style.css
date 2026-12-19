@@ -2447,421 +2447,71 @@ th, td { font-size: 15px; }
 
 
 /* =========================================================
-   IEES 2027 — HOME: WELCOME, WHO SHOULD ATTEND, IEES SERIES
-   Welcome uses the same ivory as the tracks section; the letter sits on the
-   same container margins as every other section.
+   IEES 2027 — HOME: WELCOME · WHO SHOULD ATTEND · IMPORTANT DATES
+   Ivory sections (like "Explore the congress tracks") with a white
+   "Who should attend" between them. Smallest text: 14px.
 ========================================================= */
-.welcome-section, .audience-section, .series-section, .partners-section { scroll-margin-top: 96px; }
-.series-section { background: #FFF; }
+.welcome-section, .audience-section, .deadlines-preview-section, .series-section, .partners-section { scroll-margin-top: 96px; }
+.welcome-section, .deadlines-preview-section { background: var(--ivory); }
+.audience-section, .series-section { background: #FFF; }
 
-/* Welcome: same flat ivory as the "Explore the congress tracks" section */
-.welcome-section { background: var(--ivory); }
-.welcome-section .section-kicker { color: var(--green-700); font-size: .875rem; }
-.welcome-letter p { max-width: none; margin-bottom: 20px; color: #4B6159; font-size: 1.0625rem; line-height: 1.8; text-align: justify; hyphens: none; }
+/* Welcome: letter (left) + cards (right) */
+.welcome-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: start; gap: clamp(32px, 5vw, 64px); }
+.welcome-letter { min-width: 0; }
+.welcome-letter .welcome-heading { position: relative; margin: 0 0 28px; padding-left: 20px; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: clamp(2rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.welcome-letter .welcome-heading::before { content: ""; position: absolute; top: .1em; bottom: .1em; left: 0; width: 5px; border-radius: 4px; background: linear-gradient(var(--green), var(--green-700)); }
+.welcome-letter p { max-width: none; margin: 0 0 18px; color: #4B6159; font-size: 1.0625rem; line-height: 1.8; text-align: justify; hyphens: none; }
 .welcome-letter .welcome-salutation,
-.welcome-letter p.welcome-lead { font-family: "DM Sans", "Segoe UI", Arial, sans-serif; font-size: 1.2rem; font-weight: 650; letter-spacing: 0; line-height: 1.7; }
-.welcome-letter .welcome-salutation { margin: 0 0 8px; color: var(--green-700); }
+.welcome-letter p.welcome-lead { font-family: "DM Sans", "Segoe UI", Arial, sans-serif; font-size: 1.2rem; font-weight: 600; letter-spacing: 0; line-height: 1.7; }
+.welcome-letter .welcome-salutation { margin-bottom: 8px; color: var(--green-700); font-weight: 650; text-align: left; }
 .welcome-letter p.welcome-lead { color: #244A40; }
-.welcome-signature { margin-top: 30px; }
+.welcome-letter strong { color: #123C32; font-weight: 800; }
+.welcome-signature { margin: 26px 0 30px; }
 .welcome-letter .welcome-signature p { text-align: left; }
 .welcome-letter .welcome-regards { margin: 0 0 4px; color: var(--muted); font-style: italic; }
 .welcome-letter .welcome-signed { margin: 0; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.15rem; font-weight: 800; }
 
-/* Important dates: light cards with emerald icons */
-.welcome-dates-block { margin-top: clamp(46px, 5vw, 66px); }
-.welcome-dates-heading { margin: 0 0 24px; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.5rem; font-weight: 800; text-align: center; }
-.welcome-dates-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.welcome-date-card { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border: 1px solid #CFE5DB; border-radius: 14px; background: #FFF; box-shadow: 0 10px 26px rgba(13,65,50,.07); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
-.welcome-date-card:hover { transform: translateY(-3px); border-color: rgba(28,176,143,.55); box-shadow: var(--shadow-hover); }
-.welcome-date-icon { display: flex; width: 50px; height: 50px; flex: 0 0 50px; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(145deg, #087F68, #1CB08F); color: #FFF; }
-.welcome-date-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.welcome-date-label { display: block; color: var(--muted); font-size: 14.5px; font-weight: 600; line-height: 1.35; }
-.welcome-date { display: block; margin-top: 3px; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+.welcome-side { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.welcome-card { overflow: hidden; border: 1px solid #CFE5DB; border-radius: 16px; background: #FFF; box-shadow: 0 14px 34px rgba(13,65,50,.08); }
+.welcome-card-head { display: flex; align-items: center; gap: 12px; padding: 16px 22px; background: linear-gradient(135deg, #076F5B, #087F68); }
+.welcome-card-head svg { width: 24px; height: 24px; flex: 0 0 24px; fill: none; stroke: #FFF; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.welcome-card-head h3 { margin: 0; color: #FFF; font-family: "Manrope", sans-serif; font-size: 1rem; font-weight: 800; letter-spacing: .04em; line-height: 1.3; text-transform: uppercase; }
+.welcome-card-body { padding: 22px; }
+.welcome-news-label { display: inline-block; margin-bottom: 8px; color: var(--orange); font-size: .875rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.welcome-card-body h4 { margin: 0 0 8px; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.1rem; font-weight: 800; }
+.welcome-card-body > p { margin: 0 0 14px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.welcome-flyer-body { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 22px; }
+.welcome-flyer-preview { display: block; overflow: hidden; border: 1px solid #CFE5DB; border-radius: 10px; box-shadow: 0 10px 24px rgba(13,65,50,.14); transition: transform .25s ease, box-shadow .25s ease; }
+.welcome-flyer-preview:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(13,65,50,.2); }
+.welcome-flyer-preview img { display: block; width: 100%; height: auto; }
+.welcome-flyer-actions { display: flex; flex-direction: column; gap: 10px; }
+.welcome-flyer-actions p { margin: 0 0 4px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.welcome-flyer-actions .button { width: 100%; min-height: 46px; justify-content: center; font-size: 14.5px; }
+.button.welcome-btn-outline { border: 1.5px solid var(--green-700); background: #FFF; color: var(--green-900); }
+.button.welcome-btn-outline:hover { background: var(--green-pale); }
+.welcome-audience-button { margin-top: 4px; }
 
-/* Who should attend: its own white section, no divider lines */
-#who-should-attend .section-kicker { font-size: .875rem; }
+/* Who should attend: no divider lines */
+#who-should-attend .section-kicker, .deadlines-preview-section .section-kicker { font-size: .875rem; }
 #who-should-attend .audience-list { border-top: 0; }
 #who-should-attend .audience-item { padding: 14px 0; border-bottom: 0; }
 
-@media (max-width: 1100px) {
-    .welcome-dates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Important dates */
+.dates-list { display: flex; flex-direction: column; gap: 6px; }
+.dates-item { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 18px; padding: 14px 0; }
+.dates-icon { display: flex; width: 52px; height: 52px; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(145deg, #087F68, #1CB08F); color: #FFF; box-shadow: 0 8px 18px rgba(8,127,104,.22); }
+.dates-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dates-item h3 { margin: 0 0 2px; color: var(--green-900); font-size: 1.15rem; }
+.dates-item p { margin: 0; color: var(--green-700); font-family: "Manrope", sans-serif; font-size: 1.05rem; font-weight: 800; line-height: 1.4; }
+
+@media (max-width: 1000px) {
+    .welcome-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-    .welcome-dates-grid { grid-template-columns: 1fr; }
     .welcome-letter p, .welcome-letter p.welcome-lead { text-align: left; }
-    .welcome-letter p.welcome-lead, .welcome-letter .welcome-salutation { font-size: 1.1rem; }
-}
-
-
-/* =========================================================
-   IEES 2027 — WELCOME & RESOURCES FEATURE CARDS
-   Emerald treatment using the existing IEES design tokens.
-========================================================= */
-.welcome-section {
-    position: relative;
-    overflow: hidden;
-    padding-top: clamp(58px, 6vw, 82px);
-    padding-bottom: clamp(62px, 6.5vw, 88px);
-    background:
-        radial-gradient(ellipse at 8% 8%, rgba(28,176,143,.10), transparent 34%),
-        linear-gradient(135deg, #F5FAF7 0%, #FFFFFF 52%, #F1F8F4 100%);
-}
-.welcome-section::before {
-    position: absolute;
-    top: -155px;
-    left: -145px;
-    width: 390px;
-    height: 390px;
-    border: 1px solid rgba(28,176,143,.12);
-    border-radius: 50%;
-    content: "";
-    pointer-events: none;
-}
-.welcome-section::after {
-    position: absolute;
-    right: -120px;
-    bottom: -235px;
-    width: 430px;
-    height: 430px;
-    border: 1px solid rgba(8,127,104,.10);
-    border-radius: 50%;
-    content: "";
-    pointer-events: none;
-}
-.welcome-resources-layout {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.13fr) minmax(340px, .87fr);
-    align-items: stretch;
-    gap: clamp(24px, 3vw, 38px);
-}
-.welcome-letter {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-width: 0;
-    padding: clamp(28px, 3.2vw, 43px);
-    border: 1px solid rgba(28,176,143,.25);
-    border-radius: 22px;
-    background: linear-gradient(145deg, #FFFFFF 0%, #FBFEFC 62%, #F0F8F4 100%);
-    box-shadow: 0 18px 48px rgba(6,75,61,.09), inset 0 1px 0 rgba(255,255,255,.95);
-    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
-}
-.welcome-letter:hover {
-    transform: translateY(-3px);
-    border-color: rgba(28,176,143,.43);
-    box-shadow: 0 24px 55px rgba(6,75,61,.13), inset 0 1px 0 rgba(255,255,255,.95);
-}
-.welcome-letter::before {
-    position: absolute;
-    top: 0;
-    left: 34px;
-    width: 76px;
-    height: 4px;
-    border-radius: 0 0 6px 6px;
-    background: linear-gradient(90deg, var(--green-700), var(--green));
-    content: "";
-}
-.welcome-letter .section-kicker {
-    margin-bottom: 18px;
-    color: var(--green-700);
-    font-size: .73rem;
-    letter-spacing: .14em;
-}
-.welcome-letter .welcome-salutation {
-    margin-bottom: 16px;
-    color: var(--green-900);
-    font-family: "Manrope", "DM Sans", sans-serif;
-    font-size: clamp(1.55rem, 2.1vw, 2rem);
-    font-weight: 850;
-    letter-spacing: -.035em;
-    line-height: 1.25;
-}
-.welcome-letter p,
-.welcome-letter p.welcome-lead {
-    max-width: none;
-    margin-bottom: 15px;
-    color: #52675F;
-    font-size: clamp(.94rem, 1.05vw, 1.02rem);
-    font-weight: 450;
-    line-height: 1.78;
-    text-align: left;
-}
-.welcome-letter p.welcome-lead {
-    color: #34574B;
-    font-size: clamp(.98rem, 1.1vw, 1.06rem);
-    font-weight: 550;
-}
-.welcome-letter p strong,
-.welcome-letter .welcome-lead strong {
-    color: var(--green-800);
-    font-weight: 800;
-}
-.welcome-signature {
-    margin-top: auto;
-    padding-top: 10px;
-}
-.welcome-letter .welcome-regards {
-    margin-bottom: 4px;
-    color: #77877F;
-    font-size: .92rem;
-    font-style: italic;
-}
-.welcome-letter .welcome-signed {
-    color: var(--green-900);
-    font-size: 1.02rem;
-    font-weight: 850;
-}
-.welcome-audience-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    min-height: 48px;
-    margin-top: 22px;
-    padding: 12px 20px;
-    border: 1px solid var(--green-700);
-    border-radius: 9px;
-    background: linear-gradient(115deg, var(--green-800), var(--green-700));
-    box-shadow: 0 8px 18px rgba(8,127,104,.16);
-    color: #FFFFFF;
-    font-size: .9rem;
-    font-weight: 800;
-    transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
-}
-.welcome-audience-button:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(115deg, var(--green-700), var(--green-600));
-    box-shadow: 0 12px 24px rgba(8,127,104,.23);
-}
-.welcome-audience-button .button-arrow { color: #DDF8ED; }
-
-.welcome-side-column {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    min-width: 0;
-}
-.welcome-news-card,
-.welcome-flyer-card {
-    overflow: hidden;
-    border: 1px solid #DCEBE3;
-    border-radius: 18px;
-    background: #FFFFFF;
-    box-shadow: 0 14px 36px rgba(13,65,50,.085);
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-}
-.welcome-news-card:hover,
-.welcome-flyer-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(28,176,143,.42);
-    box-shadow: 0 20px 42px rgba(13,65,50,.13);
-}
-.welcome-side-card-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 57px;
-    padding: 14px 20px;
-    background: linear-gradient(105deg, var(--green-900) 0%, var(--green-700) 68%, var(--green-600) 100%);
-}
-.welcome-side-card-icon {
-    display: inline-flex;
-    width: 30px;
-    height: 30px;
-    flex: 0 0 30px;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255,255,255,.3);
-    border-radius: 8px;
-    background: rgba(255,255,255,.12);
-    color: #FFFFFF;
-    font-size: 1rem;
-}
-.welcome-side-card-heading h3 {
-    color: #FFFFFF;
-    font-family: "Manrope", "DM Sans", sans-serif;
-    font-size: .91rem;
-    font-weight: 800;
-    letter-spacing: .015em;
-    line-height: 1.35;
-}
-.welcome-news-content { padding: 22px 23px 23px; }
-.welcome-news-label {
-    display: inline-flex;
-    margin-bottom: 12px;
-    color: var(--green-700);
-    font-size: .66rem;
-    font-weight: 850;
-    letter-spacing: .12em;
-}
-.welcome-news-content h4 {
-    margin-bottom: 8px;
-    color: var(--green-950);
-    font-size: 1.08rem;
-    font-weight: 850;
-    letter-spacing: -.02em;
-}
-.welcome-news-content p {
-    margin: 0 0 14px;
-    color: #687A73;
-    font-size: .9rem;
-    line-height: 1.65;
-}
-.welcome-news-content .text-link {
-    gap: 9px;
-    margin-top: 3px;
-    color: var(--green-800);
-    font-size: .86rem;
-}
-.welcome-news-content .text-link span { color: var(--orange); }
-.welcome-flyer-content {
-    display: grid;
-    grid-template-columns: minmax(110px, .72fr) minmax(0, 1.28fr);
-    align-items: center;
-    gap: 18px;
-    padding: 20px;
-}
-.welcome-flyer-preview {
-    display: block;
-    overflow: hidden;
-    min-width: 0;
-    border: 1px solid #E0EBE5;
-    border-radius: 10px;
-    background: #F4F8F6;
-    box-shadow: 0 7px 18px rgba(13,65,50,.11);
-    transition: transform .25s ease, box-shadow .25s ease;
-}
-.welcome-flyer-preview:hover {
-    transform: translateY(-3px) rotate(-.5deg);
-    box-shadow: 0 12px 23px rgba(13,65,50,.16);
-}
-.welcome-flyer-preview img {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: contain;
-    background: #FFFFFF;
-}
-.welcome-flyer-copy p {
-    margin: 0 0 14px;
-    color: #687A73;
-    font-size: .85rem;
-    line-height: 1.6;
-}
-.welcome-flyer-download {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    min-height: 43px;
-    padding: 10px 13px;
-    border: 1px solid var(--orange);
-    border-radius: 8px;
-    background: linear-gradient(110deg, #B96D2D, var(--orange));
-    box-shadow: 0 6px 15px rgba(199,123,54,.18);
-    color: #FFFFFF;
-    font-size: .78rem;
-    font-weight: 800;
-    line-height: 1.35;
-    text-align: center;
-    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
-}
-.welcome-flyer-download:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(199,123,54,.25);
-    filter: saturate(1.08);
-}
-.welcome-flyer-download .button-arrow { color: #FFFFFF; }
-
-/* Stay informed / Important Dates notice */
-.deadlines-preview-section {
-    position: relative;
-    overflow: hidden;
-    padding-top: clamp(55px, 6vw, 76px);
-    padding-bottom: clamp(55px, 6vw, 76px);
-    background: linear-gradient(115deg, #F0F8F4 0%, #FFFFFF 54%, #F7FAF8 100%);
-}
-.deadlines-preview-layout {
-    align-items: center;
-    gap: clamp(28px, 4vw, 54px);
-}
-.deadlines-preview-layout > div:first-child > p:not(.section-kicker) {
-    max-width: 480px;
-    color: #687A73;
-    font-size: .98rem;
-    line-height: 1.75;
-}
-.deadlines-preview-layout h2 {
-    margin-bottom: 12px;
-    color: var(--green-950);
-}
-.deadlines-preview-layout .text-link {
-    margin-top: 2px;
-    color: var(--green-800);
-}
-.deadline-notice {
-    grid-template-columns: 54px minmax(0, 1fr) 24px;
-    gap: 17px;
-    padding: 25px 27px;
-    border: 1px solid rgba(28,176,143,.25);
-    border-radius: 16px;
-    background: linear-gradient(135deg, #FFFFFF 0%, #F5FBF7 100%);
-    box-shadow: 0 12px 32px rgba(13,65,50,.07);
-}
-.deadline-notice-icon {
-    background: linear-gradient(145deg, var(--green-800), var(--green));
-    color: #FFFFFF;
-    box-shadow: 0 7px 16px rgba(8,127,104,.17);
-}
-.deadline-notice strong { color: var(--green-900); font-size: 1rem; }
-.deadline-notice p { color: #687A73; font-size: .88rem; }
-.deadline-notice > a {
-    display: inline-flex;
-    width: 28px;
-    height: 28px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: var(--green-pale);
-    color: var(--green-800);
-    transition: background .2s ease, color .2s ease, transform .2s ease;
-}
-.deadline-notice > a:hover {
-    transform: translate(2px, -2px);
-    background: var(--green-700);
-    color: #FFFFFF;
-}
-
-@media (max-width: 900px) {
-    .welcome-resources-layout { grid-template-columns: minmax(0, 1fr) minmax(290px, .82fr); gap: 20px; }
-    .welcome-letter { padding: 28px; }
-    .welcome-flyer-content { grid-template-columns: minmax(95px, .68fr) minmax(0, 1.32fr); gap: 13px; padding: 16px; }
-    .welcome-flyer-download { width: 100%; }
-}
-@media (max-width: 720px) {
-    .welcome-section { padding-top: 48px; padding-bottom: 52px; }
-    .welcome-resources-layout { grid-template-columns: 1fr; gap: 22px; }
-    .welcome-letter { padding: 28px 24px; }
-    .welcome-letter::before { left: 24px; }
-    .welcome-side-column { display: grid; grid-template-columns: 1fr; gap: 18px; }
-    .welcome-news-content { padding: 20px; }
-    .welcome-flyer-content { grid-template-columns: minmax(105px, .55fr) minmax(0, 1fr); }
-    .deadlines-preview-layout { grid-template-columns: 1fr; gap: 22px; }
-}
-@media (max-width: 480px) {
-    .welcome-letter { padding: 25px 20px; border-radius: 16px; }
-    .welcome-letter::before { left: 20px; }
-    .welcome-letter p,
-    .welcome-letter p.welcome-lead { font-size: .94rem; line-height: 1.72; }
-    .welcome-letter .welcome-salutation { font-size: 1.55rem; }
-    .welcome-audience-button { width: 100%; }
-    .welcome-side-card-heading { padding: 13px 16px; }
-    .welcome-side-card-heading h3 { font-size: .82rem; }
-    .welcome-flyer-content { grid-template-columns: 105px minmax(0, 1fr); gap: 13px; padding: 14px; }
-    .welcome-flyer-copy p { font-size: .8rem; }
-    .welcome-flyer-download { padding: 9px 10px; font-size: .73rem; }
-    .deadline-notice { grid-template-columns: 44px minmax(0, 1fr) 22px; gap: 12px; padding: 18px 16px; }
-    .deadline-notice-icon { width: 42px; height: 42px; }
+    .welcome-letter .welcome-salutation, .welcome-letter p.welcome-lead { font-size: 1.1rem; }
+    .welcome-flyer-body { grid-template-columns: 1fr; }
+    .welcome-flyer-preview { max-width: 200px; margin-inline: auto; }
+    .welcome-card-head { padding: 14px 18px; }
+    .welcome-card-body { padding: 18px; }
 }
