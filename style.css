@@ -2305,150 +2305,144 @@ body{font-family:"Inter","DM Sans",sans-serif}
     }
 }
 
-
 /* =========================================================
-   IEES 2027 — GLOBAL TYPE SCALE (LARGER TEXT)
-   Keep this block LAST. Raises every text size ~12–18%.
-   To tune globally, scale the values below up or down.
+   IEES 2027 — STANDARD TYPE SCALE & LAYOUT  (desktop values)
+   Body 16px · nav/buttons 15px · smallest text 14px
+   h3 18–22px · h2 30–40px · h1 38–56px · content width 1200px
+   Keep this block after the original rules.
 ========================================================= */
+:root { --content: 1200px; }
+@media (min-width: 901px) { :root { --section-space: 80px; } }
 
 /* Base */
-body { font-size: 17.5px; line-height: 1.75; }
-p { font-size: 17.5px; line-height: 1.8; }
-h2 { font-size: clamp(2.2rem, 3.5vw, 3.3rem); }
-h3 { font-size: 1.3rem; }
-.section-kicker { font-size: .86rem; letter-spacing: .14em; }
-.text-link { font-size: 17px; }
+body { font-size: 16px; line-height: 1.7; }
+p { font-size: 16px; line-height: 1.7; }
+h2,
+.about-event-heading h2, .audience-intro h2, .publication-preview-layout h2,
+.deadlines-preview-layout h2, .venue-preview-copy h2 { font-size: clamp(1.9rem, 2.8vw, 2.5rem); line-height: 1.18; }
+h3 { font-size: 1.15rem; }
+.section-kicker { font-size: .875rem; letter-spacing: .12em; }
+.text-link { font-size: 16px; }
 
 /* Header and navigation */
-.nav-link, .dropdown-menu a { font-size: 16px !important; }
-.nav-link, .nav-dropdown > .nav-link { padding: 9px 12px; }
-.dropdown-menu { min-width: 260px; }
-.dropdown-menu a { padding: 12px 16px; }
-.header-button { font-size: 15px; min-height: 48px; padding-inline: 21px; }
-.mobile-submit, .mobile-register { font-size: 15px; min-height: 48px; }
+.nav-link, .dropdown-menu a { font-size: 15px !important; }
+.header-button { font-size: 14.5px; min-height: 46px; }
+.mobile-submit, .mobile-register { font-size: 15px; }
 
 /* Hero */
-.hero-congress .hero-edition-label { font-size: 14.5px; }
+.hero-congress .hero-edition-label { font-size: 14px; }
 .hero-congress .hero-content h1,
-.hero-congress .hero-content h1.hero-title-white { font-size: clamp(2.6rem, 4.8vw, 4.3rem); }
-.hero-congress .hero-description-accent { font-size: clamp(1.15rem, 1.65vw, 1.45rem); max-width: 700px; }
-.hero-congress .hero-info-item { font-size: 18px; }
-.hero-congress .hero-resource-buttons .button { font-size: 16px; min-height: 58px; padding-inline: 24px; }
-.hero-congress .hero-topic-icons-only .hero-topic-icon { font-size: 1.45rem; }
-.hero-section.hero-congress .hero-stat-item strong { font-size: 1.25rem; }
+.hero-congress .hero-content h1.hero-title-white { font-size: clamp(2.3rem, 4.2vw, 3.5rem) !important; }
+.hero-congress .hero-description-accent { font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+.hero-congress .hero-info-item { font-size: 16px; }
+.hero-congress .hero-resource-buttons .button { font-size: 15px; min-height: 54px; }
+.hero-section.hero-congress .hero-stat-item strong { font-size: 1.1rem; }
 .hero-section.hero-congress .hero-stat-item small { font-size: 14px; }
-.hero-section.hero-congress .hero-stat-icon { width: 46px; height: 46px; flex-basis: 46px; font-size: 1.3rem; }
 
 /* Buttons */
-.button { font-size: 16px; min-height: 54px; }
+.button { font-size: 15px; }
 
-/* Intro */
-.edition-label { font-size: .82rem; }
-.edition-caption { font-size: 15px; max-width: 225px; }
-.glance-item h3 { font-size: 1.2rem; }
-.glance-item p { font-size: 15.5px; }
-.glance-index { font-size: 1.85rem; }
-
-/* Track cards */
-.topic-number { font-size: .86rem; }
-.topic-card h3 { font-size: 1.28rem; }
-.topic-card p { font-size: 16px; line-height: 1.7; }
-.topic-icon { font-size: 1.7rem; }
-.topic-icon-text { font-size: 1.2rem; }
-.topic-card { min-height: 290px; }
+/* Highlights and cards */
+.edition-label { font-size: .875rem; }
+.edition-caption { font-size: 14.5px; }
+.glance-item h3 { font-size: 1.1rem; }
+.glance-item p { font-size: 15px; }
+.glance-index { font-size: 1.6rem; }
+.topic-number { font-size: .875rem; }
+.topic-card h3 { font-size: 1.15rem; }
+.topic-card p { font-size: 15px; line-height: 1.65; }
 
 /* About / audience / speakers / publications */
 .about-event-copy p, .audience-intro > p:not(.section-kicker), .publication-preview-lead,
 .deadlines-preview-layout > div:first-child > p:not(.section-kicker),
-.venue-preview-copy > p:not(.section-kicker) { font-size: 1.1rem; }
-.about-event-copy .about-event-lead { font-size: 1.3rem; }
-.about-event-tags span { font-size: .9rem; padding: 10px 15px; }
-.audience-item > span { font-size: .9rem; }
-.audience-item h3 { font-size: 1.22rem; }
-.audience-item p { font-size: 1rem; }
-.speaker-status, .update-feature-label { font-size: .78rem; }
-.speaker-announcement h3 { font-size: 1.55rem; }
-.speaker-announcement p { font-size: 1.02rem; }
-.speaker-announcement-mark { font-size: 1.45rem; }
-.publication-preview-cards > a > span { font-size: .88rem; }
-.publication-preview-cards h3 { font-size: 1.18rem; }
-.publication-preview-cards p { font-size: 1rem; }
+.venue-preview-copy > p:not(.section-kicker) { font-size: 1.0625rem; }
+.about-event-copy .about-event-lead { font-size: 1.2rem; }
+.about-event-tags span { font-size: .875rem; }
+.audience-item > span { font-size: .875rem; }
+.audience-item h3 { font-size: 1.15rem; }
+.audience-item p { font-size: 15px; }
+.speaker-status, .update-feature-label { font-size: .875rem; }
+.speaker-announcement h3 { font-size: 1.4rem; }
+.speaker-announcement p { font-size: 15.5px; }
+.publication-preview-cards > a > span { font-size: .875rem; }
+.publication-preview-cards h3 { font-size: 1.1rem; }
+.publication-preview-cards p { font-size: 15px; }
 
-/* Programme overview, dates, venue, updates */
-.programme-day-number { font-size: .8rem; }
-.programme-days h3 { font-size: 1.22rem; }
-.programme-days p { font-size: 1rem; }
-.programme-disclaimer { font-size: .92rem; }
-.deadline-notice strong { font-size: 1.15rem; }
-.deadline-notice p { font-size: 1rem; }
-.venue-preview-image span { font-size: .85rem; }
-.venue-facts span { font-size: .92rem; padding: 10px 14px; }
-.update-feature-card h3 { font-size: clamp(1.3rem, 2.2vw, 1.75rem); }
-.update-feature-card p { font-size: 1rem; }
+/* Programme, dates, venue, updates */
+.programme-day-number { font-size: .875rem; }
+.programme-days h3 { font-size: 1.15rem; }
+.programme-days p { font-size: 15px; }
+.programme-disclaimer { font-size: .875rem; }
+.deadline-notice strong { font-size: 1.1rem; }
+.deadline-notice p { font-size: 15px; }
+.venue-preview-image span { font-size: .875rem; }
+.venue-facts span { font-size: .875rem; }
+.update-feature-card h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); }
+.update-feature-card p { font-size: 15.5px; }
 
 /* Information cards */
-.information-label { font-size: .76rem; }
-.information-card h3 { font-size: 1.22rem; }
-.information-card p { font-size: 15.5px; line-height: 1.65; }
-.information-card { min-height: 275px; }
-.information-icon { font-size: 1.55rem; }
+.information-label { font-size: .875rem; }
+.information-card h3 { font-size: 1.15rem; }
+.information-card p { font-size: 15px; }
 
 /* Programme block */
-.programme-art-kicker { font-size: .86rem; }
-.programme-art-caption { font-size: .8rem; }
-.programme-links a { font-size: 16.5px; padding-block: 16px; }
+.programme-art-kicker { font-size: .875rem; }
+.programme-art-caption { font-size: .875rem; }
+.programme-links a { font-size: 15.5px; }
 
 /* CTA, partners, contact */
-.submission-banner p:not(.section-kicker) { font-size: 1.08rem; }
-.partner-placeholder-card { font-size: 15px; }
+.submission-banner p:not(.section-kicker) { font-size: 1.05rem; }
+.partner-placeholder-card { font-size: 14.5px; }
 .partners-note { font-size: 14px; }
-.contact-strip p:not(.section-kicker) { font-size: 16.5px; }
-.contact-strip h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+.contact-strip p:not(.section-kicker) { font-size: 15.5px; }
+.contact-strip h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
 
 /* Footer */
-.footer-left .footer-brand-row { font-size: 17.5px; }
-.footer-left .footer-about,
-.footer-left .footer-action { font-size: 16px; }
-.footer-right .footer-copy { font-size: 14.5px; }
-.footer-right .footer-socials a { width: 32px; height: 32px; }
-.footer-right .footer-socials a svg { width: 16px; height: 16px; }
+.footer-left .footer-brand-row { font-size: 16px; }
+.footer-left .footer-about, .footer-left .footer-action { font-size: 15px; }
+.footer-right .footer-copy { font-size: 14px; }
 
-/* Forms, tables, inner pages */
-label { font-size: 16px; }
-input, textarea, select { font-size: 16px; padding: 14px 16px; }
-th, td { font-size: 16px; }
-.page-content li { font-size: 17px; }
+/* Forms, tables */
+label { font-size: 15px; }
+input, textarea, select { font-size: 16px; }
+th, td { font-size: 15px; }
 
-/* Narrower laptops: keep the larger nav from wrapping */
+/* One shared left/right margin: header, hero and every section line up */
+.header-container, .hero-layout { width: min(var(--content), calc(100% - 64px)) !important; max-width: none; margin-inline: auto; }
+.footer-bottom span { font-size: 14px; }
+@media (min-width: 901px) {
+    .hero-statbar, .hero-section.hero-congress .hero-statbar.container { width: min(var(--content), calc(100% - 64px)) !important; max-width: none; }
+}
+/* Tablet and phone: stack the hero (it was a single row, which pushed the stat bar off-screen) */
+@media (max-width: 900px) {
+    .hero-section.hero-congress { flex-direction: column; align-items: stretch; }
+    .header-container, .hero-layout { width: calc(100% - 64px) !important; }
+}
+@media (max-width: 600px) {
+    .header-container, .hero-layout { width: calc(100% - 36px) !important; }
+}
+
+/* Narrower laptops */
 @media (max-width: 1320px) {
-    .nav-link, .dropdown-menu a { font-size: 15px !important; }
-    .nav-link, .nav-dropdown > .nav-link { padding: 9px 9px; }
+    .nav-link, .dropdown-menu a { font-size: 14.5px !important; }
     .header-button { font-size: 14px; padding-inline: 16px; }
 }
 @media (max-width: 1100px) {
-    .nav-link, .dropdown-menu a { font-size: 14.5px !important; }
-    .nav-link, .nav-dropdown > .nav-link { padding: 9px 7px; }
+    .nav-link, .dropdown-menu a { font-size: 14px !important; }
 }
-
-/* Mobile: still bigger than before, but proportionate */
+/* Tablet and phone */
 @media (max-width: 900px) {
-    .nav-link, .dropdown-menu a { font-size: 16.5px !important; }
-    .nav-link, .nav-dropdown > .nav-link { padding: 10px 12px; }
+    .nav-link, .dropdown-menu a { font-size: 16px !important; }
 }
 @media (max-width: 600px) {
-    body, p { font-size: 16.5px; }
-    h2 { font-size: clamp(1.9rem, 7.5vw, 2.4rem); }
-    .hero-congress .hero-edition-label { font-size: 11.5px; }
+    h2,
+    .about-event-heading h2, .audience-intro h2, .publication-preview-layout h2,
+    .deadlines-preview-layout h2, .venue-preview-copy h2 { font-size: clamp(1.65rem, 7vw, 2.05rem); }
     .hero-congress .hero-content h1,
-    .hero-congress .hero-content h1.hero-title-white { font-size: clamp(2.2rem, 9.6vw, 3rem); }
-    .hero-congress .hero-description-accent { font-size: 1.1rem; }
+    .hero-congress .hero-content h1.hero-title-white { font-size: clamp(2rem, 9vw, 2.6rem) !important; }
+    .hero-congress .hero-description-accent { font-size: 1.05rem; }
     .hero-congress .hero-info-item { font-size: 15px; }
-    .hero-congress .hero-resource-buttons .button { font-size: 15px; }
-    .hero-section.hero-congress .hero-stat-item strong { font-size: 1.05rem; }
-    .hero-section.hero-congress .hero-stat-item small { font-size: 12.5px; }
-    .topic-card p, .information-card p { font-size: 15.5px; }
-    .topic-card, .information-card { min-height: 0; }
+    .hero-section.hero-congress .hero-stat-item small { font-size: 14px; }
 }
 
 
@@ -2462,30 +2456,30 @@ th, td { font-size: 16px; }
 
 /* Welcome: navigation-bar green */
 .welcome-section { background: linear-gradient(135deg, #076F5B 0%, #087F68 100%); }
-.welcome-section .section-kicker { color: #B9EBDD; font-size: .9rem; }
-.welcome-letter p { max-width: none; margin-bottom: 20px; color: rgba(255,255,255,.92); font-size: 1.12rem; line-height: 1.85; text-align: justify; hyphens: none; }
+.welcome-section .section-kicker { color: #B9EBDD; font-size: .875rem; }
+.welcome-letter p { max-width: none; margin-bottom: 20px; color: rgba(255,255,255,.92); font-size: 1.0625rem; line-height: 1.8; text-align: justify; hyphens: none; }
 .welcome-letter .welcome-salutation,
-.welcome-letter p.welcome-lead { font-family: "DM Sans", "Segoe UI", Arial, sans-serif; font-size: 1.3rem; font-weight: 650; letter-spacing: 0; line-height: 1.7; }
+.welcome-letter p.welcome-lead { font-family: "DM Sans", "Segoe UI", Arial, sans-serif; font-size: 1.2rem; font-weight: 650; letter-spacing: 0; line-height: 1.7; }
 .welcome-letter .welcome-salutation { margin: 0 0 8px; color: #B6F3DB; }
 .welcome-letter p.welcome-lead { color: #FFF; }
 .welcome-signature { margin-top: 30px; }
 .welcome-letter .welcome-signature p { text-align: left; }
 .welcome-letter .welcome-regards { margin: 0 0 4px; color: rgba(255,255,255,.85); font-style: italic; }
-.welcome-letter .welcome-signed { margin: 0; color: #FFF; font-family: "Manrope", sans-serif; font-size: 1.3rem; font-weight: 800; }
+.welcome-letter .welcome-signed { margin: 0; color: #FFF; font-family: "Manrope", sans-serif; font-size: 1.15rem; font-weight: 800; }
 
 /* Important dates: lighter, translucent green cards */
 .welcome-dates-block { margin-top: clamp(46px, 5vw, 66px); }
-.welcome-dates-heading { margin: 0 0 24px; color: #FFF; font-family: "Manrope", sans-serif; font-size: 1.6rem; font-weight: 800; text-align: center; }
+.welcome-dates-heading { margin: 0 0 24px; color: #FFF; font-family: "Manrope", sans-serif; font-size: 1.5rem; font-weight: 800; text-align: center; }
 .welcome-dates-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .welcome-date-card { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border: 1px solid rgba(255,255,255,.26); border-radius: 14px; background: rgba(255,255,255,.14); box-shadow: 0 10px 26px rgba(3,53,43,.14); color: #FFF; transition: background .25s ease, transform .25s ease; }
 .welcome-date-card:hover { background: rgba(255,255,255,.2); transform: translateY(-3px); }
 .welcome-date-icon { display: flex; width: 50px; height: 50px; flex: 0 0 50px; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,.18); color: #F5CFA0; }
 .welcome-date-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.welcome-date-label { display: block; color: #DDF7EC; font-size: 15.5px; font-weight: 600; line-height: 1.35; }
-.welcome-date { display: block; margin-top: 3px; color: #FFF; font-family: "Manrope", sans-serif; font-size: 1.15rem; font-weight: 800; line-height: 1.3; }
+.welcome-date-label { display: block; color: #DDF7EC; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.welcome-date { display: block; margin-top: 3px; color: #FFF; font-family: "Manrope", sans-serif; font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
 
 /* Who should attend: its own white section, no divider lines */
-#who-should-attend .section-kicker { font-size: .9rem; }
+#who-should-attend .section-kicker { font-size: .875rem; }
 #who-should-attend .audience-list { border-top: 0; }
 #who-should-attend .audience-item { padding: 14px 0; border-bottom: 0; }
 
@@ -2494,4 +2488,6 @@ th, td { font-size: 16px; }
 }
 @media (max-width: 600px) {
     .welcome-dates-grid { grid-template-columns: 1fr; }
-    .welcome-letter p, .welcome-letter p.welcome-lead { text
+    .welcome-letter p, .welcome-letter p.welcome-lead { text-align: left; }
+    .welcome-letter p.welcome-lead, .welcome-letter .welcome-salutation { font-size: 1.1rem; }
+}
