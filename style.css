@@ -2448,35 +2448,35 @@ th, td { font-size: 15px; }
 
 /* =========================================================
    IEES 2027 — HOME: WELCOME, WHO SHOULD ATTEND, IEES SERIES
-   Welcome uses the navigation-bar green; the letter sits on the
+   Welcome uses a soft mint-to-ivory gradient; the letter sits on the
    same container margins as every other section.
 ========================================================= */
 .welcome-section, .audience-section, .series-section, .partners-section { scroll-margin-top: 96px; }
 .series-section { background: #FFF; }
 
-/* Welcome: navigation-bar green */
-.welcome-section { background: linear-gradient(135deg, #076F5B 0%, #087F68 100%); }
-.welcome-section .section-kicker { color: #B9EBDD; font-size: .875rem; }
-.welcome-letter p { max-width: none; margin-bottom: 20px; color: rgba(255,255,255,.92); font-size: 1.0625rem; line-height: 1.8; text-align: justify; hyphens: none; }
+/* Welcome: soft mint (same as the stat bar) fading to the ivory of the tracks section */
+.welcome-section { background: linear-gradient(180deg, #DFF2EA 0%, #EDF7F2 45%, #F8FAF8 100%); }
+.welcome-section .section-kicker { color: var(--green-700); font-size: .875rem; }
+.welcome-letter p { max-width: none; margin-bottom: 20px; color: #4B6159; font-size: 1.0625rem; line-height: 1.8; text-align: justify; hyphens: none; }
 .welcome-letter .welcome-salutation,
 .welcome-letter p.welcome-lead { font-family: "DM Sans", "Segoe UI", Arial, sans-serif; font-size: 1.2rem; font-weight: 650; letter-spacing: 0; line-height: 1.7; }
-.welcome-letter .welcome-salutation { margin: 0 0 8px; color: #B6F3DB; }
-.welcome-letter p.welcome-lead { color: #FFF; }
+.welcome-letter .welcome-salutation { margin: 0 0 8px; color: var(--green-700); }
+.welcome-letter p.welcome-lead { color: #244A40; }
 .welcome-signature { margin-top: 30px; }
 .welcome-letter .welcome-signature p { text-align: left; }
-.welcome-letter .welcome-regards { margin: 0 0 4px; color: rgba(255,255,255,.85); font-style: italic; }
-.welcome-letter .welcome-signed { margin: 0; color: #FFF; font-family: "Manrope", sans-serif; font-size: 1.15rem; font-weight: 800; }
+.welcome-letter .welcome-regards { margin: 0 0 4px; color: var(--muted); font-style: italic; }
+.welcome-letter .welcome-signed { margin: 0; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.15rem; font-weight: 800; }
 
-/* Important dates: lighter, translucent green cards */
+/* Important dates: light cards with emerald icons */
 .welcome-dates-block { margin-top: clamp(46px, 5vw, 66px); }
-.welcome-dates-heading { margin: 0 0 24px; color: #FFF; font-family: "Manrope", sans-serif; font-size: 1.5rem; font-weight: 800; text-align: center; }
+.welcome-dates-heading { margin: 0 0 24px; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.5rem; font-weight: 800; text-align: center; }
 .welcome-dates-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.welcome-date-card { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border: 1px solid rgba(255,255,255,.26); border-radius: 14px; background: rgba(255,255,255,.14); box-shadow: 0 10px 26px rgba(3,53,43,.14); color: #FFF; transition: background .25s ease, transform .25s ease; }
-.welcome-date-card:hover { background: rgba(255,255,255,.2); transform: translateY(-3px); }
-.welcome-date-icon { display: flex; width: 50px; height: 50px; flex: 0 0 50px; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,.18); color: #F5CFA0; }
+.welcome-date-card { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border: 1px solid #CFE5DB; border-radius: 14px; background: #FFF; box-shadow: 0 10px 26px rgba(13,65,50,.07); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.welcome-date-card:hover { transform: translateY(-3px); border-color: rgba(28,176,143,.55); box-shadow: var(--shadow-hover); }
+.welcome-date-icon { display: flex; width: 50px; height: 50px; flex: 0 0 50px; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(145deg, #087F68, #1CB08F); color: #FFF; }
 .welcome-date-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.welcome-date-label { display: block; color: #DDF7EC; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
-.welcome-date { display: block; margin-top: 3px; color: #FFF; font-family: "Manrope", sans-serif; font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+.welcome-date-label { display: block; color: var(--muted); font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.welcome-date { display: block; margin-top: 3px; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
 
 /* Who should attend: its own white section, no divider lines */
 #who-should-attend .section-kicker { font-size: .875rem; }
