@@ -1,500 +1,2867 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff">
-    <title>IEES 2027 | International Congress on Energetic and Environmental Systems</title>
-    <meta name="description" content="Join the International Congress on Energetic and Environmental Systems (IEES 2027), 01–03 June 2027 in Monastir, Tunisia. A global forum for clean energy, sustainable technologies and engineering innovation.">
-    <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body id="top">
+/* =========================================================
+   IEES 2027 — HOMEPAGE DESIGN SYSTEM
+   Emerald-led identity with restrained warm-orange accents.
+   Logo asset: ./IEES%20LOGO.png
+   Hero image: ./hero-background.jpg.png
+========================================================= */
 
-<header class="site-header">
-    <div class="header-container">
-        <a href="index.html" class="logo" aria-label="IEES 2027 home">
-            <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
-        </a>
+:root {
+    --green: #1CB08F;
+    --green-600: #159B7D;
+    --green-700: #087F68;
+    --green-800: #08634F;
+    --green-900: #064B3D;
+    --green-950: #04382F;
+    --green-pale: #EAF7F2;
+    --green-wash: #F4FAF7;
+    --orange: #C77B36;
+    --orange-light: #E7B77E;
+    --ink: #18332C;
+    --muted: #687A73;
+    --line: #DFEAE4;
+    --white: #FFFFFF;
+    --ivory: #F8FAF8;
+    --content: 1240px;
+    --header-height: 92px;
+    --section-space: 94px;
+    --radius: 16px;
+    --shadow: 0 14px 40px rgba(13, 65, 50, .075);
+    --shadow-hover: 0 22px 48px rgba(13, 65, 50, .13);
+}
 
-        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open navigation">
-        <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
-            <span></span><span></span><span></span>
-        </label>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--white);
+    font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+a, button { -webkit-tap-highlight-color: transparent; }
+p { margin: 0 0 17px; color: var(--muted); line-height: 1.8; }
+h1, h2, h3, h4 { margin: 0; color: var(--ink); font-family: "Manrope", "DM Sans", sans-serif; line-height: 1.2; }
+h1 { font-size: clamp(2.45rem, 4.3vw, 4.35rem); font-weight: 800; letter-spacing: -.045em; }
+h2 { font-size: clamp(2rem, 3.2vw, 3.05rem); font-weight: 800; letter-spacing: -.04em; }
+h3 { font-size: 1.2rem; font-weight: 750; }
+.container, .header-container { width: min(var(--content), calc(100% - 64px)); margin-inline: auto; }
+.section-padding { padding: var(--section-space) 0; }
 
-        <nav class="main-navigation" aria-label="Main navigation">
-            <ul class="nav-links">
-                <li class="nav-dropdown">
-                    <a href="index.html" class="nav-link active">Home</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#welcome">Welcome</a></li>
-                        <li><a href="#iees-series">IEES Series</a></li>
-                        <li><a href="#sponsors">Sponsors</a></li>
-                    </ul>
-                </li>
-                <li class="nav-dropdown">
-                    <a href="committees.html" class="nav-link">IEES '27</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="committees.html">Committees</a></li>
-                        <li><a href="topics.html">Congress Tracks</a></li>
-                        <li><a href="keynote-speakers.html">Speakers</a></li>
-                        <li><a href="scientific-programme.html">Scientific Programme</a></li>
-                    </ul>
-                </li>
-                <li class="nav-dropdown">
-                    <a href="submission.html" class="nav-link">Submission</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="guidelines.html">Guidelines</a></li>
-                        <li><a href="submission.html">Submit</a></li>
-                    </ul>
-                </li>
-                <li class="nav-dropdown">
-                    <a href="proceedings.html" class="nav-link">Publications</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="proceedings.html">Proceedings</a></li>
-                        <li><a href="best-paper-awards.html">Paper Awards</a></li>
-                        <li><a href="publication-partners.html">Journal Partners</a></li>
-                    </ul>
-                </li>
-                <li class="nav-dropdown">
-                    <a href="registration.html" class="nav-link">Registration</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="registration-fees.html">Fees &amp; Payment</a></li>
-                        <li><a href="register.html">Register</a></li>
-                    </ul>
-                </li>
-                <li><a href="archive.html" class="nav-link">IEES Archive</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="mobile-nav-actions">
-                <a href="submission.html" class="mobile-submit">Submit <span>↗</span></a>
-                <a href="register.html" class="mobile-register">Register <span>↗</span></a>
-            </div>
-        </nav>
+/* SECTION HEADINGS */
+.section-heading { max-width: 760px; margin: 0 auto 48px; text-align: center; }
+.section-heading h2 { margin-bottom: 15px; }
+.section-heading > p:last-child { max-width: 650px; margin: 0 auto; }
+.section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 15px;
+    color: var(--green-700);
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+.section-kicker::before { content: ""; width: 23px; height: 2px; background: var(--orange); }
+.heading-green { color: var(--green-700); }
+.heading-rule { width: 58px; height: 4px; margin: 24px 0 25px; border-radius: 5px; background: var(--orange); }
+.text-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 8px; color: var(--green-700); font-weight: 800; transition: gap .2s ease, color .2s ease; }
+.text-link span { color: var(--orange); font-size: 1.25rem; }
+.text-link:hover { gap: 17px; color: var(--green-900); }
 
-        <div class="header-actions">
-            <a href="submission.html" class="header-button header-submit">Submit <span>↗</span></a>
-            <a href="register.html" class="header-button header-register">Register <span>↗</span></a>
-        </div>
-    </div>
-</header>
+/* HEADER */
+.site-header {
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+    min-height: var(--header-height);
+    background: rgba(255,255,255,.97);
+    border-bottom: 1px solid rgba(223,234,228,.8);
+    box-shadow: 0 5px 22px rgba(14,54,43,.045);
+    backdrop-filter: blur(14px);
+}
+.header-container { display: flex; min-height: var(--header-height); align-items: center; justify-content: space-between; gap: 25px; }
+.logo { display: flex; flex: 0 0 auto; align-items: center; max-width: 118px; }
+.logo img { width: auto; max-width: 108px; max-height: 76px; object-fit: contain; }
+.main-navigation { display: flex; flex: 1 1 auto; justify-content: center; min-width: 0; }
+.nav-links { display: flex; align-items: center; justify-content: center; gap: clamp(13px, 1.55vw, 25px); margin: 0; padding: 0; list-style: none; }
+.nav-links > li { position: relative; display: flex; min-height: var(--header-height); align-items: center; }
+.nav-link { position: relative; display: inline-flex; min-height: 46px; align-items: center; padding: 8px 0; color: #29433B; font-size: 14px; font-weight: 750; white-space: nowrap; transition: color .2s ease; }
+.nav-link::after { position: absolute; right: 0; bottom: 1px; left: 0; height: 2px; border-radius: 4px; background: var(--green); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+.nav-link:hover, .nav-link:focus-visible, .nav-link.active, .nav-dropdown:hover > .nav-link, .nav-dropdown:focus-within > .nav-link { color: var(--green-700); }
+.nav-link:hover::after, .nav-link:focus-visible::after, .nav-link.active::after, .nav-dropdown:hover > .nav-link::after, .nav-dropdown:focus-within > .nav-link::after { transform: scaleX(1); }
+.dropdown-menu {
+    position: absolute; z-index: 1100; top: calc(100% - 1px); left: 50%;
+    display: block; min-width: 218px; margin: 0; padding: 10px 0;
+    list-style: none; background: var(--white); border: 1px solid var(--line);
+    border-top: 3px solid var(--green); border-radius: 0 0 11px 11px;
+    box-shadow: 0 18px 38px rgba(8,55,42,.13);
+    opacity: 0; visibility: hidden; transform: translate(-50%, 9px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+}
+.nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.dropdown-menu a { display: block; padding: 10px 20px; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.45; transition: color .18s ease, background .18s ease, padding .18s ease; }
+.dropdown-menu a:hover, .dropdown-menu a:focus-visible { padding-left: 25px; color: var(--green-700); background: var(--green-pale); }
+.header-button, .mobile-submit {
+    display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 10px;
+    min-height: 47px; padding: 0 19px; border: 1px solid var(--green-700); border-radius: 7px;
+    background: var(--green-700); color: var(--white); font-size: 13px; font-weight: 800;
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.header-button:hover, .mobile-submit:hover { background: var(--green-900); box-shadow: 0 8px 20px rgba(8,127,104,.18); transform: translateY(-2px); }
+.header-button span, .mobile-submit span { color: #BCEBDD; }
+.menu-toggle, .menu-button, .mobile-submit { display: none; }
 
-<main>
-    <!-- HERO -->
-    <section class="hero-section hero-congress">
-        <div class="hero-overlay"></div>
-        <div class="container hero-layout">
-            <div class="hero-content">
-                <p class="hero-edition-label"><span class="hero-edition-dot" aria-hidden="true"></span>5th International Congress <span class="hero-edition-separator">·</span> IEES 2027</p>
-                <h1 class="hero-title-white">International Congress on<br>Energetic and Environmental Systems</h1>
-                <p class="hero-description hero-description-accent">A global forum for clean energy, sustainable technologies and engineering innovation.</p>
-                <div class="hero-event-details">
-                    <div class="hero-info-item">
-                        <svg class="hero-info-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-                        <span>01–03 June 2027</span>
-                    </div>
-                    <span class="hero-detail-divider"></span>
-                    <div class="hero-info-item">
-                        <svg class="hero-info-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                        <span>Monastir, Tunisia</span>
-                    </div>
-                </div>
-                <div class="hero-buttons hero-resource-buttons">
-                    <a href="./IEES_2027_Call_for_Papers.pdf" class="button button-primary" download>
-                        <svg class="hero-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v4h14v-4"/></svg>
-                        <span>Download CFP</span>
-                        <span class="button-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <a href="guidelines.html" class="button button-glass">
-                        <svg class="hero-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h5M9 13h6M9 17h6"/></svg>
-                        <span>Author Guidelines</span>
-                        <span class="button-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <a href="topics.html" class="button button-glass button-hero-more">
-                        <svg class="hero-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z"/></svg>
-                        <span>Explore Congress Tracks</span>
-                        <span class="button-arrow" aria-hidden="true">→</span>
-                    </a>
-                </div>
-            </div>
+/* HERO */
+.hero-section {
+    position: relative; isolation: isolate; display: flex; min-height: 660px;
+    align-items: center; justify-content: center; overflow: hidden;
+    padding: 88px 24px 122px; background: var(--green-950); text-align: center;
+}
+.hero-section::before {
+    position: absolute; z-index: -2; inset: -5%; content: "";
+    background: url("./hero-background.jpg.png") center / cover no-repeat;
+    animation: heroDrift 32s ease-in-out infinite alternate;
+}
+.hero-overlay {
+    position: absolute; z-index: -1; inset: 0;
+    background: linear-gradient(105deg, rgba(3,47,38,.87) 0%, rgba(5,79,63,.72) 53%, rgba(3,53,43,.77) 100%);
+}
+.hero-content { position: relative; z-index: 2; width: min(100%, 1050px); margin: 0 auto; color: var(--white); }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 23px; padding: 9px 18px; border: 1px solid rgba(231,183,126,.72); border-radius: 99px; background: rgba(3,55,44,.38); color: #FFF; font-size: .72rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange-light); box-shadow: 0 0 0 4px rgba(231,183,126,.14); }
+.hero-pretitle { margin: 0 0 8px; color: #B9EBDD; font-size: .9rem; font-weight: 800; letter-spacing: .2em; }
+.hero-content h1 { max-width: 1000px; margin: 0 auto 22px; color: var(--white); font-size: clamp(2.5rem, 5vw, 4.55rem); line-height: 1.12; }
+.hero-title-emerald { display: block; color: #58D3AE; }
+.hero-description { max-width: 730px; margin: 0 auto; color: rgba(255,255,255,.88); font-size: clamp(1rem, 1.45vw, 1.16rem); line-height: 1.8; }
+.hero-buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 13px; margin-top: 32px; }
+.button { display: inline-flex; min-height: 51px; align-items: center; justify-content: center; gap: 13px; padding: 12px 23px; border: 1px solid transparent; border-radius: 7px; font-size: 14px; font-weight: 800; line-height: 1.25; transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.button:hover { transform: translateY(-2px); }
+.button-primary { border-color: var(--green); background: var(--green); color: #063D31; }
+.button-primary:hover { border-color: #52D0AA; background: #52D0AA; box-shadow: 0 10px 25px rgba(28,176,143,.2); }
+.button-glass { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.07); color: var(--white); backdrop-filter: blur(6px); }
+.button-glass:hover { border-color: var(--orange-light); background: rgba(199,123,54,.22); }
+.hero-bottom-line { position: absolute; z-index: 2; right: 24px; bottom: 25px; left: 24px; display: flex; align-items: center; justify-content: center; gap: clamp(25px, 5vw, 65px); }
+.hero-info-item { display: inline-flex; align-items: center; gap: 10px; color: #FFF; font-size: 14px; font-weight: 700; letter-spacing: .015em; }
+.hero-info-icon { width: 20px; height: 20px; flex: 0 0 20px; fill: none; stroke: var(--orange-light); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hero-side-note { position: absolute; right: 25px; top: 50%; color: rgba(255,255,255,.55); font-size: 9px; font-weight: 800; letter-spacing: .2em; writing-mode: vertical-rl; transform: translateY(-50%); }
+.hero-side-note span { color: var(--orange-light); }
 
-            <aside class="hero-topic-panel hero-topic-icons-only" aria-label="Explore the nine congress tracks">
-                <a href="topics.html" class="hero-topic-chip" aria-label="RESD congress track" title="RESD"><span class="hero-topic-icon">☀</span></a>
-                <a href="topics.html" class="hero-topic-chip" aria-label="HEFCFT congress track" title="HEFCFT"><span class="hero-topic-icon">H₂</span></a>
-                <a href="topics.html" class="hero-topic-chip" aria-label="SESEM congress track" title="SESEM"><span class="hero-topic-icon">ϟ</span></a>
-                <a href="topics.html" class="hero-topic-chip" aria-label="AIDSTE congress track" title="AIDSTE"><span class="hero-topic-icon">AI</span></a>
-                <a href="topics.html" class="hero-topic-chip" aria-label="AMNFM congress track" title="AMNFM"><span class="hero-topic-icon">◈</span></a>
-                <a href="topics.html" class="hero-topic-chip" aria-label="MMMM congress track" title="MMMM"><span class="hero-topic-icon">⚙</span></a>
-                <a href="topics.html" class="hero-topic-chip" aria-label="FMTH congress track" title="FMTH"><span class="hero-topic-icon">≋</span></a>
-                <a href="topics.html" class="hero-topic-chip" aria-label="BBBM congress track" title="BBBM"><span class="hero-topic-icon">⌂</span></a>
-                <a href="topics.html" class="hero-topic-chip" aria-label="WRESCE congress track" title="WRESCE"><span class="hero-topic-icon">♻</span></a>
-            </aside>
-        </div>
+/* INTRO */
+.intro-section { position: relative; overflow: hidden; background: var(--white); }
+.intro-layout { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: clamp(45px, 7vw, 95px); }
+.intro-copy h2 { margin-bottom: 0; }
+.intro-copy > p:not(.section-kicker) { max-width: 620px; }
+.intro-visual { position: relative; min-height: 430px; }
+.intro-visual-image { position: absolute; top: 0; right: 0; width: 78%; height: 355px; border-radius: 18px 18px 18px 90px; background: linear-gradient(145deg, rgba(5,76,60,.12), rgba(28,176,143,.08)), url("./hero-background.jpg.png") center / cover; box-shadow: var(--shadow); }
+.intro-visual-image::after { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(145deg, rgba(5,79,63,.12), rgba(5,79,63,.02)); content: ""; }
+.edition-card { position: absolute; z-index: 2; bottom: 0; left: 0; display: flex; width: min(285px, 72%); flex-direction: column; padding: 27px 29px 29px; overflow: hidden; border: 1px solid rgba(255,255,255,.65); border-radius: 14px; background: var(--green-800); box-shadow: 0 18px 42px rgba(6,75,61,.2); color: #FFF; }
+.edition-number { color: #FFF; font-family: "Manrope", sans-serif; font-size: 4.2rem; font-weight: 800; line-height: 1; letter-spacing: -.06em; }
+.edition-label { margin: 9px 0 13px; color: #B7EBDD; font-size: .7rem; font-weight: 800; letter-spacing: .17em; }
+.edition-caption { max-width: 205px; color: rgba(255,255,255,.82); font-size: 13px; line-height: 1.6; }
+.edition-mark { position: absolute; right: 8px; bottom: -14px; color: rgba(255,255,255,.07); font-size: 4.2rem; font-weight: 800; letter-spacing: -.08em; }
+.intro-orbit { position: absolute; border: 1px solid rgba(28,176,143,.3); border-radius: 50%; pointer-events: none; }
+.orbit-one { top: -22px; right: -22px; width: 130px; height: 130px; }
+.orbit-two { top: -8px; right: -8px; width: 102px; height: 102px; border-color: rgba(199,123,54,.4); }
 
-        <div class="hero-statbar container" aria-label="Congress highlights">
-            <div class="hero-stat-item"><span class="hero-stat-icon" aria-hidden="true">👥</span><div><strong>500+</strong><small>Attendees</small></div></div>
-            <div class="hero-stat-item"><span class="hero-stat-icon" aria-hidden="true">🎙</span><div><strong>60+</strong><small>Speakers</small></div></div>
-            <div class="hero-stat-item"><span class="hero-stat-icon" aria-hidden="true">📅</span><div><strong>32+</strong><small>Sessions</small></div></div>
-            <div class="hero-stat-item"><span class="hero-stat-icon" aria-hidden="true">🌐</span><div><strong>45+</strong><small>Countries</small></div></div>
-            <div class="hero-stat-item"><span class="hero-stat-icon" aria-hidden="true">🏛</span><div><strong>40+</strong><small>Exhibitors</small></div></div>
-        </div>
-    </section>
+/* HIGHLIGHTS STRIP */
+.glance-section { position: relative; padding: 36px 0; background: var(--green-900); }
+.glance-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.glance-item { display: flex; align-items: flex-start; gap: 18px; padding: 8px 25px; border-right: 1px solid rgba(255,255,255,.16); }
+.glance-item:first-child { padding-left: 0; }
+.glance-item:last-child { border-right: 0; }
+.glance-index { color: var(--orange-light); font-family: "Manrope", sans-serif; font-size: 1.65rem; font-weight: 800; line-height: 1.2; }
+.glance-item h3 { margin: 0 0 5px; color: #FFF; font-size: 1rem; }
+.glance-item p { margin: 0; color: rgba(255,255,255,.68); font-size: 13px; line-height: 1.6; }
 
-    <!-- WELCOME AND CONGRESS RESOURCES -->
-    <section class="welcome-section section-padding" id="welcome">
-        <div class="container welcome-resources-layout">
-            <article class="welcome-letter">
-                <p class="section-kicker">Welcome to IEES 2027</p>
-                <h2 class="welcome-salutation">Dear Colleagues,</h2>
-                <p class="welcome-lead">On behalf of the Organizing Committees, it is our pleasure to cordially invite you to take part in the <strong>5th International Congress on Energetic and Environmental Systems (IEES 2027)</strong>, taking place from <strong>01 to 03 June 2027</strong> in <strong>Monastir, Tunisia</strong>.</p>
-                <p>Building on the momentum of its previous editions, IEES 2027 serves as an international platform for presenting and discussing recent breakthroughs, engineering solutions and scientific research in energetic and environmental systems, fostering interdisciplinary exchange and strengthening collaboration.</p>
-                <p>The congress welcomes original research contributions for peer-reviewed publication in conference proceedings and dedicated special issues of collaborating international journals. Your participation will enrich the scientific dialogue through technical presentations, keynote exchanges and collaborative networking.</p>
-                <p>We would be honoured by your presence and contribution to making IEES 2027 a meaningful and memorable gathering in Monastir.</p>
-                <div class="welcome-signature">
-                    <p class="welcome-regards">With warmest regards,</p>
-                    <p class="welcome-signed">The IEES'27 Organizing Committees</p>
-                </div>
-                <a href="#who-should-attend" class="button button-primary welcome-audience-button">
-                    <span>Who Should Attend?</span><span class="button-arrow" aria-hidden="true">→</span>
-                </a>
-            </article>
+/* TOPIC CARDS */
+.topics-section { background: var(--ivory); }
+.section-heading-split { display: grid; max-width: none; grid-template-columns: 1.1fr .8fr; align-items: end; gap: 55px; text-align: left; }
+.section-heading-split h2 { margin-bottom: 0; }
+.section-heading-aside { max-width: 430px; justify-self: end; }
+.section-heading-aside p { margin-bottom: 7px; }
+.section-heading-aside .text-link { margin-top: 0; }
+.topics-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 19px; }
+.topic-card { position: relative; display: flex; min-height: 265px; flex-direction: column; padding: 25px 27px 26px; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: #FFF; box-shadow: 0 7px 23px rgba(10,61,46,.035); transition: transform .23s ease, border-color .23s ease, box-shadow .23s ease; }
+.topic-card::before { position: absolute; top: 0; right: 0; width: 90px; height: 90px; border-radius: 0 0 0 90px; background: var(--green-pale); content: ""; opacity: .75; transition: width .25s ease, height .25s ease; }
+.topic-card:hover { border-color: rgba(28,176,143,.6); box-shadow: var(--shadow-hover); transform: translateY(-5px); }
+.topic-card:hover::before { width: 120px; height: 120px; }
+.topic-card-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; }
+.topic-number { color: var(--green-700); font-size: .75rem; font-weight: 800; letter-spacing: .13em; }
+.topic-arrow { color: var(--orange); font-size: 1.15rem; }
+.topic-icon { display: flex; width: 49px; height: 49px; align-items: center; justify-content: center; margin: 18px 0 16px; border-radius: 12px; background: var(--green-pale); color: var(--green-700); font-size: 1.55rem; }
+.topic-icon-text { font-size: 1.05rem; font-weight: 800; }
+.topic-card h3 { margin-bottom: 9px; font-size: 1.1rem; }
+.topic-card p { margin: 0; font-size: 13.5px; line-height: 1.65; }
+.topic-card-line { width: 34px; height: 3px; margin-top: auto; padding-top: 15px; border-bottom: 3px solid var(--orange); transition: width .2s ease; }
+.topic-card:hover .topic-card-line { width: 58px; }
 
-            <aside class="welcome-side-column" aria-label="Congress announcements and flyer">
-                <section class="welcome-news-card" aria-labelledby="welcome-news-title">
-                    <div class="welcome-side-card-heading">
-                        <span class="welcome-side-card-icon" aria-hidden="true">✦</span>
-                        <h3 id="welcome-news-title">Latest News &amp; Announcements</h3>
-                    </div>
-                    <div class="welcome-news-content">
-                        <span class="welcome-news-label">IEES 2027 · OFFICIAL UPDATES</span>
-                        <h4>Stay connected with IEES 2027</h4>
-                        <p>Find the latest congress news, official announcements and updates concerning participation and the scientific programme.</p>
-                        <a href="#latest-iees-updates" class="text-link">View All Announcements <span>→</span></a>
-                    </div>
-                </section>
+/* INFORMATION CARDS */
+.information-section { background: #FFF; }
+.information-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 17px; }
+.information-card { position: relative; display: flex; min-height: 255px; flex-direction: column; padding: 25px 22px 24px; border: 1px solid var(--line); border-radius: 12px; background: #FFF; box-shadow: 0 8px 25px rgba(10,61,46,.045); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.information-card:hover { border-color: rgba(28,176,143,.55); box-shadow: var(--shadow-hover); transform: translateY(-4px); }
+.information-icon { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; margin-bottom: 21px; border-radius: 11px; background: var(--green-pale); color: var(--green-700); font-size: 1.4rem; }
+.information-label { margin-bottom: 8px; color: var(--orange); font-size: .64rem; font-weight: 800; letter-spacing: .12em; }
+.information-card h3 { margin-bottom: 8px; font-size: 1.05rem; }
+.information-card p { margin: 0; font-size: 13px; line-height: 1.6; }
+.information-arrow { position: absolute; right: 20px; bottom: 17px; color: var(--green-700); font-size: 1.1rem; }
 
-                <section class="welcome-flyer-card" aria-labelledby="welcome-flyer-title">
-                    <div class="welcome-side-card-heading">
-                        <span class="welcome-side-card-icon" aria-hidden="true">▤</span>
-                        <h3 id="welcome-flyer-title">IEES 2027 Congress Flyer</h3>
-                    </div>
-                    <div class="welcome-flyer-content">
-                        <!-- Add the official flyer PNG to the website root using this filename. -->
-                        <a class="welcome-flyer-preview" href="./IEES_2027_Flyer.png" target="_blank" rel="noopener" aria-label="Open the IEES 2027 congress flyer">
-                            <img src="./IEES_2027_Flyer.png" alt="IEES 2027 congress flyer preview" loading="lazy">
-                        </a>
-                        <div class="welcome-flyer-copy">
-                            <p>Discover the congress at a glance, including its theme, venue and key information.</p>
-                            <a href="./IEES_2027_Flyer.png" class="button button-primary welcome-flyer-download" download>
-                                <span>Download Flyer (PNG)</span><span class="button-arrow" aria-hidden="true">↓</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-            </aside>
-        </div>
-    </section>
+/* PROGRAMME */
+.programme-section { overflow: hidden; background: var(--green-pale); }
+.programme-layout { display: grid; grid-template-columns: .92fr 1fr; align-items: center; gap: clamp(55px, 8vw, 105px); }
+.programme-art { position: relative; display: flex; min-height: 405px; align-items: center; justify-content: center; overflow: hidden; border-radius: 17px; background: radial-gradient(circle at 78% 18%, rgba(199,123,54,.28), transparent 28%), linear-gradient(145deg, #075A49, #087F68); box-shadow: 0 18px 42px rgba(6,75,61,.13); color: #FFF; }
+.programme-art::before { position: absolute; inset: 15px; border: 1px solid rgba(255,255,255,.16); border-radius: 11px; content: ""; }
+.programme-art-ring { position: absolute; border: 1px solid rgba(117,224,190,.3); border-radius: 50%; }
+.ring-a { width: 310px; height: 310px; }
+.ring-b { width: 390px; height: 390px; border-color: rgba(231,183,126,.25); }
+.programme-art-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.programme-art-kicker { color: #BDEBDD; font-size: .76rem; font-weight: 800; letter-spacing: .2em; }
+.programme-art-symbol { margin: 10px 0 8px; color: #FFF; font-family: "Manrope", sans-serif; font-size: 7.5rem; font-weight: 800; line-height: 1; letter-spacing: -.1em; }
+.programme-art-symbol span { color: var(--orange-light); }
+.programme-art-caption { color: rgba(255,255,255,.82); font-size: .7rem; font-weight: 700; letter-spacing: .17em; line-height: 1.8; }
+.programme-art-number { position: absolute; right: 24px; bottom: 17px; color: rgba(255,255,255,.16); font-family: "Manrope", sans-serif; font-size: 2.3rem; font-weight: 800; }
+.programme-copy h2 { margin-bottom: 20px; }
+.programme-copy > p:not(.section-kicker) { max-width: 560px; }
+.programme-links { margin-top: 25px; border-top: 1px solid rgba(8,99,79,.17); }
+.programme-links a { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 2px; border-bottom: 1px solid rgba(8,99,79,.17); color: var(--green-900); font-size: 14px; font-weight: 750; transition: padding .2s ease, color .2s ease; }
+.programme-links a b { color: var(--orange); font-size: 1.05rem; }
+.programme-links a:hover { padding-left: 8px; color: var(--green-600); }
 
-    <!-- WHO SHOULD ATTEND -->
-    <section class="audience-section section-padding" id="who-should-attend">
-        <div class="container audience-layout">
-            <div class="audience-intro">
-                <p class="section-kicker">Join the IEES community</p>
-                <h2>Who should <span class="heading-green">attend?</span></h2>
-                <p>IEES 2027 welcomes contributions and participation from a multidisciplinary community working across energy, engineering and environmental systems.</p>
-            </div>
-            <div class="audience-list">
-                <div class="audience-item"><span>01</span><div><h3>Researchers and academics</h3><p>University faculty, research scientists and academic teams.</p></div></div>
-                <div class="audience-item"><span>02</span><div><h3>Engineers and practitioners</h3><p>Professionals developing, designing and applying engineering solutions.</p></div></div>
-                <div class="audience-item"><span>03</span><div><h3>Graduate and doctoral students</h3><p>Master’s students, PhD candidates and early-career researchers.</p></div></div>
-                <div class="audience-item"><span>04</span><div><h3>Industry and institutions</h3><p>Companies, public organizations and technology stakeholders.</p></div></div>
-            </div>
-        </div>
-    </section>
+/* SUBMISSION CTA */
+.submission-banner { position: relative; overflow: hidden; padding: 72px 0; background: linear-gradient(105deg, #064B3D, #087A62); }
+.submission-banner-content { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.submission-banner .section-kicker { color: #B9EBDD; }
+.submission-banner h2 { margin-bottom: 14px; color: #FFF; }
+.submission-banner h2 span { color: #62D7B4; }
+.submission-banner p:not(.section-kicker) { max-width: 650px; margin: 0; color: rgba(255,255,255,.77); }
+.button-light { flex: 0 0 auto; border-color: #FFF; background: #FFF; color: var(--green-900); }
+.button-light:hover { border-color: var(--orange-light); background: var(--orange-light); color: var(--green-950); }
+.cta-decoration { position: absolute; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; pointer-events: none; }
+.cta-decoration-one { top: -130px; right: 5%; width: 360px; height: 360px; }
+.cta-decoration-two { top: -75px; right: 10%; width: 250px; height: 250px; border-color: rgba(231,183,126,.18); }
 
-    <!-- AT A GLANCE -->
-    <section class="glance-section">
-        <div class="container glance-grid">
-            <article class="glance-item"><span class="glance-index">01</span><div><h3>International exchange</h3><p>Connecting researchers and professionals.</p></div></article>
-            <article class="glance-item"><span class="glance-index">02</span><div><h3>Scientific innovation</h3><p>Sharing research and emerging technologies.</p></div></article>
-            <article class="glance-item"><span class="glance-index">03</span><div><h3>Sustainable development</h3><p>Exploring solutions for global challenges.</p></div></article>
-        </div>
-    </section>
+/* PARTNERS */
+.partners-section { background: var(--ivory); }
+.partners-placeholder { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 15px; }
+.partner-placeholder-card { display: flex; min-height: 135px; flex-direction: column; align-items: center; justify-content: center; gap: 11px; padding: 22px; border: 1px dashed #B8D1C7; border-radius: 12px; background: rgba(255,255,255,.82); color: #71837B; font-size: 13px; font-weight: 700; text-align: center; transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+.partner-placeholder-card:hover { border-color: var(--green); background: #FFF; transform: translateY(-3px); }
+.partner-symbol { color: var(--green-600); font-size: 1.8rem; line-height: 1; }
+.partners-note { margin: 20px 0 0; color: #8A9892; font-size: 12px; text-align: center; }
 
-    <!-- IEES SERIES -->
-    <section class="series-section section-padding" id="iees-series">
-        <div class="container about-event-layout">
-            <div class="about-event-heading">
-                <p class="section-kicker">IEES Series</p>
-                <h2>The IEES <span class="heading-green">conference series</span></h2>
-            </div>
-            <div class="about-event-copy">
-                <!-- TODO: replace this placeholder with the IEES series text (history, previous editions, aims). -->
-                <p class="about-event-lead">IEES 2027 is the 5th edition of the International Congress on Energetic and Environmental Systems.</p>
-                <p>The text presenting the history of the IEES series and its previous editions will be added here.</p>
-            </div>
-        </div>
-    </section>
+/* CONTACT STRIP */
+.contact-strip { padding: 43px 0; background: var(--green); }
+.contact-strip-content { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.contact-strip .section-kicker { margin-bottom: 7px; color: var(--green-950); }
+.contact-strip .section-kicker::before { background: var(--orange); }
+.contact-strip h2 { margin-bottom: 5px; color: #FFF; font-size: clamp(1.45rem, 2.4vw, 2rem); letter-spacing: -.025em; }
+.contact-strip p:not(.section-kicker) { margin: 0; color: rgba(255,255,255,.86); font-size: 14px; }
+.button-contact { flex: 0 0 auto; border-color: rgba(255,255,255,.8); background: transparent; color: #FFF; }
+.button-contact:hover { border-color: #FFF; background: #FFF; color: var(--green-800); }
 
-    <!-- TOPICS -->
-    <section class="topics-section section-padding">
-        <div class="container">
-            <div class="section-heading section-heading-split">
-                <div><p class="section-kicker">Research and scientific exchange</p><h2>Explore the <span class="heading-green">congress tracks</span></h2></div>
-                <div class="section-heading-aside"><p>IEES 2027 welcomes contributions across a broad range of energy, engineering and environmental research fields.</p><a href="topics.html" class="text-link">View all tracks <span>→</span></a></div>
-            </div>
+/* FOOTER */
+.site-footer { background: #075443; color: rgba(255,255,255,.84); border-top: 3px solid var(--orange); }
+.footer-main { display: grid; grid-template-columns: 1.65fr 1fr 1.15fr 1.25fr; gap: 42px; padding-top: 52px; padding-bottom: 42px; }
+.footer-brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 15px; color: #FFF; font-size: 13px; font-weight: 800; line-height: 1.45; }
+.footer-brand-row img { width: auto; max-width: 66px; max-height: 62px; object-fit: contain; }
+.footer-slogan { margin-bottom: 7px; color: rgba(255,255,255,.86); font-size: 13px; }
+.footer-copyright { margin: 0; color: rgba(255,255,255,.58); font-size: 11px; }
+.footer-col h3 { display: inline-block; margin: 0 0 17px; padding-bottom: 7px; border-bottom: 2px solid var(--orange); color: #FFF; font-size: 14px; }
+.footer-list { margin: 0; padding: 0; list-style: none; }
+.footer-list li { margin-bottom: 9px; }
+.footer-list a, .footer-contact p { color: rgba(255,255,255,.75); font-size: 12.5px; line-height: 1.55; transition: color .2s ease; }
+.footer-list a:hover, .footer-email:hover, .footer-back-top:hover { color: var(--orange-light); }
+.footer-contact p { margin-bottom: 9px; }
+.footer-email { display: inline-block; color: #FFF; font-size: 13px; font-weight: 750; }
+.footer-back-top { display: block; width: fit-content; margin-top: 22px; color: #B9EBDD; font-size: 12px; font-weight: 700; }
+.footer-bottom { padding: 15px 0; border-top: 1px solid rgba(255,255,255,.14); }
+.footer-bottom .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.footer-bottom span { color: rgba(255,255,255,.6); font-size: 11px; }
 
-            <div class="topics-grid">
-                <a class="topic-card" href="topics.html"><span class="topic-card-top"><span class="topic-number">01</span><span class="topic-arrow">↗</span></span><span class="topic-icon">♻</span><h3>Renewable energy</h3><p>Renewable technologies, sustainable development and clean energy solutions.</p><span class="topic-card-line"></span></a>
-                <a class="topic-card" href="topics.html"><span class="topic-card-top"><span class="topic-number">02</span><span class="topic-arrow">↗</span></span><span class="topic-icon topic-icon-text">H₂</span><h3>Hydrogen and fuel cells</h3><p>Hydrogen production, storage, fuel cells and emerging technologies.</p><span class="topic-card-line"></span></a>
-                <a class="topic-card" href="topics.html"><span class="topic-card-top"><span class="topic-number">03</span><span class="topic-arrow">↗</span></span><span class="topic-icon">ϟ</span><h3>Smart energy systems</h3><p>Intelligent energy networks, energy management and optimization.</p><span class="topic-card-line"></span></a>
-                <a class="topic-card" href="topics.html"><span class="topic-card-top"><span class="topic-number">04</span><span class="topic-arrow">↗</span></span><span class="topic-icon topic-icon-text">AI</span><h3>Artificial intelligence</h3><p>Digital solutions, data-driven modelling and intelligent technologies.</p><span class="topic-card-line"></span></a>
-                <a class="topic-card" href="topics.html"><span class="topic-card-top"><span class="topic-number">05</span><span class="topic-arrow">↗</span></span><span class="topic-icon">◈</span><h3>Advanced materials</h3><p>Advanced materials, nanomaterials and functional applications.</p><span class="topic-card-line"></span></a>
-                <a class="topic-card" href="topics.html"><span class="topic-card-top"><span class="topic-number">06</span><span class="topic-arrow">↗</span></span><span class="topic-icon">⚙</span><h3>Thermal engineering</h3><p>Thermal sciences, fluid mechanics and energy conversion systems.</p><span class="topic-card-line"></span></a>
-            </div>
-        </div>
-    </section>
+/* INNER PAGE COMPATIBILITY */
+.page-hero, .inner-page-hero { position: relative; padding: 90px 24px; overflow: hidden; background: radial-gradient(circle at 85% 15%, rgba(199,123,54,.18), transparent 28%), linear-gradient(120deg, var(--green-900), var(--green-700)); color: #FFF; text-align: center; }
+.page-hero h1, .inner-page-hero h1 { margin-bottom: 15px; color: #FFF; }
+.page-hero p, .inner-page-hero p { max-width: 760px; margin: 0 auto; color: rgba(255,255,255,.86); }
+.page-content { width: min(var(--content), calc(100% - 64px)); margin: 0 auto; padding: 72px 0; }
+.content-card { padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: #FFF; box-shadow: var(--shadow); }
+.content-card h2, .content-card h3 { color: var(--green-900); }
+.content-card a, .page-content a:not(.button) { color: var(--green-700); text-decoration-color: rgba(199,123,54,.55); text-underline-offset: 3px; }
+.content-card a:hover, .page-content a:not(.button):hover { color: var(--orange); }
+.page-content li { margin-bottom: 9px; color: var(--muted); line-height: 1.75; }
 
-    <!-- ABOUT THE CONGRESS -->
-    <section class="about-event-section section-padding" id="about-iees">
-        <div class="container about-event-layout">
-            <div class="about-event-heading">
-                <p class="section-kicker">About IEES 2027</p>
-                <h2>A meeting point for <span class="heading-green">energy, engineering</span> and environmental research.</h2>
-                <a href="#welcome" class="text-link">Learn more about IEES <span>→</span></a>
-            </div>
-            <div class="about-event-copy">
-                <p class="about-event-lead">The International Congress on Energetic and Environmental Systems (IEES 2027) will bring together researchers, academics, engineers and professionals to exchange knowledge and discuss advances across energy, engineering and environmental systems.</p>
-                <p>Through scientific presentations and interdisciplinary discussion, the congress aims to encourage research exchange, share emerging approaches and foster collaborations addressing current scientific and technological challenges.</p>
-                <div class="about-event-tags"><span>Scientific exchange</span><span>Engineering innovation</span><span>Sustainable systems</span></div>
-            </div>
-        </div>
-    </section>
+/* TABLES AND FORMS */
+table { width: 100%; border-collapse: collapse; background: #FFF; }
+th { padding: 15px 18px; background: var(--green-800); color: #FFF; font-weight: 750; text-align: left; }
+td { padding: 14px 18px; border-bottom: 1px solid var(--line); color: var(--muted); }
+tr:nth-child(even) td { background: var(--ivory); }
+input, textarea, select { width: 100%; padding: 13px 15px; border: 1px solid #C9D9D2; border-radius: 7px; background: #FFF; color: var(--ink); }
+input:focus, textarea:focus, select:focus { border-color: var(--green); outline: 3px solid rgba(28,176,143,.14); }
+label { display: block; margin-bottom: 7px; color: var(--ink); font-weight: 650; }
 
-    <!-- SPEAKERS -->
-    <section class="speakers-preview-section section-padding">
-        <div class="container">
-            <div class="section-heading section-heading-split">
-                <div><p class="section-kicker">Featured experts</p><h2>Keynote and <span class="heading-green">invited speakers</span></h2></div>
-                <div class="section-heading-aside"><p>Invited contributions will bring perspectives from current research and developments in energy, engineering and environmental systems.</p><a href="keynote-speakers.html" class="text-link">Meet the speakers <span>→</span></a></div>
-            </div>
-            <div class="speaker-announcement">
-                <div class="speaker-announcement-mark">IEES<span>’27</span></div>
-                <div><span class="speaker-status">Speaker announcements</span><h3>Discover the experts joining IEES 2027</h3><p>Keynote and invited speaker information will be published as confirmations are finalized.</p></div>
-                <a href="keynote-speakers.html" class="speaker-announcement-link" aria-label="Visit speakers page">↗</a>
-            </div>
-        </div>
-    </section>
+/* ACCESSIBILITY */
+:focus-visible { outline: 3px solid rgba(28,176,143,.6); outline-offset: 3px; }
+::selection { background: var(--green); color: #FFF; }
+@keyframes heroDrift { 0% { transform: scale(1.02) translate3d(-.3%,0,0); } 100% { transform: scale(1.1) translate3d(.3%,-.25%,0); } }
 
-    <!-- PUBLICATION OPPORTUNITIES -->
-    <section class="publication-preview-section section-padding">
-        <div class="container publication-preview-layout">
-            <div>
-                <p class="section-kicker">Research dissemination</p>
-                <h2>Give your research <span class="heading-green">a wider reach.</span></h2>
-                <p class="publication-preview-lead">IEES 2027 will provide information for authors on congress proceedings, paper recognition and journal-related publication opportunities.</p>
-                <a href="publication-partners.html" class="text-link">Explore publication information <span>→</span></a>
-            </div>
-            <div class="publication-preview-cards">
-                <a href="proceedings.html"><span>01</span><div><h3>Congress proceedings</h3><p>Publication information for accepted contributions.</p></div><b>↗</b></a>
-                <a href="best-paper-awards.html"><span>02</span><div><h3>Best paper awards</h3><p>Recognition information for outstanding contributions.</p></div><b>↗</b></a>
-                <a href="publication-partners.html"><span>03</span><div><h3>Journal partners</h3><p>Updates on journal collaborations and opportunities.</p></div><b>↗</b></a>
-            </div>
-        </div>
-    </section>
+/* TABLET */
+@media (max-width: 1100px) {
+    :root { --header-height: 84px; --section-space: 76px; }
+    .header-container { gap: 15px; }
+    .logo { max-width: 90px; }
+    .logo img { max-width: 85px; max-height: 67px; }
+    .nav-links { gap: 12px; }
+    .nav-link { font-size: 12.5px; }
+    .header-button { min-height: 43px; padding-inline: 13px; font-size: 11.5px; }
+    .information-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .footer-main { gap: 26px; }
+}
+@media (max-width: 900px) {
+    .header-container { position: relative; flex-wrap: wrap; justify-content: space-between; padding-block: 7px; }
+    .logo img { max-height: 67px; }
+    .menu-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .menu-button { display: flex; width: 44px; height: 44px; flex: 0 0 auto; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+    .menu-button span { display: block; width: 19px; height: 2px; border-radius: 3px; background: var(--green-800); }
+    .menu-toggle:focus-visible + .menu-button { outline: 3px solid rgba(28,176,143,.5); outline-offset: 3px; }
+    .main-navigation { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; padding: 10px 20px 20px; background: #FFF; border-top: 1px solid var(--line); box-shadow: 0 16px 25px rgba(8,42,33,.12); }
+    .menu-toggle:checked ~ .main-navigation { display: block; }
+    .nav-links { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+    .nav-links > li { display: block; min-height: 0; border-bottom: 1px solid var(--line); }
+    .nav-link { display: flex; width: 100%; min-height: 44px; align-items: center; padding: 9px 3px; font-size: 14px; }
+    .nav-link::after { right: auto; width: 42px; }
+    .dropdown-menu { position: static; display: none; min-width: 0; padding: 4px 0 9px 12px; border: 0; border-left: 2px solid var(--green); border-radius: 0; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+    .dropdown-menu.is-open { display: block; }
+    .nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu { opacity: 1; visibility: visible; transform: none; }
+    .dropdown-menu a { padding: 8px 13px; font-size: 13px; }
+    .header-button { display: none; }
+    .mobile-submit { display: inline-flex; margin-top: 14px; }
+    .intro-layout, .programme-layout { grid-template-columns: 1fr; gap: 42px; }
+    .intro-copy { max-width: 760px; }
+    .intro-visual { width: min(100%, 610px); margin-inline: auto; }
+    .glance-grid { gap: 10px; }
+    .glance-item { padding-inline: 14px; }
+    .topics-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .partners-placeholder { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .footer-main { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .hero-side-note { display: none; }
+}
+@media (max-width: 600px) {
+    :root { --section-space: 60px; }
+    body { font-size: 15px; }
+    p { font-size: 15px; }
+    .container, .header-container, .page-content { width: min(100% - 36px, var(--content)); }
+    .hero-section { min-height: 610px; padding: 66px 18px 112px; }
+    .hero-content h1 { font-size: clamp(2.25rem, 9vw, 3.1rem); }
+    .hero-eyebrow { max-width: 95%; padding: 8px 13px; font-size: .63rem; letter-spacing: .12em; }
+    .hero-description { max-width: 430px; font-size: .95rem; }
+    .hero-buttons { width: min(100%, 320px); flex-direction: column; align-items: stretch; margin: 25px auto 0; }
+    .hero-buttons .button { width: 100%; }
+    .hero-bottom-line { right: 12px; bottom: 19px; left: 12px; flex-direction: column; gap: 9px; }
+    .hero-info-item { font-size: 12px; }
+    .intro-layout { gap: 35px; }
+    .intro-visual { min-height: 355px; }
+    .intro-visual-image { width: 83%; height: 290px; }
+    .edition-card { width: min(250px, 76%); padding: 22px; }
+    .edition-number { font-size: 3.6rem; }
+    .glance-grid { grid-template-columns: 1fr; gap: 0; }
+    .glance-item, .glance-item:first-child { padding: 15px 4px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+    .glance-item:last-child { border-bottom: 0; }
+    .section-heading-split { grid-template-columns: 1fr; gap: 17px; }
+    .section-heading-aside { justify-self: start; }
+    .topics-grid, .information-grid, .partners-placeholder { grid-template-columns: 1fr; }
+    .topic-card { min-height: 235px; }
+    .information-card { min-height: 225px; }
+    .programme-art { min-height: 310px; }
+    .programme-art-symbol { font-size: 6rem; }
+    .submission-banner { padding: 58px 0; }
+    .submission-banner-content, .contact-strip-content { align-items: flex-start; flex-direction: column; gap: 24px; }
+    .button-light, .button-contact { width: 100%; }
+    .contact-strip { padding: 35px 0; }
+    .footer-main { grid-template-columns: 1fr; gap: 27px; padding-top: 40px; padding-bottom: 32px; }
+    .footer-bottom .container { align-items: flex-start; flex-direction: column; gap: 6px; }
+    .page-hero, .inner-page-hero { padding: 60px 18px; }
+    .page-content { padding: 48px 0; }
+    .content-card { padding: 22px; }
+    table { display: block; overflow-x: auto; white-space: nowrap; }
+}
+@media (max-width: 380px) {
+    .hero-content h1 { font-size: 2.05rem; }
+    .hero-bottom-line { gap: 7px; }
+    .hero-info-item { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .hero-section::before { animation: none; }
+}
 
-    <!-- PROGRAMME PREVIEW -->
-    <section class="programme-overview-section section-padding">
-        <div class="container">
-            <div class="section-heading section-heading-split">
-                <div><p class="section-kicker">Three days of scientific exchange</p><h2>Explore the <span class="heading-green">congress programme</span></h2></div>
-                <div class="section-heading-aside"><p>The scientific programme will feature research presentations and opportunities for discussion and networking. Detailed sessions will be published when finalized.</p><a href="scientific-programme.html" class="text-link">Programme information <span>→</span></a></div>
-            </div>
-            <div class="programme-days">
-                <article><span class="programme-day-number">DAY 01</span><div class="programme-day-symbol">01</div><h3>Opening and scientific exchange</h3><p>Welcome activities and the beginning of the congress programme.</p></article>
-                <article><span class="programme-day-number">DAY 02</span><div class="programme-day-symbol">02</div><h3>Research and technical discussions</h3><p>Scientific contributions and interdisciplinary discussions.</p></article>
-                <article><span class="programme-day-number">DAY 03</span><div class="programme-day-symbol">03</div><h3>Knowledge sharing and closing</h3><p>Further scientific exchange and closing activities.</p></article>
-            </div>
-            <p class="programme-disclaimer">This is a general overview of the three congress days. The detailed timetable and session titles will be announced separately.</p>
-        </div>
-    </section>
 
-    <!-- IMPORTANT DATES -->
-    <section class="deadlines-preview-section section-padding">
-        <div class="container deadlines-preview-layout">
-            <div><p class="section-kicker">Stay informed</p><h2>Important <span class="heading-green">dates</span></h2><p>Keep track of submission and registration announcements as the congress approaches.</p><a href="important-dates.html" class="text-link">View Important Dates <span>→</span></a></div>
-            <div class="deadline-notice"><span class="deadline-notice-icon">◷</span><div><strong>Key deadlines will be announced</strong><p>Submission, notification and registration dates will be published on the Important Dates page once confirmed.</p></div><a href="important-dates.html">↗</a></div>
-        </div>
-    </section>
+/* =========================================================
+   IEES 2027 — HOMEPAGE REFINEMENTS
+   Inspired by the clear congress hierarchy of FutureEnergy 2027.
+   ========================================================= */
+.site-header { border-bottom-color: rgba(28,176,143,.18); }
+.header-container { gap: 20px; }
+.logo { max-width: 125px; }
+.logo img { max-width: 116px; max-height: 79px; }
+.nav-links { gap: clamp(14px, 1.7vw, 27px); }
+.nav-link { min-height: 50px; font-size: 14.5px; font-weight: 750; letter-spacing: -.01em; }
+.nav-link::after { bottom: 0; height: 3px; border-radius: 3px 3px 0 0; }
+.dropdown-menu { min-width: 238px; padding: 9px 0 11px; border-top-width: 4px; border-radius: 0 0 12px 12px; box-shadow: 0 20px 42px rgba(8,55,42,.15); }
+.dropdown-menu a { padding: 12px 21px; font-size: 14px; }
+.dropdown-menu a:hover, .dropdown-menu a:focus-visible { padding-left: 26px; background: #F0FAF5; }
+.header-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.header-button { min-height: 45px; padding: 0 17px; border-radius: 6px; font-size: 13px; }
+.header-submit { border-color: var(--green-700); background: var(--green-700); }
+.header-register { border-color: var(--orange); background: var(--orange); color: #FFF; }
+.header-register:hover { border-color: #A96022; background: #A96022; box-shadow: 0 8px 20px rgba(199,123,54,.2); }
+.header-register span { color: #FFE4C6; }
+.hero-content { width: min(100%, 1120px); }
+.hero-content h1 { max-width: 1080px; font-size: clamp(2.65rem, 5.1vw, 4.7rem); letter-spacing: -.048em; }
+.hero-title-emerald { color: #76E0BE; }
+.hero-buttons { gap: 14px; }
+.hero-buttons .button { min-width: 188px; min-height: 54px; }
+.button-primary { color: #063D31; }
+.button-glass { border-color: rgba(255,255,255,.72); }
+.button-outline-light { flex: 0 0 auto; border-color: rgba(255,255,255,.72); background: transparent; color: #FFF; }
+.button-outline-light:hover { border-color: var(--orange-light); background: rgba(199,123,54,.2); }
+.submission-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 11px; }
+.site-footer { border-top: 3px solid var(--orange); background: #064B3D; }
+.footer-main { display: flex; min-height: 105px; align-items: center; justify-content: space-between; gap: 24px; padding-top: 17px; padding-bottom: 17px; }
+.footer-brand-row { gap: 12px; margin: 0; font-size: 12px; line-height: 1.35; }
+.footer-brand-row img { max-width: 57px; max-height: 53px; }
+.footer-email { color: #DDF7EC; font-size: 13px; font-weight: 700; }
+.footer-email:hover { color: var(--orange-light); }
+.footer-socials { display: flex; align-items: center; gap: 9px; }
+.footer-socials a { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; color: #FFF; font-family: Arial, sans-serif; font-size: 15px; font-weight: 800; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+.footer-socials a:hover { transform: translateY(-2px); border-color: var(--orange-light); background: var(--orange); }
+.footer-bottom { padding: 10px 0; border-top: 1px solid rgba(255,255,255,.16); }
+.footer-bottom .container { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+.footer-bottom span { color: rgba(255,255,255,.72); font-size: 11px; }
+.mobile-nav-actions { display: none; }
+@media (max-width: 1100px) {
+    .header-container { gap: 13px; }
+    .nav-links { gap: 12px; }
+    .nav-link { font-size: 13px; }
+    .header-button { padding-inline: 12px; font-size: 12px; }
+}
+@media (max-width: 900px) {
+    .header-actions { display: none; }
+    .mobile-nav-actions { display: flex; gap: 9px; margin-top: 14px; }
+    .mobile-submit, .mobile-register { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 8px; padding: 0 17px; border: 1px solid var(--green-700); border-radius: 6px; background: var(--green-700); color: #FFF; font-size: 13px; font-weight: 800; }
+    .mobile-register { border-color: var(--orange); background: var(--orange); }
+    .main-navigation { padding: 13px 20px 20px; }
+    .nav-link { min-height: 46px; font-size: 14.5px; }
+    .dropdown-menu a { padding: 10px 14px; font-size: 13.5px; }
+    .footer-main { min-height: 96px; }
+}
+@media (max-width: 600px) {
+    .hero-content h1 { font-size: clamp(2.2rem, 8.6vw, 3.15rem); }
+    .hero-buttons { width: min(100%, 340px); }
+    .submission-actions { width: 100%; flex-direction: column; }
+    .submission-actions .button { width: 100%; }
+    .footer-main { min-height: 0; flex-direction: column; align-items: flex-start; gap: 14px; padding-top: 25px; padding-bottom: 22px; }
+    .footer-bottom .container { align-items: flex-start; flex-direction: column; gap: 4px; }
+}
 
-    <!-- VENUE PREVIEW -->
-    <section class="venue-preview-section section-padding">
-        <div class="container venue-preview-layout">
-            <div class="venue-preview-image" role="img" aria-label="Coastal view of Monastir, Tunisia"><span>MONASTIR · TUNISIA</span></div>
-            <div class="venue-preview-copy">
-                <p class="section-kicker">Discover the host city</p>
-                <h2>Meet us in <span class="heading-green">Monastir.</span></h2>
-                <p>IEES 2027 will take place in Monastir, Tunisia, bringing participants together for three days of scientific exchange in a coastal Mediterranean setting.</p>
-                <div class="venue-facts"><span>01–03 June 2027</span><span>Monastir, Tunisia</span></div>
-                <a href="venue-travel.html" class="text-link">Venue and travel information <span>→</span></a>
-            </div>
-        </div>
-    </section>
 
-    <!-- LATEST UPDATES -->
-    <section class="updates-preview-section section-padding" id="latest-iees-updates">
-        <div class="container">
-            <div class="section-heading section-heading-split">
-                <div><p class="section-kicker">News and announcements</p><h2>Latest <span class="heading-green">IEES updates</span></h2></div>
-                <div class="section-heading-aside"><p>Follow official announcements concerning the congress, scientific programme and participation.</p><a href="contact.html" class="text-link">Contact the secretariat <span>→</span></a></div>
-            </div>
-            <a href="contact.html" class="update-feature-card">
-                <span class="update-feature-label">IEES 2027 · CONGRESS ANNOUNCEMENT</span>
-                <div><h3>Join the International Congress on Energetic and Environmental Systems</h3><p>01–03 June 2027 · Monastir, Tunisia</p></div>
-                <span class="update-feature-arrow">↗</span>
-            </a>
-        </div>
-    </section>
+/* =========================================================
+   IEES 2027 — FULL-BLEED CONGRESS HERO
+   Reference-led composition: photographic background, strong
+   left headline, thematic panel, and grounded highlights bar.
+========================================================= */
+.hero-section.hero-congress {
+    min-height: 770px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 72px 0 112px;
+    text-align: left;
+    background: #052F27;
+}
+.hero-congress::before {
+    inset: 0;
+    background-image: url("./hero-background.jpg.png");
+    background-position: center 48%;
+    background-size: cover;
+    animation: heroDrift 34s ease-in-out infinite alternate;
+}
+.hero-congress .hero-overlay {
+    background:
+        linear-gradient(90deg, rgba(3,34,27,.91) 0%, rgba(4,53,42,.78) 48%, rgba(4,47,37,.46) 100%),
+        linear-gradient(0deg, rgba(2,35,28,.72) 0%, transparent 42%);
+}
+.hero-layout {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(270px, .72fr);
+    align-items: center;
+    gap: clamp(38px, 6vw, 88px);
+    padding-top: 20px;
+}
+.hero-congress .hero-content {
+    width: 100%;
+    max-width: 790px;
+    margin: 0;
+}
+.hero-congress .hero-eyebrow {
+    margin-bottom: 24px;
+    padding: 8px 15px;
+    border-color: rgba(125,224,190,.42);
+    background: rgba(3,45,36,.5);
+    color: #E8FFF5;
+    font-size: .69rem;
+    letter-spacing: .13em;
+}
+.hero-congress .eyebrow-dot {
+    background: #E5A45F;
+    box-shadow: 0 0 0 4px rgba(229,164,95,.15);
+}
+.hero-congress .hero-pretitle {
+    margin-bottom: 12px;
+    color: #9DE5CD;
+    font-size: .77rem;
+    letter-spacing: .19em;
+}
+.hero-congress .hero-content h1 {
+    max-width: 790px;
+    margin: 0 0 22px;
+    font-size: clamp(2.75rem, 5vw, 4.65rem);
+    line-height: 1.06;
+    letter-spacing: -.052em;
+}
+.hero-congress .hero-title-emerald {
+    display: inline;
+    color: #75DDBB;
+}
+.hero-congress .hero-description {
+    max-width: 690px;
+    margin: 0;
+    color: rgba(255,255,255,.91);
+    font-size: clamp(1.05rem, 1.55vw, 1.28rem);
+    font-weight: 600;
+    line-height: 1.55;
+}
+.hero-event-details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 21px;
+    margin-top: 30px;
+}
+.hero-congress .hero-info-item {
+    gap: 12px;
+    font-size: 14px;
+}
+.hero-congress .hero-info-icon {
+    width: 25px;
+    height: 25px;
+    flex-basis: 25px;
+    padding: 4px;
+    border: 1px solid rgba(225,174,105,.72);
+    border-radius: 50%;
+    color: #E5A45F;
+    stroke: currentColor;
+}
+.hero-detail-divider {
+    width: 1px;
+    height: 25px;
+    background: rgba(255,255,255,.32);
+}
+.hero-congress .hero-buttons {
+    justify-content: flex-start;
+    gap: 12px;
+    margin-top: 31px;
+}
+.hero-congress .hero-buttons .button {
+    min-width: 0;
+    min-height: 51px;
+    padding-inline: 21px;
+    border-radius: 999px;
+    font-size: 13px;
+}
+.hero-congress .button-primary {
+    border-color: #1CB08F;
+    background: #1CB08F;
+    color: #063B30;
+    box-shadow: 0 9px 25px rgba(28,176,143,.2);
+}
+.hero-congress .button-primary:hover {
+    border-color: #70DFC0;
+    background: #70DFC0;
+}
+.hero-congress .button-glass {
+    border-color: rgba(255,255,255,.55);
+    background: rgba(4,35,29,.25);
+    color: #FFF;
+}
+.hero-congress .button-glass:hover {
+    border-color: #E5A45F;
+    background: rgba(199,123,54,.2);
+}
+.hero-congress .button-hero-more {
+    border-color: rgba(229,164,95,.75);
+    color: #F3C18B;
+}
+.hero-topic-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 350px;
+    justify-self: end;
+    padding-top: 12px;
+}
+.hero-topic-heading {
+    margin: 0 0 4px 3px;
+    color: rgba(255,255,255,.76);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+.hero-topic-chip {
+    display: grid;
+    grid-template-columns: 43px 1fr 16px;
+    min-height: 58px;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 13px;
+    border: 1px solid rgba(191,230,213,.14);
+    border-radius: 13px;
+    background: rgba(2,31,25,.73);
+    color: #FFF;
+    box-shadow: 0 9px 25px rgba(0,0,0,.12);
+    backdrop-filter: blur(9px);
+    transition: transform .22s ease, background .22s ease, border-color .22s ease;
+}
+.hero-topic-chip:hover {
+    transform: translateX(5px);
+    border-color: rgba(117,221,187,.58);
+    background: rgba(4,70,54,.88);
+}
+.hero-topic-icon {
+    display: flex;
+    width: 39px;
+    height: 39px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: rgba(28,176,143,.18);
+    color: #E5A45F;
+    font-size: 1.18rem;
+    font-weight: 800;
+}
+.hero-topic-chip > span:nth-child(2) {
+    font-size: 12.5px;
+    font-weight: 750;
+    line-height: 1.35;
+}
+.hero-topic-chip b {
+    color: #8ADFC2;
+    font-size: 13px;
+}
+.hero-statbar {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    min-height: 104px;
+    align-items: center;
+    padding: 15px 24px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-bottom: 0;
+    border-radius: 17px 17px 0 0;
+    background: rgba(20,24,22,.91);
+    box-shadow: 0 -10px 35px rgba(0,0,0,.12);
+    backdrop-filter: blur(14px);
+}
+.hero-stat-item {
+    display: flex;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    border-right: 1px solid rgba(255,255,255,.14);
+}
+.hero-stat-item:last-child { border-right: 0; }
+.hero-stat-icon {
+    display: flex;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,.09);
+    color: #E5A45F;
+    font-size: 1.25rem;
+}
+.hero-stat-item strong {
+    display: block;
+    color: #FFF;
+    font-family: "Manrope", sans-serif;
+    font-size: 1.02rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+.hero-stat-item small {
+    display: block;
+    margin-top: 3px;
+    color: rgba(255,255,255,.62);
+    font-size: 11px;
+    line-height: 1.3;
+}
+@media (max-width: 900px) {
+    .hero-section.hero-congress { min-height: 0; padding: 65px 0 0; }
+    .hero-layout { grid-template-columns: 1fr; gap: 32px; padding-top: 8px; padding-bottom: 38px; }
+    .hero-congress .hero-content { max-width: 760px; }
+    .hero-topic-panel {
+        display: grid;
+        max-width: none;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        justify-self: stretch;
+        padding-top: 0;
+    }
+    .hero-topic-heading { grid-column: 1 / -1; }
+    .hero-statbar { position: relative; width: 100%; border-radius: 0; }
+}
+@media (max-width: 600px) {
+    .hero-section.hero-congress { padding-top: 48px; }
+    .hero-layout { gap: 28px; padding-bottom: 30px; }
+    .hero-congress .hero-eyebrow { margin-bottom: 18px; font-size: .61rem; }
+    .hero-congress .hero-content h1 { font-size: clamp(2.35rem, 10vw, 3.25rem); }
+    .hero-congress .hero-description { font-size: 1rem; }
+    .hero-event-details { gap: 12px; margin-top: 22px; }
+    .hero-congress .hero-info-item { font-size: 12px; }
+    .hero-detail-divider { height: 20px; }
+    .hero-congress .hero-buttons { width: 100%; flex-direction: column; align-items: stretch; margin-top: 24px; }
+    .hero-congress .hero-buttons .button { width: 100%; }
+    .hero-topic-panel { grid-template-columns: 1fr; gap: 8px; }
+    .hero-topic-chip { min-height: 54px; }
+    .hero-statbar { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px 0; padding: 15px 12px; }
+    .hero-stat-item { justify-content: flex-start; padding: 7px 9px; }
+    .hero-stat-item:nth-child(2) { border-right: 0; }
+    .hero-stat-icon { width: 36px; height: 36px; flex-basis: 36px; }
+    .hero-stat-item strong { font-size: .88rem; }
+    .hero-stat-item small { font-size: 10px; }
+}
 
-    <!-- INFORMATION -->
-    <section class="information-section section-padding">
-        <div class="container">
-            <div class="section-heading">
-                <p class="section-kicker">Plan your participation</p>
-                <h2>Everything you need for <span class="heading-green">IEES 2027</span></h2>
-                <p>Essential information for authors, participants and visitors.</p>
-            </div>
-            <div class="information-grid">
-                <a href="important-dates.html" class="information-card"><span class="information-icon">◷</span><span class="information-label">01 / PLAN AHEAD</span><h3>Important dates</h3><p>Follow the congress deadlines and announcements.</p><span class="information-arrow">↗</span></a>
-                <a href="keynote-speakers.html" class="information-card"><span class="information-icon">✦</span><span class="information-label">02 / INVITED TALKS</span><h3>Keynote speakers</h3><p>Discover keynote lectures and invited researchers.</p><span class="information-arrow">↗</span></a>
-                <a href="guidelines.html" class="information-card"><span class="information-icon">▤</span><span class="information-label">03 / FOR AUTHORS</span><h3>Author guidelines</h3><p>Prepare your contribution using the author instructions.</p><span class="information-arrow">↗</span></a>
-                <a href="registration-fees.html" class="information-card"><span class="information-icon">◎</span><span class="information-label">04 / TAKE PART</span><h3>Registration</h3><p>Find registration information and participation details.</p><span class="information-arrow">↗</span></a>
-            </div>
-        </div>
-    </section>
 
-    <!-- PROGRAMME -->
-    <section class="programme-section section-padding">
-        <div class="container programme-layout">
-            <div class="programme-art">
-                <div class="programme-art-ring ring-a"></div><div class="programme-art-ring ring-b"></div>
-                <div class="programme-art-content"><span class="programme-art-kicker">IEES 2027</span><span class="programme-art-symbol">E<span>+</span></span><span class="programme-art-caption">SCIENCE · TECHNOLOGY<br>· SUSTAINABILITY</span></div>
-                <span class="programme-art-number">2027</span>
-            </div>
-            <div class="programme-copy">
-                <p class="section-kicker">Be part of the discussion</p>
-                <h2>Ideas meet action.<br><span class="heading-green">Research moves forward.</span></h2>
-                <p>The scientific programme will bring together keynote lectures, technical presentations, workshops, tutorials and opportunities for scientific interaction.</p>
-                <div class="programme-links">
-                    <a href="scientific-programme.html"><span>Scientific programme</span><b>↗</b></a>
-                    <a href="workshops-tutorials.html"><span>Workshops and tutorials</span><b>↗</b></a>
-                    <a href="social-programme.html"><span>Social programme</span><b>↗</b></a>
-                </div>
-            </div>
-        </div>
-    </section>
+/* =========================================================
+   IEES 2027 — HOMEPAGE CONTENT EXPANSION
+   Additional editorial sections inspired by the reference
+   congress site, using IEES emerald and restrained amber.
+========================================================= */
+.about-event-section { background: #F4F8F6; }
+.about-event-layout, .audience-layout, .publication-preview-layout,
+.deadlines-preview-layout, .venue-preview-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(36px, 7vw, 100px);
+    align-items: center;
+}
+.about-event-heading h2, .audience-intro h2, .publication-preview-layout h2,
+.deadlines-preview-layout h2, .venue-preview-copy h2 {
+    margin: 0 0 22px;
+    color: #123C32;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(2rem, 3.6vw, 3.15rem);
+    font-weight: 800;
+    letter-spacing: -.045em;
+    line-height: 1.12;
+}
+.about-event-copy p, .audience-intro > p:not(.section-kicker),
+.publication-preview-lead, .deadlines-preview-layout > div:first-child > p:not(.section-kicker),
+.venue-preview-copy > p:not(.section-kicker) {
+    color: #5B6F68;
+    font-size: 1rem;
+    line-height: 1.85;
+}
+.about-event-copy .about-event-lead {
+    color: #244A40;
+    font-size: 1.15rem;
+    font-weight: 650;
+    line-height: 1.75;
+}
+.about-event-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+.about-event-tags span {
+    padding: 9px 13px;
+    border: 1px solid #CFE5DB;
+    border-radius: 30px;
+    background: #FFF;
+    color: #16785F;
+    font-size: .76rem;
+    font-weight: 750;
+}
+.audience-section { background: #FFF; }
+.audience-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.audience-list { border-top: 1px solid #DCE9E3; }
+.audience-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    padding: 19px 0;
+    border-bottom: 1px solid #DCE9E3;
+}
+.audience-item > span { color: #C17A3B; font-size: .78rem; font-weight: 850; letter-spacing: .08em; }
+.audience-item h3 { margin: 0 0 5px; color: #164638; font-size: 1.04rem; font-weight: 800; }
+.audience-item p { margin: 0; color: #71817B; font-size: .88rem; line-height: 1.6; }
+.speakers-preview-section { background: #F4F8F6; }
+.speaker-announcement {
+    display: grid;
+    grid-template-columns: 104px 1fr 44px;
+    align-items: center;
+    gap: 26px;
+    padding: 30px 34px;
+    border: 1px solid #DCEAE3;
+    border-radius: 17px;
+    background: #FFF;
+    box-shadow: 0 12px 34px rgba(16,75,57,.055);
+}
+.speaker-announcement-mark {
+    display: flex;
+    width: 94px;
+    height: 94px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #0A634E, #1CB08F);
+    color: #FFF;
+    font-family: "Manrope", sans-serif;
+    font-size: 1.3rem;
+    font-weight: 850;
+}
+.speaker-announcement-mark span { color: #F2C18D; }
+.speaker-status, .update-feature-label {
+    color: #B8793D;
+    font-size: .69rem;
+    font-weight: 850;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+.speaker-announcement h3 { margin: 7px 0; color: #164638; font-size: 1.35rem; font-weight: 800; }
+.speaker-announcement p { margin: 0; color: #71817B; font-size: .9rem; line-height: 1.65; }
+.speaker-announcement-link, .update-feature-arrow {
+    display: flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #CDE4D9;
+    border-radius: 50%;
+    color: #138367;
+    font-size: 1.2rem;
+}
+.publication-preview-section { background: #FFF; }
+.publication-preview-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.publication-preview-cards { border-top: 1px solid #DCE9E3; }
+.publication-preview-cards > a {
+    display: grid;
+    grid-template-columns: 36px 1fr 25px;
+    gap: 15px;
+    align-items: center;
+    padding: 20px 4px;
+    border-bottom: 1px solid #DCE9E3;
+    color: inherit;
+    text-decoration: none;
+    transition: padding .2s ease, color .2s ease;
+}
+.publication-preview-cards > a:hover { padding-right: 0; padding-left: 10px; color: #138367; }
+.publication-preview-cards > a > span { color: #C17A3B; font-size: .75rem; font-weight: 850; }
+.publication-preview-cards h3 { margin: 0 0 4px; color: #164638; font-size: 1rem; font-weight: 800; }
+.publication-preview-cards p { margin: 0; color: #788780; font-size: .84rem; }
+.publication-preview-cards b { color: #138367; }
+.programme-overview-section { background: #F4F8F6; }
+.programme-days { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 17px; margin-top: 34px; }
+.programme-days article {
+    position: relative;
+    overflow: hidden;
+    min-height: 225px;
+    padding: 25px;
+    border: 1px solid #DCE9E3;
+    border-radius: 15px;
+    background: #FFF;
+}
+.programme-day-number { color: #B8793D; font-size: .68rem; font-weight: 850; letter-spacing: .13em; }
+.programme-day-symbol {
+    margin: 20px 0 14px;
+    color: #D8EAE1;
+    font-family: "Manrope", sans-serif;
+    font-size: 3rem;
+    font-weight: 850;
+    line-height: 1;
+}
+.programme-days h3 { margin: 0 0 8px; color: #164638; font-size: 1.04rem; font-weight: 800; }
+.programme-days p { margin: 0; color: #74837D; font-size: .86rem; line-height: 1.6; }
+.programme-disclaimer { margin: 15px 0 0; color: #7A8983; font-size: .76rem; }
+.deadlines-preview-section { background: #FFF; }
+.deadlines-preview-layout { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
+.deadline-notice {
+    display: grid;
+    grid-template-columns: 54px 1fr 24px;
+    gap: 18px;
+    align-items: center;
+    padding: 25px 27px;
+    border: 1px solid #D7E8DF;
+    border-radius: 15px;
+    background: #F5FAF7;
+}
+.deadline-notice-icon {
+    display: flex;
+    width: 50px;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #DDF2E9;
+    color: #11785E;
+    font-size: 1.45rem;
+}
+.deadline-notice strong { color: #164638; font-size: 1rem; font-weight: 850; }
+.deadline-notice p { margin: 6px 0 0; color: #74837D; font-size: .85rem; line-height: 1.65; }
+.deadline-notice > a { color: #138367; font-size: 1.2rem; }
+.venue-preview-section { background: #F4F8F6; }
+.venue-preview-layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+.venue-preview-image {
+    position: relative;
+    min-height: 355px;
+    overflow: hidden;
+    border-radius: 18px;
+    background:
+        linear-gradient(0deg, rgba(3,43,34,.67), rgba(3,43,34,.02) 55%),
+        url("./hero-background.jpg.png") center 58% / cover no-repeat;
+    box-shadow: 0 18px 42px rgba(8,60,45,.12);
+}
+.venue-preview-image span {
+    position: absolute;
+    bottom: 22px;
+    left: 24px;
+    color: #FFF;
+    font-size: .75rem;
+    font-weight: 850;
+    letter-spacing: .15em;
+}
+.venue-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+.venue-facts span {
+    padding: 9px 12px;
+    border-radius: 7px;
+    background: #E3F2EB;
+    color: #11694F;
+    font-size: .78rem;
+    font-weight: 800;
+}
+.updates-preview-section { background: #FFF; }
+.update-feature-card {
+    display: grid;
+    grid-template-columns: 1fr 48px;
+    gap: 15px;
+    align-items: center;
+    padding: 28px 31px;
+    border: 1px solid #DCE9E3;
+    border-radius: 16px;
+    background: linear-gradient(105deg, #F5FAF7, #FFF);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color .2s ease, transform .2s ease;
+}
+.update-feature-card:hover { transform: translateY(-3px); border-color: #9BCFBA; }
+.update-feature-card > div { grid-column: 1; }
+.update-feature-card h3 { margin: 9px 0 7px; color: #164638; font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 850; }
+.update-feature-card p { margin: 0; color: #74837D; font-size: .88rem; }
+.update-feature-arrow { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 800px) {
+    .about-event-layout, .audience-layout, .publication-preview-layout,
+    .deadlines-preview-layout, .venue-preview-layout { grid-template-columns: 1fr; gap: 28px; }
+    .programme-days { grid-template-columns: 1fr; }
+    .programme-days article { min-height: 190px; }
+    .speaker-announcement { grid-template-columns: 76px 1fr 35px; gap: 15px; padding: 22px; }
+    .speaker-announcement-mark { width: 70px; height: 70px; font-size: 1.05rem; }
+}
+@media (max-width: 520px) {
+    .speaker-announcement { grid-template-columns: 1fr 36px; }
+    .speaker-announcement-mark { display: none; }
+    .speaker-announcement h3 { font-size: 1.1rem; }
+    .deadline-notice { grid-template-columns: 42px 1fr 18px; gap: 12px; padding: 19px 16px; }
+    .deadline-notice-icon { width: 40px; height: 40px; }
+    .venue-preview-image { min-height: 245px; }
+    .update-feature-card { padding: 22px 19px; }
+}
+/* =========================================================
+   IEES 2027 — REFINED HEADER & HERO CARD SCALE
+   Typography and proportions tuned against the supplied
+   IEES reference screenshot and FutureEnergy-2027 header.
+========================================================= */
+:root {
+    --content: 1440px;
+    --header-height: 82px;
+}
 
-    <!-- CALL TO ACTION -->
-    <section class="submission-banner">
-        <div class="container submission-banner-content">
-            <div><p class="section-kicker">Call for scientific contributions</p><h2>Share your research.<br><span>Shape the future.</span></h2><p>Researchers and professionals are invited to contribute to the scientific exchange at IEES 2027.</p></div>
-            <div class="submission-actions">
-                <a href="submission.html" class="button button-light">Submit your paper <span>↗</span></a>
-                <a href="register.html" class="button button-outline-light">Register <span>↗</span></a>
-            </div>
-        </div>
-        <div class="cta-decoration cta-decoration-one"></div><div class="cta-decoration cta-decoration-two"></div>
-    </section>
+/* Navigation: more balanced, compact and legible at desktop size */
+.site-header {
+    min-height: var(--header-height);
+    background: rgba(255,255,255,.98);
+    border-bottom: 1px solid rgba(218,231,224,.9);
+    box-shadow: 0 3px 16px rgba(12,52,40,.055);
+}
+.header-container {
+    min-height: var(--header-height);
+    gap: clamp(20px, 2.1vw, 34px);
+}
+.logo { max-width: 140px; }
+.logo img { max-width: 128px; max-height: 66px; }
+.main-navigation { justify-content: center; }
+.nav-links {
+    gap: clamp(17px, 1.65vw, 27px);
+}
+.nav-links > li { min-height: var(--header-height); }
+.nav-link {
+    min-height: 42px;
+    padding: 7px 0;
+    color: #263E36;
+    font-family: "Manrope", "DM Sans", sans-serif;
+    font-size: clamp(13px, .92vw, 14.5px);
+    font-weight: 700;
+    letter-spacing: -.018em;
+    transition: color .2s ease, opacity .2s ease;
+}
+/* Remove the old underline; use a clean colour shift instead. */
+.nav-link::after { display: none !important; }
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.active,
+.nav-dropdown:hover > .nav-link,
+.nav-dropdown:focus-within > .nav-link {
+    color: var(--green-700);
+}
+.header-button {
+    min-height: 45px;
+    padding: 0 20px;
+    border-radius: 6px;
+    font-family: "Manrope", "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+}
+.dropdown-menu {
+    min-width: 225px;
+    padding: 9px 0;
+    border-top-width: 2px;
+    border-radius: 0 0 9px 9px;
+    box-shadow: 0 16px 34px rgba(8,55,42,.14);
+}
+.dropdown-menu a {
+    padding: 10px 18px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+.dropdown-menu a:hover,
+.dropdown-menu a:focus-visible { padding-left: 23px; }
 
-    <!-- PARTNERS -->
-    <section class="partners-section section-padding" id="sponsors">
-        <div class="container">
-            <div class="section-heading">
-                <p class="section-kicker">Collaboration and support</p>
-                <h2>Our sponsors <span class="heading-green">and partners</span></h2>
-                <p>We value the support of academic institutions, scientific organizations and industry partners.</p>
-            </div>
-            <div class="partners-placeholder">
-                <div class="partner-placeholder-card"><span class="partner-symbol">＋</span><span>Institutional partner</span></div>
-                <div class="partner-placeholder-card"><span class="partner-symbol">◈</span><span>Scientific partner</span></div>
-                <div class="partner-placeholder-card"><span class="partner-symbol">⌘</span><span>Industry partner</span></div>
-                <div class="partner-placeholder-card"><span class="partner-symbol">✳</span><span>Supporting organization</span></div>
-            </div>
-            <p class="partners-note">Partner and sponsor information will be announced.</p>
-        </div>
-    </section>
+/* Hero topic tiles: compact 3 × 3 icon grid like the supplied image. */
+.hero-topic-panel {
+    display: grid;
+    width: min(100%, 350px);
+    max-width: 350px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding-top: 0;
+}
+.hero-topic-heading { display: none; }
+.hero-topic-chip {
+    display: flex;
+    min-width: 0;
+    min-height: 83px;
+    aspect-ratio: 1.25 / 1;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border: 1px solid rgba(191,230,213,.17);
+    border-radius: 14px;
+    background: rgba(3,43,35,.76);
+    box-shadow: 0 7px 20px rgba(0,0,0,.12);
+    backdrop-filter: blur(10px);
+    transition: transform .22s ease, background .22s ease, border-color .22s ease;
+}
+.hero-topic-chip:hover {
+    transform: translateY(-3px);
+    border-color: rgba(231,183,126,.55);
+    background: rgba(5,74,58,.9);
+}
+.hero-topic-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border: 1px solid rgba(231,183,126,.28);
+    border-radius: 13px;
+    background: rgba(28,176,143,.14);
+    color: #E9B77F;
+    font-size: 1.28rem;
+}
+.hero-topic-chip > span:nth-child(2),
+.hero-topic-chip b { display: none; }
 
-    <!-- CONTACT -->
-    <section class="contact-strip">
-        <div class="container contact-strip-content">
-            <div><p class="section-kicker">Stay connected</p><h2>Have a question about IEES 2027?</h2><p>Contact the congress organizing team for further information.</p></div>
-            <a href="contact.html" class="button button-contact">Contact us <span>→</span></a>
-        </div>
-    </section>
-</main>
+/* Bottom highlights card: wider, taller and more proportionate. */
+.hero-statbar {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    min-height: 116px;
+    padding: 18px 30px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 19px 19px 0 0;
+    background: rgba(18,23,21,.93);
+    box-shadow: 0 -8px 30px rgba(0,0,0,.13);
+    backdrop-filter: blur(15px);
+}
+.hero-stat-item {
+    min-height: 62px;
+    gap: 15px;
+    padding-inline: 16px;
+}
+.hero-stat-icon {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    background: rgba(255,255,255,.095);
+    color: #E9B77F;
+    font-size: 1.28rem;
+}
+.hero-stat-item strong {
+    font-size: 1.08rem;
+    letter-spacing: -.025em;
+}
+.hero-stat-item small {
+    margin-top: 4px;
+    font-size: 11.5px;
+}
 
-<footer class="site-footer">
-    <div class="container footer-compact">
-        <div class="footer-left">
-            <a href="index.html" class="footer-brand-row" aria-label="IEES 2027 home">
-                <img src="./IEES%20LOGO.png" alt="IEES logo">
-                <span>International Congress on<br>Energetic and Environmental Systems</span>
-            </a>
-            <p class="footer-about">A global forum for clean energy, sustainable technologies and engineering innovation.</p>
-            <p class="footer-action">Stay updated: <a href="contact.html#newsletter">Subscribe to our newsletter.</a></p>
-            <p class="footer-action">Need help? <a href="contact.html">Contact us.</a></p>
-        </div>
+@media (max-width: 1200px) {
+    :root { --content: 100%; }
+    .header-container { gap: 18px; }
+    .nav-links { gap: 15px; }
+    .nav-link { font-size: 13px; }
+    .logo { max-width: 112px; }
+    .logo img { max-width: 105px; }
+    .header-button { padding-inline: 14px; font-size: 12px; }
+}
+@media (max-width: 900px) {
+    :root { --header-height: 74px; }
+    .header-container { min-height: var(--header-height); }
+    .main-navigation { padding: 13px 20px 20px; }
+    .nav-link { min-height: 44px; font-size: 14px; }
+    .hero-topic-panel {
+        width: min(100%, 390px);
+        max-width: 390px;
+        grid-template-columns: repeat(3, minmax(0,1fr));
+        justify-self: start;
+        gap: 10px;
+    }
+    .hero-topic-chip { min-height: 82px; }
+    .hero-statbar {
+        min-height: 108px;
+        padding: 15px 18px;
+        border-radius: 0;
+    }
+}
+@media (max-width: 600px) {
+    .logo { max-width: 100px; }
+    .logo img { max-width: 94px; max-height: 58px; }
+    .hero-topic-panel {
+        width: 100%;
+        max-width: 360px;
+        grid-template-columns: repeat(3, minmax(0,1fr));
+        gap: 8px;
+    }
+    .hero-topic-chip {
+        min-height: 72px;
+        aspect-ratio: 1.15 / 1;
+        border-radius: 11px;
+    }
+    .hero-topic-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        font-size: 1.12rem;
+    }
+    .hero-statbar {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 8px 0;
+        padding: 14px 10px;
+    }
+    .hero-stat-item { gap: 9px; padding: 7px 8px; }
+    .hero-stat-icon { width: 37px; height: 37px; flex-basis: 37px; font-size: 1.05rem; }
+    .hero-stat-item strong { font-size: .9rem; }
+    .hero-stat-item small { font-size: 10px; }
+}
 
-        <div class="footer-right">
-            <div class="footer-socials" aria-label="Social media">
-                <!-- Replace # with the official IEES social-media profiles. -->
-                <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.75Z"/></svg></a>
-                <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3 0-1.25-.1-2.4-.1-2.4 0-4.05 1.45-4.05 4.15v2.25H7.5V13h2.75v8h3.25Z"/></svg></a>
-                <a href="#" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 3H21l-6.56 7.5L22.15 21h-6.03l-4.72-6.17L6 21H3.24l7.02-8.02L2.85 3H9.03l4.27 5.65L18.24 3Zm-1.06 16.2h1.53L8.2 4.71H6.56L17.18 19.2Z"/></svg></a>
-                <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3Zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9ZM12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 1.8a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4Zm4.9-2.6a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Z"/></svg></a>
-            </div>
-            <p class="footer-copy">© IEES. All rights reserved.</p>
-        </div>
-    </div>
-</footer>
+/* =========================================================
+   IEES 2027 — FINAL NAVIGATION & HOMEPAGE HERO POLISH
+   Matched to the current index.html structure.
+========================================================= */
 
-<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+/* Navigation: refined typography and a restrained hover response. */
+.site-header {
+    background: rgba(255,255,255,.985);
+    border-bottom-color: rgba(220,233,226,.92);
+    box-shadow: 0 4px 18px rgba(12,52,40,.045);
+}
+.nav-links {
+    gap: clamp(15px, 1.55vw, 25px);
+}
+.nav-link {
+    position: relative;
+    min-height: 44px;
+    padding: 7px 1px;
+    color: #263F37;
+    font-family: "Manrope", "DM Sans", sans-serif;
+    font-size: clamp(13px, .9vw, 14.25px);
+    font-weight: 700;
+    letter-spacing: -.025em;
+    transition: color .22s ease, transform .22s ease;
+}
+.nav-link::after { display: none !important; }
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.active,
+.nav-dropdown:hover > .nav-link,
+.nav-dropdown:focus-within > .nav-link {
+    color: var(--green-700);
+    transform: translateY(-1px);
+}
+.nav-link:focus-visible {
+    outline: 2px solid rgba(28,176,143,.45);
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+.dropdown-menu {
+    top: calc(100% - 2px);
+    min-width: 228px;
+    padding: 8px 0;
+    border: 1px solid #E0EBE5;
+    border-top: 2px solid var(--green);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 17px 38px rgba(8,55,42,.14);
+    transform: translate(-50%, 12px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+}
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu {
+    transform: translate(-50%, 0);
+}
+.dropdown-menu a {
+    padding: 11px 19px;
+    color: #29463C;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: color .18s ease, background .18s ease, padding .18s ease;
+}
+.dropdown-menu a:hover,
+.dropdown-menu a:focus-visible {
+    padding-left: 24px;
+    color: var(--green-800);
+    background: #F0F8F4;
+}
+.header-button {
+    min-height: 44px;
+    padding-inline: 17px;
+    border-radius: 6px;
+    font-family: "Manrope", "DM Sans", sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+}
 
-<script>
-    const menuToggle = document.getElementById('menu-toggle');
-    const header = document.querySelector('.site-header');
-    const toTop = document.getElementById('back-to-top');
-    const onScroll = () => {
-        header.classList.toggle('is-scrolled', window.scrollY > 40);
-        toTop.classList.toggle('is-visible', window.scrollY > 600);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    const targets = document.querySelectorAll('main > section:not(.hero-section)');
-    targets.forEach(el => el.classList.add('reveal'));
-    if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .08 });
-        targets.forEach(el => io.observe(el));
-    } else targets.forEach(el => el.classList.add('is-in'));
-    document.querySelectorAll('.nav-dropdown > .nav-link').forEach(link => {
-        link.addEventListener('click', event => {
-            if (window.matchMedia('(max-width: 900px)').matches) {
-                const menu = link.nextElementSibling;
-                if (menu) {
-                    event.preventDefault();
-                    const isOpen = menu.classList.contains('is-open');
-                    document.querySelectorAll('.dropdown-menu').forEach(item => item.classList.remove('is-open'));
-                    if (!isOpen) menu.classList.add('is-open');
-                }
-            }
-        });
-    });
-    document.querySelectorAll('.dropdown-menu a, .mobile-submit, .mobile-register, .main-navigation > .nav-links > li:not(.nav-dropdown) > .nav-link').forEach(link => {
-        link.addEventListener('click', () => { if (menuToggle) menuToggle.checked = false; });
-    });
-</script>
-</body>
-</html>
+/* Hero title and subtitle: white headline, warm logo-inspired accent. */
+.hero-congress .hero-title-white,
+.hero-congress .hero-content h1.hero-title-white {
+    color: #FFF !important;
+}
+.hero-congress .hero-description-accent {
+    color: #E9B77F !important;
+    font-size: clamp(1.02rem, 1.42vw, 1.19rem);
+    font-weight: 600;
+    line-height: 1.65;
+}
+
+/* Nine linked track symbols: compact, aligned grid on the right. */
+.hero-congress .hero-topic-panel.hero-topic-icons-only {
+    display: grid;
+    width: min(100%, 350px);
+    max-width: 350px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+    justify-self: end;
+    align-self: center;
+    padding: 0;
+}
+.hero-congress .hero-topic-icons-only .hero-topic-heading { display: none; }
+.hero-congress .hero-topic-icons-only .hero-topic-chip {
+    display: flex;
+    min-width: 0;
+    min-height: 82px;
+    aspect-ratio: 1.22 / 1;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border: 1px solid rgba(231,183,126,.23);
+    border-radius: 13px;
+    background: rgba(3,43,35,.76);
+    box-shadow: 0 8px 22px rgba(0,0,0,.13);
+    backdrop-filter: blur(10px);
+    transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.hero-congress .hero-topic-icons-only .hero-topic-chip:hover,
+.hero-congress .hero-topic-icons-only .hero-topic-chip:focus-visible {
+    transform: translateY(-4px);
+    border-color: rgba(231,183,126,.72);
+    background: rgba(5,74,58,.93);
+    box-shadow: 0 13px 26px rgba(0,0,0,.2);
+}
+.hero-congress .hero-topic-icons-only .hero-topic-icon {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(231,183,126,.3);
+    border-radius: 13px;
+    background: rgba(28,176,143,.15);
+    color: #F0C18D;
+    font-family: "Manrope", "DM Sans", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+.hero-congress .hero-topic-icons-only .hero-topic-chip > span:nth-child(2),
+.hero-congress .hero-topic-icons-only .hero-topic-chip b { display: none; }
+
+/* Resource buttons: consistent icon sizing and balanced spacing. */
+.hero-congress .hero-resource-buttons {
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 11px;
+    margin-top: 29px;
+}
+.hero-congress .hero-resource-buttons .button {
+    min-height: 52px;
+    gap: 10px;
+    padding: 12px 17px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.hero-button-icon {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.button-arrow {
+    margin-left: 2px;
+    font-size: 13px;
+    opacity: .78;
+    transition: transform .2s ease, opacity .2s ease;
+}
+.hero-resource-buttons .button:hover .button-arrow {
+    transform: translate(2px, -2px);
+    opacity: 1;
+}
+.hero-congress .button-primary {
+    color: #063D31;
+}
+.hero-congress .button-glass {
+    color: #FFF;
+}
+.hero-congress .button-hero-more {
+    border-color: rgba(231,183,126,.65);
+    color: #F1C18D;
+}
+
+/* Tablet and mobile adaptations. */
+@media (max-width: 1100px) {
+    .nav-links { gap: 12px; }
+    .nav-link { font-size: 12.5px; }
+    .header-button { padding-inline: 13px; }
+    .hero-layout { gap: 34px; grid-template-columns: minmax(0, 1.45fr) minmax(230px, .7fr); }
+    .hero-congress .hero-topic-panel.hero-topic-icons-only { max-width: 300px; gap: 9px; }
+    .hero-congress .hero-topic-icons-only .hero-topic-chip { min-height: 72px; }
+    .hero-congress .hero-topic-icons-only .hero-topic-icon { width: 43px; height: 43px; flex-basis: 43px; }
+}
+@media (max-width: 900px) {
+    .nav-links { gap: 0; }
+    .nav-link { font-size: 14px; }
+    .hero-layout { grid-template-columns: 1fr; gap: 30px; }
+    .hero-congress .hero-content { max-width: 760px; }
+    .hero-congress .hero-topic-panel.hero-topic-icons-only {
+        width: min(100%, 430px);
+        max-width: 430px;
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        gap: 8px;
+        justify-self: start;
+    }
+    .hero-congress .hero-topic-icons-only .hero-topic-chip {
+        min-height: 52px;
+        aspect-ratio: 1 / 1;
+        padding: 5px;
+        border-radius: 10px;
+    }
+    .hero-congress .hero-topic-icons-only .hero-topic-icon {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        border-radius: 9px;
+        font-size: 1rem;
+    }
+    .hero-congress .hero-resource-buttons { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+    .hero-congress .hero-content h1 { font-size: clamp(2.25rem, 9vw, 3.15rem); }
+    .hero-congress .hero-description-accent { font-size: .98rem; }
+    .hero-congress .hero-resource-buttons {
+        width: 100%;
+        max-width: 390px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .hero-congress .hero-resource-buttons .button {
+        width: 100%;
+        min-height: 50px;
+        justify-content: flex-start;
+        padding-inline: 17px;
+    }
+    .hero-congress .hero-resource-buttons .button-arrow { margin-left: auto; }
+    .hero-congress .hero-topic-panel.hero-topic-icons-only {
+        width: 100%;
+        max-width: 390px;
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        gap: 5px;
+    }
+    .hero-congress .hero-topic-icons-only .hero-topic-chip {
+        min-height: 39px;
+        padding: 3px;
+        border-radius: 8px;
+    }
+    .hero-congress .hero-topic-icons-only .hero-topic-icon {
+        width: 27px;
+        height: 27px;
+        flex-basis: 27px;
+        border-radius: 7px;
+        font-size: .82rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nav-link,
+    .dropdown-menu,
+    .hero-topic-chip,
+    .button-arrow { transition: none !important; }
+}
+
+
+/* =========================================================
+   IEES 2027 — REFERENCE-LED NAVIGATION & HERO REFINEMENT
+   Inspired by FutureEnergy 2027 proportions and Eventum-style
+   dropdown/hover transitions; retains IEES emerald identity.
+========================================================= */
+
+:root {
+    --header-height: 88px;
+}
+
+/* Header proportions and logo scale */
+.site-header {
+    min-height: var(--header-height);
+    background: rgba(255,255,255,.985);
+    border-bottom: 1px solid rgba(19,74,57,.10);
+    box-shadow: 0 5px 22px rgba(8,42,32,.055);
+    backdrop-filter: blur(16px);
+}
+.header-container {
+    width: min(1420px, calc(100% - 72px));
+    min-height: var(--header-height);
+    gap: clamp(20px, 2.2vw, 36px);
+}
+.logo {
+    width: 100px;
+    max-width: 100px;
+    min-width: 78px;
+    justify-content: flex-start;
+}
+.logo img {
+    width: auto;
+    max-width: 92px;
+    max-height: 76px;
+    object-fit: contain;
+}
+.main-navigation {
+    justify-content: center;
+}
+.nav-links {
+    gap: clamp(9px, 1.25vw, 21px);
+}
+.nav-links > li {
+    min-height: var(--header-height);
+}
+.nav-link {
+    min-height: 42px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    color: #263B34;
+    font-family: "Outfit", "DM Sans", sans-serif;
+    font-size: clamp(13px, .92vw, 15px);
+    font-weight: 650;
+    letter-spacing: -.018em;
+    transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+/* Replace the underline with the soft background reveal used by dropdown items. */
+.nav-link::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 7px;
+    background: #EAF7F2;
+    content: "";
+    opacity: 0;
+    transform: translateY(4px) scale(.97);
+    transition: opacity .2s ease, transform .2s ease;
+}
+.nav-link::after { display: none !important; }
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.active,
+.nav-dropdown:hover > .nav-link,
+.nav-dropdown:focus-within > .nav-link {
+    color: #087F68;
+    background: transparent;
+    transform: translateY(-1px);
+}
+.nav-link:hover::before,
+.nav-link:focus-visible::before,
+.nav-link.active::before,
+.nav-dropdown:hover > .nav-link::before,
+.nav-dropdown:focus-within > .nav-link::before {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+.nav-link:focus-visible {
+    outline: 2px solid rgba(28,176,143,.42);
+    outline-offset: 3px;
+}
+.dropdown-menu {
+    top: calc(100% - 1px);
+    min-width: 236px;
+    padding: 8px 0;
+    border: 1px solid #DFEAE4;
+    border-top: 3px solid #1CB08F;
+    border-radius: 0 0 10px 10px;
+    background: #FFF;
+    box-shadow: 0 18px 38px rgba(8,55,42,.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 10px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+}
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+.dropdown-menu a {
+    padding: 11px 19px;
+    color: #29463C;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    transition: color .18s ease, background .18s ease, padding .18s ease;
+}
+.dropdown-menu a:hover,
+.dropdown-menu a:focus-visible {
+    padding-left: 24px;
+    color: #087F68;
+    background: #EAF7F2;
+}
+.header-actions { gap: 9px; }
+.header-button {
+    min-height: 46px;
+    padding: 0 19px;
+    border-radius: 7px;
+    font-family: "Outfit", "DM Sans", sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+.header-submit {
+    border-color: #087F68;
+    background: #087F68;
+}
+.header-register {
+    border-color: #C77B36;
+    background: #C77B36;
+}
+.header-button:hover { transform: translateY(-2px); }
+
+/* Hero: larger editorial headline, wider text column, balanced topic panel. */
+.hero-section.hero-congress {
+    min-height: 790px;
+    padding: 86px 0 116px;
+    background: #052F27;
+}
+.hero-congress::before {
+    background-position: center 48%;
+    background-size: cover;
+}
+.hero-congress .hero-overlay {
+    background:
+        linear-gradient(90deg, rgba(3,34,27,.88) 0%, rgba(4,53,42,.70) 53%, rgba(4,47,37,.40) 100%),
+        linear-gradient(0deg, rgba(2,35,28,.72) 0%, transparent 43%);
+}
+.hero-layout {
+    width: min(1420px, calc(100% - 72px));
+    grid-template-columns: minmax(0, 1.72fr) minmax(270px, .72fr);
+    align-items: center;
+    gap: clamp(40px, 5.3vw, 86px);
+    padding-top: 12px;
+}
+.hero-congress .hero-content {
+    max-width: 900px;
+}
+.hero-congress .hero-content h1,
+.hero-congress .hero-content h1.hero-title-white {
+    max-width: 900px;
+    margin: 0 0 23px;
+    color: #FFF !important;
+    font-family: "Outfit", "Manrope", sans-serif;
+    font-size: clamp(3.15rem, 4.35vw, 4.65rem);
+    font-weight: 800;
+    line-height: 1.055;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+.hero-congress .hero-description-accent {
+    max-width: 760px;
+    margin: 0;
+    color: #E9B77F !important;
+    font-family: "DM Sans", sans-serif;
+    font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+    font-weight: 650;
+    line-height: 1.55;
+}
+.hero-event-details {
+    gap: 22px;
+    margin-top: 29px;
+}
+.hero-congress .hero-info-item {
+    gap: 12px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+}
+.hero-congress .hero-info-icon {
+    width: 27px;
+    height: 27px;
+    flex-basis: 27px;
+}
+.hero-congress .hero-resource-buttons {
+    gap: 12px;
+    margin-top: 34px;
+}
+.hero-congress .hero-resource-buttons .button {
+    min-height: 56px;
+    padding: 13px 21px;
+    border-radius: 999px;
+    font-family: "Outfit", "DM Sans", sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+.hero-congress .button-primary {
+    background: #1CB08F;
+    border-color: #1CB08F;
+    color: #063B30;
+}
+.hero-congress .button-glass {
+    border-color: rgba(255,255,255,.56);
+    background: rgba(3,34,27,.22);
+    color: #FFF;
+}
+.hero-congress .button-hero-more {
+    border-color: rgba(231,183,126,.72);
+    color: #F0C18D;
+}
+.hero-topic-panel.hero-topic-icons-only {
+    width: min(100%, 360px);
+    max-width: 360px;
+    gap: 12px;
+}
+.hero-congress .hero-topic-icons-only .hero-topic-chip {
+    min-height: 88px;
+    aspect-ratio: 1.18 / 1;
+    border-radius: 14px;
+    background: rgba(3,31,25,.76);
+}
+.hero-congress .hero-topic-icons-only .hero-topic-icon {
+    width: 50px;
+    height: 50px;
+    flex-basis: 50px;
+    border-radius: 13px;
+    font-size: 1.3rem;
+}
+.hero-statbar {
+    width: min(1420px, calc(100% - 72px));
+}
+
+@media (max-width: 1200px) {
+    .header-container { width: calc(100% - 44px); gap: 16px; }
+    .logo { width: 86px; max-width: 86px; }
+    .logo img { max-width: 82px; max-height: 72px; }
+    .nav-links { gap: 5px; }
+    .nav-link { padding-inline: 7px; font-size: 13px; }
+    .header-button { min-height: 43px; padding-inline: 13px; font-size: 12.5px; }
+    .hero-layout, .hero-statbar { width: calc(100% - 64px); }
+    .hero-layout { grid-template-columns: minmax(0, 1.5fr) minmax(240px, .7fr); gap: 34px; }
+    .hero-congress .hero-content h1,
+    .hero-congress .hero-content h1.hero-title-white { font-size: clamp(3rem, 4.7vw, 3.8rem); }
+}
+@media (max-width: 900px) {
+    :root { --header-height: 78px; }
+    .header-container { width: calc(100% - 40px); }
+    .logo { width: 82px; max-width: 82px; }
+    .logo img { max-width: 78px; max-height: 68px; }
+    .nav-link { min-height: 44px; font-size: 14px; }
+    .hero-section.hero-congress { min-height: 0; padding: 68px 0 0; }
+    .hero-layout { width: calc(100% - 48px); grid-template-columns: 1fr; gap: 32px; padding: 8px 0 38px; }
+    .hero-congress .hero-content { max-width: 820px; }
+    .hero-congress .hero-content h1,
+    .hero-congress .hero-content h1.hero-title-white { max-width: 820px; font-size: clamp(3rem, 7vw, 4.3rem); }
+    .hero-topic-panel.hero-topic-icons-only {
+        width: min(100%, 520px);
+        max-width: 520px;
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        gap: 7px;
+        justify-self: start;
+    }
+    .hero-congress .hero-topic-icons-only .hero-topic-chip { min-height: 54px; aspect-ratio: 1 / 1; }
+    .hero-congress .hero-topic-icons-only .hero-topic-icon { width: 35px; height: 35px; flex-basis: 35px; font-size: 1rem; }
+    .hero-statbar { position: relative; width: 100%; }
+}
+@media (max-width: 600px) {
+    .header-container { width: calc(100% - 30px); }
+    .logo { width: 72px; max-width: 72px; min-width: 66px; }
+    .logo img { max-width: 68px; max-height: 62px; }
+    .hero-section.hero-congress { padding-top: 48px; }
+    .hero-layout { width: calc(100% - 36px); gap: 27px; padding-bottom: 30px; }
+    .hero-congress .hero-content h1,
+    .hero-congress .hero-content h1.hero-title-white { font-size: clamp(2.45rem, 10vw, 3.45rem); line-height: 1.07; }
+    .hero-congress .hero-description-accent { font-size: 1rem; }
+    .hero-event-details { gap: 12px; margin-top: 22px; }
+    .hero-congress .hero-info-item { font-size: 12.5px; }
+    .hero-congress .hero-resource-buttons { margin-top: 25px; }
+    .hero-congress .hero-resource-buttons .button { min-height: 52px; font-size: 13px; }
+    .hero-topic-panel.hero-topic-icons-only { width: 100%; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; }
+    .hero-congress .hero-topic-icons-only .hero-topic-chip { min-height: 38px; padding: 2px; border-radius: 7px; }
+    .hero-congress .hero-topic-icons-only .hero-topic-icon { width: 26px; height: 26px; flex-basis: 26px; font-size: .78rem; }
+    .hero-statbar { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nav-link, .nav-link::before, .dropdown-menu { transition: none !important; }
+}
+
+
+/* =========================================================
+   IEES 2027 — TYPOGRAPHY CALIBRATION (NAVIGATION + HERO)
+   Scale and weight tuned to the Future Energy 2027 reference.
+========================================================= */
+@media (min-width: 1201px) {
+    .header-container {
+        min-height: 88px;
+        width: min(1500px, calc(100% - 80px));
+        gap: clamp(20px, 2vw, 34px);
+    }
+    .logo { width: 112px; max-width: 112px; min-width: 96px; }
+    .logo img { max-width: 104px; max-height: 78px; }
+    .nav-links { gap: clamp(8px, .9vw, 16px); }
+    .nav-link {
+        min-height: 44px;
+        padding: 9px 9px;
+        font-family: "Outfit", "DM Sans", sans-serif;
+        font-size: 17px;
+        font-weight: 750;
+        letter-spacing: -.025em;
+        text-transform: uppercase;
+    }
+    .header-button {
+        min-height: 48px;
+        padding-inline: 20px;
+        font-size: 15.5px;
+        font-weight: 750;
+    }
+}
+
+.hero-congress .hero-edition-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 19px;
+    padding: 8px 14px 8px 12px;
+    border: 1px solid rgba(233,183,127,.52);
+    border-radius: 999px;
+    background: rgba(4,43,34,.58);
+    color: #F4D3AD;
+    font-family: "Outfit", "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: .075em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    box-shadow: 0 5px 18px rgba(0,0,0,.10);
+    backdrop-filter: blur(8px);
+}
+.hero-edition-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: #E9B77F;
+    box-shadow: 0 0 0 4px rgba(233,183,127,.14);
+}
+.hero-edition-separator { color: #E9B77F; }
+
+@media (min-width: 1201px) {
+    .hero-layout {
+        width: min(1500px, calc(100% - 80px));
+        grid-template-columns: minmax(0, 1.8fr) minmax(270px, .68fr);
+        gap: clamp(38px, 4.5vw, 76px);
+    }
+    .hero-congress .hero-content { max-width: 1040px; }
+    .hero-congress .hero-content h1,
+    .hero-congress .hero-content h1.hero-title-white {
+        max-width: 1080px;
+        margin-bottom: 24px;
+        font-family: "Outfit", "Manrope", sans-serif;
+        font-size: clamp(68px, 4.5vw, 76px);
+        font-weight: 850;
+        line-height: 1.055;
+        letter-spacing: -.052em;
+        text-wrap: balance;
+    }
+    .hero-congress .hero-description-accent {
+        max-width: 850px;
+        font-family: "Outfit", "DM Sans", sans-serif;
+        font-size: 28px;
+        font-weight: 650;
+        line-height: 1.42;
+        letter-spacing: -.025em;
+    }
+    .hero-congress .hero-info-item { font-size: 18px; }
+    .hero-congress .hero-resource-buttons .button {
+        min-height: 60px;
+        padding-inline: 25px;
+        font-size: 16px;
+    }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+    .nav-link { font-size: 15px; font-weight: 750; text-transform: uppercase; }
+    .header-button { font-size: 14px; }
+    .hero-congress .hero-content h1,
+    .hero-congress .hero-content h1.hero-title-white {
+        font-size: clamp(52px, 5.2vw, 64px);
+        line-height: 1.06;
+    }
+    .hero-congress .hero-description-accent { font-size: 22px; }
+}
+@media (max-width: 900px) {
+    .hero-congress .hero-edition-label { margin-bottom: 16px; font-size: 11px; }
+    .hero-congress .hero-content h1,
+    .hero-congress .hero-content h1.hero-title-white {
+        font-size: clamp(44px, 7vw, 62px);
+        line-height: 1.07;
+    }
+    .hero-congress .hero-description-accent { font-size: clamp(17px, 2.4vw, 21px); }
+}
+@media (max-width: 600px) {
+    .hero-congress .hero-edition-label {
+        gap: 7px; margin-bottom: 14px; padding: 7px 10px;
+        font-size: 10px; letter-spacing: .045em;
+    }
+    .hero-congress .hero-content h1,
+    .hero-congress .hero-content h1.hero-title-white {
+        font-size: clamp(36px, 9.6vw, 48px);
+        line-height: 1.08;
+    }
+    .hero-congress .hero-description-accent { font-size: 17px; line-height: 1.5; }
+}
+/* IEES 2027 — PRO LAYER (load after style.css). Design only, no content changes. */
+:root{--e-50:#ECFAF4;--e-100:#CFF1E3;--e-300:#6FD6B2;--e-500:#1CB08F;--e-600:#139877;--e-700:#0B7B61;--e-800:#085F4C;--e-900:#064B3D;--e-950:#03352B;--o-400:#F0A24F;--o-500:#E58A2E;--o-600:#C77B36;--ease:cubic-bezier(.22,.8,.24,1);--header-height:84px}
+body{font-family:"Inter","DM Sans",sans-serif}
+/* NAV: no uppercase, nav + dropdown same size */
+.site-header{transition:min-height .35s var(--ease),box-shadow .35s var(--ease),background .35s}
+.site-header.is-scrolled{box-shadow:0 10px 30px rgba(6,75,61,.12);background:rgba(255,255,255,.99)}
+.header-container{min-height:var(--header-height);transition:min-height .35s var(--ease)}
+.site-header.is-scrolled .header-container{min-height:70px}
+.logo{max-width:150px}.logo img{max-width:140px;max-height:70px;transition:max-height .35s var(--ease),transform .35s var(--ease)}
+.site-header.is-scrolled .logo img{max-height:56px}.logo:hover img{transform:scale(1.04)}
+.nav-links>li{min-height:var(--header-height)}.site-header.is-scrolled .nav-links>li{min-height:70px}
+.nav-link,.dropdown-menu a{font-family:"Inter","DM Sans",sans-serif!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+.nav-link{padding:8px 4px;color:var(--e-900)}
+.nav-dropdown>.nav-link::before{content:"";order:2;width:6px;height:6px;margin:-3px 0 0 8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .3s var(--ease)}
+.nav-dropdown:hover>.nav-link::before{transform:rotate(225deg) translate(-2px,-2px)}
+.nav-link::after{height:3px;background:linear-gradient(90deg,var(--e-500),var(--o-500));transition:transform .4s var(--ease)}
+.dropdown-menu{min-width:240px;padding:10px;border:1px solid var(--line);border-top:3px solid var(--o-500);border-radius:0 0 14px 14px;transform:translate(-50%,14px) scale(.98);transform-origin:top center;transition:opacity .3s var(--ease),transform .4s var(--ease),visibility .3s}
+.nav-dropdown:hover .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{transform:translate(-50%,0) scale(1)}
+.dropdown-menu a{padding:11px 14px;border-radius:9px;color:var(--e-900);opacity:0;transform:translateY(6px);transition:background .25s,color .25s,padding .3s var(--ease),opacity .35s var(--ease),transform .35s var(--ease)}
+.nav-dropdown:hover .dropdown-menu a,.nav-dropdown:focus-within .dropdown-menu a{opacity:1;transform:none}
+.dropdown-menu li:nth-child(2) a{transition-delay:0s,0s,0s,.04s,.04s}.dropdown-menu li:nth-child(3) a{transition-delay:0s,0s,0s,.08s,.08s}.dropdown-menu li:nth-child(4) a{transition-delay:0s,0s,0s,.12s,.12s}
+.dropdown-menu a:hover{padding-left:20px;background:var(--e-50);color:var(--e-700)}
+.header-button{font-family:"Inter",sans-serif;font-size:14px;font-weight:600;border-radius:999px;min-height:44px}
+.header-submit{background:transparent;color:var(--e-800);border-color:var(--e-600)}.header-submit span{color:var(--o-600)}
+.header-submit:hover{background:var(--e-800);color:#fff}
+.header-register{background:linear-gradient(135deg,var(--o-500),var(--o-600));border-color:var(--o-600)}.header-register span{color:#fff}
+.header-register:hover{background:linear-gradient(135deg,var(--o-400),var(--o-500));box-shadow:0 10px 24px rgba(229,138,46,.35)}
+/* HERO: IEEE/FutureEnergy-style */
+.hero-section.hero-congress{min-height:calc(100vh - var(--header-height));min-height:calc(100svh - var(--header-height));max-height:900px;align-items:center;padding:60px 0 130px}
+.hero-congress::before{animation:heroZoom 26s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero-congress .hero-overlay{background:linear-gradient(100deg,rgba(3,53,43,.94) 0%,rgba(6,75,61,.78) 50%,rgba(6,75,61,.35) 100%),linear-gradient(0deg,rgba(3,40,32,.8),transparent 45%)}
+.hero-congress .hero-overlay::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,var(--e-500),var(--o-500),var(--e-500));background-size:200% 100%;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.hero-congress .hero-content{max-width:820px}
+.hero-congress .hero-edition-label{font-family:"Inter",sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;color:#FBE2C2;border-color:rgba(240,162,79,.6)}
+.hero-congress .hero-content h1,.hero-congress .hero-content h1.hero-title-white{max-width:820px;font-family:"Manrope",sans-serif;font-size:clamp(2.3rem,4.4vw,3.9rem);font-weight:800;line-height:1.12;letter-spacing:-.035em;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.hero-congress .hero-description-accent{max-width:640px;font-family:"Inter",sans-serif;font-size:clamp(1.05rem,1.5vw,1.25rem);font-weight:500;line-height:1.6;color:#D8F5E9;border-left:3px solid var(--o-500);padding-left:18px;margin-top:6px}
+.hero-congress .hero-info-item{font-size:16px;font-weight:600}
+.hero-congress .hero-resource-buttons .button{min-height:54px;font-family:"Inter",sans-serif;font-size:14.5px;font-weight:600;transition:transform .3s var(--ease),background .3s,border-color .3s,box-shadow .3s}
+.hero-congress .hero-resource-buttons .button:hover{transform:translateY(-3px)}
+.hero-congress .button-primary{background:linear-gradient(135deg,var(--o-500),var(--o-600));border-color:var(--o-600);color:#fff;box-shadow:0 12px 28px rgba(229,138,46,.35)}
+.hero-congress .button-primary:hover{background:linear-gradient(135deg,var(--o-400),var(--o-500));border-color:var(--o-400)}
+.hero-congress .button-glass{backdrop-filter:blur(8px)}
+.hero-statbar{background:rgba(3,53,43,.88);border-color:rgba(111,214,178,.22)}
+.hero-stat-item strong{font-size:1.05rem}.hero-stat-icon{color:var(--o-400);background:rgba(28,176,143,.18)}
+.hero-topic-chip{transition:transform .35s var(--ease),background .3s,border-color .3s}
+/* entrance */
+.hero-content>*,.hero-topic-panel{animation:rise .9s var(--ease) both}
+.hero-content>:nth-child(1){animation-delay:.1s}.hero-content>:nth-child(2){animation-delay:.22s}.hero-content>:nth-child(3){animation-delay:.34s}.hero-content>:nth-child(4){animation-delay:.46s}.hero-content>:nth-child(5){animation-delay:.58s}.hero-topic-panel{animation-delay:.7s}
+.hero-statbar{animation:rise 1s var(--ease) .85s both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.reveal.is-in{opacity:1;transform:none}
+/* FOOTER */
+.site-footer{background:linear-gradient(180deg,var(--e-900),var(--e-950));border-top:4px solid var(--o-500);padding-top:56px}
+.site-footer .footer-main{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:44px;min-height:0;align-items:start;padding:0 0 44px}
+.footer-brand-row{align-items:center;gap:16px;margin-bottom:16px;font-family:"Manrope",sans-serif;font-size:14px;font-weight:700}
+.footer-brand-row img{max-width:76px;max-height:72px}
+.footer-about{margin:0;max-width:340px;color:rgba(255,255,255,.7);font-size:13.5px;line-height:1.7}
+.footer-col h3{margin:0 0 18px;padding-bottom:9px;border-bottom:2px solid var(--o-500);color:#fff;font-family:"Manrope",sans-serif;font-size:15px;display:inline-block}
+.footer-list{margin:0;padding:0;list-style:none}.footer-list li{margin-bottom:10px}
+.footer-list a,.footer-col p{color:rgba(255,255,255,.76);font-size:14px;line-height:1.6;display:inline-block;transition:color .25s,transform .3s var(--ease)}
+.footer-list a:hover{color:var(--o-400);transform:translateX(5px)}
+.footer-col p{margin:0 0 8px}
+.footer-email{font-size:14px;color:#fff;font-weight:600}.footer-email:hover{color:var(--o-400)}
+.footer-notice{border-top:1px solid rgba(255,255,255,.14);padding:15px 0;text-align:center}
+.footer-notice p{margin:0;color:var(--o-400);font-size:13.5px;font-weight:600;letter-spacing:.01em}
+.footer-bottom{padding:16px 0;border-top:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.14)}
+.footer-bottom .container{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px}
+.footer-bottom span{font-size:12.5px;color:rgba(255,255,255,.7)}
+.footer-bottom .footer-socials{justify-self:center}
+.footer-bottom .footer-end{display:flex;align-items:center;justify-content:flex-end;gap:16px}
+.footer-socials{display:flex;gap:10px}
+.footer-socials a{width:38px;height:38px;border:1px solid rgba(255,255,255,.3);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;transition:transform .3s var(--ease),background .3s,border-color .3s}
+.footer-socials a svg{width:17px;height:17px;fill:currentColor}
+.footer-socials a:hover{transform:translateY(-4px);background:var(--o-500);border-color:var(--o-500)}
+.back-to-top{position:fixed;z-index:900;right:24px;bottom:24px;width:50px;height:50px;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--o-500),var(--o-600));color:#fff;cursor:pointer;box-shadow:0 12px 28px rgba(199,123,54,.4);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s,transform .4s var(--ease),visibility .35s,background .3s}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:none}
+.back-to-top:hover{transform:translateY(-4px);background:var(--e-700)}
+.back-to-top svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1000px){.site-footer .footer-main{grid-template-columns:1fr 1fr}.footer-bottom .container{grid-template-columns:1fr;justify-items:center;text-align:center}.footer-bottom .footer-end{justify-content:center;flex-wrap:wrap}}
+@media(max-width:900px){:root{--header-height:74px}.nav-link,.dropdown-menu a{font-size:15px!important}.dropdown-menu a{opacity:1;transform:none;padding:9px 12px}.dropdown-menu{border:0;border-left:2px solid var(--o-500);transform:none;padding:4px 0 8px 12px}.nav-dropdown>.nav-link::before{margin-left:auto}.hero-section.hero-congress{max-height:none;padding:50px 0 0}}
+@media(max-width:600px){.site-footer .footer-main{grid-template-columns:1fr;gap:30px}.back-to-top{right:16px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+
+/* =========================================================
+   IEES 2027 — NAV UPDATE: NO ARROW, NO UNDERLINE
+   New effect: soft pill background that fades + scales in.
+   Keep this block LAST so it overrides everything above.
+========================================================= */
+
+/* 1. Kill the underline */
+.nav-link::after,
+.nav-dropdown > .nav-link::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* 2. Link base */
+.nav-link,
+.nav-dropdown > .nav-link {
+    position: relative;
+    isolation: isolate;
+    padding: 9px 15px;
+    border-radius: 999px;
+    transition: color .3s var(--ease), transform .3s var(--ease);
+}
+
+/* 3. Replace the arrow with a hidden pill background */
+.nav-link::before,
+.nav-dropdown > .nav-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    order: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--e-50), var(--e-100));
+    opacity: 0;
+    transform: scale(.82);
+    transition: opacity .3s var(--ease), transform .4s var(--ease);
+}
+
+/* 4. Hover / active / open dropdown state */
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.active,
+.nav-dropdown:hover > .nav-link,
+.nav-dropdown:focus-within > .nav-link {
+    color: var(--e-700);
+    transform: translateY(-1px);
+}
+.nav-link:hover::before,
+.nav-link:focus-visible::before,
+.nav-link.active::before,
+.nav-dropdown:hover > .nav-link::before,
+.nav-dropdown:focus-within > .nav-link::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* 5. Mobile: keep it neat */
+@media (max-width: 900px) {
+    .nav-link,
+    .nav-dropdown > .nav-link { padding: 9px 12px; border-radius: 10px; }
+    .nav-link::before,
+    .nav-dropdown > .nav-link::before { border-radius: 10px; margin: 0; }
+    .nav-dropdown:hover > .nav-link::before { transform: scale(1); }
+}
+/* Compact footer matching image_08c18d.jpg while keeping IEES palette */
+.site-footer {
+    padding: 28px 0 32px;
+    background: #064B3D;
+    border-top: 3px solid var(--orange);
+}
+.footer-compact {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+}
+.footer-left {
+    max-width: 780px;
+}
+.footer-left .footer-brand-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding-left: 14px;
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
+    margin-bottom: 14px;
+    font-family: "Manrope", "DM Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #FFFFFF;
+}
+.footer-left .footer-brand-row img {
+    width: 36px;
+    height: 36px;
+    max-width: 36px;
+    max-height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.footer-left .footer-about {
+    max-width: none;
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.88);
+}
+.footer-left .footer-action {
+    margin: 0 0 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.86);
+}
+.footer-left .footer-action:last-child {
+    margin-bottom: 0;
+}
+.footer-left .footer-action a {
+    color: var(--orange-light);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.footer-left .footer-action a:hover {
+    color: #FFFFFF;
+}
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+.footer-right .footer-socials {
+    gap: 8px;
+}
+.footer-right .footer-socials a {
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--orange);
+    color: #06352B;
+}
+.footer-right .footer-socials a svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+}
+.footer-right .footer-socials a:hover {
+    background: var(--orange-light);
+    transform: translateY(-2px);
+}
+.footer-right .footer-copy {
+    margin: 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.86);
+}
+@media (max-width: 760px) {
+    .footer-compact {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    .footer-right {
+        align-items: flex-start;
+    }
+}
+/* IEES 2027 — 5-item light/emerald hero stat bar */
+.hero-statbar {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    padding: 18px 24px;
+    background: rgba(244, 250, 247, 0.96);
+    border: 1px solid rgba(28, 176, 143, 0.35);
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -8px 28px rgba(4, 56, 47, 0.14);
+    backdrop-filter: blur(12px);
+}
+.hero-stat-item {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 6px 16px;
+    border-right: 1px solid rgba(8, 127, 104, 0.18);
+}
+.hero-stat-item:last-child {
+    border-right: 0;
+}
+.hero-stat-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 12px;
+    background: rgba(229, 138, 46, 0.14);
+    border: 1px solid rgba(199, 123, 54, 0.35);
+    color: var(--orange);
+    font-size: 1.15rem;
+}
+.hero-stat-item strong {
+    color: var(--green-950);
+    font-size: 1.08rem;
+}
+.hero-stat-item small {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+@media (max-width: 1024px) {
+    .hero-statbar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px 0;
+    }
+    .hero-stat-item:nth-child(3n) {
+        border-right: 0;
+    }
+}
+@media (max-width: 600px) {
+    .hero-statbar {
+        position: relative;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 0;
+        padding: 14px 10px;
+        border-radius: 0;
+    }
+    .hero-stat-item {
+        padding: 6px 10px;
+    }
+    .hero-stat-item:nth-child(even) {
+        border-right: 0;
+    }
+}
+/* Fix 5-item stat bar: single row on desktop, lighter emerald surface */
+.hero-section.hero-congress .hero-statbar.container {
+    width: min(1480px, calc(100% - 32px));
+    max-width: 1480px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    gap: 0;
+    padding: 16px 14px;
+    background: linear-gradient(180deg, #F1FAF6 0%, #DFF2EA 100%);
+    border: 1px solid rgba(28, 176, 143, 0.45);
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -8px 24px rgba(8, 99, 79, 0.12);
+}
+.hero-section.hero-congress .hero-stat-item {
+    min-width: 0;
+    justify-content: center;
+    gap: 10px;
+    padding: 4px 10px;
+    border-right: 1px solid rgba(8, 127, 104, 0.2);
+}
+.hero-section.hero-congress .hero-stat-item:last-child {
+    border-right: 0;
+}
+.hero-section.hero-congress .hero-stat-icon {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid rgba(199, 123, 54, 0.35);
+    color: var(--orange);
+}
+.hero-section.hero-congress .hero-stat-icon svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.hero-section.hero-congress .hero-stat-item strong {
+    color: var(--green-900);
+    font-size: 1.02rem;
+    white-space: nowrap;
+}
+.hero-section.hero-congress .hero-stat-item small {
+    color: #4A635B;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+@media (max-width: 1100px) {
+    .hero-section.hero-congress .hero-statbar.container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 12px;
+    }
+    .hero-section.hero-congress .hero-stat-item:nth-child(3n) {
+        border-right: 0;
+    }
+}
+@media (max-width: 640px) {
+    .hero-section.hero-congress .hero-statbar.container {
+        position: relative;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 12px;
+        padding: 14px 10px;
+        border-radius: 0;
+    }
+    .hero-section.hero-congress .hero-stat-item {
+        justify-content: flex-start;
+        padding: 4px 8px;
+    }
+    .hero-section.hero-congress .hero-stat-item:nth-child(even) {
+        border-right: 0;
+    }
+}
+
+/* =========================================================
+   IEES 2027 — STANDARD TYPE SCALE & LAYOUT  (desktop values)
+   Body 16px · nav/buttons 15px · smallest text 14px
+   h3 18–22px · h2 30–40px · h1 38–56px · content width 1200px
+   Keep this block after the original rules.
+========================================================= */
+:root { --content: 1200px; }
+@media (min-width: 901px) { :root { --section-space: 80px; } }
+
+/* Base */
+body { font-size: 16px; line-height: 1.7; }
+p { font-size: 16px; line-height: 1.7; }
+h2,
+.about-event-heading h2, .audience-intro h2, .publication-preview-layout h2,
+.deadlines-preview-layout h2, .venue-preview-copy h2 { font-size: clamp(1.9rem, 2.8vw, 2.5rem); line-height: 1.18; }
+h3 { font-size: 1.15rem; }
+.section-kicker { font-size: .875rem; letter-spacing: .12em; }
+.text-link { font-size: 16px; }
+
+/* Header and navigation */
+.nav-link, .dropdown-menu a { font-size: 15px !important; }
+.header-button { font-size: 14.5px; min-height: 46px; }
+.mobile-submit, .mobile-register { font-size: 15px; }
+
+/* Hero */
+.hero-congress .hero-edition-label { font-size: 14px; }
+.hero-congress .hero-content h1,
+.hero-congress .hero-content h1.hero-title-white { font-size: clamp(2.3rem, 4.2vw, 3.5rem) !important; }
+.hero-congress .hero-description-accent { font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+.hero-congress .hero-info-item { font-size: 16px; }
+.hero-congress .hero-resource-buttons .button { font-size: 15px; min-height: 54px; }
+.hero-section.hero-congress .hero-stat-item strong { font-size: 1.1rem; }
+.hero-section.hero-congress .hero-stat-item small { font-size: 14px; }
+
+/* Buttons */
+.button { font-size: 15px; }
+
+/* Highlights and cards */
+.edition-label { font-size: .875rem; }
+.edition-caption { font-size: 14.5px; }
+.glance-item h3 { font-size: 1.1rem; }
+.glance-item p { font-size: 15px; }
+.glance-index { font-size: 1.6rem; }
+.topic-number { font-size: .875rem; }
+.topic-card h3 { font-size: 1.15rem; }
+.topic-card p { font-size: 15px; line-height: 1.65; }
+
+/* About / audience / speakers / publications */
+.about-event-copy p, .audience-intro > p:not(.section-kicker), .publication-preview-lead,
+.deadlines-preview-layout > div:first-child > p:not(.section-kicker),
+.venue-preview-copy > p:not(.section-kicker) { font-size: 1.0625rem; }
+.about-event-copy .about-event-lead { font-size: 1.2rem; }
+.about-event-tags span { font-size: .875rem; }
+.audience-item > span { font-size: .875rem; }
+.audience-item h3 { font-size: 1.15rem; }
+.audience-item p { font-size: 15px; }
+.speaker-status, .update-feature-label { font-size: .875rem; }
+.speaker-announcement h3 { font-size: 1.4rem; }
+.speaker-announcement p { font-size: 15.5px; }
+.publication-preview-cards > a > span { font-size: .875rem; }
+.publication-preview-cards h3 { font-size: 1.1rem; }
+.publication-preview-cards p { font-size: 15px; }
+
+/* Programme, dates, venue, updates */
+.programme-day-number { font-size: .875rem; }
+.programme-days h3 { font-size: 1.15rem; }
+.programme-days p { font-size: 15px; }
+.programme-disclaimer { font-size: .875rem; }
+.deadline-notice strong { font-size: 1.1rem; }
+.deadline-notice p { font-size: 15px; }
+.venue-preview-image span { font-size: .875rem; }
+.venue-facts span { font-size: .875rem; }
+.update-feature-card h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); }
+.update-feature-card p { font-size: 15.5px; }
+
+/* Information cards */
+.information-label { font-size: .875rem; }
+.information-card h3 { font-size: 1.15rem; }
+.information-card p { font-size: 15px; }
+
+/* Programme block */
+.programme-art-kicker { font-size: .875rem; }
+.programme-art-caption { font-size: .875rem; }
+.programme-links a { font-size: 15.5px; }
+
+/* CTA, partners, contact */
+.submission-banner p:not(.section-kicker) { font-size: 1.05rem; }
+.partner-placeholder-card { font-size: 14.5px; }
+.partners-note { font-size: 14px; }
+.contact-strip p:not(.section-kicker) { font-size: 15.5px; }
+.contact-strip h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+
+/* Footer */
+.footer-left .footer-brand-row { font-size: 16px; }
+.footer-left .footer-about, .footer-left .footer-action { font-size: 15px; }
+.footer-right .footer-copy { font-size: 14px; }
+
+/* Forms, tables */
+label { font-size: 15px; }
+input, textarea, select { font-size: 16px; }
+th, td { font-size: 15px; }
+
+/* One shared left/right margin: header, hero and every section line up */
+.header-container, .hero-layout { width: min(var(--content), calc(100% - 64px)) !important; max-width: none; margin-inline: auto; }
+.footer-bottom span { font-size: 14px; }
+@media (min-width: 901px) {
+    .hero-statbar, .hero-section.hero-congress .hero-statbar.container { width: min(var(--content), calc(100% - 64px)) !important; max-width: none; }
+}
+/* Tablet and phone: stack the hero (it was a single row, which pushed the stat bar off-screen) */
+@media (max-width: 900px) {
+    .hero-section.hero-congress { flex-direction: column; align-items: stretch; }
+    .header-container, .hero-layout { width: calc(100% - 64px) !important; }
+}
+@media (max-width: 600px) {
+    .header-container, .hero-layout { width: calc(100% - 36px) !important; }
+}
+
+/* Narrower laptops */
+@media (max-width: 1320px) {
+    .nav-link, .dropdown-menu a { font-size: 14.5px !important; }
+    .header-button { font-size: 14px; padding-inline: 16px; }
+}
+@media (max-width: 1100px) {
+    .nav-link, .dropdown-menu a { font-size: 14px !important; }
+}
+/* Tablet and phone */
+@media (max-width: 900px) {
+    .nav-link, .dropdown-menu a { font-size: 16px !important; }
+}
+@media (max-width: 600px) {
+    h2,
+    .about-event-heading h2, .audience-intro h2, .publication-preview-layout h2,
+    .deadlines-preview-layout h2, .venue-preview-copy h2 { font-size: clamp(1.65rem, 7vw, 2.05rem); }
+    .hero-congress .hero-content h1,
+    .hero-congress .hero-content h1.hero-title-white { font-size: clamp(2rem, 9vw, 2.6rem) !important; }
+    .hero-congress .hero-description-accent { font-size: 1.05rem; }
+    .hero-congress .hero-info-item { font-size: 15px; }
+    .hero-section.hero-congress .hero-stat-item small { font-size: 14px; }
+}
+
+
+/* =========================================================
+   IEES 2027 — HOME: WELCOME, WHO SHOULD ATTEND, IEES SERIES
+   Welcome uses the same ivory as the tracks section; the letter sits on the
+   same container margins as every other section.
+========================================================= */
+.welcome-section, .audience-section, .series-section, .partners-section { scroll-margin-top: 96px; }
+.series-section { background: #FFF; }
+
+/* Welcome: same flat ivory as the "Explore the congress tracks" section */
+.welcome-section { background: var(--ivory); }
+.welcome-section .section-kicker { color: var(--green-700); font-size: .875rem; }
+.welcome-letter p { max-width: none; margin-bottom: 20px; color: #4B6159; font-size: 1.0625rem; line-height: 1.8; text-align: justify; hyphens: none; }
+.welcome-letter .welcome-salutation,
+.welcome-letter p.welcome-lead { font-family: "DM Sans", "Segoe UI", Arial, sans-serif; font-size: 1.2rem; font-weight: 650; letter-spacing: 0; line-height: 1.7; }
+.welcome-letter .welcome-salutation { margin: 0 0 8px; color: var(--green-700); }
+.welcome-letter p.welcome-lead { color: #244A40; }
+.welcome-signature { margin-top: 30px; }
+.welcome-letter .welcome-signature p { text-align: left; }
+.welcome-letter .welcome-regards { margin: 0 0 4px; color: var(--muted); font-style: italic; }
+.welcome-letter .welcome-signed { margin: 0; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.15rem; font-weight: 800; }
+
+/* Important dates: light cards with emerald icons */
+.welcome-dates-block { margin-top: clamp(46px, 5vw, 66px); }
+.welcome-dates-heading { margin: 0 0 24px; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.5rem; font-weight: 800; text-align: center; }
+.welcome-dates-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.welcome-date-card { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border: 1px solid #CFE5DB; border-radius: 14px; background: #FFF; box-shadow: 0 10px 26px rgba(13,65,50,.07); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.welcome-date-card:hover { transform: translateY(-3px); border-color: rgba(28,176,143,.55); box-shadow: var(--shadow-hover); }
+.welcome-date-icon { display: flex; width: 50px; height: 50px; flex: 0 0 50px; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(145deg, #087F68, #1CB08F); color: #FFF; }
+.welcome-date-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.welcome-date-label { display: block; color: var(--muted); font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.welcome-date { display: block; margin-top: 3px; color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+
+/* Who should attend: its own white section, no divider lines */
+#who-should-attend .section-kicker { font-size: .875rem; }
+#who-should-attend .audience-list { border-top: 0; }
+#who-should-attend .audience-item { padding: 14px 0; border-bottom: 0; }
+
+@media (max-width: 1100px) {
+    .welcome-dates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .welcome-dates-grid { grid-template-columns: 1fr; }
+    .welcome-letter p, .welcome-letter p.welcome-lead { text-align: left; }
+    .welcome-letter p.welcome-lead, .welcome-letter .welcome-salutation { font-size: 1.1rem; }
+}
+
+
+/* =========================================================
+   IEES 2027 — WELCOME & RESOURCES FEATURE CARDS
+   Emerald treatment using the existing IEES design tokens.
+========================================================= */
+.welcome-section {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(58px, 6vw, 82px);
+    padding-bottom: clamp(62px, 6.5vw, 88px);
+    background:
+        radial-gradient(ellipse at 8% 8%, rgba(28,176,143,.10), transparent 34%),
+        linear-gradient(135deg, #F5FAF7 0%, #FFFFFF 52%, #F1F8F4 100%);
+}
+.welcome-section::before {
+    position: absolute;
+    top: -155px;
+    left: -145px;
+    width: 390px;
+    height: 390px;
+    border: 1px solid rgba(28,176,143,.12);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+.welcome-section::after {
+    position: absolute;
+    right: -120px;
+    bottom: -235px;
+    width: 430px;
+    height: 430px;
+    border: 1px solid rgba(8,127,104,.10);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+.welcome-resources-layout {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.13fr) minmax(340px, .87fr);
+    align-items: stretch;
+    gap: clamp(24px, 3vw, 38px);
+}
+.welcome-letter {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: clamp(28px, 3.2vw, 43px);
+    border: 1px solid rgba(28,176,143,.25);
+    border-radius: 22px;
+    background: linear-gradient(145deg, #FFFFFF 0%, #FBFEFC 62%, #F0F8F4 100%);
+    box-shadow: 0 18px 48px rgba(6,75,61,.09), inset 0 1px 0 rgba(255,255,255,.95);
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.welcome-letter:hover {
+    transform: translateY(-3px);
+    border-color: rgba(28,176,143,.43);
+    box-shadow: 0 24px 55px rgba(6,75,61,.13), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.welcome-letter::before {
+    position: absolute;
+    top: 0;
+    left: 34px;
+    width: 76px;
+    height: 4px;
+    border-radius: 0 0 6px 6px;
+    background: linear-gradient(90deg, var(--green-700), var(--green));
+    content: "";
+}
+.welcome-letter .section-kicker {
+    margin-bottom: 18px;
+    color: var(--green-700);
+    font-size: .73rem;
+    letter-spacing: .14em;
+}
+.welcome-letter .welcome-salutation {
+    margin-bottom: 16px;
+    color: var(--green-900);
+    font-family: "Manrope", "DM Sans", sans-serif;
+    font-size: clamp(1.55rem, 2.1vw, 2rem);
+    font-weight: 850;
+    letter-spacing: -.035em;
+    line-height: 1.25;
+}
+.welcome-letter p,
+.welcome-letter p.welcome-lead {
+    max-width: none;
+    margin-bottom: 15px;
+    color: #52675F;
+    font-size: clamp(.94rem, 1.05vw, 1.02rem);
+    font-weight: 450;
+    line-height: 1.78;
+    text-align: left;
+}
+.welcome-letter p.welcome-lead {
+    color: #34574B;
+    font-size: clamp(.98rem, 1.1vw, 1.06rem);
+    font-weight: 550;
+}
+.welcome-letter p strong,
+.welcome-letter .welcome-lead strong {
+    color: var(--green-800);
+    font-weight: 800;
+}
+.welcome-signature {
+    margin-top: auto;
+    padding-top: 10px;
+}
+.welcome-letter .welcome-regards {
+    margin-bottom: 4px;
+    color: #77877F;
+    font-size: .92rem;
+    font-style: italic;
+}
+.welcome-letter .welcome-signed {
+    color: var(--green-900);
+    font-size: 1.02rem;
+    font-weight: 850;
+}
+.welcome-audience-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 48px;
+    margin-top: 22px;
+    padding: 12px 20px;
+    border: 1px solid var(--green-700);
+    border-radius: 9px;
+    background: linear-gradient(115deg, var(--green-800), var(--green-700));
+    box-shadow: 0 8px 18px rgba(8,127,104,.16);
+    color: #FFFFFF;
+    font-size: .9rem;
+    font-weight: 800;
+    transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+}
+.welcome-audience-button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(115deg, var(--green-700), var(--green-600));
+    box-shadow: 0 12px 24px rgba(8,127,104,.23);
+}
+.welcome-audience-button .button-arrow { color: #DDF8ED; }
+
+.welcome-side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+.welcome-news-card,
+.welcome-flyer-card {
+    overflow: hidden;
+    border: 1px solid #DCEBE3;
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 14px 36px rgba(13,65,50,.085);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.welcome-news-card:hover,
+.welcome-flyer-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(28,176,143,.42);
+    box-shadow: 0 20px 42px rgba(13,65,50,.13);
+}
+.welcome-side-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 57px;
+    padding: 14px 20px;
+    background: linear-gradient(105deg, var(--green-900) 0%, var(--green-700) 68%, var(--green-600) 100%);
+}
+.welcome-side-card-icon {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 8px;
+    background: rgba(255,255,255,.12);
+    color: #FFFFFF;
+    font-size: 1rem;
+}
+.welcome-side-card-heading h3 {
+    color: #FFFFFF;
+    font-family: "Manrope", "DM Sans", sans-serif;
+    font-size: .91rem;
+    font-weight: 800;
+    letter-spacing: .015em;
+    line-height: 1.35;
+}
+.welcome-news-content { padding: 22px 23px 23px; }
+.welcome-news-label {
+    display: inline-flex;
+    margin-bottom: 12px;
+    color: var(--green-700);
+    font-size: .66rem;
+    font-weight: 850;
+    letter-spacing: .12em;
+}
+.welcome-news-content h4 {
+    margin-bottom: 8px;
+    color: var(--green-950);
+    font-size: 1.08rem;
+    font-weight: 850;
+    letter-spacing: -.02em;
+}
+.welcome-news-content p {
+    margin: 0 0 14px;
+    color: #687A73;
+    font-size: .9rem;
+    line-height: 1.65;
+}
+.welcome-news-content .text-link {
+    gap: 9px;
+    margin-top: 3px;
+    color: var(--green-800);
+    font-size: .86rem;
+}
+.welcome-news-content .text-link span { color: var(--orange); }
+.welcome-flyer-content {
+    display: grid;
+    grid-template-columns: minmax(110px, .72fr) minmax(0, 1.28fr);
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+}
+.welcome-flyer-preview {
+    display: block;
+    overflow: hidden;
+    min-width: 0;
+    border: 1px solid #E0EBE5;
+    border-radius: 10px;
+    background: #F4F8F6;
+    box-shadow: 0 7px 18px rgba(13,65,50,.11);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.welcome-flyer-preview:hover {
+    transform: translateY(-3px) rotate(-.5deg);
+    box-shadow: 0 12px 23px rgba(13,65,50,.16);
+}
+.welcome-flyer-preview img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    background: #FFFFFF;
+}
+.welcome-flyer-copy p {
+    margin: 0 0 14px;
+    color: #687A73;
+    font-size: .85rem;
+    line-height: 1.6;
+}
+.welcome-flyer-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 10px 13px;
+    border: 1px solid var(--orange);
+    border-radius: 8px;
+    background: linear-gradient(110deg, #B96D2D, var(--orange));
+    box-shadow: 0 6px 15px rgba(199,123,54,.18);
+    color: #FFFFFF;
+    font-size: .78rem;
+    font-weight: 800;
+    line-height: 1.35;
+    text-align: center;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.welcome-flyer-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(199,123,54,.25);
+    filter: saturate(1.08);
+}
+.welcome-flyer-download .button-arrow { color: #FFFFFF; }
+
+/* Stay informed / Important Dates notice */
+.deadlines-preview-section {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(55px, 6vw, 76px);
+    padding-bottom: clamp(55px, 6vw, 76px);
+    background: linear-gradient(115deg, #F0F8F4 0%, #FFFFFF 54%, #F7FAF8 100%);
+}
+.deadlines-preview-layout {
+    align-items: center;
+    gap: clamp(28px, 4vw, 54px);
+}
+.deadlines-preview-layout > div:first-child > p:not(.section-kicker) {
+    max-width: 480px;
+    color: #687A73;
+    font-size: .98rem;
+    line-height: 1.75;
+}
+.deadlines-preview-layout h2 {
+    margin-bottom: 12px;
+    color: var(--green-950);
+}
+.deadlines-preview-layout .text-link {
+    margin-top: 2px;
+    color: var(--green-800);
+}
+.deadline-notice {
+    grid-template-columns: 54px minmax(0, 1fr) 24px;
+    gap: 17px;
+    padding: 25px 27px;
+    border: 1px solid rgba(28,176,143,.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F5FBF7 100%);
+    box-shadow: 0 12px 32px rgba(13,65,50,.07);
+}
+.deadline-notice-icon {
+    background: linear-gradient(145deg, var(--green-800), var(--green));
+    color: #FFFFFF;
+    box-shadow: 0 7px 16px rgba(8,127,104,.17);
+}
+.deadline-notice strong { color: var(--green-900); font-size: 1rem; }
+.deadline-notice p { color: #687A73; font-size: .88rem; }
+.deadline-notice > a {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--green-pale);
+    color: var(--green-800);
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.deadline-notice > a:hover {
+    transform: translate(2px, -2px);
+    background: var(--green-700);
+    color: #FFFFFF;
+}
+
+@media (max-width: 900px) {
+    .welcome-resources-layout { grid-template-columns: minmax(0, 1fr) minmax(290px, .82fr); gap: 20px; }
+    .welcome-letter { padding: 28px; }
+    .welcome-flyer-content { grid-template-columns: minmax(95px, .68fr) minmax(0, 1.32fr); gap: 13px; padding: 16px; }
+    .welcome-flyer-download { width: 100%; }
+}
+@media (max-width: 720px) {
+    .welcome-section { padding-top: 48px; padding-bottom: 52px; }
+    .welcome-resources-layout { grid-template-columns: 1fr; gap: 22px; }
+    .welcome-letter { padding: 28px 24px; }
+    .welcome-letter::before { left: 24px; }
+    .welcome-side-column { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .welcome-news-content { padding: 20px; }
+    .welcome-flyer-content { grid-template-columns: minmax(105px, .55fr) minmax(0, 1fr); }
+    .deadlines-preview-layout { grid-template-columns: 1fr; gap: 22px; }
+}
+@media (max-width: 480px) {
+    .welcome-letter { padding: 25px 20px; border-radius: 16px; }
+    .welcome-letter::before { left: 20px; }
+    .welcome-letter p,
+    .welcome-letter p.welcome-lead { font-size: .94rem; line-height: 1.72; }
+    .welcome-letter .welcome-salutation { font-size: 1.55rem; }
+    .welcome-audience-button { width: 100%; }
+    .welcome-side-card-heading { padding: 13px 16px; }
+    .welcome-side-card-heading h3 { font-size: .82rem; }
+    .welcome-flyer-content { grid-template-columns: 105px minmax(0, 1fr); gap: 13px; padding: 14px; }
+    .welcome-flyer-copy p { font-size: .8rem; }
+    .welcome-flyer-download { padding: 9px 10px; font-size: .73rem; }
+    .deadline-notice { grid-template-columns: 44px minmax(0, 1fr) 22px; gap: 12px; padding: 18px 16px; }
+    .deadline-notice-icon { width: 42px; height: 42px; }
+}
