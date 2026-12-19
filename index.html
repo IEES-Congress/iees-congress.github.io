@@ -169,16 +169,16 @@
                     <div class="welcome-card-body">
                         <div class="welcome-news-list">
                             <article class="welcome-news-item">
-                                <div class="welcome-news-title"><h4>IEES 2027 in Monastir</h4><span class="welcome-pill pill-orange">01–03 June 2027</span></div>
-                                <p>Join us in Monastir, Tunisia, for three days of international scientific exchange.</p>
+                                <div class="welcome-news-title"><h4>Abstract Submission is Now Open!</h4><span class="welcome-pill pill-orange">January 2027</span></div>
+                                <p>Authors can submit abstracts via CMT submission system.</p>
                             </article>
                             <article class="welcome-news-item">
-                                <div class="welcome-news-title"><h4>Important dates published</h4><span class="welcome-pill pill-green">Deadlines</span></div>
-                                <p>Key submission, acceptance and registration milestones are now available.</p>
+                                <div class="welcome-news-title"><h4>Deadline Extension Notice</h4><span class="welcome-pill pill-amber">Notice</span></div>
+                                <p>Due to numerous requests, abstract submission deadline extended to March 15, 2027.</p>
                             </article>
                             <article class="welcome-news-item">
-                                <div class="welcome-news-title"><h4>Speakers &amp; programme</h4><span class="welcome-pill pill-grey">Coming soon</span></div>
-                                <p>Keynote speakers and the detailed scientific programme will be announced soon.</p>
+                                <div class="welcome-news-title"><h4>Program</h4><span class="welcome-pill pill-grey">Coming Soon</span></div>
+                                <p>Tentative conference program will be announced in early Spring 2027.</p>
                             </article>
                         </div>
                         <a href="#latest-iees-updates" class="text-link">View All Announcements <span>→</span></a>
@@ -490,4 +490,25 @@
     const targets = document.querySelectorAll('main > section:not(.hero-section)');
     targets.forEach(el => el.classList.add('reveal'));
     if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in')
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .08 });
+        targets.forEach(el => io.observe(el));
+    } else targets.forEach(el => el.classList.add('is-in'));
+    document.querySelectorAll('.nav-dropdown > .nav-link').forEach(link => {
+        link.addEventListener('click', event => {
+            if (window.matchMedia('(max-width: 900px)').matches) {
+                const menu = link.nextElementSibling;
+                if (menu) {
+                    event.preventDefault();
+                    const isOpen = menu.classList.contains('is-open');
+                    document.querySelectorAll('.dropdown-menu').forEach(item => item.classList.remove('is-open'));
+                    if (!isOpen) menu.classList.add('is-open');
+                }
+            }
+        });
+    });
+    document.querySelectorAll('.dropdown-menu a, .mobile-submit, .mobile-register, .main-navigation > .nav-links > li:not(.nav-dropdown) > .nav-link').forEach(link => {
+        link.addEventListener('click', () => { if (menuToggle) menuToggle.checked = false; });
+    });
+</script>
+</body>
+</html>
