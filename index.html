@@ -147,7 +147,8 @@
     <section class="welcome-section section-padding" id="welcome">
         <div class="container welcome-layout">
             <article class="welcome-letter">
-                <h2 class="welcome-heading">Welcome Message</h2>
+                <p class="section-kicker">Welcome</p>
+                <h2>Welcome <span class="heading-green">Message</span></h2>
                 <p class="welcome-salutation">Dear Colleagues,</p>
                 <p class="welcome-lead">On behalf of the Organizing Committees, it is our pleasure to cordially invite you to take part in the <strong>5th International Congress on Energetic and Environmental Systems (IEES 2027)</strong>, taking place from <strong>01 to 03 June 2027</strong> in <strong>Monastir, Tunisia</strong>.</p>
                 <p>Building on the momentum of its previous editions, IEES 2027 serves as an international platform for presenting and discussing recent breakthroughs, engineering solutions and scientific research in energetic and environmental systems, fostering interdisciplinary exchange and strengthening collaboration.</p>
@@ -166,9 +167,20 @@
                 <section class="welcome-card" aria-labelledby="welcome-news-title">
                     <div class="welcome-card-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><h3 id="welcome-news-title">Latest News &amp; Announcements</h3></div>
                     <div class="welcome-card-body">
-                        <span class="welcome-news-label">IEES 2027 · Official updates</span>
-                        <h4>Stay connected with IEES 2027</h4>
-                        <p>Find the latest congress news, official announcements and updates concerning participation and the scientific programme.</p>
+                        <div class="welcome-news-list">
+                            <article class="welcome-news-item">
+                                <div class="welcome-news-title"><h4>IEES 2027 in Monastir</h4><span class="welcome-pill pill-orange">01–03 June 2027</span></div>
+                                <p>The 5th International Congress on Energetic and Environmental Systems takes place in Monastir, Tunisia.</p>
+                            </article>
+                            <article class="welcome-news-item">
+                                <div class="welcome-news-title"><h4>Important dates published</h4><span class="welcome-pill pill-green">Deadlines</span></div>
+                                <p>Acceptance notification on 01 January 2027, full paper submission on 01 February 2027 and registration deadline on 01 March 2027.</p>
+                            </article>
+                            <article class="welcome-news-item">
+                                <div class="welcome-news-title"><h4>Speakers &amp; programme</h4><span class="welcome-pill pill-grey">Coming soon</span></div>
+                                <p>Keynote and invited speaker information and the detailed timetable will be announced separately.</p>
+                            </article>
+                        </div>
                         <a href="#latest-iees-updates" class="text-link">View All Announcements <span>→</span></a>
                     </div>
                 </section>
@@ -478,25 +490,4 @@
     const targets = document.querySelectorAll('main > section:not(.hero-section)');
     targets.forEach(el => el.classList.add('reveal'));
     if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .08 });
-        targets.forEach(el => io.observe(el));
-    } else targets.forEach(el => el.classList.add('is-in'));
-    document.querySelectorAll('.nav-dropdown > .nav-link').forEach(link => {
-        link.addEventListener('click', event => {
-            if (window.matchMedia('(max-width: 900px)').matches) {
-                const menu = link.nextElementSibling;
-                if (menu) {
-                    event.preventDefault();
-                    const isOpen = menu.classList.contains('is-open');
-                    document.querySelectorAll('.dropdown-menu').forEach(item => item.classList.remove('is-open'));
-                    if (!isOpen) menu.classList.add('is-open');
-                }
-            }
-        });
-    });
-    document.querySelectorAll('.dropdown-menu a, .mobile-submit, .mobile-register, .main-navigation > .nav-links > li:not(.nav-dropdown) > .nav-link').forEach(link => {
-        link.addEventListener('click', () => { if (menuToggle) menuToggle.checked = false; });
-    });
-</script>
-</body>
-</html>
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in')
