@@ -479,4 +479,8 @@
         });
     });
     document.querySelectorAll('.dropdown-menu a, .mobile-submit, .mobile-register, .main-navigation > .nav-links > li:not(.nav-dropdown) > .nav-link').forEach(link => {
-        link.addEventListener('click', () => { if (menuToggle) menuToggle.ch
+        link.addEventListener('click', () => { if (menuToggle) menuToggle.checked = false; });
+    });
+</script>
+</body>
+</html>
