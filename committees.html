@@ -3,492 +3,556 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
     <title>Congress Committees | IEES 2027</title>
-    <meta name="description" content="Meet the institutional supporters, congress leadership, organizing team and international scientific committee of IEES 2027.">
+    <meta name="description" content="Meet the institutional supporters, congress leadership, organizing team, scientific committee and review committees of the Fifth International Congress on Energetic and Environmental Systems (IEES 2027).">
     <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* IEES 2027 committees page – page-specific styling */
-        :root {
-            --iees-forest: #064e3b;
-            --iees-deep: #075b45;
-            --iees-green: #07845f;
-            --iees-bright: #16a477;
-            --iees-mint: #eaf7f1;
-            --iees-pale: #f5faf7;
-            --iees-line: #d8e9e0;
-            --iees-ink: #17352b;
-            --iees-muted: #62776e;
-        }
-        html { scroll-behavior: smooth; }
-        .committees-page { background: var(--iees-pale); color: var(--iees-ink); min-height: 100vh; }
-        .committees-hero {
-            position: relative; isolation: isolate; overflow: hidden;
-            padding: 88px 22px 82px; text-align: center; color: #fff;
-            background: linear-gradient(115deg, rgba(4,66,49,.94), rgba(5,125,88,.82)), url('iees-2027-hero-background.webp.jpg') center/cover no-repeat;
-        }
-        .committees-hero::after { content:""; position:absolute; z-index:-1; width:390px; height:390px; border:1px solid rgba(255,255,255,.15); border-radius:50%; right:-110px; bottom:-250px; box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025); }
-        .committees-hero .eyebrow { display:inline-flex; align-items:center; gap:10px; color:#c9f3df; font-size:12px; font-weight:800; letter-spacing:2.6px; text-transform:uppercase; margin-bottom:17px; }
-        .committees-hero .eyebrow::before,.committees-hero .eyebrow::after { content:""; width:28px; height:1px; background:#8ed9b7; }
-        .committees-hero h1 { color:#fff; font-size:clamp(36px,5vw,54px); line-height:1.12; margin:0 0 17px; letter-spacing:-.8px; }
-        .committees-hero p { max-width:760px; margin:0 auto; color:rgba(255,255,255,.88); font-size:16px; line-height:1.85; }
-        .hero-meta { display:flex; justify-content:center; flex-wrap:wrap; gap:10px 24px; margin-top:25px; color:#e0f5e9; font-size:13px; font-weight:650; }
-        .hero-meta span { display:inline-flex; align-items:center; gap:8px; }
-        .hero-meta span::before { content:""; width:6px; height:6px; border-radius:50%; background:#9be2bd; }
-        .committees-container { width:min(1160px, calc(100% - 42px)); margin:0 auto; padding:58px 0 78px; }
-        .committee-intro { max-width:790px; margin:0 auto 36px; text-align:center; }
-        .committee-kicker { color:var(--iees-green); font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; margin:0 0 10px; }
-        .committee-intro h2 { color:var(--iees-forest); font-size:clamp(25px,3vw,34px); line-height:1.2; margin:0 0 13px; }
-        .committee-intro p { color:var(--iees-muted); line-height:1.8; margin:0; }
-        .committee-index { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; margin:0 auto 62px; }
-        .committee-index a { display:inline-flex; align-items:center; padding:9px 14px; border:1px solid var(--iees-line); border-radius:30px; background:#fff; color:var(--iees-deep); text-decoration:none; font-size:12px; font-weight:700; transition:.2s ease; }
-        .committee-index a:hover { border-color:var(--iees-green); background:var(--iees-mint); transform:translateY(-2px); }
-        .committee-section { scroll-margin-top:100px; margin:0 0 64px; }
-        /* Unified left-aligned committee headings, matching the supplied reference */
-        .section-heading {
-            display:flex;
-            flex-direction:column;
-            align-items:flex-start;
-            width:100%;
-            max-width:none;
-            margin:0 0 28px;
-            padding:0;
-            text-align:left;
-            box-sizing:border-box;
-        }
-        .section-heading > div {
-            width:100%;
-            max-width:100%;
-            margin:0;
-            padding:0;
-            text-align:left;
-            border:0;
-            background:transparent;
-            box-sizing:border-box;
-        }
-        .section-heading .section-kicker {
-            display:block;
-            color:var(--iees-green);
-            font-size:11px;
-            font-weight:800;
-            letter-spacing:1.8px;
-            line-height:1.4;
-            text-transform:uppercase;
-            margin:0 0 8px;
-        }
-        .section-heading h2 {
-            color:var(--iees-forest);
-            font-size:clamp(24px,2.55vw,30px);
-            font-weight:750;
-            letter-spacing:-.55px;
-            line-height:1.2;
-            margin:0;
-            padding:0;
-            border:0;
-            text-decoration:none;
-            box-shadow:none;
-        }
-        .section-heading > div::after {
-            content:"";
-            display:block;
-            width:92px;
-            height:5px;
-            margin:16px 0 0;
-            border-radius:99px;
-            background:linear-gradient(90deg,var(--iees-green),var(--iees-bright));
-            box-shadow:0 2px 7px rgba(22,164,119,.16);
-        }
-        .section-heading p {
-            max-width:100%;
-            color:var(--iees-muted);
-            font-size:14px;
-            line-height:1.7;
-            margin:18px 0 0;
-            padding:0;
-            text-align:left;
-            border:0;
-        }
-        .support-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
-        .support-card { position:relative; background:#fff; border:1px solid var(--iees-line); border-radius:12px; padding:23px 22px 21px; box-shadow:0 8px 24px rgba(11,73,52,.035); }
-        .support-card::before { content:""; position:absolute; left:0; top:18px; bottom:18px; width:3px; border-radius:0 4px 4px 0; background:var(--iees-bright); }
-        .support-card .support-label { color:var(--iees-green); font-size:10px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; margin:0 0 9px; }
-        .support-card h3 { color:var(--iees-forest); font-size:17px; line-height:1.35; margin:0 0 7px; }
-        .support-card p { color:var(--iees-muted); font-size:13px; line-height:1.6; margin:0; }
-        .support-card .pending { display:inline-block; margin-top:13px; color:#668278; font-size:11px; font-weight:700; }
-        .leadership-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-        .leader-card { background:#fff; border:1px solid var(--iees-line); border-radius:13px; padding:24px 22px 22px; min-height:150px; box-shadow:0 8px 25px rgba(11,73,52,.04); transition:transform .2s ease,box-shadow .2s ease; }
-        .leader-card:hover { transform:translateY(-3px); box-shadow:0 14px 30px rgba(11,73,52,.08); }
-        .leader-card.featured { background:linear-gradient(145deg,#fff 55%,#eff9f3); border-color:#b9dfcc; }
-        .leader-card .role { color:var(--iees-green); font-size:10px; font-weight:800; letter-spacing:1.45px; text-transform:uppercase; margin:0 0 15px; }
-        .leader-card h3 { color:var(--iees-forest); font-size:19px; margin:0 0 7px; }
-        .leader-card .name-pending { color:#72877e; font-size:13px; margin:0 0 7px; }
-        .leader-card .affiliation { color:var(--iees-muted); font-size:12px; line-height:1.6; margin:0; }
 
-        /* Organizing and Scientific Committee leadership cards */
-        .committee-leadership-grid .leader-card {
-            display:flex;
-            flex-direction:column;
-            align-items:flex-start;
-            min-height:0;
-            padding:16px 18px 15px;
-            background:#fff;
-            border:1px solid #dcebe3;
-            border-radius:14px;
-            box-shadow:0 5px 18px rgba(11,73,52,.035);
-            transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    <style>
+        /* ==========================================================
+           IEES 2027 — CONGRESS COMMITTEES PAGE
+           Uses the site's design tokens from style.css
+        ========================================================== */
+
+        :root {
+            --emerald-100: #d1fae5;
+            --emerald-700: #047857;
         }
-        .committee-leadership-grid .leader-card:hover {
-            transform:translateY(-3px);
-            border-color:#b8ddca;
-            box-shadow:0 12px 25px rgba(11,73,52,.075);
+
+        /* ---------- HERO (same design and size as Keynote Speakers / Tracks) ---------- */
+        .committees-hero {
+            background-color: var(--emerald-700);
+            background-image:
+                linear-gradient(135deg, rgba(5, 150, 105, 0.45), rgba(4, 120, 87, 0.62)),
+                url('iees-2027-hero-background.webp.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 85px 20px;
+            text-align: center;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
         }
-        .committee-leadership-grid .leader-card.featured {
-            background:#fff;
-            border-color:#dcebe3;
+        .committees-hero .eyebrow {
+            color: var(--emerald-100);
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            font-weight: 700;
         }
-        .committee-leadership-grid .leader-card .role {
-            display:inline-flex;
-            align-items:center;
-            max-width:100%;
-            width:max-content;
-            padding:4px 9px;
-            margin:0 0 8px;
-            border:1px solid #d0e5d9;
-            border-radius:999px;
-            background:#e0efe7;
-            color:#064e3b;
-            font-size:9px;
-            font-weight:800;
-            letter-spacing:.9px;
-            line-height:1.35;
+        .committees-hero h1 {
+            color: #ffffff;
+            font-size: clamp(34px, 5vw, 48px);
+            margin: 0 0 16px;
         }
-        .committee-leadership-grid .leader-card h3 {
-            color:var(--iees-forest);
-            font-size:18px;
-            font-weight:750;
-            line-height:1.28;
-            margin:0 0 3px;
+        .committees-hero p {
+            max-width: 760px;
+            margin: 0 auto;
+            color: #f0fdf4;
+            line-height: 1.8;
+            font-size: 17px;
         }
-        .committee-leadership-grid .leader-card .affiliation {
-            color:var(--iees-muted);
-            font-size:11.5px;
-            line-height:1.45;
-            margin:0;
+        @media (max-width: 600px) {
+            .committees-hero { padding: 60px 20px; }
         }
-        .committee-leadership-grid .leader-card .name-pending {
-            font-size:11px;
-            line-height:1.4;
-            margin:0 0 4px;
+
+        /* ---------- PAGE SECTIONS ---------- */
+        .cm-section { padding: 76px 0; scroll-margin-top: 90px; background: #fff; }
+        .cm-section.cm-alt { background: var(--green-wash); }
+        .cm-section .section-heading { margin-bottom: 36px; }
+
+        /* Intro + section index */
+        .cm-intro { padding: 70px 0 56px; background: #fff; }
+        .cm-intro .section-heading { margin-bottom: 28px; }
+        .cm-index { display: flex; flex-wrap: wrap; gap: 10px; }
+        .cm-index a {
+            padding: 9px 18px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #fff;
+            color: var(--green-800);
+            font-size: .9rem;
+            font-weight: 700;
+            transition: border-color .25s ease, background .25s ease, color .25s ease;
         }
-        .committee-leadership-grid .leader-card .name-pending:empty {
-            display:none;
+        .cm-index a:hover { border-color: var(--green-700); background: var(--green-pale); color: var(--green-900); }
+        .cm-index a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+        /* ---------- PERSON CARDS ---------- */
+        .cm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        .cm-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 22px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: #fff;
+            box-shadow: var(--shadow);
+            transition: box-shadow .3s ease, border-color .3s ease;
         }
-        .committee-panel { background:#fff; border:1px solid var(--iees-line); border-radius:14px; overflow:hidden; box-shadow:0 8px 26px rgba(11,73,52,.035); }
-        .panel-top { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:21px 24px; border-bottom:1px solid var(--iees-line); }
-        .panel-top h3 { color:var(--iees-forest); font-size:18px; margin:0 0 5px; }
-        .panel-top p { color:var(--iees-muted); font-size:12px; margin:0; }
-        .panel-count { flex:0 0 auto; border-radius:30px; background:var(--iees-mint); color:var(--iees-deep); padding:7px 11px; font-size:10px; font-weight:800; letter-spacing:.5px; }
-        .committee-people { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding:20px 22px 22px; }
-        .person-entry { display:flex; align-items:center; gap:0; padding:16px 18px; border:1px solid #e5f0ea; border-radius:9px; background:#fbfefc; min-width:0; }
-        .person-mark { display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px; border-radius:9px; background:var(--iees-mint); color:var(--iees-green); font-size:12px; font-weight:800; }
-        .person-entry h4 { color:var(--iees-forest); font-size:13px; line-height:1.4; margin:1px 0 4px; }
-        .person-entry p { color:var(--iees-muted); font-size:11px; line-height:1.5; margin:0; }
-        .committee-accordion { border-top:1px solid var(--iees-line); }
-        .committee-accordion summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:17px 23px; cursor:pointer; color:#fff; background:var(--iees-deep); font-size:13px; font-weight:750; transition:background .2s ease; }
-        .committee-accordion summary::-webkit-details-marker { display:none; }
-        .committee-accordion summary:hover { background:var(--iees-forest); }
-        .committee-accordion summary::after { content:"+"; font-size:22px; line-height:1; font-weight:400; }
-        .committee-accordion[open] summary::after { content:"−"; }
-        .accordion-content { padding:20px 22px 22px; background:#fff; }
-        .accordion-note { color:var(--iees-muted); font-size:12px; line-height:1.7; margin:0 0 16px; }
-        .technical-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; margin-bottom:18px; }
-        .technical-card { background:#fff; border:1px solid var(--iees-line); border-radius:11px; padding:21px; }
-        .technical-card .num { display:grid; place-items:center; width:31px; height:31px; border-radius:9px; background:var(--iees-mint); color:var(--iees-green); font-size:11px; font-weight:800; margin-bottom:14px; }
-        .technical-card h3 { color:var(--iees-forest); font-size:16px; margin:0 0 8px; }
-        .technical-card p { color:var(--iees-muted); font-size:12px; line-height:1.7; margin:0; }
-        .institution-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
-        .institution-card { display:flex; align-items:center; gap:16px; min-height:116px; padding:18px; background:#fff; border:1px solid var(--iees-line); border-radius:12px; }
-        .institution-logo { display:grid; place-items:center; flex:0 0 76px; width:76px; height:70px; padding:7px; border:1px dashed #b8d9c8; border-radius:9px; background:#fbfefc; color:#6d9b85; font-size:9px; font-weight:800; text-align:center; }
-        .institution-logo img { max-width:100%; max-height:55px; object-fit:contain; }
-        .institution-card h3 { color:var(--iees-forest); font-size:14px; line-height:1.35; margin:0 0 5px; }
-        .institution-card p { color:var(--iees-muted); font-size:11px; line-height:1.5; margin:0; }
-        .committee-footnote { margin-top:17px; color:var(--iees-muted); font-size:11px; line-height:1.7; }
-        .committee-cta { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:27px 30px; border-radius:14px; background:linear-gradient(110deg,#064e3b,#087c59); color:#fff; }
-        .committee-cta h2 { color:#fff; font-size:21px; margin:0 0 7px; }
-        .committee-cta p { max-width:670px; color:rgba(255,255,255,.82); font-size:13px; line-height:1.7; margin:0; }
-        .committee-cta a { display:inline-flex; align-items:center; gap:9px; flex:0 0 auto; padding:12px 17px; border-radius:7px; background:#fff; color:var(--iees-forest); text-decoration:none; font-size:12px; font-weight:800; transition:transform .2s ease; }
-        .committee-cta a:hover { transform:translateY(-2px); }
-        @media(max-width:900px) { .support-grid,.leadership-grid,.committee-people,.technical-grid,.institution-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .section-heading { align-items:flex-start; margin:0 0 25px; text-align:left; } .section-heading > div { text-align:left; } .section-heading p { max-width:100%; margin:18px 0 0; text-align:left; padding:0; } }
-        @media(max-width:600px) { .committees-hero { padding:66px 20px 62px; } .committees-container { width:calc(100% - 32px); padding:42px 0 55px; } .committee-index { justify-content:flex-start; margin-bottom:45px; } .support-grid,.leadership-grid,.committee-people,.technical-grid,.institution-grid { grid-template-columns:1fr; } .panel-top { align-items:flex-start; padding:18px; } .committee-people,.accordion-content { padding:15px; } .committee-accordion summary { padding:16px 18px; } .committee-cta { align-items:flex-start; flex-direction:column; padding:24px 21px; } .institution-card { min-height:100px; } }
+        .cm-card:hover { border-color: #BFE0D2; box-shadow: var(--shadow-hover); }
+        .cm-card.is-lead { border-color: #BFE0D2; background: linear-gradient(150deg, #fff 55%, var(--green-pale)); }
+        .cm-avatar {
+            display: grid;
+            flex: 0 0 54px;
+            width: 54px;
+            height: 54px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green-pale);
+            color: var(--green-800);
+            font-family: "Manrope", sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: .02em;
+        }
+        .cm-card.is-lead .cm-avatar { background: linear-gradient(155deg, var(--green-700), var(--green-950)); color: #fff; }
+        .cm-info { min-width: 0; }
+        .cm-role {
+            display: inline-block;
+            margin-bottom: 8px;
+            padding: 3px 11px;
+            border-radius: 999px;
+            background: #FBEEDD;
+            color: #A8611F;
+            font-size: .78rem;
+            font-weight: 800;
+        }
+        .cm-info h3 {
+            margin: 0 0 4px;
+            color: var(--green-900);
+            font-size: 1.12rem;
+            line-height: 1.3;
+            letter-spacing: -.015em;
+        }
+        .cm-info p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+        .cm-tba { color: var(--muted) !important; font-style: italic; font-weight: 500 !important; }
+
+        /* Members panel (Organizing / Scientific) */
+        .cm-members {
+            margin-top: 22px;
+            padding: 26px 28px;
+            border: 1px dashed #B7DCCB;
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, .7);
+        }
+        .cm-members h3 { margin: 0 0 6px; color: var(--green-900); font-size: 1.1rem; }
+        .cm-members p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.7; }
+        .cm-members-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+        .cm-member {
+            padding: 14px 16px;
+            border: 1px solid #E2EEE8;
+            border-radius: 10px;
+            background: #fff;
+        }
+        .cm-member h4 { margin: 0 0 3px; color: var(--green-900); font-size: .95rem; }
+        .cm-member p { font-size: .84rem; }
+
+        /* Editorial & Technical Review committees */
+        .cm-review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+        .cm-review {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: #fff;
+            box-shadow: var(--shadow);
+        }
+        .cm-review-top { padding: 26px 26px 22px; }
+        .cm-badge {
+            display: grid;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            margin-bottom: 18px;
+            border-radius: 13px;
+            background: linear-gradient(155deg, var(--green-700), var(--green-950));
+            color: #fff;
+            font-family: "Manrope", sans-serif;
+            font-size: .95rem;
+            font-weight: 800;
+        }
+        .cm-review h3 { margin: 0 0 8px; color: var(--green-900); font-size: 1.2rem; letter-spacing: -.015em; }
+        .cm-review-top p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.7; }
+        .cm-review-rows { margin-top: auto; border-top: 1px solid var(--line); }
+        .cm-row { padding: 15px 26px; }
+        .cm-row + .cm-row { border-top: 1px solid var(--line); }
+        .cm-row small { display: block; margin-bottom: 2px; color: var(--green-700); font-size: .8rem; font-weight: 800; }
+        .cm-row span { color: var(--muted); font-size: .92rem; line-height: 1.55; }
+
+        .cm-notice {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-top: 26px;
+            padding: 22px 26px;
+            border: 1px solid #F2D9BE;
+            border-left: 4px solid var(--orange);
+            border-radius: 12px;
+            background: #FFFAF3;
+        }
+        .cm-notice p { margin: 0; color: #5C4430; font-size: .98rem; line-height: 1.75; }
+        .cm-notice strong { color: #7A4A1E; }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 1020px) {
+            .cm-grid, .cm-review-grid, .cm-members-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 680px) {
+            .cm-section { padding: 52px 0; }
+            .cm-intro { padding: 48px 0 40px; }
+            .cm-grid, .cm-review-grid, .cm-members-list { grid-template-columns: 1fr; }
+            .cm-card { padding: 18px; }
+            .cm-members { padding: 20px; }
+            .cm-review-top { padding: 22px 20px 18px; }
+            .cm-row { padding: 14px 20px; }
+            .cm-notice { padding: 18px 20px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .cm-card, .cm-index a { transition: none; }
+        }
     </style>
 </head>
 <body id="top">
-    <header class="site-header">
-        <div class="header-container">
 
-            <a href="index.html" class="logo" aria-label="IEES 2027 home">
-                <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
-            </a>
+<header class="site-header">
+    <div class="header-container">
+        <a href="index.html" class="logo" aria-label="IEES 2027 home">
+            <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
+        </a>
 
-            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open navigation">
+        <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </label>
 
-            <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
+        <nav class="main-navigation" aria-label="Main navigation">
+            <ul class="nav-links">
+                <li class="nav-dropdown">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#welcome">Welcome</a></li>
+                        <li><a href="index.html#iees-series">IEES Series</a></li>
+                        <li><a href="index.html#sponsors">Sponsors</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="committees.html" class="nav-link active">IEES '27</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="committees.html" aria-current="page">Committees</a></li>
+                        <li><a href="topics.html">Congress Tracks</a></li>
+                        <li><a href="keynote-speakers.html">Speakers</a></li>
+                        <li><a href="scientific-programme.html">Scientific Programme</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="submission.html" class="nav-link">Submission</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="guidelines.html">Guidelines</a></li>
+                        <li><a href="submission.html">Submit</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="proceedings.html" class="nav-link">Publications</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="proceedings.html">Proceedings</a></li>
+                        <li><a href="best-paper-awards.html">Paper Awards</a></li>
+                        <li><a href="publication-partners.html">Journal Partners</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="registration.html" class="nav-link">Registration</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="registration-fees.html">Fees &amp; Payment</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </li>
+                <li><a href="archive.html" class="nav-link">IEES Archive</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-nav-actions">
+                <a href="submission.html" class="mobile-submit">Submit <span>↗</span></a>
+                <a href="register.html" class="mobile-register">Register <span>↗</span></a>
+            </div>
+        </nav>
 
-            <nav class="main-navigation" aria-label="Main navigation">
-                <ul class="nav-links">
-
-                    <li>
-                        <a href="index.html" class="nav-link">Home</a>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#iees-27" class="nav-link active" onclick="return false;" aria-expanded="false">IEES '27</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="welcome.html">Welcome message</a></li>
-                            <li><a href="committees.html">Committees</a></li>
-                            <li><a href="call-for-papers.html">Call for papers</a></li>
-                            <li><a href="topics.html">Congress topics</a></li>
-                            <li><a href="important-dates.html">Important dates</a></li>
-                            <li><a href="keynote-speakers.html">Keynote speakers</a></li>
-                            <li><a href="scientific-programme.html">Scientific programme</a></li>
-                            <li><a href="workshops-tutorials.html">Workshops and tutorials</a></li>
-                            <li><a href="social-programme.html">Social programme</a></li>
-                            <li><a href="venue-travel.html">Venue and travel</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#submission" class="nav-link" onclick="return false;" aria-expanded="false">Submission</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="guidelines.html">Author guidelines and templates</a></li>
-                            <li><a href="submission.html">Submit your paper</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#publications" class="nav-link" onclick="return false;" aria-expanded="false">Publications</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="proceedings.html">Congress proceedings</a></li>
-                            <li><a href="best-paper-awards.html">Best paper awards</a></li>
-                            <li><a href="publication-partners.html">Publication partners</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#registration" class="nav-link" onclick="return false;" aria-expanded="false">Registration</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="registration-fees.html">Fees and payment terms</a></li>
-                            <li><a href="register.html">Register</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#about-iees" class="nav-link" onclick="return false;" aria-expanded="false">About IEES</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="history.html">History</a></li>
-                            <li><a href="past-events.html">Past events</a></li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a href="contact.html" class="nav-link">Contact</a>
-                    </li>
-
-                </ul>
-
-                <a href="submission.html" class="mobile-submit">
-                    Submit your paper
-                </a>
-            </nav>
-
-            <a href="submission.html" class="header-button">
-                Submit your paper <span>↗</span>
-            </a>
-
+        <div class="header-actions">
+            <a href="submission.html" class="header-button header-submit">Submit <span>↗</span></a>
+            <a href="register.html" class="header-button header-register">Register <span>↗</span></a>
         </div>
-    </header>
+    </div>
+</header>
 
-<main class="committees-page">
+<main>
+
+    <!-- HERO (same design and size as the other inner pages) -->
     <section class="committees-hero">
         <div class="eyebrow">Fifth Edition · IEES 2027</div>
         <h1>Congress Committees</h1>
         <p>The people, institutions and academic teams contributing to the organization, scientific direction and international reach of the Fifth International Congress on Energetic and Environmental Systems.</p>
-        <div class="hero-meta"><span>01–03 June 2027</span><span>Monastir, Tunisia</span><span>International Scientific Exchange</span></div>
     </section>
 
-    <div class="committees-container">
-        <section class="committee-intro">
-            <p class="committee-kicker">IEES 2027 · Organization</p>
-            <h2>Scientific Leadership and Institutional Support</h2>
-            <p>IEES 2027 brings together academic leaders, researchers and professionals whose expertise supports the congress programme and its scientific activities.</p>
-        </section>
-
-        <nav class="committee-index" aria-label="Committee sections">
-            <a href="#institutional-support">Institutional Support</a>
-            <a href="#congress-chairs">Congress Chairs</a>
-            <a href="#organizing-committee">Organizing Committee</a>
-            <a href="#scientific-committee">Scientific Committee</a>
-            <a href="#technical-committee">Technical & Publications</a>
-            <a href="#institutional-partners">Institutional Partners</a>
-        </nav>
-
-        <section class="committee-section" id="institutional-support">
-            <div class="section-heading"><div><span class="section-kicker">Institutional framework</span><h2>With the Support of</h2></div><p>Institutional support and official representation for the organization of IEES 2027.</p></div>
-            <div class="support-grid committee-leadership-grid">
-<article class="leader-card featured"><p class="role">Honorary Chair</p><h3>Prof. Mehrez Romdhane</h3><p class="affiliation">University of Gabès · Tunisia</p></article>
-                <article class="leader-card featured"><p class="role">General Chair</p><h3>Prof. Abdelmajid Jemni</h3><p class="affiliation">University of Monastir · Tunisia</p></article>
-                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Mohamed Slim Abbes</h3><p class="affiliation">University of Sfax · Tunisia</p></article>
-                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Ahmed Bellaji</h3><p class="affiliation">University of Monastir · Tunisia</p></article>
-                <article class="leader-card"><p class="role">General Co-Chair</p><h3>Prof. Hatem Mhiri</h3><p class="affiliation">University of Monastir · Tunisia</p></article>
-            </div>
-        </section>
-
-        <section class="committee-section" id="congress-chairs">
-            <div class="section-heading"><div><span class="section-kicker">Congress leadership</span><h2>Congress Chairs</h2></div><p>Academic leadership guiding the overall vision and strategic direction of the congress.</p></div>
-            <div class="leadership-grid committee-leadership-grid">
-                <article class="leader-card featured"><p class="role">Honorary Chair</p><h3>Prof. Mehrez Romdhane</h3><p class="affiliation">University of Gabès · Tunisia</p></article>
-                <article class="leader-card featured"><p class="role">General Chair</p><h3>Prof. Abdelmajid Jemni</h3><p class="affiliation">University of Monastir · Tunisia</p></article>
-                <article class="leader-card"><p class="role"> Co-Chair</p><h3>Prof. Mohamed Slim Abbes</h3><p class="affiliation">University of Sfax · Tunisia</p></article>
-                <article class="leader-card"><p class="role"> Co-Chair</p><h3>Prof. Ahmed Bellaji</h3><p class="affiliation">University of Monastir · Tunisia</p></article>
-                <article class="leader-card"><p class="role"> Co-Chair</p><h3>Prof. Hatem Mhiri</h3><p class="affiliation">University of Monastir · Tunisia</p></article>
-                <article class="leader-card"><p class="role"> Co-Chair</p><h3>Prof. Mouldi Chrigui</h3><p class="affiliation">National Engineering School of Gabès · Tunisia</p></article>
-            </div>
-        </section>
-
-        <section class="committee-section" id="organizing-committee">
-            <div class="section-heading"><div><span class="section-kicker">Congress coordination</span><h2>Organizing Committee</h2></div><p>Responsible for the practical coordination, participant experience and on-site delivery of IEES 2027.</p></div>
-            <div class="leadership-grid committee-leadership-grid" style="margin-bottom:18px;">
-                <article class="leader-card featured"><p class="role"> Chair</p><h3>Dr. Khaled Souaissa</h3><p class="affiliation">National Engineering School of Gabès · University of Gabès, Tunisia</p></article>
-                <article class="leader-card"><p class="role"> Co-Chair</p><h3>Dr. Hanen Nouri</h3><p class="affiliation">National Engineering School of Gabès · University of Gabès, Tunisia</p></article>
-                <article class="leader-card"><p class="role"> Co-Chair</p><h3>Dr. Rafaa Saaidia</h3><p class="affiliation">University of Gafsa · Tunisia</p></article>
-            </div>
-            <div class="committee-panel">
-                <div class="panel-top"><div><h3>Organizing Committee Members</h3><p>Committee members and their institutional affiliations.</p></div><span class="panel-count">MEMBERS DIRECTORY</span></div>
-                <details class="committee-accordion"><summary>Explore Organizing Committee Members</summary><div class="accordion-content"><p class="accordion-note">The following entries are editable placeholders. Add each confirmed member's name, institution and country before publication.</p><div class="committee-people">
-                    <article class="person-entry"><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><div><h4>Member name</h4><p>Institution / University · Country</p></div></article>
-                </div></div></details>
-            </div>
-        </section>
-
-        <section class="committee-section" id="scientific-committee">
-            <div class="section-heading"><div><span class="section-kicker">Scientific governance</span><h2>Scientific Committee</h2></div><p>An international network of academics and specialists supporting the scientific scope, quality and relevance of the congress.</p></div>
-            <div class="leadership-grid committee-leadership-grid" style="margin-bottom:18px;">
-                <article class="leader-card featured"><p class="role"> Chair</p><h3>Name to be confirmed</h3><p class="affiliation">Institution / University · Country</p></article>
-                <article class="leader-card"><p class="role"> Co-Chair</p><h3>Name to be confirmed</h3><p class="affiliation">Institution / University · Country</p></article>
-                <article class="leader-card"><p class="role"> Co-Chair</p><h3>Name to be confirmed</h3><p class="affiliation">Institution / University · Country</p></article>
-            </div>
-            <div class="committee-panel">
-                <div class="panel-top"><div><h3>International Scientific Committee</h3><p>Researchers and academic experts contributing to the congress themes.</p></div><span class="panel-count">INTERNATIONAL NETWORK</span></div>
-                <details class="committee-accordion"><summary>Explore Scientific Committee Members</summary><div class="accordion-content"><p class="accordion-note">Add confirmed committee members below. The country and institutional affiliation should be checked with each member before the website is published.</p><div class="committee-people">
-                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                    <article class="person-entry"><div><h4>Prof. / Dr. Member name</h4><p>Institution / University · Country</p></div></article>
-                </div></div></details>
-            </div>
-        </section>
-
-        <section class="committee-section" id="technical-committee">
-            <div class="section-heading"><div><span class="section-kicker">Programme and editorial coordination</span><h2>Editorial Committee and Technical Review </h2></div><p>Coordinating the peer-review process and publication activities to ensure a coherent and high-quality congress programme.</p></div>
-            <div class="technical-grid">
-                <article class="technical-card"><span class="num">01</span><h3>Technical Programme</h3><p>Coordination of thematic tracks, technical sessions, session chairs and the overall scientific programme.</p></article>
-                <article class="technical-card"><span class="num">02</span><h3>Peer Review</h3><p>Coordination of reviewer assignments, evaluation procedures, review follow-up and consistency of assessment.</p></article>
-                <article class="technical-card"><span class="num">03</span><h3>Publications</h3><p>Coordination of proceedings preparation, author instructions and communication with publication partners.</p></article>
-            </div>
-            <div class="committee-panel">
-                <div class="panel-top"><div><h3>Committee Coordinators and Members</h3><p>Appointments will be added following confirmation.</p></div><span class="panel-count">COORDINATION TEAM</span></div>
-                <div class="committee-people">
-                    <article class="person-entry"><span class="person-mark">TP</span><div><h4>Technical Programme Chair</h4><p>Name to be confirmed · Institution / Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">PR</span><div><h4>Peer Review Coordinator</h4><p>Name to be confirmed · Institution / Country</p></div></article>
-                    <article class="person-entry"><span class="person-mark">PB</span><div><h4>Publications Chair</h4><p>Name to be confirmed · Institution / Country</p></div></article>
+    <!-- INTRO + INDEX -->
+    <section class="cm-intro" aria-labelledby="committees-title">
+        <div class="container">
+            <div class="section-heading section-heading-split">
+                <div>
+                    <p class="section-kicker">Organization</p>
+                    <h2 id="committees-title">Scientific leadership and <span class="heading-green">institutional support</span></h2>
+                </div>
+                <div class="section-heading-aside">
+                    <p>IEES 2027 brings together academic leaders, researchers and professionals whose expertise supports the congress programme and its scientific activities.</p>
                 </div>
             </div>
-        </section>
+            <nav class="cm-index" aria-label="Committee sections">
+                <a href="#institutional-support">Institutional Support</a>
+                <a href="#congress-chairs">Congress Chairs</a>
+                <a href="#organizing-committee">Organizing Committee</a>
+                <a href="#scientific-committee">Scientific Committee</a>
+                <a href="#editorial-technical">Editorial and Technical Review</a>
+            </nav>
+        </div>
+    </section>
 
-        <section class="committee-section" id="institutional-partners">
-            <div class="section-heading"><div><span class="section-kicker">Partners and contributors</span><h2>Institutional Partners</h2></div><p>Universities, research institutions and organizations supporting the congress.</p></div>
-            <div class="institution-grid">
-                <article class="institution-card"><div class="institution-logo">LOGO</div><div><h3>University of Gabès</h3><p>Academic partner · Tunisia</p></div></article>
-                <article class="institution-card"><div class="institution-logo">LOGO</div><div><h3>Doctoral School</h3><p>University of Gabès · Tunisia</p></div></article>
-                <article class="institution-card"><div class="institution-logo">LOGO</div><div><h3>Host Institution</h3><p>Monastir · Tunisia</p></div></article>
-                <article class="institution-card"><div class="institution-logo">LOGO</div><div><h3>Partner University</h3><p>University / Research Centre · Country</p></div></article>
-                <article class="institution-card"><div class="institution-logo">LOGO</div><div><h3>Research Partner</h3><p>Research Centre · Country</p></div></article>
-                <article class="institution-card"><div class="institution-logo">LOGO</div><div><h3>Supporting Organization</h3><p>Institution / Organization · Country</p></div></article>
+    <!-- INSTITUTIONAL SUPPORT -->
+    <section class="cm-section cm-alt" id="institutional-support" aria-labelledby="support-title">
+        <div class="container">
+            <div class="section-heading section-heading-split">
+                <div>
+                    <p class="section-kicker">Institutional framework</p>
+                    <h2 id="support-title">With the <span class="heading-green">support of</span></h2>
+                </div>
+                <div class="section-heading-aside">
+                    <p>Institutional support and official representation for the organization of IEES 2027.</p>
+                </div>
             </div>
-            <p class="committee-footnote">To add an institutional logo, replace the LOGO text inside an <code>.institution-logo</code> element with an image, for example <code>&lt;img src="images/university-logo.png" alt="University logo"&gt;</code>.</p>
-        </section>
+            <div class="cm-grid">
+                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">MR</div><div class="cm-info"><span class="cm-role">Honorary Chair</span><h3>Prof. Mehrez Romdhane</h3><p>University of Gabès · Tunisia</p></div></article>
+                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">AJ</div><div class="cm-info"><span class="cm-role">General Chair</span><h3>Prof. Abdelmajid Jemni</h3><p>University of Monastir · Tunisia</p></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">MA</div><div class="cm-info"><span class="cm-role">General Co-Chair</span><h3>Prof. Mohamed Slim Abbes</h3><p>University of Sfax · Tunisia</p></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">AB</div><div class="cm-info"><span class="cm-role">General Co-Chair</span><h3>Prof. Ahmed Bellaji</h3><p>University of Monastir · Tunisia</p></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">HM</div><div class="cm-info"><span class="cm-role">General Co-Chair</span><h3>Prof. Hatem Mhiri</h3><p>University of Monastir · Tunisia</p></div></article>
+            </div>
+        </div>
+    </section>
 
-        <section class="committee-cta">
-            <div><h2>Join the IEES 2027 scientific exchange</h2><p>Explore the congress topics, prepare your contribution and consult the author instructions for submission requirements.</p></div>
-            <a href="guidelines.html">Author Guidelines <span>↗</span></a>
-        </section>
-    </div>
+    <!-- CONGRESS CHAIRS -->
+    <section class="cm-section" id="congress-chairs" aria-labelledby="chairs-title">
+        <div class="container">
+            <div class="section-heading section-heading-split">
+                <div>
+                    <p class="section-kicker">Congress leadership</p>
+                    <h2 id="chairs-title">Congress <span class="heading-green">Chairs</span></h2>
+                </div>
+                <div class="section-heading-aside">
+                    <p>Academic leadership guiding the overall vision and strategic direction of the congress.</p>
+                </div>
+            </div>
+            <div class="cm-grid">
+                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">MR</div><div class="cm-info"><span class="cm-role">Honorary Chair</span><h3>Prof. Mehrez Romdhane</h3><p>University of Gabès · Tunisia</p></div></article>
+                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">AJ</div><div class="cm-info"><span class="cm-role">General Chair</span><h3>Prof. Abdelmajid Jemni</h3><p>University of Monastir · Tunisia</p></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">MA</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Mohamed Slim Abbes</h3><p>University of Sfax · Tunisia</p></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">AB</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Ahmed Bellaji</h3><p>University of Monastir · Tunisia</p></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">HM</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Hatem Mhiri</h3><p>University of Monastir · Tunisia</p></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">MC</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Mouldi Chrigui</h3><p>National Engineering School of Gabès · Tunisia</p></div></article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORGANIZING COMMITTEE -->
+    <section class="cm-section cm-alt" id="organizing-committee" aria-labelledby="org-title">
+        <div class="container">
+            <div class="section-heading section-heading-split">
+                <div>
+                    <p class="section-kicker">Congress coordination</p>
+                    <h2 id="org-title">Organizing <span class="heading-green">Committee</span></h2>
+                </div>
+                <div class="section-heading-aside">
+                    <p>Responsible for the practical coordination, participant experience and on-site delivery of IEES 2027.</p>
+                </div>
+            </div>
+            <div class="cm-grid">
+                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">KS</div><div class="cm-info"><span class="cm-role">Chair</span><h3>Dr. Khaled Souaissa</h3><p>National Engineering School of Gabès · University of Gabès, Tunisia</p></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">HN</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Dr. Hanen Nouri</h3><p>National Engineering School of Gabès · University of Gabès, Tunisia</p></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">RS</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Dr. Rafaa Saaidia</h3><p>University of Gafsa · Tunisia</p></div></article>
+            </div>
+            <div class="cm-members">
+                <h3>Committee members</h3>
+                <p>The list of organizing committee members, with their institutions, will be published here as appointments are confirmed.</p>
+                <!--
+                  TO ADD MEMBERS: copy the block below inside a <div class="cm-members-list"> placed under the paragraph above.
+                  <div class="cm-member"><h4>Dr. Member Name</h4><p>Institution · Country</p></div>
+                -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SCIENTIFIC COMMITTEE -->
+    <section class="cm-section" id="scientific-committee" aria-labelledby="sci-title">
+        <div class="container">
+            <div class="section-heading section-heading-split">
+                <div>
+                    <p class="section-kicker">Scientific governance</p>
+                    <h2 id="sci-title">Scientific <span class="heading-green">Committee</span></h2>
+                </div>
+                <div class="section-heading-aside">
+                    <p>An international network of academics and specialists supporting the scientific scope, quality and relevance of the congress.</p>
+                </div>
+            </div>
+            <div class="cm-grid">
+                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Chair</span><h3 class="cm-tba">To be announced</h3><p>Institution · Country</p></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3 class="cm-tba">To be announced</h3><p>Institution · Country</p></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3 class="cm-tba">To be announced</h3><p>Institution · Country</p></div></article>
+            </div>
+            <div class="cm-members">
+                <h3>International scientific committee members</h3>
+                <p>Researchers and academic experts contributing to the congress tracks will be listed here as their participation is confirmed.</p>
+                <!--
+                  TO ADD MEMBERS: copy the block below inside a <div class="cm-members-list"> placed under the paragraph above.
+                  <div class="cm-member"><h4>Prof. Member Name</h4><p>Institution · Country</p></div>
+                -->
+            </div>
+        </div>
+    </section>
+
+    <!-- EDITORIAL AND TECHNICAL REVIEW -->
+    <section class="cm-section cm-alt" id="editorial-technical" aria-labelledby="edit-title">
+        <div class="container">
+            <div class="section-heading section-heading-split">
+                <div>
+                    <p class="section-kicker">Programme and editorial coordination</p>
+                    <h2 id="edit-title">Editorial and <span class="heading-green">technical review</span></h2>
+                </div>
+                <div class="section-heading-aside">
+                    <p>Three dedicated committees coordinate the technical programme, the peer-review process and the publication of accepted contributions.</p>
+                </div>
+            </div>
+
+            <div class="cm-review-grid">
+                <article class="cm-review">
+                    <div class="cm-review-top">
+                        <div class="cm-badge" aria-hidden="true">TP</div>
+                        <h3>Technical Programme Committee</h3>
+                        <p>Coordinates the thematic tracks, technical sessions, session chairs and the overall scientific programme.</p>
+                    </div>
+                    <div class="cm-review-rows">
+                        <div class="cm-row"><small>Chair</small><span class="cm-tba">To be announced</span></div>
+                        <div class="cm-row"><small>Members</small><span>Listed once appointments are confirmed.</span></div>
+                    </div>
+                </article>
+
+                <article class="cm-review">
+                    <div class="cm-review-top">
+                        <div class="cm-badge" aria-hidden="true">PR</div>
+                        <h3>Peer Review Committee</h3>
+                        <p>Coordinates reviewer assignments, evaluation procedures, review follow-up and the consistency of assessment.</p>
+                    </div>
+                    <div class="cm-review-rows">
+                        <div class="cm-row"><small>Coordinator</small><span class="cm-tba">To be announced</span></div>
+                        <div class="cm-row"><small>Reviewers</small><span>Names will be added at the end of the congress.</span></div>
+                    </div>
+                </article>
+
+                <article class="cm-review">
+                    <div class="cm-review-top">
+                        <div class="cm-badge" aria-hidden="true">PB</div>
+                        <h3>Publications Committee</h3>
+                        <p>Coordinates the preparation of the proceedings, author instructions and communication with publication partners.</p>
+                    </div>
+                    <div class="cm-review-rows">
+                        <div class="cm-row"><small>Chair</small><span class="cm-tba">To be announced</span></div>
+                        <div class="cm-row"><small>Members</small><span>Listed once appointments are confirmed.</span></div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="cm-notice">
+                <p><strong>About reviewer names:</strong> The names of all reviewers who contributed to IEES 2027 will be added to this page at the end of the congress, once the review work is finished.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION (same banner as the homepage) -->
+    <section class="submission-banner">
+        <div class="container submission-banner-content">
+            <div>
+                <p class="section-kicker">Join the congress</p>
+                <h2>Join the scientific<br><span>exchange.</span></h2>
+                <p>Explore the congress tracks, prepare your contribution and consult the author guidelines for submission requirements.</p>
+            </div>
+            <div class="submission-actions">
+                <a href="guidelines.html" class="button button-light">Author guidelines <span>↗</span></a>
+                <a href="topics.html" class="button button-outline-light">Congress tracks <span>↗</span></a>
+            </div>
+        </div>
+        <div class="cta-decoration cta-decoration-one"></div><div class="cta-decoration cta-decoration-two"></div>
+    </section>
+
 </main>
 
-    <!-- ==========================================
-         FOOTER
-    ========================================== -->
-
-    <footer class="site-footer" id="site-footer">
-        <div class="footer-main">
-
-            <div class="footer-col footer-about">
-                <a href="index.html" class="footer-brand-row">
-                    <img src="./IEES%20LOGO.png" alt="IEES 2027 logo" class="footer-logo-lg">
-                    <span>IEES'27</span>
-                </a>
-                <p class="footer-slogan">
-                    Support research, innovation and sustainability
-                </p>
-                <p class="footer-copyright">
-                    © 2027 IEES 2027. All rights reserved.
-                </p>
-            </div>
-
-            <div class="footer-col">
-                <h3>Contact</h3>
-                <ul class="footer-list">
-                    <li><a href="mailto:contact@iees-congress.org">contact@iees-congress.org</a></li>
-                    <li><a href="tel:+21600000000">+216 00 000 000</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-col">
-                <h3>Follow us</h3>
-                <div class="footer-socials" aria-label="Social media links">
-                    <a href="index.html" aria-label="LinkedIn">in</a>
-                    <a href="index.html" aria-label="X">𝕏</a>
-                    <a href="index.html" aria-label="Facebook">f</a>
-                    <a href="index.html" aria-label="YouTube">▶</a>
-                </div>
-                <form class="footer-subscribe" action="index.html" method="get" onsubmit="return false;">
-                    <label for="footer-subscribe-email" class="sr-only">Subscribe for updates</label>
-                    <input id="footer-subscribe-email" type="email" placeholder="Subscribe for updates">
-                    <button type="submit">Join</button>
-                </form>
-                <div class="footer-top-wrap">
-                    <a href="#top" class="footer-back-top">Back to top ↑</a>
-                </div>
-            </div>
-
+<footer class="site-footer">
+    <div class="container footer-compact">
+        <div class="footer-left">
+            <a href="index.html" class="footer-brand-row" aria-label="IEES 2027 home">
+                <img src="./IEES%20LOGO.png" alt="IEES logo">
+                <span>International Congress on<br>Energetic and Environmental Systems</span>
+            </a>
+            <p class="footer-about">A global forum for clean energy, sustainable technologies and engineering innovation.</p>
+            <p class="footer-action">Stay updated: <a href="contact.html#newsletter">Subscribe to our newsletter.</a></p>
+            <p class="footer-action">Need help? <a href="contact.html">Contact us.</a></p>
         </div>
-    </footer>
 
-    <script src="script.js"></script>
+        <div class="footer-right">
+            <div class="footer-socials" aria-label="Social media">
+                <!-- Replace # with the official IEES social-media profiles. -->
+                <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.75Z"/></svg></a>
+                <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3 0-1.25-.1-2.4-.1-2.4 0-4.05 1.45-4.05 4.15v2.25H7.5V13h2.75v8h3.25Z"/></svg></a>
+                <a href="#" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 3H21l-6.56 7.5L22.15 21h-6.03l-4.72-6.17L6 21H3.24l7.02-8.02L2.85 3H9.03l4.27 5.65L18.24 3Zm-1.06 16.2h1.53L8.2 4.71H6.56L17.18 19.2Z"/></svg></a>
+                <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3Zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9ZM12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 1.8a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4Zm4.9-2.6a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Z"/></svg></a>
+            </div>
+            <p class="footer-copy">© IEES. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function () {
+    /* Site header, back-to-top and mobile menu (same as the homepage) */
+    const menuToggle = document.getElementById('menu-toggle');
+    const header = document.querySelector('.site-header');
+    const toTop = document.getElementById('back-to-top');
+    const onScroll = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 40);
+        toTop.classList.toggle('is-visible', window.scrollY > 600);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    document.querySelectorAll('.nav-dropdown > .nav-link').forEach(link => {
+        link.addEventListener('click', event => {
+            if (window.matchMedia('(max-width: 900px)').matches) {
+                const menu = link.nextElementSibling;
+                if (menu) {
+                    event.preventDefault();
+                    const isOpen = menu.classList.contains('is-open');
+                    document.querySelectorAll('.dropdown-menu').forEach(item => item.classList.remove('is-open'));
+                    if (!isOpen) menu.classList.add('is-open');
+                }
+            }
+        });
+    });
+    document.querySelectorAll('.dropdown-menu a, .mobile-submit, .mobile-register, .main-navigation > .nav-links > li:not(.nav-dropdown) > .nav-link').forEach(link => {
+        link.addEventListener('click', () => { if (menuToggle) menuToggle.checked = false; });
+    });
+})();
+</script>
 </body>
-
 </html>
