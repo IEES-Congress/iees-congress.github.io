@@ -81,16 +81,15 @@
         .cm-index a:hover { border-color: var(--green-700); background: var(--green-pale); color: var(--green-900); }
         .cm-index a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 
-        .cm-sub { margin: 36px 0 16px; color: var(--green-800); font-size: 1rem; font-weight: 800; }
 
         /* ---------- PERSON CARDS ---------- */
-        .cm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-        .cm-grid.cm-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cm-grid { display: flex; flex-wrap: wrap; gap: 16px; }
         .cm-card {
             display: flex;
-            align-items: flex-start;
-            gap: 16px;
-            padding: 22px;
+            align-items: center;
+            gap: 14px;
+            max-width: 100%;
+            padding: 16px 26px 16px 16px;
             border: 1px solid var(--line);
             border-radius: var(--radius);
             background: #fff;
@@ -101,9 +100,9 @@
         .cm-card.is-lead { border-color: #BFE0D2; background: linear-gradient(150deg, #fff 55%, var(--green-pale)); }
         .cm-avatar {
             display: grid;
-            flex: 0 0 54px;
-            width: 54px;
-            height: 54px;
+            flex: 0 0 48px;
+            width: 48px;
+            height: 48px;
             place-items: center;
             border-radius: 50%;
             background: var(--green-pale);
@@ -117,7 +116,7 @@
         .cm-info { min-width: 0; }
         .cm-role {
             display: inline-block;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             padding: 3px 11px;
             border-radius: 999px;
             background: #FBEEDD;
@@ -196,7 +195,7 @@
         .cm-accordion-content { padding: 26px 28px 28px; }
         .cm-accordion-content > p { margin: 0; color: var(--muted); font-size: .96rem; line-height: 1.7; }
 
-        .cm-members-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .cm-members-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
         .cm-member {
             position: relative;
             padding: 14px 16px 14px 20px;
@@ -258,33 +257,19 @@
         .cm-row small { flex: 0 0 110px; color: var(--green-700); font-size: .85rem; font-weight: 800; }
         .cm-row span { color: var(--muted); font-size: .96rem; }
 
-        .cm-notice {
-            margin-top: 8px;
-            padding: 22px 26px;
-            border: 1px solid #F2D9BE;
-            border-left: 4px solid var(--orange);
-            border-radius: 12px;
-            background: #FFFAF3;
-        }
-        .cm-notice p { margin: 0; color: #5C4430; font-size: .98rem; line-height: 1.75; }
-        .cm-notice strong { color: #7A4A1E; }
-
         /* ---------- RESPONSIVE ---------- */
-        @media (max-width: 1020px) {
-            .cm-grid, .cm-members-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
         @media (max-width: 680px) {
             .cm-section { padding: 52px 0; }
             .cm-intro { padding: 48px 0 40px; }
-            .cm-grid, .cm-grid.cm-grid-2, .cm-members-list { grid-template-columns: 1fr; }
-            .cm-card { padding: 18px; }
+            .cm-grid { flex-direction: column; }
+            .cm-card { width: 100%; padding: 14px 16px; }
+            .cm-members-list { grid-template-columns: 1fr; }
             .cm-panel-top { flex-direction: column; align-items: flex-start; padding: 20px; }
             .cm-accordion summary { padding: 16px 20px; }
             .cm-accordion-content { padding: 20px; }
             .cm-committee-head { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; }
             .cm-committee-body { padding: 20px; }
             .cm-row { flex-direction: column; gap: 2px; padding: 16px 20px; }
-            .cm-notice { padding: 18px 20px; }
         }
         @media (prefers-reduced-motion: reduce) {
             .cm-card, .cm-index a, .cm-member, .cm-accordion summary { transition: none; }
@@ -442,12 +427,9 @@
                     <p>Academic leadership guiding the overall vision and strategic direction of the congress.</p>
                 </div>
             </div>
-            <div class="cm-grid cm-grid-2">
+            <div class="cm-grid">
                 <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">MR</div><div class="cm-info"><span class="cm-role">Honorary Chair</span><h3>Prof. Mehrez Romdhane</h3></div></article>
                 <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">LE</div><div class="cm-info"><span class="cm-role">Chair</span><h3>Prof. Lassaad El Mir</h3></div></article>
-            </div>
-            <p class="cm-sub">Co-Chairs</p>
-            <div class="cm-grid">
                 <article class="cm-card"><div class="cm-avatar" aria-hidden="true">IT</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Ismail Trabelsi</h3></div></article>
                 <article class="cm-card"><div class="cm-avatar" aria-hidden="true">AF</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Ali Fellah</h3></div></article>
                 <article class="cm-card"><div class="cm-avatar" aria-hidden="true">BM</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Besma Mellah</h3></div></article>
@@ -477,21 +459,28 @@
                 <div class="cm-panel-top">
                     <div>
                         <h3>Committee members</h3>
-                        <p>The people supporting the organization of the congress.</p>
+                        <p>Members supporting the organization and delivery of the congress.</p>
                     </div>
-                    <span class="cm-count">To be announced</span>
+                    <span class="cm-count">13 members</span>
                 </div>
                 <details class="cm-accordion">
                     <summary>Explore Organizing Committee Members</summary>
                     <div class="cm-accordion-content">
-                        <p>The list of organizing committee members, with their institutions, will be published here as appointments are confirmed.</p>
-                        <!--
-                          TO ADD MEMBERS: replace the paragraph above with:
-                          <div class="cm-members-list">
-                              <div class="cm-member"><h4>Dr. Member Name</h4><p>Institution · Country</p></div>
-                              ... one block per member ...
-                          </div>
-                        -->
+                        <div class="cm-members-list">
+                            <div class="cm-member"><h4>Dr. Ferid Ben Nasr</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Mohieddine Ben Salah</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Nafti Mohamed Bessadok</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Baha Chamam</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Mokhtar Chnib</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Mohsen Erouel</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Faouzi Ghribi</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Mouna Hamed</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Souha Harabi</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Sana Jmai</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Malek Madani</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Abdelmajid Saoud</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Salwa Yahia</h4><p>Tunisia</p></div>
+                        </div>
                     </div>
                 </details>
             </div>
@@ -529,30 +518,30 @@
                     <div class="cm-accordion-content">
                         <div class="cm-members-list">
                             <div class="cm-member"><h4>Prof. Sahbi Alaya</h4></div>
-                            <div class="cm-member"><h4>Prof. Kamel Khirouni</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>Prof. Zouhaier Ben Ayadi</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>Prof. Hassen Dahman</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>Prof. Zouhaier Mehrez</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>Prof. Chaker Bouzidi</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>Prof. Noureddine Bouguila</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>Prof. Mabrouk Zemzmi</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>Prof. Sami Guiza</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>A.P. Mourad Nouiri</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>A.P. Akrem Krichene</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>A.P. Fadhel El Kamel</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>A.P. Slah Mansouri</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>A.P. Ferid Mezdari</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>A.P. Nejib Ihzez</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>A.P. Salwa Bouadila</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>A.P. Nabil Ben Mansour</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4>Prof. Mohamed A. Lemine</h4><p>KSA</p></div>
-                            <div class="cm-member"><h4>Prof. Muslum Arici</h4><p>Turkey</p></div>
-                            <div class="cm-member"><h4>Prof. A. Bouloufa</h4><p>Algeria</p></div>
-                            <div class="cm-member"><h4>Prof. M. El Hadi Attia</h4><p>Algeria</p></div>
-                            <div class="cm-member"><h4>Prof. A. Nemamcha</h4><p>Algeria</p></div>
                             <div class="cm-member"><h4>Prof. A. M. Al-Kelsh</h4><p>Libya</p></div>
+                            <div class="cm-member"><h4>Prof. Muslum Arici</h4><p>Turkey</p></div>
+                            <div class="cm-member"><h4>Prof. M. El Hadi Attia</h4><p>Algeria</p></div>
+                            <div class="cm-member"><h4>Prof. Zouhaier Ben Ayadi</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Nabil Ben Mansour</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Salwa Bouadila</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Noureddine Bouguila</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. A. Bouloufa</h4><p>Algeria</p></div>
+                            <div class="cm-member"><h4>Prof. Chaker Bouzidi</h4><p>Tunisia</p></div>
                             <div class="cm-member"><h4>Prof. Juan C. Bruno</h4><p>Spain</p></div>
+                            <div class="cm-member"><h4>Prof. Hassen Dahman</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Fadhel El Kamel</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Sami Guiza</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Nejib Ihzez</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Kamel Khirouni</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Akrem Krichene</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Mohamed A. Lemine</h4><p>KSA</p></div>
+                            <div class="cm-member"><h4>A.P. Slah Mansouri</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Zouhaier Mehrez</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Ferid Mezdari</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. A. Nemamcha</h4><p>Algeria</p></div>
                             <div class="cm-member"><h4>Prof. Marco Noro</h4><p>Italy</p></div>
+                            <div class="cm-member"><h4>A.P. Mourad Nouiri</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Mabrouk Zemzmi</h4><p>Tunisia</p></div>
                         </div>
                     </div>
                 </details>
@@ -638,9 +627,6 @@
                 </div>
             </article>
 
-            <div class="cm-notice">
-                <p><strong>About reviewer names:</strong> The names of all reviewers who contributed to IEES 2027 will be added to this page at the end of the congress, once the review work is finished.</p>
-            </div>
         </div>
     </section>
 
