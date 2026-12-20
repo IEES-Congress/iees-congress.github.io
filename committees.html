@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#ffffff">
     <title>Congress Committees | IEES 2027</title>
-    <meta name="description" content="Meet the institutional supporters, congress leadership, organizing team, scientific committee and review committees of the Fifth International Congress on Energetic and Environmental Systems (IEES 2027).">
+    <meta name="description" content="Meet the people behind IEES 2027: institutional supporters, congress chairs, organizing committee, scientific committee and the review and publication committees of the Fifth International Congress on Energetic and Environmental Systems.">
     <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +65,6 @@
         .cm-section.cm-alt { background: var(--green-wash); }
         .cm-section .section-heading { margin-bottom: 36px; }
 
-        /* Intro + section index */
         .cm-intro { padding: 70px 0 56px; background: #fff; }
         .cm-intro .section-heading { margin-bottom: 28px; }
         .cm-index { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -82,8 +81,11 @@
         .cm-index a:hover { border-color: var(--green-700); background: var(--green-pale); color: var(--green-900); }
         .cm-index a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 
+        .cm-sub { margin: 36px 0 16px; color: var(--green-800); font-size: 1rem; font-weight: 800; }
+
         /* ---------- PERSON CARDS ---------- */
         .cm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        .cm-grid.cm-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .cm-card {
             display: flex;
             align-items: flex-start;
@@ -131,66 +133,133 @@
             letter-spacing: -.015em;
         }
         .cm-info p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+        .cm-info p.cm-position { color: var(--green-700); font-weight: 700; }
         .cm-tba { color: var(--muted) !important; font-style: italic; font-weight: 500 !important; }
-
-        /* Members panel (Organizing / Scientific) */
-        .cm-members {
-            margin-top: 22px;
-            padding: 26px 28px;
-            border: 1px dashed #B7DCCB;
-            border-radius: var(--radius);
-            background: rgba(255, 255, 255, .7);
+        .cm-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            color: var(--green-700);
+            font-size: .88rem;
+            font-weight: 800;
         }
-        .cm-members h3 { margin: 0 0 6px; color: var(--green-900); font-size: 1.1rem; }
-        .cm-members p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.7; }
-        .cm-members-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
-        .cm-member {
-            padding: 14px 16px;
-            border: 1px solid #E2EEE8;
-            border-radius: 10px;
-            background: #fff;
-        }
-        .cm-member h4 { margin: 0 0 3px; color: var(--green-900); font-size: .95rem; }
-        .cm-member p { font-size: .84rem; }
+        .cm-link span { color: var(--orange); }
+        .cm-link:hover { color: var(--green-900); }
 
-        /* Editorial & Technical Review committees */
-        .cm-review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-        .cm-review {
-            display: flex;
-            flex-direction: column;
+        /* ---------- MEMBERS PANEL WITH "EXPLORE" BUTTON ---------- */
+        .cm-panel {
+            margin-top: 24px;
             overflow: hidden;
             border: 1px solid var(--line);
             border-radius: var(--radius);
             background: #fff;
             box-shadow: var(--shadow);
         }
-        .cm-review-top { padding: 26px 26px 22px; }
+        .cm-panel-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 24px 28px;
+        }
+        .cm-panel-top h3 { margin: 0 0 4px; color: var(--green-900); font-size: 1.2rem; }
+        .cm-panel-top p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.6; }
+        .cm-count {
+            flex: 0 0 auto;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--green-pale);
+            color: var(--green-800);
+            font-size: .82rem;
+            font-weight: 800;
+        }
+        .cm-accordion summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 28px;
+            background: linear-gradient(110deg, var(--green-900), var(--green-700));
+            color: #fff;
+            font-size: .98rem;
+            font-weight: 800;
+            cursor: pointer;
+            list-style: none;
+            transition: filter .25s ease;
+        }
+        .cm-accordion summary::-webkit-details-marker { display: none; }
+        .cm-accordion summary:hover { filter: brightness(1.08); }
+        .cm-accordion summary::after { content: "+"; font-size: 1.5rem; line-height: 1; font-weight: 400; }
+        .cm-accordion[open] summary::after { content: "−"; }
+        .cm-accordion summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+        .cm-accordion-content { padding: 26px 28px 28px; }
+        .cm-accordion-content > p { margin: 0; color: var(--muted); font-size: .96rem; line-height: 1.7; }
+
+        .cm-members-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .cm-member {
+            position: relative;
+            padding: 14px 16px 14px 20px;
+            border: 1px solid #E2EEE8;
+            border-radius: 10px;
+            background: #FBFEFC;
+            transition: border-color .25s ease, background .25s ease;
+        }
+        .cm-member:hover { border-color: #A7D7C1; background: var(--green-wash); }
+        .cm-member::before {
+            content: "";
+            position: absolute;
+            top: 14px;
+            bottom: 14px;
+            left: 0;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: var(--green);
+        }
+        .cm-member h4 { margin: 0 0 2px; color: var(--green-900); font-size: .96rem; line-height: 1.4; }
+        .cm-member p { margin: 0; color: var(--muted); font-size: .85rem; }
+
+        /* ---------- EDITORIAL & TECHNICAL REVIEW ---------- */
+        .cm-committee {
+            margin-bottom: 24px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: #fff;
+            box-shadow: var(--shadow);
+        }
+        .cm-committee-head {
+            display: grid;
+            grid-template-columns: 52px minmax(0, 1fr);
+            gap: 20px;
+            padding: 28px 30px;
+            border-bottom: 1px solid var(--line);
+            background: linear-gradient(105deg, #fff 0%, var(--green-wash) 100%);
+        }
         .cm-badge {
             display: grid;
-            width: 48px;
-            height: 48px;
+            width: 52px;
+            height: 52px;
             place-items: center;
-            margin-bottom: 18px;
-            border-radius: 13px;
+            border-radius: 14px;
             background: linear-gradient(155deg, var(--green-700), var(--green-950));
             color: #fff;
             font-family: "Manrope", sans-serif;
-            font-size: .95rem;
+            font-size: 1rem;
             font-weight: 800;
         }
-        .cm-review h3 { margin: 0 0 8px; color: var(--green-900); font-size: 1.2rem; letter-spacing: -.015em; }
-        .cm-review-top p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.7; }
-        .cm-review-rows { margin-top: auto; border-top: 1px solid var(--line); }
-        .cm-row { padding: 15px 26px; }
-        .cm-row + .cm-row { border-top: 1px solid var(--line); }
-        .cm-row small { display: block; margin-bottom: 2px; color: var(--green-700); font-size: .8rem; font-weight: 800; }
-        .cm-row span { color: var(--muted); font-size: .92rem; line-height: 1.55; }
+        .cm-committee-head h3 { margin: 0 0 6px; color: var(--green-900); font-size: 1.3rem; letter-spacing: -.02em; }
+        .cm-committee-head p { margin: 0; color: var(--muted); font-size: .98rem; line-height: 1.7; }
+        .cm-committee-body { padding: 24px 30px 28px; }
+        .cm-committee-body h4 { margin: 0 0 14px; color: var(--green-800); font-size: .95rem; font-weight: 800; }
+        .cm-committee .cm-card { background: var(--green-wash); box-shadow: none; }
+        .cm-committee .cm-card:hover { background: #fff; }
+        .cm-row { display: flex; align-items: baseline; gap: 14px; padding: 18px 30px; border-bottom: 1px solid var(--line); }
+        .cm-row small { flex: 0 0 110px; color: var(--green-700); font-size: .85rem; font-weight: 800; }
+        .cm-row span { color: var(--muted); font-size: .96rem; }
 
         .cm-notice {
-            display: flex;
-            gap: 16px;
-            align-items: flex-start;
-            margin-top: 26px;
+            margin-top: 8px;
             padding: 22px 26px;
             border: 1px solid #F2D9BE;
             border-left: 4px solid var(--orange);
@@ -202,20 +271,23 @@
 
         /* ---------- RESPONSIVE ---------- */
         @media (max-width: 1020px) {
-            .cm-grid, .cm-review-grid, .cm-members-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .cm-grid, .cm-members-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 680px) {
             .cm-section { padding: 52px 0; }
             .cm-intro { padding: 48px 0 40px; }
-            .cm-grid, .cm-review-grid, .cm-members-list { grid-template-columns: 1fr; }
+            .cm-grid, .cm-grid.cm-grid-2, .cm-members-list { grid-template-columns: 1fr; }
             .cm-card { padding: 18px; }
-            .cm-members { padding: 20px; }
-            .cm-review-top { padding: 22px 20px 18px; }
-            .cm-row { padding: 14px 20px; }
+            .cm-panel-top { flex-direction: column; align-items: flex-start; padding: 20px; }
+            .cm-accordion summary { padding: 16px 20px; }
+            .cm-accordion-content { padding: 20px; }
+            .cm-committee-head { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; }
+            .cm-committee-body { padding: 20px; }
+            .cm-row { flex-direction: column; gap: 2px; padding: 16px 20px; }
             .cm-notice { padding: 18px 20px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .cm-card, .cm-index a { transition: none; }
+            .cm-card, .cm-index a, .cm-member, .cm-accordion summary { transition: none; }
         }
     </style>
 </head>
@@ -304,7 +376,7 @@
             <div class="section-heading section-heading-split">
                 <div>
                     <p class="section-kicker">Organization</p>
-                    <h2 id="committees-title">Scientific leadership and <span class="heading-green">institutional support</span></h2>
+                    <h2 id="committees-title">People behind <span class="heading-green">IEES 2027</span></h2>
                 </div>
                 <div class="section-heading-aside">
                     <p>IEES 2027 brings together academic leaders, researchers and professionals whose expertise supports the congress programme and its scientific activities.</p>
@@ -333,11 +405,27 @@
                 </div>
             </div>
             <div class="cm-grid">
-                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">MR</div><div class="cm-info"><span class="cm-role">Honorary Chair</span><h3>Prof. Mehrez Romdhane</h3><p>University of Gabès · Tunisia</p></div></article>
-                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">AJ</div><div class="cm-info"><span class="cm-role">General Chair</span><h3>Prof. Abdelmajid Jemni</h3><p>University of Monastir · Tunisia</p></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">MA</div><div class="cm-info"><span class="cm-role">General Co-Chair</span><h3>Prof. Mohamed Slim Abbes</h3><p>University of Sfax · Tunisia</p></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">AB</div><div class="cm-info"><span class="cm-role">General Co-Chair</span><h3>Prof. Ahmed Bellaji</h3><p>University of Monastir · Tunisia</p></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">HM</div><div class="cm-info"><span class="cm-role">General Co-Chair</span><h3>Prof. Hatem Mhiri</h3><p>University of Monastir · Tunisia</p></div></article>
+                <article class="cm-card is-lead">
+                    <div class="cm-avatar" aria-hidden="true">MR</div>
+                    <div class="cm-info">
+                        <h3>Prof. Mehrez Romdhane</h3>
+                        <p class="cm-position">President of the University of Gabès</p>
+                    </div>
+                </article>
+                <article class="cm-card">
+                    <div class="cm-avatar" aria-hidden="true">KK</div>
+                    <div class="cm-info">
+                        <h3>Prof. Kamel Khirouni</h3>
+                        <p class="cm-position">Director of the Doctoral School</p>
+                    </div>
+                </article>
+                <article class="cm-card">
+                    <div class="cm-avatar" aria-hidden="true">HD</div>
+                    <div class="cm-info">
+                        <h3>Prof. Hassen Dahmen</h3>
+                        <p class="cm-position">Director of the Doctoral School SIS</p>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
@@ -354,13 +442,15 @@
                     <p>Academic leadership guiding the overall vision and strategic direction of the congress.</p>
                 </div>
             </div>
+            <div class="cm-grid cm-grid-2">
+                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">MR</div><div class="cm-info"><span class="cm-role">Honorary Chair</span><h3>Prof. Mehrez Romdhane</h3></div></article>
+                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">LE</div><div class="cm-info"><span class="cm-role">Chair</span><h3>Prof. Lassaad El Mir</h3></div></article>
+            </div>
+            <p class="cm-sub">Co-Chairs</p>
             <div class="cm-grid">
-                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">MR</div><div class="cm-info"><span class="cm-role">Honorary Chair</span><h3>Prof. Mehrez Romdhane</h3><p>University of Gabès · Tunisia</p></div></article>
-                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">AJ</div><div class="cm-info"><span class="cm-role">General Chair</span><h3>Prof. Abdelmajid Jemni</h3><p>University of Monastir · Tunisia</p></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">MA</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Mohamed Slim Abbes</h3><p>University of Sfax · Tunisia</p></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">AB</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Ahmed Bellaji</h3><p>University of Monastir · Tunisia</p></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">HM</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Hatem Mhiri</h3><p>University of Monastir · Tunisia</p></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">MC</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Mouldi Chrigui</h3><p>National Engineering School of Gabès · Tunisia</p></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">IT</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Ismail Trabelsi</h3></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">AF</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Ali Fellah</h3></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">BM</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Besma Mellah</h3></div></article>
             </div>
         </div>
     </section>
@@ -378,17 +468,32 @@
                 </div>
             </div>
             <div class="cm-grid">
-                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">KS</div><div class="cm-info"><span class="cm-role">Chair</span><h3>Dr. Khaled Souaissa</h3><p>National Engineering School of Gabès · University of Gabès, Tunisia</p></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">HN</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Dr. Hanen Nouri</h3><p>National Engineering School of Gabès · University of Gabès, Tunisia</p></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">RS</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Dr. Rafaa Saaidia</h3><p>University of Gafsa · Tunisia</p></div></article>
+                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">NH</div><div class="cm-info"><span class="cm-role">Chair</span><h3>Dr. Noureddine Hamdi</h3></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">MB</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Dr. Mohamed Shili Bouhdima</h3></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">YB</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Dr. Yasmina Boukhchana</h3></div></article>
             </div>
-            <div class="cm-members">
-                <h3>Committee members</h3>
-                <p>The list of organizing committee members, with their institutions, will be published here as appointments are confirmed.</p>
-                <!--
-                  TO ADD MEMBERS: copy the block below inside a <div class="cm-members-list"> placed under the paragraph above.
-                  <div class="cm-member"><h4>Dr. Member Name</h4><p>Institution · Country</p></div>
-                -->
+
+            <div class="cm-panel">
+                <div class="cm-panel-top">
+                    <div>
+                        <h3>Committee members</h3>
+                        <p>The people supporting the organization of the congress.</p>
+                    </div>
+                    <span class="cm-count">To be announced</span>
+                </div>
+                <details class="cm-accordion">
+                    <summary>Explore Organizing Committee Members</summary>
+                    <div class="cm-accordion-content">
+                        <p>The list of organizing committee members, with their institutions, will be published here as appointments are confirmed.</p>
+                        <!--
+                          TO ADD MEMBERS: replace the paragraph above with:
+                          <div class="cm-members-list">
+                              <div class="cm-member"><h4>Dr. Member Name</h4><p>Institution · Country</p></div>
+                              ... one block per member ...
+                          </div>
+                        -->
+                    </div>
+                </details>
             </div>
         </div>
     </section>
@@ -406,17 +511,51 @@
                 </div>
             </div>
             <div class="cm-grid">
-                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Chair</span><h3 class="cm-tba">To be announced</h3><p>Institution · Country</p></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3 class="cm-tba">To be announced</h3><p>Institution · Country</p></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3 class="cm-tba">To be announced</h3><p>Institution · Country</p></div></article>
+                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Chair</span><h3 class="cm-tba">To be announced</h3></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3 class="cm-tba">To be announced</h3></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3 class="cm-tba">To be announced</h3></div></article>
             </div>
-            <div class="cm-members">
-                <h3>International scientific committee members</h3>
-                <p>Researchers and academic experts contributing to the congress tracks will be listed here as their participation is confirmed.</p>
-                <!--
-                  TO ADD MEMBERS: copy the block below inside a <div class="cm-members-list"> placed under the paragraph above.
-                  <div class="cm-member"><h4>Prof. Member Name</h4><p>Institution · Country</p></div>
-                -->
+
+            <div class="cm-panel">
+                <div class="cm-panel-top">
+                    <div>
+                        <h3>International Scientific Committee</h3>
+                        <p>Researchers and academic experts from Tunisia and abroad contributing to the congress tracks.</p>
+                    </div>
+                    <span class="cm-count">25 members</span>
+                </div>
+                <details class="cm-accordion">
+                    <summary>Explore Scientific Committee Members</summary>
+                    <div class="cm-accordion-content">
+                        <div class="cm-members-list">
+                            <div class="cm-member"><h4>Prof. Sahbi Alaya</h4></div>
+                            <div class="cm-member"><h4>Prof. Kamel Khirouni</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Zouhaier Ben Ayadi</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Hassen Dahman</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Zouhaier Mehrez</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Chaker Bouzidi</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Noureddine Bouguila</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Mabrouk Zemzmi</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Sami Guiza</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Mourad Nouiri</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Akrem Krichene</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Fadhel El Kamel</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Slah Mansouri</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Ferid Mezdari</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Nejib Ihzez</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Salwa Bouadila</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Nabil Ben Mansour</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Mohamed A. Lemine</h4><p>KSA</p></div>
+                            <div class="cm-member"><h4>Prof. Muslum Arici</h4><p>Turkey</p></div>
+                            <div class="cm-member"><h4>Prof. A. Bouloufa</h4><p>Algeria</p></div>
+                            <div class="cm-member"><h4>Prof. M. El Hadi Attia</h4><p>Algeria</p></div>
+                            <div class="cm-member"><h4>Prof. A. Nemamcha</h4><p>Algeria</p></div>
+                            <div class="cm-member"><h4>Prof. A. M. Al-Kelsh</h4><p>Libya</p></div>
+                            <div class="cm-member"><h4>Prof. Juan C. Bruno</h4><p>Spain</p></div>
+                            <div class="cm-member"><h4>Prof. Marco Noro</h4><p>Italy</p></div>
+                        </div>
+                    </div>
+                </details>
             </div>
         </div>
     </section>
@@ -430,47 +569,74 @@
                     <h2 id="edit-title">Editorial and <span class="heading-green">technical review</span></h2>
                 </div>
                 <div class="section-heading-aside">
-                    <p>Three dedicated committees coordinate the technical programme, the peer-review process and the publication of accepted contributions.</p>
+                    <p>Two dedicated committees coordinate the peer-review process and the publication of accepted contributions.</p>
                 </div>
             </div>
 
-            <div class="cm-review-grid">
-                <article class="cm-review">
-                    <div class="cm-review-top">
-                        <div class="cm-badge" aria-hidden="true">TP</div>
-                        <h3>Technical Programme Committee</h3>
-                        <p>Coordinates the thematic tracks, technical sessions, session chairs and the overall scientific programme.</p>
-                    </div>
-                    <div class="cm-review-rows">
-                        <div class="cm-row"><small>Chair</small><span class="cm-tba">To be announced</span></div>
-                        <div class="cm-row"><small>Members</small><span>Listed once appointments are confirmed.</span></div>
-                    </div>
-                </article>
-
-                <article class="cm-review">
-                    <div class="cm-review-top">
-                        <div class="cm-badge" aria-hidden="true">PR</div>
+            <!-- PEER REVIEW -->
+            <article class="cm-committee">
+                <div class="cm-committee-head">
+                    <div class="cm-badge" aria-hidden="true">PR</div>
+                    <div>
                         <h3>Peer Review Committee</h3>
                         <p>Coordinates reviewer assignments, evaluation procedures, review follow-up and the consistency of assessment.</p>
                     </div>
-                    <div class="cm-review-rows">
-                        <div class="cm-row"><small>Coordinator</small><span class="cm-tba">To be announced</span></div>
-                        <div class="cm-row"><small>Reviewers</small><span>Names will be added at the end of the congress.</span></div>
+                </div>
+                <div class="cm-row"><small>Coordinator</small><span class="cm-tba">To be announced</span></div>
+                <details class="cm-accordion">
+                    <summary>Explore Reviewers</summary>
+                    <div class="cm-accordion-content">
+                        <p>The names of all reviewers will be added here at the end of the congress.</p>
                     </div>
-                </article>
+                </details>
+            </article>
 
-                <article class="cm-review">
-                    <div class="cm-review-top">
-                        <div class="cm-badge" aria-hidden="true">PB</div>
+            <!-- PUBLICATIONS -->
+            <article class="cm-committee">
+                <div class="cm-committee-head">
+                    <div class="cm-badge" aria-hidden="true">PB</div>
+                    <div>
                         <h3>Publications Committee</h3>
-                        <p>Coordinates the preparation of the proceedings, author instructions and communication with publication partners.</p>
+                        <p>Coordinates the preparation of the proceedings, author instructions and communication with publication partners. Its members are editors-in-chief of the partner journals.</p>
                     </div>
-                    <div class="cm-review-rows">
-                        <div class="cm-row"><small>Chair</small><span class="cm-tba">To be announced</span></div>
-                        <div class="cm-row"><small>Members</small><span>Listed once appointments are confirmed.</span></div>
+                </div>
+                <div class="cm-committee-body">
+                    <h4>Editors-in-Chief</h4>
+                    <!--
+                      UPDATE EACH CARD BELOW: replace "Editor name", "Journal name" and the # in href with the real link.
+                      To add another editor, copy one whole <article class="cm-card"> block.
+                    -->
+                    <div class="cm-grid">
+                        <article class="cm-card">
+                            <div class="cm-avatar" aria-hidden="true">EC</div>
+                            <div class="cm-info">
+                                <span class="cm-role">Editor-in-Chief</span>
+                                <h3 class="cm-tba">Editor name</h3>
+                                <p>Journal name</p>
+                                <a href="#" class="cm-link" target="_blank" rel="noopener noreferrer">Visit the journal <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+                        <article class="cm-card">
+                            <div class="cm-avatar" aria-hidden="true">EC</div>
+                            <div class="cm-info">
+                                <span class="cm-role">Editor-in-Chief</span>
+                                <h3 class="cm-tba">Editor name</h3>
+                                <p>Journal name</p>
+                                <a href="#" class="cm-link" target="_blank" rel="noopener noreferrer">Visit the journal <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+                        <article class="cm-card">
+                            <div class="cm-avatar" aria-hidden="true">EC</div>
+                            <div class="cm-info">
+                                <span class="cm-role">Editor-in-Chief</span>
+                                <h3 class="cm-tba">Editor name</h3>
+                                <p>Journal name</p>
+                                <a href="#" class="cm-link" target="_blank" rel="noopener noreferrer">Visit the journal <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
                     </div>
-                </article>
-            </div>
+                </div>
+            </article>
 
             <div class="cm-notice">
                 <p><strong>About reviewer names:</strong> The names of all reviewers who contributed to IEES 2027 will be added to this page at the end of the congress, once the review work is finished.</p>
