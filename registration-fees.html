@@ -1,1984 +1,620 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="theme-color" content="#ffffff">
     <title>Registration Fees and Payment | IEES 2027</title>
-    <meta name="description" content="Registration fees, accommodation packages, reduced rates and payment information for the Fifth International Congress on Energetic and Environmental Systems (IEES 2027).">
-
+    <meta name="description" content="Registration fees, accommodation packages and payment information for the Fifth International Congress on Energetic and Environmental Systems (IEES 2027), 01–03 June 2027, Monastir, Tunisia.">
     <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* ==========================================
+        /* ==========================================================
            IEES 2027 — REGISTRATION FEES AND PAYMENT
-           Shared site header, footer and global CSS.
-        ========================================== */
+           Uses the site's design tokens from style.css
+        ========================================================== */
 
         :root {
-            --reg-green: #1CB08F;
-            --reg-dark: #064E3B;
-            --reg-deep: #065F46;
-            --reg-soft: #ECFDF5;
-            --reg-orange: #EA580C;
-            --reg-orange-soft: #FFF7ED;
-            --reg-bg: #F4FBF8;
-            --reg-border: #D1E7DD;
-            --reg-text: #0F2922;
-            --reg-muted: #4B6B60;
+            --emerald-100: #d1fae5;
+            --emerald-700: #047857;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
-        .registration-page {
-            min-height: 100vh;
-            background: var(--reg-bg);
-            color: var(--reg-text);
-        }
-
-        /* HERO — translucent emerald overlay matching CFP */
-        .registration-hero {
-            position: relative;
-            isolation: isolate;
-            overflow: hidden;
-            padding: 82px 20px 88px;
+        /* ---------- HERO (same design and size as the other inner pages) ---------- */
+        .fees-hero {
+            background-color: var(--emerald-700);
+            background-image:
+                linear-gradient(135deg, rgba(5, 150, 105, 0.45), rgba(4, 120, 87, 0.62)),
+                url('iees-2027-hero-background.webp.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 85px 20px;
             text-align: center;
-            color: #fff;
-            background:
-                linear-gradient(
-                    135deg,
-                    rgba(6, 95, 70, .72),
-                    rgba(28, 176, 143, .55)
-                ),
-                url('iees-2027-hero-background.webp.jpg')
-                center/cover no-repeat;
-            text-shadow: 0 2px 8px rgba(0,0,0,.30);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
         }
-
-        .registration-hero .eyebrow {
-            display: block;
-            width: 100%;
-            margin: 0 auto 15px;
-            text-align: center;
-            color: #D1FAE5;
+        .fees-hero .eyebrow {
+            color: var(--emerald-100);
             font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 2.6px;
+            letter-spacing: 3px;
             text-transform: uppercase;
+            margin-bottom: 16px;
+            font-weight: 700;
         }
-
-        .registration-hero h1 {
-            margin: 0 0 16px;
-            color: #fff;
+        .fees-hero h1 {
+            color: #ffffff;
             font-size: clamp(34px, 5vw, 48px);
-            line-height: 1.15;
+            margin: 0 0 16px;
         }
-
-        .registration-hero p {
-            max-width: 790px;
+        .fees-hero p {
+            max-width: 760px;
             margin: 0 auto;
-            color: #F0FDF4;
-            font-size: 17px;
+            color: #f0fdf4;
             line-height: 1.8;
+            font-size: 17px;
+        }
+        @media (max-width: 600px) {
+            .fees-hero { padding: 60px 20px; }
         }
 
-        .registration-container {
-            width: min(1120px, calc(100% - 40px));
-            margin: 0 auto;
-            padding: 54px 0 76px;
-        }
+        /* ---------- SECTIONS ---------- */
+        .fe-section { padding: 72px 0; scroll-margin-top: 90px; background: var(--green-wash); }
+        .fe-section.fe-alt { background: #fff; }
+        .fe-section .section-heading { margin-bottom: 30px; }
+        .fe-section .venue-facts { margin: 0 0 34px; }
+        .fe-sub { margin: 38px 0 6px; color: var(--green-900); font-size: 1.2rem; letter-spacing: -.015em; }
+        .fe-sub:first-of-type { margin-top: 0; }
+        .fe-hint { margin: 0 0 14px; color: var(--muted); font-size: .95rem; line-height: 1.65; }
 
-        .reg-intro,
-        .reg-panel {
-            background: #fff;
-            border: 1px solid var(--reg-border);
-            border-radius: 13px;
-            box-shadow: 0 10px 28px rgba(5,150,105,.055);
-        }
-
-        .reg-intro {
-            margin-bottom: 38px;
-            padding: 29px 32px;
-            border-left: 5px solid var(--reg-green);
-        }
-
-        .reg-kicker {
-            display: inline-block;
-            margin-bottom: 10px;
-            color: var(--reg-deep);
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-        }
-
-        .reg-intro h2,
-        .reg-section-heading h2 {
-            margin: 0 0 10px;
-            color: var(--reg-dark);
-            font-size: clamp(23px, 3vw, 29px);
-        }
-
-        .reg-intro p,
-        .reg-section-heading p {
-            max-width: 930px;
-            margin: 0;
-            color: var(--reg-muted);
-            font-size: 15px;
-            line-height: 1.85;
-        }
-
-        .reg-section {
-            margin-top: 48px;
-        }
-
-        .reg-section-heading {
-            margin-bottom: 22px;
-        }
-
-        .reg-section-heading p {
-            margin-top: 7px;
-        }
-
-        .subheading {
-            margin: 30px 0 13px;
-            color: var(--reg-dark);
-            font-size: 19px;
-        }
-
-        /* Participation cards */
-        .mode-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-            margin-bottom: 30px;
-        }
-
-        .mode-card {
-            position: relative;
-            overflow: hidden;
-            padding: 24px 25px;
-            background: #fff;
-            border: 1px solid var(--reg-border);
-            border-radius: 12px;
-            box-shadow: 0 7px 22px rgba(5,150,105,.045);
-        }
-
-        .mode-card::before {
-            content: "";
-            position: absolute;
-            inset: 0 auto 0 0;
-            width: 4px;
-            background: var(--reg-green);
-        }
-
-        .mode-card.online::before {
-            background: var(--reg-orange);
-        }
-
-        .mode-card h3 {
-            margin: 0 0 8px;
-            color: var(--reg-dark);
-            font-size: 19px;
-        }
-
-        .mode-card p {
-            margin: 0;
-            color: var(--reg-muted);
-            font-size: 14px;
-            line-height: 1.75;
-        }
-
-        .mode-label {
-            display: inline-block;
-            margin-bottom: 12px;
-            padding: 5px 10px;
-            border-radius: 999px;
-            background: var(--reg-soft);
-            color: var(--reg-deep);
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: .7px;
-            text-transform: uppercase;
-        }
-
-        .online .mode-label {
-            background: var(--reg-orange-soft);
-            color: var(--reg-orange);
-        }
-
-        /* Registration tables */
-        .table-wrap {
+        /* ---------- FEE TABLES ---------- */
+        .fe-table-wrap {
             overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
             background: #fff;
-            border: 1px solid var(--reg-border);
-            border-radius: 12px;
-            box-shadow: 0 7px 22px rgba(5,150,105,.045);
+            box-shadow: var(--shadow);
         }
-
-        .fees-table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 620px;
-        }
-
-        .fees-table th,
-        .fees-table td {
-            padding: 16px 17px;
-            border-bottom: 1px solid #E7F1EB;
-            text-align: left;
-            vertical-align: middle;
-        }
-
-        .fees-table thead th {
-            background: #EAF8F1;
-            color: var(--reg-dark);
-            font-size: 12px;
-            font-weight: 900;
-            letter-spacing: .45px;
-        }
-
-        .fees-table tbody th {
-            width: 38%;
-            color: var(--reg-dark);
-            font-size: 14px;
+        .fe-table { width: 100%; min-width: 620px; border-collapse: collapse; }
+        .fe-table th, .fe-table td { padding: 17px 20px; border-bottom: 1px solid #E3EFE9; text-align: center; vertical-align: middle; }
+        .fe-table thead th {
+            background: linear-gradient(110deg, var(--green-900), var(--green-700));
+            color: #fff;
+            font-size: .9rem;
             font-weight: 800;
+            border-bottom: 1px solid rgba(255, 255, 255, .18);
         }
+        .fe-table thead tr:nth-child(2) th { background: var(--green-700); font-size: .86rem; font-weight: 700; }
+        .fe-table th:first-child, .fe-table td:first-child { text-align: left; }
+        .fe-table tbody th { color: var(--green-900); font-size: .98rem; font-weight: 700; }
+        .fe-table tbody tr:nth-child(even) { background: var(--green-wash); }
+        .fe-table tbody tr:last-child th, .fe-table tbody tr:last-child td { border-bottom: 0; }
+        .fe-table tbody tr:hover { background: var(--green-pale); }
+        .fe-price { color: var(--green-800); font-family: "Manrope", sans-serif; font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; }
+        .fe-price small { margin-left: 3px; color: var(--muted); font-family: "Inter", sans-serif; font-size: .82rem; font-weight: 700; }
+        .fe-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #FBEEDD; color: #A8611F; font-size: .86rem; font-weight: 800; }
+        .fe-table td.is-wide { background: rgba(255, 255, 255, .55); }
 
-        .fees-table td {
-            color: var(--reg-muted);
-            font-size: 14px;
-        }
-
-        .fees-table tr:last-child th,
-        .fees-table tr:last-child td {
-            border-bottom: 0;
-        }
-
-        .fee-placeholder {
-            display: inline-block;
-            padding: 6px 10px;
-            border-radius: 6px;
-            background: #F3F7F5;
-            color: #557166;
-            font-size: 12px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        .table-note {
-            margin: 12px 2px 0;
-            color: var(--reg-muted);
-            font-size: 13px;
-            line-height: 1.7;
-        }
-
-        /* Reduced rates */
-        .discount-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-        }
-
-        .discount-card {
-            padding: 22px 23px;
-            background: #fff;
-            border: 1px solid var(--reg-border);
-            border-radius: 11px;
-        }
-
-        .discount-card h3 {
-            margin: 0 0 8px;
-            color: var(--reg-dark);
-            font-size: 17px;
-        }
-
-        .discount-card p {
-            margin: 0;
-            color: var(--reg-muted);
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        .discount-tag {
-            display: inline-block;
-            margin-bottom: 11px;
-            padding: 5px 9px;
-            border-radius: 999px;
-            background: var(--reg-orange-soft);
-            color: var(--reg-orange);
-            font-size: 10px;
-            font-weight: 900;
-            letter-spacing: .7px;
-            text-transform: uppercase;
-        }
-
-        /* Included items */
-        .included-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px 20px;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .included-grid li {
+        /* ---------- INCLUDED + CONDITIONS ---------- */
+        .fe-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .fe-box {
             position: relative;
-            padding: 12px 14px 12px 40px;
-            background: #FBFEFC;
-            border: 1px solid #E3F0E9;
-            border-radius: 8px;
-            color: #294A3E;
-            font-size: 14px;
+            padding: 24px 26px 24px 30px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: #fff;
+            box-shadow: var(--shadow);
+        }
+        .fe-box::before { content: ""; position: absolute; top: 20px; bottom: 20px; left: 0; width: 4px; border-radius: 0 4px 4px 0; background: var(--green); }
+        .fe-box.is-orange::before { background: var(--orange); }
+        .fe-box h3 { margin: 0 0 8px; color: var(--green-900); font-size: 1.15rem; }
+        .fe-box p { margin: 0; color: var(--muted); font-size: .96rem; line-height: 1.7; }
+
+        .fe-checks { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+        .fe-checks li {
+            position: relative;
+            padding: 14px 18px 14px 48px;
+            border: 1px solid #E2EEE8;
+            border-radius: 10px;
+            background: #fff;
+            color: #254A3D;
+            font-size: .96rem;
             line-height: 1.65;
         }
-
-        .included-grid li::before {
-            content: "✓";
+        .fe-checks li::before {
+            content: "";
             position: absolute;
-            left: 14px;
-            top: 11px;
-            color: var(--reg-green);
-            font-weight: 900;
-            font-size: 16px;
+            top: 17px;
+            left: 18px;
+            width: 14px;
+            height: 8px;
+            border-left: 2.5px solid var(--green);
+            border-bottom: 2.5px solid var(--green);
+            transform: rotate(-45deg);
         }
 
-        /* Notices */
-        .reg-notice {
-            margin-top: 22px;
-            padding: 20px 23px;
-            border: 1px solid #B7E4D2;
-            border-left: 5px solid var(--reg-green);
-            border-radius: 10px;
-            background: #F0FBF5;
-            color: #315B4A;
-            font-size: 14px;
-            line-height: 1.8;
-        }
+        /* ---------- PAYMENT ---------- */
+        .fe-pay { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+        .fe-pay-card { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+        .fe-pay-label { display: inline-block; margin-bottom: 12px; padding: 3px 12px; border-radius: 999px; background: var(--green-pale); color: var(--green-800); font-size: .8rem; font-weight: 800; }
+        .fe-pay-label.is-orange { background: #FBEEDD; color: #A8611F; }
+        .fe-pay-card h3 { margin: 0 0 8px; color: var(--green-900); font-size: 1.3rem; letter-spacing: -.02em; }
+        .fe-pay-card > p { margin: 0 0 18px; color: var(--muted); font-size: .96rem; line-height: 1.7; }
 
-        .reg-notice strong {
-            color: var(--reg-dark);
-        }
-
-        .publication-notice {
-            border-color: #F5D4B8;
-            border-left-color: var(--reg-orange);
-            background: #FFFAF5;
-        }
-
-        .publication-notice strong {
-            color: #9A3412;
-        }
-
-        /* Accommodation and information cards */
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 15px;
-        }
-
-        .info-card {
-            padding: 21px 20px;
+        .fe-details { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--green-wash); }
+        .fe-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 16px; border-bottom: 1px solid #DCEBE3; }
+        .fe-row:last-child { border-bottom: 0; }
+        .fe-row dt { color: var(--green-700); font-size: .85rem; font-weight: 800; }
+        .fe-row dd { margin: 0; color: var(--ink); font-size: .93rem; line-height: 1.5; overflow-wrap: anywhere; }
+        .fe-copy {
+            padding: 5px 12px;
+            border: 1px solid #A7D7C1;
+            border-radius: 999px;
             background: #fff;
-            border: 1px solid var(--reg-border);
-            border-radius: 10px;
-        }
-
-        .info-card h3 {
-            margin: 0 0 8px;
-            color: var(--reg-dark);
-            font-size: 16px;
-        }
-
-        .info-card p {
-            margin: 0;
-            color: var(--reg-muted);
-            font-size: 13px;
-            line-height: 1.75;
-        }
-
-        /* Payment cards */
-        .payment-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-            margin-bottom: 24px;
-        }
-
-        .payment-card {
-            padding: 24px;
-            background: #fff;
-            border: 1px solid var(--reg-border);
-            border-radius: 12px;
-        }
-
-        .payment-card h3 {
-            margin: 0 0 12px;
-            color: var(--reg-dark);
-            font-size: 19px;
-        }
-
-        .payment-card p,
-        .payment-card li {
-            color: var(--reg-muted);
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        .payment-card ul {
-            padding-left: 20px;
-            margin-bottom: 0;
-        }
-
-        .bank-details {
-            margin-top: 18px;
-            padding: 20px;
-            background: #F4FBF8;
-            border: 1px solid var(--reg-border);
-            border-radius: 9px;
-        }
-
-        .bank-details h4 {
-            margin: 0 0 14px;
-            color: var(--reg-dark);
-            font-size: 16px;
-        }
-
-        .bank-details table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .bank-details td {
-            padding: 9px 7px;
-            border-bottom: 1px solid #DDECE4;
-            font-size: 13px;
-            line-height: 1.6;
-            overflow-wrap: anywhere;
-        }
-
-        .bank-details td:first-child {
-            width: 38%;
-            color: var(--reg-dark);
-            font-weight: 800;
-        }
-
-        .bank-details tr:last-child td {
-            border-bottom: 0;
-        }
-
-        .payment-highlight {
-            margin-top: 18px;
-            padding: 16px 19px;
-            background: #FFF7ED;
-            border-left: 4px solid var(--reg-orange);
-            border-radius: 8px;
-            color: #7C3A16;
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        /* Tunisian payment order form */
-        .order-form {
-            margin-top: 30px;
-            padding: 28px;
-            background: #fff;
-            border: 1px solid var(--reg-border);
-            border-radius: 12px;
-        }
-
-        .order-form h3 {
-            margin: 0 0 8px;
-            color: var(--reg-dark);
-        }
-
-        .order-form-intro {
-            margin-bottom: 22px;
-            color: var(--reg-muted);
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-        .order-form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-        }
-
-        .order-field {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .order-field.full {
-            grid-column: 1 / -1;
-        }
-
-        .order-field label {
-            color: var(--reg-dark);
-            font-size: 13px;
-            font-weight: 800;
-        }
-
-        .order-field input,
-        .order-field select,
-        .order-field textarea {
-            width: 100%;
-            padding: 11px 12px;
-            border: 1px solid #C9DDD2;
-            border-radius: 6px;
-            background: #fff;
-            color: var(--reg-text);
+            color: var(--green-800);
             font: inherit;
-            font-size: 14px;
-        }
-
-        .order-field textarea {
-            min-height: 75px;
-            resize: vertical;
-        }
-
-        .order-form-note {
-            margin-top: 18px;
-            color: var(--reg-muted);
-            font-size: 13px;
-            line-height: 1.7;
-        }
-
-        .order-form-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 22px;
-        }
-
-        .order-print-button {
-            padding: 12px 19px;
-            border: 0;
-            border-radius: 6px;
-            background: var(--reg-dark);
-            color: #fff;
-            font-size: 14px;
+            font-size: .78rem;
             font-weight: 800;
             cursor: pointer;
+            transition: background .2s ease, color .2s ease;
         }
+        .fe-copy:hover { background: var(--green-700); border-color: var(--green-700); color: #fff; }
+        .fe-copy:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+        .fe-ref { margin-top: 16px; padding: 14px 18px; border: 1px solid #F2D9BE; border-left: 4px solid var(--orange); border-radius: 10px; background: #FFFAF3; color: #5C4430; font-size: .94rem; line-height: 1.65; }
+        .fe-ref strong { color: #7A4A1E; }
 
-        .order-print-button:hover {
-            background: var(--reg-deep);
-        }
+        .fe-pay-card .fe-ref + p { margin-top: 16px; }
+        .fe-pay-card > p + .fe-ref { margin-top: 0; }
 
-        /* Main CTA */
-        .reg-cta {
+        /* ---------- ORDER FORM (Tunisian institutions) ---------- */
+        .fe-accordion { margin-top: 26px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+        .fe-accordion summary {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 24px;
-            margin-top: 48px;
-            padding: 30px 32px;
-            border-radius: 13px;
+            gap: 16px;
+            padding: 20px 26px;
+            background: linear-gradient(110deg, var(--green-900), var(--green-700));
             color: #fff;
-            background: linear-gradient(115deg, #075B43, #1CB08F);
-            box-shadow: 0 12px 28px rgba(6,95,70,.16);
-        }
-
-        .reg-cta h2 {
-            margin: 0 0 8px;
-            color: #fff;
-            font-size: 23px;
-        }
-
-        .reg-cta p {
-            margin: 0;
-            color: #E7FFF4;
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-        .reg-cta-button {
-            flex: 0 0 auto;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 13px 20px;
-            border-radius: 7px;
-            background: #fff;
-            color: var(--reg-dark);
-            font-size: 14px;
-            font-weight: 900;
-            text-decoration: none;
-            transition: transform .2s ease, box-shadow .2s ease;
-        }
-
-        .reg-cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 7px 18px rgba(0,0,0,.16);
-        }
-
-        @media (max-width: 760px) {
-            .registration-hero {
-                padding: 66px 18px 70px;
-            }
-
-            .registration-container {
-                width: min(100% - 30px, 600px);
-                padding: 38px 0 55px;
-            }
-
-            .reg-intro {
-                padding: 23px 22px;
-            }
-
-            .mode-grid,
-            .discount-grid,
-            .included-grid,
-            .info-grid,
-            .payment-grid,
-            .order-form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .order-field.full {
-                grid-column: auto;
-            }
-
-            .order-form {
-                padding: 21px;
-            }
-
-            .reg-cta {
-                align-items: flex-start;
-                flex-direction: column;
-                padding: 25px 23px;
-            }
-
-            .reg-cta-button {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-
-        @media print {
-            body * {
-                visibility: hidden !important;
-            }
-
-            #tn-order-form,
-            #tn-order-form * {
-                visibility: visible !important;
-            }
-
-            #tn-order-form {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                border: 0;
-                box-shadow: none;
-            }
-
-            .order-form-actions {
-                display: none !important;
-            }
-
-            .order-field input,
-            .order-field select,
-            .order-field textarea {
-                border: 1px solid #777;
-            }
-        }
-    
-
-        /* ==========================================
-           REGISTRATION REFRESH — BRIGHT EMERALD THEME
-           Expandable sections + clearer fee tables.
-        ========================================== */
-        :root {
-            --reg-green: #1CB08F;
-            --reg-dark: #168A70;
-            --reg-deep: #159B7A;
-            --reg-soft: #E5F7F0;
-            --reg-orange: #F39A42;
-            --reg-orange-soft: #FFF3E5;
-            --reg-bg: #F5FBF8;
-            --reg-border: #CDEBDD;
-            --reg-text: #29483F;
-            --reg-muted: #58766C;
-        }
-
-        .registration-page { background: #F5FBF8; }
-        .registration-hero {
-            background:
-                linear-gradient(125deg, rgba(28,176,143,.78), rgba(243,154,66,.48)),
-                url('iees-2027-hero-background.webp.jpg') center/cover no-repeat;
-        }
-        .reg-intro, .reg-panel, .mode-card, .discount-card,
-        .info-card, .payment-card, .order-form, .table-wrap {
-            border-color: #CDEBDD;
-            box-shadow: 0 8px 24px rgba(28,176,143,.07);
-        }
-        .reg-kicker, .reg-intro h2, .reg-section-heading h2,
-        .subheading, .mode-card h3, .discount-card h3,
-        .info-card h3, .payment-card h3, .order-form h3,
-        .bank-details h4 { color: #159B7A; }
-
-        /* Clear, visible emerald table headings */
-        .fees-table { border-collapse: separate; border-spacing: 0; }
-        .fees-table thead th {
-            background: #1CB08F;
-            color: #FFFFFF;
-            font-size: 12px;
+            font-size: 1.02rem;
             font-weight: 800;
-            letter-spacing: .35px;
-            padding: 17px 16px;
-            border-bottom: 0;
-        }
-        .fees-table thead th:first-child { border-radius: 0; }
-        .fees-table tbody tr:nth-child(odd) { background: #F0FAF5; }
-        .fees-table tbody tr:nth-child(even) { background: #FFFFFF; }
-        .fees-table tbody th {
-            color: #287B66;
-            font-weight: 750;
-        }
-        .fees-table td { color: #557368; }
-        .fees-table tbody tr:hover { background: #E5F7F0; }
-        .fees-table th, .fees-table td { border-bottom: 1px solid #D9EEE4; }
-        .fee-placeholder {
-            background: #DDF5EA;
-            color: #168A70;
-            border: 1px solid #BCE8D4;
-            padding: 7px 10px;
-        }
-        .table-note { color: #58766C; }
-        .bank-details { background: #F0FAF5; border-color: #CDEBDD; }
-        .bank-details td:first-child { color: #168A70; }
-        .reg-notice { background: #EAF8F1; border-color: #BCE8D4; border-left-color: #1CB08F; color: #426B5D; }
-        .reg-notice strong { color: #168A70; }
-        .publication-notice { background: #FFF7ED; border-color: #F6D7B5; border-left-color: #F39A42; }
-        .publication-notice strong { color: #B96B20; }
-        .payment-highlight { background: #FFF3E5; border-left-color: #F39A42; color: #80552C; }
-        .payment-highlight strong { color: #A96522; }
-        .mode-card::before { background: #1CB08F; }
-        .mode-card.online::before { background: #F39A42; }
-        .mode-label { background: #E5F7F0; color: #168A70; }
-        .online .mode-label, .discount-tag { background: #FFF3E5; color: #B96B20; }
-        .included-grid li { background: #F5FBF8; border-color: #D9EEE4; color: #426B5D; }
-        .included-grid li::before { color: #1CB08F; }
-        .order-print-button { background: #1CB08F; color: #fff; }
-        .order-print-button:hover { background: #159B7A; }
-        .reg-cta { background: linear-gradient(115deg, #1CB08F, #70D6B5); }
-        .reg-cta p { color: #FFFFFF; }
-
-        /* Expandable content navigation */
-        .reg-accordion {
-            margin-top: 18px;
-            border: 1px solid #CDEBDD;
-            border-radius: 13px;
-            background: #FFFFFF;
-            overflow: hidden;
-            box-shadow: 0 7px 22px rgba(28,176,143,.055);
-        }
-        .reg-accordion > summary {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 20px 23px;
             cursor: pointer;
             list-style: none;
-            background: #EAF8F1;
-            color: #168A70;
+        }
+        .fe-accordion summary small { display: block; margin-top: 2px; color: rgba(255, 255, 255, .8); font-size: .86rem; font-weight: 500; }
+        .fe-accordion summary::-webkit-details-marker { display: none; }
+        .fe-accordion summary::after { content: "+"; flex: 0 0 auto; font-size: 1.6rem; line-height: 1; font-weight: 400; }
+        .fe-accordion[open] summary::after { content: "−"; }
+        .fe-accordion summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+        .fe-form { padding: 28px 26px 30px; }
+        .fe-form > p { margin: 0 0 20px; color: var(--muted); font-size: .95rem; line-height: 1.7; }
+        .fe-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .fe-field { display: flex; flex-direction: column; gap: 6px; }
+        .fe-field.full { grid-column: 1 / -1; }
+        .fe-field label { color: var(--green-900); font-size: .86rem; font-weight: 800; }
+        .fe-field input, .fe-field select, .fe-field textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #C9DDD2;
+            border-radius: 8px;
+            background: #fff;
+            color: var(--ink);
+            font: inherit;
+            font-size: .95rem;
+        }
+        .fe-field input:focus, .fe-field select:focus, .fe-field textarea:focus { outline: none; border-color: var(--green-700); box-shadow: 0 0 0 3px rgba(8, 127, 104, .15); }
+        .fe-field textarea { min-height: 80px; resize: vertical; }
+        .fe-form-note { margin: 18px 0 0 !important; font-size: .86rem !important; }
+        .fe-print {
+            margin-top: 20px;
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--green-700);
+            color: #fff;
+            font: inherit;
+            font-size: .93rem;
+            font-weight: 800;
+            cursor: pointer;
             transition: background .2s ease;
         }
-        .reg-accordion > summary::-webkit-details-marker { display: none; }
-        .reg-accordion > summary:hover,
-        .reg-accordion[open] > summary { background: #DDF5EA; }
-        .reg-accordion > summary::after {
-            content: "+";
-            display: grid;
-            place-items: center;
-            flex: 0 0 30px;
-            width: 30px;
-            height: 30px;
-            margin-left: auto;
-            border-radius: 50%;
-            background: #1CB08F;
-            color: #FFFFFF;
-            font-size: 21px;
-            line-height: 1;
-            font-weight: 500;
-        }
-        .reg-accordion[open] > summary::after { content: "−"; }
-        .reg-accordion-number {
-            display: grid;
-            place-items: center;
-            flex: 0 0 38px;
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: #1CB08F;
-            color: #FFFFFF;
-            font-size: 13px;
-            font-weight: 800;
-        }
-        .reg-accordion-title { display: block; color: #168A70; font-size: 17px; font-weight: 800; }
-        .reg-accordion-description { display: block; margin-top: 4px; color: #66877B; font-size: 12px; font-weight: 500; }
-        .reg-accordion-content { padding: 24px; }
-        .reg-accordion-content > .reg-section { margin-top: 0; }
-        .reg-accordion-content .reg-section-heading { margin-bottom: 20px; }
+        .fe-print:hover { background: var(--green-900); }
 
-        /* Individual fee options are also clickable */
-        .fee-accordion {
-            margin: 22px 0 26px;
-            border: 1px solid #CDEBDD;
-            border-radius: 11px;
-            overflow: hidden;
-            background: #FFFFFF;
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 980px) {
+            .fe-duo, .fe-pay { grid-template-columns: 1fr; }
         }
-        .fee-accordion > summary {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 16px 19px;
-            background: #E5F7F0;
-            color: #168A70;
-            cursor: pointer;
-            list-style: none;
-            font-weight: 800;
+        @media (max-width: 680px) {
+            .fe-section { padding: 52px 0; }
+            .fe-pay-card { padding: 22px 18px; }
+            .fe-row { grid-template-columns: 1fr auto; gap: 4px 12px; }
+            .fe-row dt { grid-column: 1 / -1; }
+            .fe-form-grid { grid-template-columns: 1fr; }
+            .fe-field.full { grid-column: auto; }
+            .fe-form { padding: 22px 18px 24px; }
+            .fe-accordion summary { padding: 16px 18px; }
+            .fe-box { padding: 20px 20px 20px 24px; }
         }
-        .fee-accordion > summary::-webkit-details-marker { display: none; }
-        .fee-accordion > summary::after { content: "+"; margin-left: auto; color: #1CB08F; font-size: 22px; }
-        .fee-accordion[open] > summary::after { content: "−"; }
-        .fee-accordion[open] > summary { background: #DDF5EA; }
-        .fee-accordion-body { padding: 18px; }
-        .fee-accordion-body .table-note { margin-top: 0; margin-bottom: 13px; }
-        .fee-accordion-body .table-wrap { box-shadow: none; }
-
-        @media (max-width: 760px) {
-            .reg-accordion > summary { padding: 16px; gap: 11px; }
-            .reg-accordion-title { font-size: 15px; }
-            .reg-accordion-content { padding: 17px; }
-            .fee-accordion-body { padding: 12px; }
+        @media (prefers-reduced-motion: reduce) {
+            .fe-copy, .fe-print { transition: none; }
         }
 
+        /* Printing: only the payment order form */
+        @media print {
+            body * { visibility: hidden !important; }
+            #tn-order-form, #tn-order-form * { visibility: visible !important; }
+            #tn-order-form { position: absolute; left: 0; top: 0; width: 100%; border: 0; box-shadow: none; }
+            #tn-order-form summary, .fe-print { display: none !important; }
+            .fe-field input, .fe-field select, .fe-field textarea { border: 1px solid #777; }
+        }
     </style>
 </head>
-
 <body id="top">
 
-    <!-- ==========================================
-         SHARED IEES HEADER
-    =========================================== -->
+<header class="site-header">
+    <div class="header-container">
+        <a href="index.html" class="logo" aria-label="IEES 2027 home">
+            <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
+        </a>
 
-    <header class="site-header">
-        <div class="header-container">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open navigation">
+        <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </label>
 
-            <a href="index.html" class="logo" aria-label="IEES 2027 home">
-                <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
-            </a>
+        <nav class="main-navigation" aria-label="Main navigation">
+            <ul class="nav-links">
+                <li class="nav-dropdown">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#welcome">Welcome</a></li>
+                        <li><a href="index.html#iees-series">IEES Series</a></li>
+                        <li><a href="index.html#sponsors">Sponsors</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="committees.html" class="nav-link">IEES '27</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="committees.html">Committees</a></li>
+                        <li><a href="topics.html">Congress Tracks</a></li>
+                        <li><a href="keynote-speakers.html">Speakers</a></li>
+                        <li><a href="scientific-programme.html">Scientific Programme</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="submission.html" class="nav-link">Submission</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="guidelines.html">Guidelines</a></li>
+                        <li><a href="submission.html">Submit</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="proceedings.html" class="nav-link">Publications</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="proceedings.html">Proceedings</a></li>
+                        <li><a href="best-paper-awards.html">Paper Awards</a></li>
+                        <li><a href="publication-partners.html">Journal Partners</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="registration.html" class="nav-link active">Registration</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="registration-fees.html" aria-current="page">Fees &amp; Payment</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </li>
+                <li><a href="archive.html" class="nav-link">IEES Archive</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-nav-actions">
+                <a href="submission.html" class="mobile-submit">Submit <span>↗</span></a>
+                <a href="register.html" class="mobile-register">Register <span>↗</span></a>
+            </div>
+        </nav>
 
-            <input type="checkbox" id="menu-toggle" class="menu-toggle">
-
-            <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
-
-            <nav class="main-navigation" aria-label="Main navigation">
-                <ul class="nav-links">
-
-                    <li>
-                        <a href="index.html" class="nav-link">Home</a>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#iees-27" class="nav-link"
-                           onclick="return false;" aria-expanded="false">
-                            IEES '27
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a href="welcome.html">Welcome message</a></li>
-                            <li><a href="committees.html">Committees</a></li>
-                            <li><a href="call-for-papers.html">Call for papers</a></li>
-                            <li><a href="topics.html">Congress topics</a></li>
-                            <li><a href="important-dates.html">Important dates</a></li>
-                            <li><a href="keynote-speakers.html">Keynote speakers</a></li>
-                            <li><a href="scientific-programme.html">Scientific programme</a></li>
-                            <li><a href="workshops-tutorials.html">Workshops and tutorials</a></li>
-                            <li><a href="social-programme.html">Social programme</a></li>
-                            <li><a href="venue-travel.html">Venue and travel</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#submission" class="nav-link"
-                           onclick="return false;" aria-expanded="false">
-                            Submission
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a href="guidelines.html">Author guidelines and templates</a></li>
-                            <li><a href="submission.html">Submit your paper</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#publications" class="nav-link"
-                           onclick="return false;" aria-expanded="false">
-                            Publications
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a href="proceedings.html">Congress proceedings</a></li>
-                            <li><a href="best-paper-awards.html">Best paper awards</a></li>
-                            <li><a href="publication-partners.html">Publication partners</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#registration" class="nav-link active"
-                           onclick="return false;" aria-expanded="true">
-                            Registration
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li>
-                                <a href="registration-fees.html" aria-current="page">
-                                    Fees and payment terms
-                                </a>
-                            </li>
-                            <li><a href="register.html">Register</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#about-iees" class="nav-link"
-                           onclick="return false;" aria-expanded="false">
-                            About IEES
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a href="history.html">History</a></li>
-                            <li><a href="past-events.html">Past events</a></li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a href="contact.html" class="nav-link">Contact</a>
-                    </li>
-
-                </ul>
-
-                <a href="register.html" class="mobile-submit">Register now</a>
-            </nav>
-
-            <a href="register.html" class="header-button">
-                Register now <span>↗</span>
-            </a>
-
+        <div class="header-actions">
+            <a href="submission.html" class="header-button header-submit">Submit <span>↗</span></a>
+            <a href="register.html" class="header-button header-register">Register <span>↗</span></a>
         </div>
-    </header>
-
-
-    <main class="registration-page">
-
-        <!-- ==========================================
-             HERO
-        =========================================== -->
-
-        <section class="registration-hero">
-            <span class="eyebrow">May 11–16, 2027 · Monastir, Tunisia</span>
-            <h1>Registration Fees</h1>
-            <p>
-                Choose the participation option that best suits you
-                and join the international scientific community
-                at IEES 2027.
-            </p>
-        </section>
-
-
-        <div class="registration-container">
-
-            <!-- INTRODUCTION -->
-
-            <section class="reg-intro">
-                <span class="reg-kicker">Participate in IEES 2027</span>
-                <h2>Registration Options</h2>
-                <p>
-                    IEES 2027 is planned to welcome participants both
-                    on-site in Monastir and online. Registration rates
-                    will depend on participation format, participant
-                    category and, where applicable, accommodation
-                    arrangements. All fees shown below are provisional
-                    placeholders and will be updated after approval
-                    by the organizing committee.
-                </p>
-            </section>
-
-
-            <!-- PARTICIPATION FORMATS -->
-
-            <section class="reg-section" aria-labelledby="participation-options">
-
-                <div class="reg-section-heading">
-                    <h2 id="participation-options">
-                        Choose Your Participation Format
-                    </h2>
-                    <p>
-                        In-person attendance offers on-site access to
-                        the congress, while online participation provides
-                        a remote option for authors and attendees.
-                    </p>
-                </div>
-
-                <div class="mode-grid">
-
-                    <article class="mode-card">
-                        <span class="mode-label">On-site · Monastir</span>
-                        <h3>In-Person Participation</h3>
-                        <p>
-                            Attend the scientific sessions and congress
-                            activities in person. Select a registration
-                            option with or without accommodation,
-                            depending on your needs.
-                        </p>
-                    </article>
-
-                    <article class="mode-card online">
-                        <span class="mode-label">Remote participation</span>
-                        <h3>Online Participation</h3>
-                        <p>
-                            Join the designated online sessions and,
-                            subject to the final technical arrangements,
-                            present an accepted contribution remotely.
-                        </p>
-                    </article>
-
-                </div>
-            </section>
-
-
-            <!-- ==========================================
-                 REGISTRATION FEES
-            =========================================== -->
-
-            <section class="reg-section" aria-labelledby="standard-fees">
-
-                <div class="reg-section-heading">
-                    <h2 id="standard-fees">Registration Fees</h2>
-                    <p>
-                        The registration options are presented separately
-                        according to accommodation arrangements.
-                        Final amounts and package details will be
-                        announced once approved.
-                    </p>
-                </div>
-
-
-                <!-- TABLE 1: WITH ACCOMMODATION -->
-
-                <h3 class="subheading">
-                    1. In-Person Registration with Accommodation
-                </h3>
-
-                <p class="table-note">
-                    The proposed package includes congress registration
-                    and hotel accommodation. Participants may choose
-                    between a 3-night or 2-night package.
-                </p>
-
-                <div class="table-wrap">
-                    <table class="fees-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Participant category</th>
-                                <th scope="col">3-night package</th>
-                                <th scope="col">2-night package</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr>
-                                <th scope="row">Tunisian students</th>
-                                <td><span class="fee-placeholder">TND — To be announced</span></td>
-                                <td><span class="fee-placeholder">TND — To be announced</span></td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">Tunisian academics and researchers</th>
-                                <td><span class="fee-placeholder">TND — To be announced</span></td>
-                                <td><span class="fee-placeholder">TND — To be announced</span></td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">Tunisian industry professionals</th>
-                                <td><span class="fee-placeholder">TND — To be announced</span></td>
-                                <td><span class="fee-placeholder">TND — To be announced</span></td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">Maghreb participants</th>
-                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
-                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">Other international participants</th>
-                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
-                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-
-                <!-- TABLE 2: WITHOUT ACCOMMODATION -->
-
-                <h3 class="subheading">
-                    2. In-Person Registration without Accommodation
-                </h3>
-
-                <p class="table-note">
-                    This option covers congress participation only.
-                    Participants are responsible for arranging
-                    their own accommodation.
-                </p>
-
-                <div class="table-wrap">
-                    <table class="fees-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Participant category</th>
-                                <th scope="col">Registration fee</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr>
-                                <th scope="row">Tunisian students</th>
-                                <td><span class="fee-placeholder">TND — To be announced</span></td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">Tunisian academics and researchers</th>
-                                <td><span class="fee-placeholder">TND — To be announced</span></td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">Tunisian industry professionals</th>
-                                <td><span class="fee-placeholder">TND — To be announced</span></td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">Maghreb participants</th>
-                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">Other international participants</th>
-                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-
-                <!-- TABLE 3: ONLINE -->
-
-                <h3 class="subheading">
-                    3. Online Registration
-                </h3>
-
-                <p class="table-note">
-                    Online registration provides access to the
-                    designated remote scientific sessions and
-                    presentation facilities.
-                </p>
-
-                <div class="table-wrap">
-                    <table class="fees-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Participant category</th>
-                                <th scope="col">Registration fee</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr>
-                                <th scope="row">Tunisian students</th>
-                                <td><span class="fee-placeholder">TND — To be announced</span></td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">Tunisian academics and researchers</th>
-                                <td><span class="fee-placeholder">TND — To be announced</span></td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">Tunisian industry professionals</th>
-                                <td><span class="fee-placeholder">TND — To be announced</span></td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">International students</th>
-                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">International academics and researchers</th>
-                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">International industry professionals</th>
-                                <td><span class="fee-placeholder">EUR — To be announced</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-            </section>
-
-
-            <!-- ==========================================
-                 REDUCED RATES
-            =========================================== -->
-
-            <section class="reg-section" aria-labelledby="reduced-rates">
-
-                <div class="reg-section-heading">
-                    <h2 id="reduced-rates">
-                        Special and Reduced Registration Rates
-                    </h2>
-                    <p>
-                        IEES 2027 aims to encourage broad participation
-                        and support the involvement of students,
-                        early-career researchers and delegates from
-                        countries with different economic circumstances.
-                    </p>
-                </div>
-
-                <div class="discount-grid">
-
-                    <article class="discount-card">
-                        <span class="discount-tag">Regional student support</span>
-                        <h3>Maghreb Student Rate</h3>
-                        <p>
-                            A special reduced rate is proposed for
-                            eligible students from Maghreb countries.
-                            Valid student-status documentation will
-                            be required.
-                        </p>
-                    </article>
-
-                    <article class="discount-card">
-                        <span class="discount-tag">International support</span>
-                        <h3>Low-Income Country Rate</h3>
-                        <p>
-                            Reduced rates are proposed for eligible
-                            participants from low-income and
-                            lower-middle-income economies. Eligibility
-                            and supporting documents will be specified
-                            by the organizing committee.
-                        </p>
-                    </article>
-
-                </div>
-
-                <div class="reg-notice">
-                    <strong>Important:</strong>
-                    These special rates are proposed and remain subject
-                    to approval. Final eligibility criteria, applicable
-                    country classifications and discount amounts will
-                    be announced with the official registration fees.
-                    Discounts cannot be combined unless explicitly stated.
-                </div>
-
-            </section>
-
-
-            <!-- ==========================================
-                 ACCOMMODATION SUPPLEMENTS
-            =========================================== -->
-
-            <section class="reg-section" aria-labelledby="accommodation">
-
-                <div class="reg-section-heading">
-                    <h2 id="accommodation">Accommodation and Additional Supplements</h2>
-                    <p>
-                        The following additional accommodation arrangements
-                        are proposed for participants travelling with
-                        accompanying persons or requiring specific
-                        room arrangements.
-                    </p>
-                </div>
-
-                <div class="table-wrap">
-                    <table class="fees-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Accommodation arrangement</th>
-                                <th scope="col">Supplement / Conditions</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr>
-                                <th scope="row">Accompanying adult</th>
-                                <td>Additional fee per person, per night — To be announced.</td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">Single-room supplement</th>
-                                <td>Additional supplement per night — To be announced.</td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">Child under 2 years</th>
-                                <td>Proposed free accommodation when sharing with parents, subject to hotel policy.</td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row">Child aged 2–12 years</th>
-                                <td>Proposed reduced rate when sharing a room with two adults, subject to hotel policy.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <p class="table-note">
-                    Final accommodation supplements, age conditions,
-                    room occupancy rules and hotel arrangements will
-                    be confirmed later.
-                </p>
-
-            </section>
-
-
-            <!-- ==========================================
-                 REGISTRATION INCLUSIONS
-            =========================================== -->
-
-            <section class="reg-section" aria-labelledby="included">
-
-                <div class="reg-section-heading">
-                    <h2 id="included">What Does Registration Include?</h2>
-                    <p>
-                        The final inclusions will be confirmed for
-                        each participation format and registration
-                        category.
-                    </p>
-                </div>
-
-                <ul class="included-grid">
-                    <li>Access to the scientific sessions corresponding to the selected format</li>
-                    <li>Congress badge and digital or printed congress materials, as applicable</li>
-                    <li>Certificate of participation or presentation</li>
-                    <li>Coffee breaks and lunches for eligible in-person registrations, if included in the final package</li>
-                    <li>Access to online sessions for online registrants</li>
-                    <li>Access to digital congress information and programme updates</li>
-                </ul>
-
-            </section>
-
-
-            <!-- ==========================================
-                 AUTHOR REGISTRATION
-            =========================================== -->
-
-            <section class="reg-section" aria-labelledby="author-registration">
-
-                <div class="reg-section-heading">
-                    <h2 id="author-registration">
-                        Author Registration and Paper Presentation
-                    </h2>
-                    <p>
-                        At least one author of each accepted contribution
-                        is expected to complete registration and present
-                        the paper for it to be included in the congress
-                        programme, subject to the final author and
-                        presentation policies.
-                    </p>
-                </div>
-
-                <div class="reg-notice">
-                    <strong>Multiple papers:</strong>
-                    The policy for presenting more than one accepted
-                    paper under a single registration, including any
-                    additional-paper fee, will be specified in the
-                    final registration terms.
-                </div>
-
-            </section>
-
-
-            <!-- ==========================================
-                 PUBLICATION
-            =========================================== -->
-
-            <section class="reg-section" aria-labelledby="publication">
-
-                <div class="reg-section-heading">
-                    <h2 id="publication">Publication and Proceedings</h2>
-                </div>
-
-                <div class="reg-notice publication-notice">
-                    <strong>Publication information:</strong>
-                    Publication opportunities for selected contributions
-                    are currently under consideration. (Details regarding
-                    the conference proceedings, potential publication
-                    outlets and indexing arrangements will be announced
-                    later, subject to confirmation by the organizing
-                    committee.)
-                </div>
-
-            </section>
-
-
-            <!-- ==========================================
-                 PAYMENT INFORMATION
-            =========================================== -->
-
-            <section class="reg-section" aria-labelledby="payment">
-
-                <div class="reg-section-heading">
-                    <h2 id="payment">Payment Information</h2>
-                    <p>
-                        Registration payments for IEES 2027 must be
-                        made according to the participant's country
-                        of residence and the applicable registration
-                        category. Please complete your registration
-                        before proceeding with payment.
-                    </p>
-                </div>
-
-
-                <div class="payment-grid">
-
-                    <!-- TUNISIAN PARTICIPANTS -->
-
-                    <article class="payment-card">
-
-                        <span class="mode-label">Tunisian participants</span>
-
-                        <h3>Payment by Postal / Bank Transfer</h3>
-
-                        <p>
-                            Tunisian participants may pay their
-                            registration fees by transferring the
-                            corresponding amount to the
-                            <strong>Association Tunisienne des Sciences
-                            et de la Recherche (ATSR)</strong>.
-                        </p>
-
-                        <div class="bank-details">
-
-                            <h4>Beneficiary and Account Details</h4>
-
-                            <table>
-                                <tbody>
-
-                                    <tr>
-                                        <td>Beneficiary</td>
-                                        <td>
-                                            Association Tunisienne des
-                                            Sciences et de la Recherche
-                                            (ATSR)
-                                        </td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>Postal account (CCP)</td>
-                                        <td>17706000000202361582</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>RIP / IBAN</td>
-                                        <td>TN59 17706000000202361582</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>Tax identification number</td>
-                                        <td>1295057K</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>Registered address</td>
-                                        <td>
-                                            Higher Institute of Applied
-                                            Sciences and Technology of
-                                            Gabès (ISSATG), Cité Erriadh,
-                                            Zrig, Gabès, Tunisia
-                                        </td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>Email</td>
-                                        <td>atsr.issatg@gmail.com</td>
-                                    </tr>
-
-                                </tbody>
-                            </table>
-
-                        </div>
-
-                        <div class="reg-notice">
-                            <strong>Payment reference:</strong>
-                            Please indicate
-                            "IEES 2027 Registration – Participant's
-                            Full Name" as the transfer description
-                            or payment reference.
-                        </div>
-
-                    </article>
-
-
-                    <!-- INTERNATIONAL PARTICIPANTS -->
-
-                    <article class="payment-card">
-
-                        <span class="mode-label">International participants</span>
-
-                        <h3>International Bank Transfer</h3>
-
-                        <p>
-                            International registration payments must
-                            be made in <strong>EURO (EUR)</strong>
-                            by bank transfer, using the international
-                            payment instructions provided by the
-                            organizing committee.
-                        </p>
-
-                        <div class="payment-highlight">
-                            <strong>Important banking instruction:</strong>
-                            Payments should be made in
-                            <strong>EURO and WITHOUT CHARGES TO THE BENEFICIARY.</strong>
-                            All bank transfer fees and intermediary
-                            bank charges must be borne by the sender.
-                        </div>
-
-                        <p>
-                            Please use the following payment reference:
-                            <strong>IEES 2027 Registration –
-                            Participant's Full Name.</strong>
-                        </p>
-
-                        <p>
-                            International bank account details and
-                            applicable transfer instructions will
-                            be published once confirmed.
-                        </p>
-
-                    </article>
-
-                </div>
-
-
-                <!-- TUNISIAN PAYMENT ORDER FORM -->
-
-                <div class="order-form" id="tn-order-form">
-
-                    <span class="reg-kicker">Tunisian participants only</span>
-
-                    <h3>Registration Payment Order Form</h3>
-
-                    <p class="order-form-intro">
-                        This form is intended for Tunisian participants
-                        who need to prepare an administrative payment
-                        order (Bon de commande) in favour of the
-                        Association Tunisienne des Sciences et de la
-                        Recherche for IEES 2027 registration.
-                        It may be printed and completed for submission
-                        to the participant's institution or administration.
-                    </p>
-
-                    <div class="bank-details">
-
-                        <h4>Payment Beneficiary</h4>
-
-                        <p>
-                            <strong>
-                                Association Tunisienne des Sciences
-                                et de la Recherche
-                            </strong><br>
-                            Tax identification number: 1295057K<br>
-                            CCP: 17706000000202361582<br>
-                            RIP / IBAN: TN59 17706000000202361582<br>
-                            ISSATG, Cité Erriadh, Zrig, Gabès, Tunisia
-                        </p>
-
-                    </div>
-
-
-                    <div class="order-form-grid">
-
-                        <div class="order-field">
-                            <label for="order-fullname">
-                                Participant's full name
-                            </label>
-                            <input id="order-fullname" type="text"
-                                   placeholder="Full name">
-                        </div>
-
-                        <div class="order-field">
-                            <label for="order-email">
-                                Email address
-                            </label>
-                            <input id="order-email" type="email"
-                                   placeholder="Email address">
-                        </div>
-
-                        <div class="order-field">
-                            <label for="order-institution">
-                                Institution / University
-                            </label>
-                            <input id="order-institution" type="text"
-                                   placeholder="Institution name">
-                        </div>
-
-                        <div class="order-field">
-                            <label for="order-category">
-                                Participant category
-                            </label>
-                            <select id="order-category">
-                                <option value="">Select category</option>
-                                <option>Student</option>
-                                <option>Academic / Researcher</option>
-                                <option>Industry / Professional</option>
-                            </select>
-                        </div>
-
-                        <div class="order-field">
-                            <label for="order-participation">
-                                Participation format
-                            </label>
-                            <select id="order-participation">
-                                <option value="">Select format</option>
-                                <option>In-person with accommodation</option>
-                                <option>In-person without accommodation</option>
-                                <option>Online participation</option>
-                            </select>
-                        </div>
-
-                        <div class="order-field">
-                            <label for="order-amount">
-                                Registration amount (TND)
-                            </label>
-                            <input id="order-amount" type="text"
-                                   placeholder="Amount in TND">
-                        </div>
-
-                        <div class="order-field">
-                            <label for="order-institution-address">
-                                Institution's billing address
-                            </label>
-                            <input id="order-institution-address"
-                                   type="text"
-                                   placeholder="Institution address">
-                        </div>
-
-                        <div class="order-field">
-                            <label for="order-reference">
-                                Registration reference
-                            </label>
-                            <input id="order-reference" type="text"
-                                   placeholder="Registration number, if available">
-                        </div>
-
-                        <div class="order-field full">
-                            <label for="order-notes">
-                                Additional information
-                            </label>
-                            <textarea id="order-notes"
-                                      placeholder="Additional administrative information"></textarea>
-                        </div>
-
-                    </div>
-
-                    <p class="order-form-note">
-                        <strong>Note:</strong>
-                        This is a printable information template,
-                        not an automatically submitted order or
-                        an official invoice. The participant's
-                        institution should prepare and issue its
-                        formal Bon de commande using the beneficiary
-                        details above. Registration is confirmed
-                        only after the applicable payment or approved
-                        administrative commitment has been verified
-                        by the organizing committee.
-                    </p>
-
-                    <div class="order-form-actions">
-                        <button type="button"
-                                class="order-print-button"
-                                onclick="window.print()">
-                            Print Payment Order Form
-                        </button>
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- PAYMENT CONFIRMATION -->
-
-            <section class="reg-section" aria-labelledby="payment-confirmation">
-
-                <div class="reg-section-heading">
-                    <h2 id="payment-confirmation">Payment Confirmation</h2>
-                    <p>
-                        After completing the bank or postal transfer,
-                        participants must send a scanned copy of the
-                        payment receipt to the congress registration team.
-                    </p>
-                </div>
-
-                <div class="reg-notice">
-                    <strong>Payment receipt submission:</strong>
-                    A copy of the bank transfer or postal payment
-                    receipt should be emailed to the official IEES 2027
-                    registration email address. The email address
-                    will be announced shortly.
-                </div>
-
-            </section>
-
-
-            <!-- CASH PAYMENT -->
-
-            <section class="reg-section" aria-labelledby="cash-payment">
-
-                <h3 class="subheading" id="cash-payment">
-                    Cash Payment
-                </h3>
-
-                <p class="table-note">
-                    Cash payment may be accepted only under very
-                    special and limited circumstances, subject to
-                    prior approval by the organizing committee.
-                    Participants should not assume that on-site
-                    cash payment will be available.
-                </p>
-
-            </section>
-
-
-            <!-- CANCELLATION AND REFUNDS -->
-
-            <section class="reg-section" aria-labelledby="cancellation">
-
-                <div class="reg-section-heading">
-                    <h2 id="cancellation">
-                        Cancellation and Refund Policy
-                    </h2>
-                    <p>
-                        The official cancellation, withdrawal and
-                        refund conditions will be announced with
-                        the final registration terms.
-                    </p>
-                </div>
-
-            </section>
-
-
-            <!-- FINAL CTA -->
-
-            <section class="reg-cta">
-
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO (same design and size as the other inner pages) -->
+    <section class="fees-hero">
+        <div class="eyebrow">Fifth Edition · IEES 2027</div>
+        <h1>Registration Fees</h1>
+        <p>Choose the participation option that best suits you and join the international scientific community at IEES 2027.</p>
+    </section>
+
+    <!-- FEES -->
+    <section class="fe-section" id="fees" aria-labelledby="fees-title">
+        <div class="container">
+
+            <div class="section-heading section-heading-split">
                 <div>
-                    <h2>Ready to Join IEES 2027?</h2>
-                    <p>
-                        Complete your registration and become part
-                        of the international scientific community
-                        at IEES 2027.
-                    </p>
+                    <p class="section-kicker">Registration</p>
+                    <h2 id="fees-title">Registration <span class="heading-green">fees</span></h2>
                 </div>
+                <div class="section-heading-aside">
+                    <p>Fees are shown in Tunisian dinars (TND) for Tunisian participants and in euros (€) for international participants.</p>
+                </div>
+            </div>
 
-                <a href="register.html" class="reg-cta-button">
-                    Proceed to Registration <span>↗</span>
-                </a>
+            <div class="venue-facts">
+                <span>01–03 June 2027</span>
+                <span>Monastir, Tunisia</span>
+            </div>
 
-            </section>
+            <h3 class="fe-sub">Registration packages</h3>
+            <p class="fe-hint">Choose a package with hotel accommodation (3 or 2 nights) or registration only.</p>
+            <div class="fe-table-wrap">
+                <table class="fe-table">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" scope="col">Participant category</th>
+                            <th colspan="2" scope="colgroup">With accommodation</th>
+                            <th rowspan="2" scope="col">Without accommodation</th>
+                        </tr>
+                        <tr>
+                            <th scope="col">3 nights</th>
+                            <th scope="col">2 nights</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Local academics</th>
+                            <td><span class="fe-price">600<small>TND</small></span></td>
+                            <td><span class="fe-price">500<small>TND</small></span></td>
+                            <td><span class="fe-price">200<small>TND</small></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Local industrials</th>
+                            <td><span class="fe-price">800<small>TND</small></span></td>
+                            <td><span class="fe-price">700<small>TND</small></span></td>
+                            <td><span class="fe-price">300<small>TND</small></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Maghreb participants</th>
+                            <td colspan="3" class="is-wide"><span class="fe-price">270<small>€</small></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Other participants</th>
+                            <td colspan="3" class="is-wide"><span class="fe-price">350<small>€</small></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="fe-sub">Accompanying persons and extras</h3>
+            <p class="fe-hint">Accommodation extras are charged per night.</p>
+            <div class="fe-table-wrap">
+                <table class="fe-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Extra</th>
+                            <th scope="col">Tunisian (TND)</th>
+                            <th scope="col">International (€)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Accompanying adult</th>
+                            <td><span class="fe-price">140<small>TND / night</small></span></td>
+                            <td><span class="fe-price">70<small>€ / night</small></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Single supplement</th>
+                            <td><span class="fe-price">50<small>TND / night</small></span></td>
+                            <td><span class="fe-price">20<small>€ / night</small></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Accompanying child, under 2 years</th>
+                            <td colspan="2" class="is-wide"><span class="fe-tag">Free</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Accompanying child, 2 to 12 years, with 2 adults</th>
+                            <td colspan="2" class="is-wide"><span class="fe-tag">50%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="fe-sub">What the options cover</h3>
+            <div class="fe-duo">
+                <article class="fe-box">
+                    <h3>With accommodation</h3>
+                    <p>Congress registration and hotel accommodation for 3 nights or 2 nights, according to the package you choose.</p>
+                </article>
+                <article class="fe-box is-orange">
+                    <h3>Without accommodation</h3>
+                    <p>Congress participation only. Participants arrange their own accommodation.</p>
+                </article>
+            </div>
+
+            <ul class="fe-checks">
+                <li>At least one author of each accepted paper must register and pay the registration fee for the paper to be included in the programme.</li>
+                <li>Final inclusions, such as meals and coffee breaks, will be confirmed with the registration terms.</li>
+                <li>Cancellation and refund conditions will be announced with the registration terms.</li>
+            </ul>
 
         </div>
+    </section>
 
-    </main>
+    <!-- PAYMENT -->
+    <section class="fe-section fe-alt" id="payment" aria-labelledby="payment-title">
+        <div class="container">
 
-
-    <!-- ==========================================
-         SHARED IEES FOOTER
-    =========================================== -->
-
-    <footer class="site-footer" id="site-footer">
-
-        <div class="footer-main">
-
-            <div class="footer-col footer-about">
-
-                <a href="index.html" class="footer-brand-row">
-                    <img src="./IEES%20LOGO.png"
-                         alt="IEES 2027 logo"
-                         class="footer-logo-lg">
-                    <span>IEES'27</span>
-                </a>
-
-                <p class="footer-slogan">
-                    Support research, innovation and sustainability
-                </p>
-
-                <p class="footer-copyright">
-                    © 2027 IEES 2027. All rights reserved.
-                </p>
-
-            </div>
-
-
-            <div class="footer-col">
-
-                <h3>Contact</h3>
-
-                <ul class="footer-list">
-                    <li>
-                        <a href="mailto:contact@iees-congress.org">
-                            contact@iees-congress.org
-                        </a>
-                    </li>
-                    <li>
-                        <a href="tel:+21600000000">
-                            +216 00 000 000
-                        </a>
-                    </li>
-                </ul>
-
-            </div>
-
-
-            <div class="footer-col">
-
-                <h3>Follow us</h3>
-
-                <div class="footer-socials" aria-label="Social media links">
-                    <a href="index.html" aria-label="LinkedIn">in</a>
-                    <a href="index.html" aria-label="X">𝕏</a>
-                    <a href="index.html" aria-label="Facebook">f</a>
-                    <a href="index.html" aria-label="YouTube">▶</a>
+            <div class="section-heading section-heading-split">
+                <div>
+                    <p class="section-kicker">Payment</p>
+                    <h2 id="payment-title">How to <span class="heading-green">pay</span></h2>
                 </div>
-
-                <form class="footer-subscribe"
-                      action="index.html"
-                      method="get"
-                      onsubmit="return false;">
-
-                    <label for="footer-subscribe-email" class="sr-only">
-                        Subscribe for updates
-                    </label>
-
-                    <input id="footer-subscribe-email"
-                           type="email"
-                           placeholder="Subscribe for updates">
-
-                    <button type="submit">Join</button>
-
-                </form>
-
-                <div class="footer-top-wrap">
-                    <a href="#top" class="footer-back-top">
-                        Back to top ↑
-                    </a>
+                <div class="section-heading-aside">
+                    <p>Payment depends on your country of residence. After paying, send a scanned copy of the receipt to the registration team.</p>
                 </div>
+            </div>
+
+            <div class="fe-pay">
+
+                <article class="fe-pay-card">
+                    <span class="fe-pay-label">Tunisian participants</span>
+                    <h3>Postal or bank transfer</h3>
+                    <p>Transfer the registration fee to the Association Tunisienne des Sciences et de la Recherche (ATSR).</p>
+                    <dl class="fe-details">
+                        <div class="fe-row"><dt>Beneficiary</dt><dd>Association Tunisienne des Sciences et de la Recherche (ATSR)</dd><span></span></div>
+                        <div class="fe-row"><dt>Postal account (CCP)</dt><dd>17706000000202361582</dd><button type="button" class="fe-copy" data-copy="17706000000202361582">Copy</button></div>
+                        <div class="fe-row"><dt>RIP / IBAN</dt><dd>TN59 17706000000202361582</dd><button type="button" class="fe-copy" data-copy="TN59 17706000000202361582">Copy</button></div>
+                        <div class="fe-row"><dt>Tax identification no.</dt><dd>1295057K</dd><span></span></div>
+                        <div class="fe-row"><dt>Address</dt><dd>ISSATG, Cité Erriadh, Zrig, Gabès, Tunisia</dd><span></span></div>
+                        <div class="fe-row"><dt>Email</dt><dd>atsr.issatg@gmail.com</dd><button type="button" class="fe-copy" data-copy="atsr.issatg@gmail.com">Copy</button></div>
+                    </dl>
+                    <div class="fe-ref"><strong>Payment reference:</strong> “IEES 2027 Registration – Participant’s Full Name”</div>
+                </article>
+
+                <article class="fe-pay-card">
+                    <span class="fe-pay-label is-orange">International participants</span>
+                    <h3>International bank transfer</h3>
+                    <p>Payments are made in <strong>euros (€)</strong> by bank transfer, <strong>without charges to the beneficiary</strong>. Bank and intermediary fees are paid by the sender.</p>
+                    <div class="fe-ref"><strong>Payment reference:</strong> “IEES 2027 Registration – Participant’s Full Name”</div>
+                    <p>The international bank account details will be published here once confirmed.</p>
+                </article>
 
             </div>
+
+            <div class="fe-duo" style="margin-top:22px">
+                <article class="fe-box">
+                    <h3>Payment confirmation</h3>
+                    <p>Email a scanned copy of the transfer or postal receipt to the IEES 2027 registration team. The registration email address will be announced shortly.</p>
+                </article>
+                <article class="fe-box is-orange">
+                    <h3>Cash payment</h3>
+                    <p>Cash may be accepted only in very special and limited cases, with prior approval from the organizing committee.</p>
+                </article>
+            </div>
+
+            <!-- Payment order form for Tunisian institutions -->
+            <details class="fe-accordion" id="tn-order-form">
+                <summary><span>Payment order form<small>For Tunisian participants who need a Bon de commande</small></span></summary>
+                <div class="fe-form">
+                    <p>Fill in and print this form to give to your institution’s administration. It is a printable template, not an invoice and not an automatic order. Your institution issues its own Bon de commande using the beneficiary details above. Registration is confirmed once the payment or the approved administrative commitment has been verified.</p>
+                    <div class="fe-form-grid">
+                        <div class="fe-field"><label for="of-name">Participant’s full name</label><input id="of-name" type="text" placeholder="Full name"></div>
+                        <div class="fe-field"><label for="of-email">Email address</label><input id="of-email" type="email" placeholder="Email address"></div>
+                        <div class="fe-field"><label for="of-inst">Institution / University</label><input id="of-inst" type="text" placeholder="Institution name"></div>
+                        <div class="fe-field"><label for="of-cat">Participant category</label>
+                            <select id="of-cat"><option value="">Select category</option><option>Local academic</option><option>Local industrial</option></select></div>
+                        <div class="fe-field"><label for="of-pack">Package</label>
+                            <select id="of-pack"><option value="">Select package</option><option>With accommodation – 3 nights</option><option>With accommodation – 2 nights</option><option>Without accommodation</option></select></div>
+                        <div class="fe-field"><label for="of-amount">Amount (TND)</label><input id="of-amount" type="text" placeholder="Amount in TND"></div>
+                        <div class="fe-field"><label for="of-addr">Institution’s billing address</label><input id="of-addr" type="text" placeholder="Institution address"></div>
+                        <div class="fe-field"><label for="of-ref">Registration reference</label><input id="of-ref" type="text" placeholder="Registration number, if available"></div>
+                        <div class="fe-field full"><label for="of-notes">Additional information</label><textarea id="of-notes" placeholder="Additional administrative information"></textarea></div>
+                    </div>
+                    <p class="fe-form-note"><strong>Beneficiary:</strong> Association Tunisienne des Sciences et de la Recherche · Tax ID 1295057K · CCP 17706000000202361582 · IBAN TN59 17706000000202361582</p>
+                    <button type="button" class="fe-print" onclick="window.print()">Print payment order form</button>
+                </div>
+            </details>
 
         </div>
+    </section>
 
-    </footer>
+    <!-- CALL TO ACTION (same banner as the homepage) -->
+    <section class="submission-banner">
+        <div class="container submission-banner-content">
+            <div>
+                <p class="section-kicker">Join IEES 2027</p>
+                <h2>Ready to join<br><span>IEES 2027?</span></h2>
+                <p>Complete your registration and become part of the international scientific community in Monastir.</p>
+            </div>
+            <div class="submission-actions">
+                <a href="register.html" class="button button-light">Proceed to registration <span>↗</span></a>
+                <a href="contact.html" class="button button-outline-light">Contact us <span>↗</span></a>
+            </div>
+        </div>
+        <div class="cta-decoration cta-decoration-one"></div><div class="cta-decoration cta-decoration-two"></div>
+    </section>
 
+</main>
 
+<footer class="site-footer">
+    <div class="container footer-compact">
+        <div class="footer-left">
+            <a href="index.html" class="footer-brand-row" aria-label="IEES 2027 home">
+                <img src="./IEES%20LOGO.png" alt="IEES logo">
+                <span>International Congress on<br>Energetic and Environmental Systems</span>
+            </a>
+            <p class="footer-about">A global forum for clean energy, sustainable technologies and engineering innovation.</p>
+            <p class="footer-action">Stay updated: <a href="contact.html#newsletter">Subscribe to our newsletter.</a></p>
+            <p class="footer-action">Need help? <a href="contact.html">Contact us.</a></p>
+        </div>
 
+        <div class="footer-right">
+            <div class="footer-socials" aria-label="Social media">
+                <!-- Replace # with the official IEES social-media profiles. -->
+                <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.75Z"/></svg></a>
+                <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3 0-1.25-.1-2.4-.1-2.4 0-4.05 1.45-4.05 4.15v2.25H7.5V13h2.75v8h3.25Z"/></svg></a>
+                <a href="#" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 3H21l-6.56 7.5L22.15 21h-6.03l-4.72-6.17L6 21H3.24l7.02-8.02L2.85 3H9.03l4.27 5.65L18.24 3Zm-1.06 16.2h1.53L8.2 4.71H6.56L17.18 19.2Z"/></svg></a>
+                <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3Zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9ZM12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 1.8a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4Zm4.9-2.6a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Z"/></svg></a>
+            </div>
+            <p class="footer-copy">© IEES. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
 
-    <script>
-    /* IEES 2027 registration accordions */
-    document.addEventListener('DOMContentLoaded', function () {
-        const container = document.querySelector('.registration-container');
-        if (!container) return;
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
-        const descriptions = {
-            'Choose Your Participation Format': 'On-site and remote attendance options',
-            'Registration Fees': 'Explore the available registration packages and rates',
-            'Special and Reduced Registration Rates': 'Regional and international reduced-rate proposals',
-            'Accommodation and Additional Supplements': 'Room options and accompanying-person arrangements',
-            'What Does Registration Include?': 'Services and benefits included in registration',
-            'Author Registration and Paper Presentation': 'Registration requirements for accepted contributions',
-            'Publication and Proceedings': 'Publication information and proceedings updates',
-            'Payment Information': 'Payment methods and beneficiary details',
-            'Payment Confirmation': 'How to submit proof of payment',
-            'Cash Payment': 'Conditions for exceptional cash payments',
-            'Cancellation and Refund Policy': 'Cancellation and refund conditions'
-        };
+<script>
+(function () {
+    /* Site header, back-to-top and mobile menu (same as the homepage) */
+    const menuToggle = document.getElementById('menu-toggle');
+    const header = document.querySelector('.site-header');
+    const toTop = document.getElementById('back-to-top');
+    const onScroll = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 40);
+        toTop.classList.toggle('is-visible', window.scrollY > 600);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-        const sections = Array.from(container.querySelectorAll(':scope > .reg-section'));
-        sections.forEach(function (section, index) {
-            const heading = section.querySelector('.reg-section-heading h2, h3.subheading, h2');
-            if (!heading) return;
-            const title = heading.textContent.trim().replace(/\\s+/g, ' ');
-            const details = document.createElement('details');
-            details.className = 'reg-accordion';
-            if (title === 'Registration Fees') details.open = true;
-
-            const summary = document.createElement('summary');
-            const number = document.createElement('span');
-            number.className = 'reg-accordion-number';
-            number.textContent = String(index + 1).padStart(2, '0');
-            const textWrap = document.createElement('span');
-            const titleNode = document.createElement('span');
-            titleNode.className = 'reg-accordion-title';
-            titleNode.textContent = title;
-            const descNode = document.createElement('span');
-            descNode.className = 'reg-accordion-description';
-            descNode.textContent = descriptions[title] || 'Click to view details';
-            textWrap.append(titleNode, descNode);
-            summary.append(number, textWrap);
-
-            const content = document.createElement('div');
-            content.className = 'reg-accordion-content';
-            section.parentNode.insertBefore(details, section);
-            details.append(summary, content);
-            content.appendChild(section);
-        });
-
-        /* Turn the three fee tables into their own expandable options. */
-        const feesSection = Array.from(container.querySelectorAll('.reg-section'))
-            .find(section => section.querySelector('#standard-fees'));
-        if (feesSection) {
-            const feeHeadings = Array.from(feesSection.querySelectorAll('h3.subheading'));
-            feeHeadings.forEach(function (heading, index) {
-                const feeDetails = document.createElement('details');
-                feeDetails.className = 'fee-accordion';
-                if (index === 0) feeDetails.open = true;
-                const feeSummary = document.createElement('summary');
-                feeSummary.textContent = heading.textContent.trim();
-                const feeBody = document.createElement('div');
-                feeBody.className = 'fee-accordion-body';
-                heading.parentNode.insertBefore(feeDetails, heading);
-                feeDetails.append(feeSummary, feeBody);
-                let node = heading;
-                while (node) {
-                    const next = node.nextElementSibling;
-                    if (node !== heading && node.matches('h3.subheading')) break;
-                    feeBody.appendChild(node);
-                    node = next;
+    document.querySelectorAll('.nav-dropdown > .nav-link').forEach(link => {
+        link.addEventListener('click', event => {
+            if (window.matchMedia('(max-width: 900px)').matches) {
+                const menu = link.nextElementSibling;
+                if (menu) {
+                    event.preventDefault();
+                    const isOpen = menu.classList.contains('is-open');
+                    document.querySelectorAll('.dropdown-menu').forEach(item => item.classList.remove('is-open'));
+                    if (!isOpen) menu.classList.add('is-open');
                 }
-            });
-        }
+            }
+        });
     });
-    </script>
+    document.querySelectorAll('.dropdown-menu a, .mobile-submit, .mobile-register, .main-navigation > .nav-links > li:not(.nav-dropdown) > .nav-link').forEach(link => {
+        link.addEventListener('click', () => { if (menuToggle) menuToggle.checked = false; });
+    });
 
-    <script src="script.js"></script>
-
+    /* Copy buttons for the payment details */
+    document.querySelectorAll('.fe-copy').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const text = btn.getAttribute('data-copy');
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch (e) {
+                const area = document.createElement('textarea');
+                area.value = text; document.body.appendChild(area); area.select();
+                try { document.execCommand('copy'); } catch (err) {}
+                area.remove();
+            }
+            const old = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(() => { btn.textContent = old; }, 1600);
+        });
+    });
+})();
+</script>
 </body>
 </html>
-
