@@ -1,59 +1,34 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="theme-color" content="#ffffff">
     <title>Keynote Speakers | IEES 2027</title>
-
-    <meta name="description" content="Discover the keynote speakers and lecture resumes presenting at the Fifth International Congress on Energetic and Environmental Systems (IEES 2027) in Monastir, Tunisia.">
-
+    <meta name="description" content="Discover the keynote speakers and lecture summaries presenting at the Fifth International Congress on Energetic and Environmental Systems (IEES 2027) in Monastir, Tunisia.">
     <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* ==========================================
-           IEES 2027 - KEYNOTE SPEAKERS PAGE
-        ========================================== */
+        /* ==========================================================
+           IEES 2027 — KEYNOTE SPEAKERS PAGE
+           Uses the site's design tokens from style.css
+        ========================================================== */
 
         :root {
-            --emerald-900: #064e3b;
-            --emerald-800: #065f46;
-            --emerald-700: #047857;
-            --emerald-600: #059669;
             --emerald-100: #d1fae5;
-            --emerald-50: #ecfdf5;
-            --surface-bg: #f4fbf8;
-            --surface-card: #ffffff;
-            --border-soft: #d1e7dd;
-            --text-dark: #0f2922;
-            --text-muted: #4b6b60;
+            --emerald-700: #047857;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
-        .keynotes-page {
-            background: var(--surface-bg);
-            color: var(--text-dark);
-            min-height: 100vh;
-        }
-
-        /* HERO */
-
+        /* ---------- HERO (unchanged: same image, same size) ---------- */
         .keynotes-hero {
             background-color: var(--emerald-700);
             background-image:
-                linear-gradient(
-                    135deg,
-                    rgba(5, 150, 105, 0.45),
-                    rgba(4, 120, 87, 0.62)
-                ),
+                linear-gradient(135deg, rgba(5, 150, 105, 0.45), rgba(4, 120, 87, 0.62)),
                 url('iees-2027-hero-background.webp.jpg');
-
             background-size: cover;
             background-position: center;
             color: #ffffff;
@@ -61,7 +36,6 @@
             text-align: center;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
         }
-
         .keynotes-hero .eyebrow {
             color: var(--emerald-100);
             font-size: 13px;
@@ -70,13 +44,11 @@
             margin-bottom: 16px;
             font-weight: 700;
         }
-
         .keynotes-hero h1 {
             color: #ffffff;
             font-size: clamp(34px, 5vw, 48px);
             margin: 0 0 16px;
         }
-
         .keynotes-hero p {
             max-width: 760px;
             margin: 0 auto;
@@ -84,1280 +56,746 @@
             line-height: 1.8;
             font-size: 17px;
         }
-
-        /* CONTAINER & INTRO */
-
-        .keynotes-container {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 55px 25px 75px;
+        @media (max-width: 600px) {
+            .keynotes-hero { padding: 60px 20px; }
         }
 
-        .keynotes-intro {
-            text-align: center;
-            max-width: 820px;
-            margin: 0 auto 36px;
+        /* ---------- SPEAKERS SECTION ---------- */
+        .kn-section {
+            padding: 72px 0 88px;
+            background: var(--green-wash);
         }
+        .kn-section .section-heading { margin-bottom: 30px; }
+        .kn-section .venue-facts { margin: 0 0 34px; }
 
-        .keynotes-intro h2 {
-            color: var(--emerald-800);
-            font-size: 28px;
-            margin: 0 0 14px;
-        }
-
-        .keynotes-intro p {
-            line-height: 1.8;
-            color: var(--text-muted);
-            margin: 0;
-        }
-
-        /* TOOLBAR */
-
-        .speakers-toolbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 26px;
-            padding-bottom: 14px;
-            border-bottom: 2px solid var(--border-soft);
-        }
-
-        .speakers-toolbar-hint {
-            font-size: 13.5px;
-            color: var(--text-muted);
-            margin: 0;
-        }
-
-        .toggle-all-btn {
-            background: #ffffff;
-            border: 1px solid var(--emerald-600);
-            color: var(--emerald-800);
-            font-size: 12.5px;
-            font-weight: 700;
-            padding: 8px 16px;
-            border-radius: 7px;
-            cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .toggle-all-btn:hover {
-            background: var(--emerald-700);
-            color: #ffffff;
-        }
-
-        /* SPEAKER CARDS */
-
-        .speaker-accordion-item {
-            scroll-margin-top: 90px;
-            background: var(--surface-card);
-            border: 1px solid var(--border-soft);
-            border-top: 3px solid var(--emerald-600);
-            border-radius: 12px;
-            margin-bottom: 24px;
-            box-shadow: 0 6px 22px rgba(5, 150, 105, 0.05);
-            overflow: hidden;
-            transition: box-shadow 0.25s ease;
-        }
-
-        .speaker-accordion-item.is-open {
-            box-shadow: 0 12px 30px rgba(6, 78, 59, 0.11);
-        }
-
-        .speaker-summary-header {
+        .kn-grid {
             display: grid;
-            grid-template-columns: 156px 1fr auto;
-            align-items: center;
-            gap: 22px;
-            padding: 20px 24px;
-            cursor: pointer;
-            user-select: none;
-            transition: background-color 0.2s ease;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 26px;
         }
 
-        .speaker-summary-header:hover {
-            background: var(--emerald-50);
-        }
-
-        /* PORTRAIT PHOTO */
-
-        .speaker-portrait-frame {
+        /* Speaker card */
+        .kn-card {
             position: relative;
-            width: 156px;
-            aspect-ratio: 4 / 5;
-            border-radius: 10px;
-            border: 2px solid var(--border-soft);
-            background: linear-gradient(155deg, var(--emerald-800), var(--emerald-900));
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            display: grid;
+            grid-template-columns: 176px minmax(0, 1fr);
+            min-height: 268px;
             overflow: hidden;
-            flex-shrink: 0;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: #fff;
+            box-shadow: var(--shadow);
+            transition: box-shadow .35s ease, transform .35s ease, border-color .35s ease;
+        }
+        .kn-card:hover {
+            transform: translateY(-3px);
+            border-color: #BFE0D2;
+            box-shadow: var(--shadow-hover);
         }
 
-        .speaker-photo-img {
+        /* Portrait */
+        .kn-photo {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(155deg, var(--green-800), var(--green-950));
+        }
+        .kn-initials {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: rgba(255, 255, 255, .85);
+            font-family: "Manrope", sans-serif;
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: .04em;
+        }
+        .kn-img {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: center 18%;
-            z-index: 2;
+            transition: transform .9s cubic-bezier(.2, .7, .2, 1);
         }
+        .kn-card:hover .kn-img { transform: scale(1.05); }
 
-        .speaker-photo-img:not([src]),
-        .speaker-photo-img[src=""] {
-            display: none;
-        }
-
-        .speaker-photo-number {
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--emerald-100);
-            line-height: 1;
-            margin-bottom: 4px;
-        }
-
-        .speaker-photo-caption {
-            font-size: 10px;
-            letter-spacing: 1.4px;
-            text-transform: uppercase;
-            color: var(--emerald-100);
-            opacity: 0.9;
-        }
-
-        /* SUMMARY INFO */
-
-        .speaker-header-info {
+        /* Card text */
+        .kn-body {
+            display: flex;
+            flex-direction: column;
+            padding: 26px 28px 24px;
             min-width: 0;
         }
-
-        .speaker-role-tag {
-            display: inline-block;
-            background: var(--emerald-50);
-            border: 1px solid var(--border-soft);
-            color: var(--emerald-700);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            padding: 4px 10px;
-            border-radius: 6px;
-            margin-bottom: 8px;
-        }
-
-        .speaker-header-info h2 {
-            color: var(--emerald-900);
-            font-size: 22px;
-            margin: 0 0 4px;
-        }
-
-        .speaker-affiliation {
-            color: var(--emerald-700);
-            font-size: 13.5px;
-            font-weight: 600;
-            margin: 0 0 10px;
-        }
-
-        .speaker-preview-title {
-            color: var(--text-dark);
-            font-size: 14.5px;
-            font-weight: 600;
-            line-height: 1.5;
-            margin: 0;
-        }
-
-        .speaker-preview-title span {
-            color: var(--emerald-600);
-            font-size: 11px;
+        .kn-role {
+            align-self: flex-start;
+            margin-bottom: 14px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--green-pale);
+            color: var(--green-800);
+            font-size: .78rem;
             font-weight: 800;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            margin-right: 6px;
         }
+        .kn-name {
+            margin: 0 0 4px;
+            color: var(--green-900);
+            font-size: 1.4rem;
+            line-height: 1.2;
+            letter-spacing: -.02em;
+        }
+        .kn-aff {
+            margin: 0 0 16px;
+            color: var(--green-700);
+            font-size: .92rem;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+        .kn-lecture-line {
+            margin: 0 0 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+            color: var(--ink);
+            font-size: .98rem;
+            font-weight: 650;
+            line-height: 1.55;
+        }
+        .kn-lecture-line small {
+            display: block;
+            margin-bottom: 3px;
+            color: var(--muted);
+            font-size: .8rem;
+            font-weight: 700;
+        }
+        .kn-pending { color: var(--muted); font-style: italic; font-weight: 500; }
 
-        /* EXPAND BUTTON */
-
-        .speaker-expand-btn {
+        /* The whole card is clickable through this button */
+        .kn-open {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: var(--emerald-700);
-            color: #ffffff;
-            border: none;
-            border-radius: 8px;
-            padding: 10px 15px;
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: background-color 0.2s ease;
-        }
-
-        .speaker-expand-btn:hover {
-            background: var(--emerald-800);
-        }
-
-        .expand-chevron {
-            display: inline-block;
-            transition: transform 0.25s ease;
-            font-size: 12px;
-        }
-
-        .speaker-accordion-item.is-open .expand-chevron {
-            transform: rotate(180deg);
-        }
-
-        /* EXPANDABLE DRAWER */
-
-        .speaker-collapse-panel {
-            display: none;
-            border-top: 1px solid var(--border-soft);
-            background: #ffffff;
-        }
-
-        .speaker-accordion-item.is-open .speaker-collapse-panel {
-            display: block;
-        }
-
-        .speaker-details-inner {
-            padding: 24px 28px 28px;
-        }
-
-        /* LECTURE RESUME */
-
-        .lecture-box {
-            background: var(--emerald-50);
-            border: 1px solid var(--border-soft);
-            border-left: 4px solid var(--emerald-600);
-            border-radius: 8px;
-            padding: 18px 20px;
-            margin-bottom: 20px;
-        }
-
-        .lecture-label {
-            display: block;
-            color: var(--emerald-600);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.6px;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-        }
-
-        .lecture-title {
-            color: var(--emerald-900);
-            font-size: 17px;
-            font-weight: 700;
-            line-height: 1.5;
-            margin: 0 0 12px;
-        }
-
-        .lecture-resume-heading {
-            color: var(--emerald-800);
-            font-size: 12px;
+            align-self: flex-start;
+            gap: 10px;
+            margin-top: auto;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--green-700);
+            font-size: .95rem;
             font-weight: 800;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin: 0 0 6px;
+            cursor: pointer;
+            transition: gap .25s ease, color .25s ease;
+        }
+        .kn-open span { color: var(--orange); font-size: 1.2rem; line-height: 1; }
+        .kn-open::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+        .kn-card:hover .kn-open { gap: 15px; color: var(--green-900); }
+        .kn-open:focus-visible { outline: none; }
+        .kn-open:focus-visible::after { outline: 3px solid var(--orange); outline-offset: -3px; }
+
+        /* ---------- DETAIL DIALOG ---------- */
+        .kn-dialog {
+            width: min(920px, calc(100% - 32px));
+            height: min(660px, calc(100dvh - 48px));
+            padding: 0;
+            border: 0;
+            border-radius: 20px;
+            background: #fff;
+            color: var(--ink);
+            box-shadow: 0 30px 80px rgba(4, 56, 47, .38);
+            overflow: hidden;
+        }
+        .kn-dialog[open] {
+            display: grid;
+            grid-template-columns: 270px minmax(0, 1fr);
+            animation: kn-in .38s cubic-bezier(.2, .7, .2, 1);
+        }
+        .kn-dialog::backdrop {
+            background: rgba(4, 56, 47, .62);
+            backdrop-filter: blur(3px);
+        }
+        @keyframes kn-in {
+            from { opacity: 0; transform: translateY(18px) scale(.985); }
+            to   { opacity: 1; transform: none; }
         }
 
-        .lecture-resume-text {
-            color: var(--text-dark);
-            font-size: 14px;
-            line-height: 1.72;
-            margin: 0 0 10px;
+        .kn-d-side { position: relative; background: var(--green-950); }
+        .kn-d-side .kn-photo { position: absolute; inset: 0; }
+        .kn-d-side::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(4, 56, 47, .55), rgba(4, 56, 47, 0) 45%);
+            pointer-events: none;
         }
 
-        .lecture-highlights {
-            margin: 0;
-            padding-left: 18px;
-            color: var(--text-muted);
-            font-size: 13.5px;
-            line-height: 1.65;
+        .kn-d-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+        .kn-d-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 40px 44px 26px; }
+        .kn-d-scroll h2 {
+            margin: 0 0 4px;
+            color: var(--green-900);
+            font-size: clamp(1.6rem, 2.4vw, 2.05rem);
+            letter-spacing: -.03em;
         }
+        .kn-d-aff { margin: 0 0 24px; color: var(--green-700); font-weight: 700; }
 
-        .lecture-highlights li {
-            margin-bottom: 4px;
-        }
-
-        .speaker-bio-heading {
-            color: var(--emerald-900);
-            font-size: 15px;
-            font-weight: 700;
+        .kn-detail-section { margin-bottom: 24px; }
+        .kn-detail-section h3 {
             margin: 0 0 8px;
+            color: var(--green-800);
+            font-size: .95rem;
+            font-weight: 800;
         }
-
-        .speaker-bio {
-            color: var(--text-muted);
-            font-size: 14px;
-            line-height: 1.75;
-            margin: 0 0 18px;
+        .kn-detail-section p { margin: 0 0 10px; font-size: .98rem; line-height: 1.75; }
+        .kn-lecture {
+            padding: 18px 20px;
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--green);
+            border-radius: 10px;
+            background: var(--green-wash);
         }
-
-        /* KEYWORDS */
-
-        .speaker-keywords-label {
-            display: block;
-            color: var(--text-muted);
-            font-size: 11px;
+        .kn-lecture-title {
+            margin: 0 0 8px !important;
+            color: var(--green-900);
+            font-family: "Manrope", sans-serif;
+            font-size: 1.15rem !important;
+            font-weight: 750;
+            line-height: 1.45 !important;
+        }
+        .kn-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .kn-tags span {
+            padding: 5px 13px;
+            border: 1px solid #CFE5DB;
+            border-radius: 999px;
+            background: #fff;
+            color: var(--green-800);
+            font-size: .84rem;
             font-weight: 700;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            margin-bottom: 8px;
         }
-
-        .speaker-keywords {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
+        .kn-links { display: flex; flex-wrap: wrap; gap: 10px; }
+        .kn-links a {
+            padding: 7px 14px;
+            border: 1px solid #A7D7C1;
+            border-radius: 7px;
+            color: var(--green-900);
+            font-size: .86rem;
+            font-weight: 800;
+            transition: background .2s ease, color .2s ease, border-color .2s ease;
         }
+        .kn-links a:hover { border-color: var(--green-700); background: var(--green-700); color: #fff; }
 
-        .speaker-keywords span {
-            background: var(--surface-bg);
-            border: 1px solid var(--border-soft);
-            color: var(--emerald-800);
-            font-size: 12px;
-            font-weight: 600;
-            padding: 5px 12px;
-            border-radius: 6px;
-        }
-
-        /* ACADEMIC PROFILES */
-
-        .speaker-profiles-bar {
+        .kn-d-nav {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            flex-wrap: wrap;
             gap: 12px;
-            padding: 14px 16px;
-            background: var(--surface-bg);
-            border: 1px dashed #b7decb;
-            border-radius: 8px;
+            padding: 14px 44px;
+            border-top: 1px solid var(--line);
+            background: #fff;
         }
-
-        .speaker-profiles-title {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--emerald-900);
-        }
-
-        .speaker-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .speaker-profile-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 6px 13px;
-            border-radius: 6px;
-            border: 1px solid #a7d7c1;
-            background: #ffffff;
-            color: var(--emerald-900);
-            font-size: 12px;
-            font-weight: 700;
-            text-decoration: none;
-            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .speaker-profile-link:hover {
-            background: var(--emerald-700);
-            border-color: var(--emerald-700);
-            color: #ffffff;
-        }
-
-        .profile-tag-pill {
-            font-size: 10px;
+        .kn-d-count { color: var(--muted); font-size: .86rem; font-weight: 700; }
+        .kn-nav-btn {
+            padding: 9px 16px;
+            border: 1px solid var(--green-700);
+            border-radius: 7px;
+            background: #fff;
+            color: var(--green-800);
+            font-size: .86rem;
             font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            padding: 2px 6px;
-            border-radius: 4px;
-            background: var(--emerald-100);
-            color: var(--emerald-800);
+            cursor: pointer;
+            transition: background .2s ease, color .2s ease;
         }
-
-        .speaker-profile-link:hover .profile-tag-pill {
-            background: rgba(255, 255, 255, 0.2);
-            color: #ffffff;
+        .kn-nav-btn:hover { background: var(--green-700); color: #fff; }
+        .kn-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 3;
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            border: 0;
+            border-radius: 50%;
+            background: var(--green-pale);
+            color: var(--green-900);
+            cursor: pointer;
+            transition: background .2s ease, color .2s ease, transform .3s ease;
         }
+        .kn-close:hover { background: var(--orange); color: #fff; transform: rotate(90deg); }
+        .kn-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+        .kn-nav-btn:focus-visible, .kn-close:focus-visible, .kn-links a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 
-        /* CLOSING NOTE */
-
-        .keynotes-note {
-            background: var(--emerald-50);
-            border: 1px solid var(--border-soft);
-            border-radius: 10px;
-            padding: 35px 30px;
-            text-align: center;
-            margin-top: 36px;
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 1020px) {
+            .kn-grid { grid-template-columns: 1fr; }
         }
-
-        .keynotes-note h2 {
-            color: var(--emerald-900);
-            margin: 0 0 12px;
+        @media (max-width: 720px) {
+            .kn-dialog { height: calc(100dvh - 32px); }
+            .kn-dialog[open] { grid-template-columns: 1fr; grid-template-rows: 150px minmax(0, 1fr); }
+            .kn-d-scroll { padding: 26px 22px 18px; }
+            .kn-d-nav { padding: 12px 22px; }
         }
-
-        .keynotes-note p {
-            color: var(--text-muted);
-            line-height: 1.8;
-            margin: 0 auto;
-            max-width: 760px;
+        @media (max-width: 560px) {
+            .kn-section { padding: 52px 0 64px; }
+            .kn-card { grid-template-columns: 116px minmax(0, 1fr); min-height: 230px; }
+            .kn-body { padding: 18px 16px; }
+            .kn-name { font-size: 1.15rem; }
+            .kn-initials { font-size: 1.7rem; }
         }
-
-        /* RESPONSIVE */
-
-        @media (max-width: 780px) {
-            .speaker-summary-header {
-                grid-template-columns: 128px 1fr;
-            }
-
-            .speaker-portrait-frame {
-                width: 128px;
-            }
-
-            .speaker-expand-btn {
-                grid-column: 1 / -1;
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .keynotes-hero {
-                padding: 60px 20px;
-            }
-
-            .keynotes-container {
-                padding: 40px 18px 55px;
-            }
-
-            .speaker-summary-header {
-                grid-template-columns: 108px 1fr;
-                gap: 14px;
-                padding: 16px;
-            }
-
-            .speaker-portrait-frame {
-                width: 108px;
-            }
-
-            .speaker-details-inner {
-                padding: 20px 16px 22px;
-            }
-
-            .speaker-header-info h2 {
-                font-size: 18px;
-            }
-
-            .speaker-preview-title {
-                font-size: 13px;
-            }
-
-            .speaker-profiles-bar {
-                align-items: flex-start;
-            }
+        @media (prefers-reduced-motion: reduce) {
+            .kn-card, .kn-img, .kn-open, .kn-close { transition: none; }
+            .kn-card:hover { transform: none; }
+            .kn-card:hover .kn-img { transform: none; }
+            .kn-dialog[open] { animation: none; }
         }
     </style>
 </head>
-
 <body id="top">
 
-    <!-- ==========================================
-         HEADER
-    ========================================== -->
+<header class="site-header">
+    <div class="header-container">
+        <a href="index.html" class="logo" aria-label="IEES 2027 home">
+            <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
+        </a>
 
-    <header class="site-header">
-        <div class="header-container">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open navigation">
+        <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </label>
 
-            <a href="index.html" class="logo" aria-label="IEES 2027 home">
-                <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
+        <nav class="main-navigation" aria-label="Main navigation">
+            <ul class="nav-links">
+                <li class="nav-dropdown">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#welcome">Welcome</a></li>
+                        <li><a href="index.html#iees-series">IEES Series</a></li>
+                        <li><a href="index.html#sponsors">Sponsors</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="committees.html" class="nav-link active">IEES '27</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="committees.html">Committees</a></li>
+                        <li><a href="topics.html">Congress Tracks</a></li>
+                        <li><a href="keynote-speakers.html" aria-current="page">Speakers</a></li>
+                        <li><a href="scientific-programme.html">Scientific Programme</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="submission.html" class="nav-link">Submission</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="guidelines.html">Guidelines</a></li>
+                        <li><a href="submission.html">Submit</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="proceedings.html" class="nav-link">Publications</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="proceedings.html">Proceedings</a></li>
+                        <li><a href="best-paper-awards.html">Paper Awards</a></li>
+                        <li><a href="publication-partners.html">Journal Partners</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="registration.html" class="nav-link">Registration</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="registration-fees.html">Fees &amp; Payment</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </li>
+                <li><a href="archive.html" class="nav-link">IEES Archive</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-nav-actions">
+                <a href="submission.html" class="mobile-submit">Submit <span>↗</span></a>
+                <a href="register.html" class="mobile-register">Register <span>↗</span></a>
+            </div>
+        </nav>
+
+        <div class="header-actions">
+            <a href="submission.html" class="header-button header-submit">Submit <span>↗</span></a>
+            <a href="register.html" class="header-button header-register">Register <span>↗</span></a>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO (kept as it was) -->
+    <section class="keynotes-hero">
+        <div class="eyebrow">Fifth Edition · IEES 2027</div>
+        <h1>Keynote Speakers</h1>
+        <p>
+            Discover distinguished researchers and experts sharing
+            their insights on renewable energy, sustainable technologies,
+            and environmental innovation.
+        </p>
+    </section>
+
+    <!-- SPEAKERS -->
+    <section class="kn-section" id="speakers" aria-labelledby="speakers-title">
+        <div class="container">
+
+            <div class="section-heading section-heading-split">
+                <div>
+                    <p class="section-kicker">Keynote lectures</p>
+                    <h2 id="speakers-title">Meet our <span class="heading-green">keynote speakers</span></h2>
+                </div>
+                <div class="section-heading-aside">
+                    <p>Select a speaker to read the lecture summary and biography. Details are added as each speaker confirms.</p>
+                </div>
+            </div>
+
+            <div class="venue-facts">
+                <span>4 keynote lectures</span>
+                <span>01–03 June 2027</span>
+                <span>Monastir, Tunisia</span>
+            </div>
+
+            <!--
+              HOW TO UPDATE A SPEAKER
+              1. Affiliation: edit the <p class="kn-aff"> line (remove class "kn-pending" once real).
+              2. Lecture title (card): edit the line inside <p class="kn-lecture-line">.
+              3. Details window: edit the content inside <div class="kn-detail" hidden> of the same speaker.
+              4. Academic profiles: uncomment the "Academic profiles" block in that same detail area.
+              Photos: key 1.jpg ... key 4.jpg (jpg / jpeg / png / webp are detected automatically).
+            -->
+
+            <div class="kn-grid">
+
+                <!-- SPEAKER 1 -->
+                <article class="kn-card" id="speaker-01">
+                    <div class="kn-photo">
+                        <span class="kn-initials" aria-hidden="true">HD</span>
+                        <img class="kn-img" src="./key%201.jpg" data-base="./key%201" alt="Portrait of Prof. Hatem Dhaouadi" loading="lazy">
+                    </div>
+                    <div class="kn-body">
+                        <span class="kn-role">Keynote speaker</span>
+                        <h3 class="kn-name">Prof. Hatem Dhaouadi</h3>
+                        <p class="kn-aff kn-pending">Affiliation to be announced</p>
+                        <p class="kn-lecture-line"><small>Keynote lecture</small><span class="kn-pending">Title to be announced</span></p>
+                        <button type="button" class="kn-open" aria-haspopup="dialog">View lecture and biography <span aria-hidden="true">↗</span></button>
+                    </div>
+                    <div class="kn-detail" hidden>
+                        <section class="kn-detail-section kn-lecture">
+                            <h3>Keynote lecture</h3>
+                            <p class="kn-lecture-title kn-pending">Lecture title to be announced</p>
+                            <p class="kn-pending">The summary will be published once the speaker confirms the final title and abstract.</p>
+                        </section>
+                        <section class="kn-detail-section">
+                            <h3>Biography</h3>
+                            <p class="kn-pending">Biography to be announced.</p>
+                        </section>
+                        <section class="kn-detail-section">
+                            <h3>Research interests</h3>
+                            <div class="kn-tags"><span>Energy Systems</span><span>Environmental Engineering</span><span>Sustainability</span></div>
+                        </section>
+                        <!--
+                        <section class="kn-detail-section">
+                            <h3>Academic profiles</h3>
+                            <div class="kn-links">
+                                <a href="PASTE-LINK" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+                                <a href="PASTE-LINK" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+                            </div>
+                        </section>
+                        -->
+                    </div>
+                </article>
+
+                <!-- SPEAKER 2 -->
+                <article class="kn-card" id="speaker-02">
+                    <div class="kn-photo">
+                        <span class="kn-initials" aria-hidden="true">SJ</span>
+                        <img class="kn-img" src="./key%202.jpg" data-base="./key%202" alt="Portrait of Dr. Salah Jellali" loading="lazy">
+                    </div>
+                    <div class="kn-body">
+                        <span class="kn-role">Keynote speaker</span>
+                        <h3 class="kn-name">Dr. Salah Jellali</h3>
+                        <p class="kn-aff kn-pending">Affiliation to be announced</p>
+                        <p class="kn-lecture-line"><small>Keynote lecture</small><span class="kn-pending">Title to be announced</span></p>
+                        <button type="button" class="kn-open" aria-haspopup="dialog">View lecture and biography <span aria-hidden="true">↗</span></button>
+                    </div>
+                    <div class="kn-detail" hidden>
+                        <section class="kn-detail-section kn-lecture">
+                            <h3>Keynote lecture</h3>
+                            <p class="kn-lecture-title kn-pending">Lecture title to be announced</p>
+                            <p class="kn-pending">The summary will be published once the speaker confirms the final title and abstract.</p>
+                        </section>
+                        <section class="kn-detail-section">
+                            <h3>Biography</h3>
+                            <p class="kn-pending">Biography to be announced.</p>
+                        </section>
+                        <section class="kn-detail-section">
+                            <h3>Research interests</h3>
+                            <div class="kn-tags"><span>Environmental Systems</span><span>Process Engineering</span><span>Sustainability</span></div>
+                        </section>
+                        <!--
+                        <section class="kn-detail-section">
+                            <h3>Academic profiles</h3>
+                            <div class="kn-links">
+                                <a href="PASTE-LINK" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+                                <a href="PASTE-LINK" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+                            </div>
+                        </section>
+                        -->
+                    </div>
+                </article>
+
+                <!-- SPEAKER 3 -->
+                <article class="kn-card" id="speaker-03">
+                    <div class="kn-photo">
+                        <span class="kn-initials" aria-hidden="true">MA</span>
+                        <img class="kn-img" src="./key%203.jpg" data-base="./key%203" alt="Portrait of Prof. Muthanna Al-Dahhan" loading="lazy">
+                    </div>
+                    <div class="kn-body">
+                        <span class="kn-role">Keynote speaker</span>
+                        <h3 class="kn-name">Prof. Muthanna Al-Dahhan</h3>
+                        <p class="kn-aff kn-pending">Affiliation to be announced</p>
+                        <p class="kn-lecture-line"><small>Keynote lecture</small><span class="kn-pending">Title to be announced</span></p>
+                        <button type="button" class="kn-open" aria-haspopup="dialog">View lecture and biography <span aria-hidden="true">↗</span></button>
+                    </div>
+                    <div class="kn-detail" hidden>
+                        <section class="kn-detail-section kn-lecture">
+                            <h3>Keynote lecture</h3>
+                            <p class="kn-lecture-title kn-pending">Lecture title to be announced</p>
+                            <p class="kn-pending">The summary will be published once the speaker confirms the final title and abstract.</p>
+                        </section>
+                        <section class="kn-detail-section">
+                            <h3>Biography</h3>
+                            <p class="kn-pending">Biography to be announced.</p>
+                        </section>
+                        <section class="kn-detail-section">
+                            <h3>Research interests</h3>
+                            <div class="kn-tags"><span>Multiphase Systems</span><span>Reaction Engineering</span><span>Clean Energy</span></div>
+                        </section>
+                        <!--
+                        <section class="kn-detail-section">
+                            <h3>Academic profiles</h3>
+                            <div class="kn-links">
+                                <a href="PASTE-LINK" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+                                <a href="PASTE-LINK" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+                            </div>
+                        </section>
+                        -->
+                    </div>
+                </article>
+
+                <!-- SPEAKER 4 -->
+                <article class="kn-card" id="speaker-04">
+                    <div class="kn-photo">
+                        <span class="kn-initials" aria-hidden="true">TB</span>
+                        <img class="kn-img" src="./key%204.jpg" data-base="./key%204" alt="Portrait of Prof. Toufik Boushaki" loading="lazy">
+                    </div>
+                    <div class="kn-body">
+                        <span class="kn-role">Keynote speaker</span>
+                        <h3 class="kn-name">Prof. Toufik Boushaki</h3>
+                        <p class="kn-aff kn-pending">Affiliation to be announced</p>
+                        <p class="kn-lecture-line"><small>Keynote lecture</small><span class="kn-pending">Title to be announced</span></p>
+                        <button type="button" class="kn-open" aria-haspopup="dialog">View lecture and biography <span aria-hidden="true">↗</span></button>
+                    </div>
+                    <div class="kn-detail" hidden>
+                        <section class="kn-detail-section kn-lecture">
+                            <h3>Keynote lecture</h3>
+                            <p class="kn-lecture-title kn-pending">Lecture title to be announced</p>
+                            <p class="kn-pending">The summary will be published once the speaker confirms the final title and abstract.</p>
+                        </section>
+                        <section class="kn-detail-section">
+                            <h3>Biography</h3>
+                            <p class="kn-pending">Biography to be announced.</p>
+                        </section>
+                        <section class="kn-detail-section">
+                            <h3>Research interests</h3>
+                            <div class="kn-tags"><span>Thermal Engineering</span><span>Energy Conversion</span><span>Heat Transfer</span></div>
+                        </section>
+                        <!--
+                        <section class="kn-detail-section">
+                            <h3>Academic profiles</h3>
+                            <div class="kn-links">
+                                <a href="PASTE-LINK" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+                                <a href="PASTE-LINK" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+                            </div>
+                        </section>
+                        -->
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION (same banner as the homepage) -->
+    <section class="submission-banner">
+        <div class="container submission-banner-content">
+            <div>
+                <p class="section-kicker">Join IEES 2027</p>
+                <h2>Hear the keynotes<br><span>live in Monastir.</span></h2>
+                <p>Register to attend the keynote lectures and the full scientific programme, 01–03 June 2027.</p>
+            </div>
+            <div class="submission-actions">
+                <a href="register.html" class="button button-light">Register <span>↗</span></a>
+                <a href="submission.html" class="button button-outline-light">Submit your paper <span>↗</span></a>
+            </div>
+        </div>
+        <div class="cta-decoration cta-decoration-one"></div><div class="cta-decoration cta-decoration-two"></div>
+    </section>
+
+</main>
+
+<!-- SPEAKER DETAIL WINDOW -->
+<dialog class="kn-dialog" id="kn-dialog" aria-labelledby="kn-d-name">
+    <button type="button" class="kn-close" id="kn-close" aria-label="Close speaker details">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="kn-d-side">
+        <div class="kn-photo">
+            <span class="kn-initials" id="kn-d-initials" aria-hidden="true"></span>
+            <img class="kn-img" id="kn-d-img" alt="">
+        </div>
+    </div>
+    <div class="kn-d-main">
+        <div class="kn-d-scroll" id="kn-d-scroll">
+            <span class="kn-role" id="kn-d-role"></span>
+            <h2 id="kn-d-name"></h2>
+            <p class="kn-d-aff" id="kn-d-aff"></p>
+            <div id="kn-d-body"></div>
+        </div>
+        <div class="kn-d-nav">
+            <button type="button" class="kn-nav-btn" id="kn-prev">Previous speaker</button>
+            <span class="kn-d-count" id="kn-d-count"></span>
+            <button type="button" class="kn-nav-btn" id="kn-next">Next speaker</button>
+        </div>
+    </div>
+</dialog>
+
+<footer class="site-footer">
+    <div class="container footer-compact">
+        <div class="footer-left">
+            <a href="index.html" class="footer-brand-row" aria-label="IEES 2027 home">
+                <img src="./IEES%20LOGO.png" alt="IEES logo">
+                <span>International Congress on<br>Energetic and Environmental Systems</span>
             </a>
-
-            <input type="checkbox" id="menu-toggle" class="menu-toggle">
-
-            <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
-
-            <nav class="main-navigation" aria-label="Main navigation">
-                <ul class="nav-links">
-
-                    <li>
-                        <a href="index.html" class="nav-link">Home</a>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#iees-27" class="nav-link active" onclick="return false;" aria-expanded="false">IEES '27</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="welcome.html">Welcome message</a></li>
-                            <li><a href="committees.html">Committees</a></li>
-                            <li><a href="call-for-papers.html">Call for papers</a></li>
-                            <li><a href="topics.html">Congress topics</a></li>
-                            <li><a href="important-dates.html">Important dates</a></li>
-                            <li><a href="keynote-speakers.html">Keynote speakers</a></li>
-                            <li><a href="scientific-programme.html">Scientific programme</a></li>
-                            <li><a href="workshops-tutorials.html">Workshops and tutorials</a></li>
-                            <li><a href="social-programme.html">Social programme</a></li>
-                            <li><a href="venue-travel.html">Venue and travel</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#submission" class="nav-link" onclick="return false;" aria-expanded="false">Submission</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="guidelines.html">Author guidelines and templates</a></li>
-                            <li><a href="submission.html">Submit your paper</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#publications" class="nav-link" onclick="return false;" aria-expanded="false">Publications</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="proceedings.html">Congress proceedings</a></li>
-                            <li><a href="best-paper-awards.html">Best paper awards</a></li>
-                            <li><a href="publication-partners.html">Publication partners</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#registration" class="nav-link" onclick="return false;" aria-expanded="false">Registration</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="registration-fees.html">Fees and payment terms</a></li>
-                            <li><a href="register.html">Register</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-dropdown">
-                        <a href="#about-iees" class="nav-link" onclick="return false;" aria-expanded="false">About IEES</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="history.html">History</a></li>
-                            <li><a href="past-events.html">Past events</a></li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a href="contact.html" class="nav-link">Contact</a>
-                    </li>
-
-                </ul>
-
-                <a href="submission.html" class="mobile-submit">
-                    Submit your paper
-                </a>
-            </nav>
-
-            <a href="submission.html" class="header-button">
-                Submit your paper <span>↗</span>
-            </a>
-
-        </div>
-    </header>
-
-    <!-- ==========================================
-         MAIN CONTENT
-    ========================================== -->
-
-    <main class="keynotes-page">
-
-        <!-- HERO -->
-
-        <section class="keynotes-hero">
-
-            <div class="eyebrow">
-                Fifth Edition · IEES 2027
-            </div>
-
-            <h1>Keynote Speakers</h1>
-
-            <p>
-                Discover distinguished researchers and experts sharing
-                their insights on renewable energy, sustainable technologies,
-                and environmental innovation.
-            </p>
-
-        </section>
-
-        <div class="keynotes-container">
-
-            <!-- INTRODUCTION -->
-
-            <section class="keynotes-intro">
-                <h2>Meet Our Experts</h2>
-            </section>
-
-            <!-- TOOLBAR -->
-
-            <div class="speakers-toolbar">
-                <p class="speakers-toolbar-hint"></p>
-
-                <button type="button" class="toggle-all-btn" id="toggle-all-speakers">
-                    Expand All Resumes
-                </button>
-            </div>
-
-            <!-- SPEAKER 01 -->
-
-            <article class="speaker-accordion-item" id="speaker-01">
-
-                <div class="speaker-summary-header" role="button" tabindex="0"
-                    aria-expanded="false" aria-controls="panel-speaker-01">
-
-                    <div class="speaker-portrait-frame">
-                        <img class="speaker-photo-img"
-                            src="./key%201.jpg"
-                            data-base="./key%201"
-                            alt="Prof. Hatem Dhaouadi portrait">
-
-                        <div class="speaker-photo-number">01</div>
-                        <div class="speaker-photo-caption">Keynote</div>
-                    </div>
-
-                    <div class="speaker-header-info">
-                        <span class="speaker-role-tag">Keynote Speaker</span>
-
-                        <h2>Prof. Hatem Dhaouadi</h2>
-
-                        <p class="speaker-affiliation">
-                            IEES Keynote Speaker · Affiliation & Country
-                        </p>
-
-                        <p class="speaker-preview-title">
-                            <span>Lecture:</span>
-                            Keynote Lecture Title — Update with Confirmed Speaker Title
-                        </p>
-                    </div>
-
-                    <button type="button" class="speaker-expand-btn">
-                        <span class="btn-text">Show Resume</span>
-                        <span class="expand-chevron">▼</span>
-                    </button>
-
-                </div>
-
-                <div class="speaker-collapse-panel" id="panel-speaker-01">
-                    <div class="speaker-details-inner">
-
-                        <div class="lecture-box">
-                            <span class="lecture-label">Keynote Lecture</span>
-
-                            <p class="lecture-title">
-                                Keynote Lecture Title — Update with Confirmed Speaker Title
-                            </p>
-
-                            <h3 class="lecture-resume-heading">Lecture Resume</h3>
-
-                            <p class="lecture-resume-text">
-                                Add the summary/abstract of this keynote lecture here
-                                once the speaker confirms the final title and abstract.
-                            </p>
-
-                            <ul class="lecture-highlights">
-                                <li>Main topic and technical context of the presentation.</li>
-                                <li>Key methods, findings, or system approaches discussed.</li>
-                                <li>Takeaways for energy and environmental research.</li>
-                            </ul>
-                        </div>
-
-                        <h3 class="speaker-bio-heading">Biography</h3>
-
-                        <p class="speaker-bio">
-                            Add Prof. Hatem Dhaouadi's biography and affiliation details here.
-                        </p>
-
-                        <span class="speaker-keywords-label">Keywords</span>
-
-                        <div class="speaker-keywords">
-                            <span>Energy Systems</span>
-                            <span>Environmental Engineering</span>
-                            <span>Sustainability</span>
-                        </div>
-
-                        <div class="speaker-profiles-bar">
-                            <span class="speaker-profiles-title">Academic Profiles</span>
-
-                            <div class="speaker-links">
-                                <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">RG</span>
-                                    ResearchGate <span>↗</span>
-                                </a>
-
-                                <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">GS</span>
-                                    Google Scholar <span>↗</span>
-                                </a>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </article>
-
-            <!-- SPEAKER 02 -->
-
-            <article class="speaker-accordion-item" id="speaker-02">
-
-                <div class="speaker-summary-header" role="button" tabindex="0"
-                    aria-expanded="false" aria-controls="panel-speaker-02">
-
-                    <div class="speaker-portrait-frame">
-                        <img class="speaker-photo-img"
-                            src="./key%202.jpg"
-                            data-base="./key%202"
-                            alt="Dr. Salah Jellali portrait">
-
-                        <div class="speaker-photo-number">02</div>
-                        <div class="speaker-photo-caption">Keynote</div>
-                    </div>
-
-                    <div class="speaker-header-info">
-                        <span class="speaker-role-tag">Keynote Speaker</span>
-
-                        <h2>Dr. Salah Jellali</h2>
-
-                        <p class="speaker-affiliation">
-                            IEES Keynote Speaker · Affiliation & Country
-                        </p>
-
-                        <p class="speaker-preview-title">
-                            <span>Lecture:</span>
-                            Keynote Lecture Title — Update with Confirmed Speaker Title
-                        </p>
-                    </div>
-
-                    <button type="button" class="speaker-expand-btn">
-                        <span class="btn-text">Show Resume</span>
-                        <span class="expand-chevron">▼</span>
-                    </button>
-
-                </div>
-
-                <div class="speaker-collapse-panel" id="panel-speaker-02">
-                    <div class="speaker-details-inner">
-
-                        <div class="lecture-box">
-                            <span class="lecture-label">Keynote Lecture</span>
-
-                            <p class="lecture-title">
-                                Keynote Lecture Title — Update with Confirmed Speaker Title
-                            </p>
-
-                            <h3 class="lecture-resume-heading">Lecture Resume</h3>
-
-                            <p class="lecture-resume-text">
-                                Add the summary/abstract of this keynote lecture here
-                                once the speaker confirms the final title and abstract.
-                            </p>
-
-                            <ul class="lecture-highlights">
-                                <li>Main topic and technical context of the presentation.</li>
-                                <li>Key methods, findings, or system approaches discussed.</li>
-                                <li>Takeaways for energy and environmental research.</li>
-                            </ul>
-                        </div>
-
-                        <h3 class="speaker-bio-heading">Biography</h3>
-
-                        <p class="speaker-bio">
-                            Add Dr. Salah Jellali's biography and affiliation details here.
-                        </p>
-
-                        <span class="speaker-keywords-label">Keywords</span>
-
-                        <div class="speaker-keywords">
-                            <span>Environmental Systems</span>
-                            <span>Process Engineering</span>
-                            <span>Sustainability</span>
-                        </div>
-
-                        <div class="speaker-profiles-bar">
-                            <span class="speaker-profiles-title">Academic Profiles</span>
-
-                            <div class="speaker-links">
-                                <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">RG</span>
-                                    ResearchGate <span>↗</span>
-                                </a>
-
-                                <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">GS</span>
-                                    Google Scholar <span>↗</span>
-                                </a>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </article>
-
-            <!-- SPEAKER 03 -->
-
-            <article class="speaker-accordion-item" id="speaker-03">
-
-                <div class="speaker-summary-header" role="button" tabindex="0"
-                    aria-expanded="false" aria-controls="panel-speaker-03">
-
-                    <div class="speaker-portrait-frame">
-                        <img class="speaker-photo-img"
-                            src="./key%203.jpg"
-                            data-base="./key%203"
-                            alt="Prof. Muthanna Al-Dahhan portrait">
-
-                        <div class="speaker-photo-number">03</div>
-                        <div class="speaker-photo-caption">Keynote</div>
-                    </div>
-
-                    <div class="speaker-header-info">
-                        <span class="speaker-role-tag">Keynote Speaker</span>
-
-                        <h2>Prof. Muthanna Al-Dahhan</h2>
-
-                        <p class="speaker-affiliation">
-                            IEES Keynote Speaker · Affiliation & Country
-                        </p>
-
-                        <p class="speaker-preview-title">
-                            <span>Lecture:</span>
-                            Keynote Lecture Title — Update with Confirmed Speaker Title
-                        </p>
-                    </div>
-
-                    <button type="button" class="speaker-expand-btn">
-                        <span class="btn-text">Show Resume</span>
-                        <span class="expand-chevron">▼</span>
-                    </button>
-
-                </div>
-
-                <div class="speaker-collapse-panel" id="panel-speaker-03">
-                    <div class="speaker-details-inner">
-
-                        <div class="lecture-box">
-                            <span class="lecture-label">Keynote Lecture</span>
-
-                            <p class="lecture-title">
-                                Keynote Lecture Title — Update with Confirmed Speaker Title
-                            </p>
-
-                            <h3 class="lecture-resume-heading">Lecture Resume</h3>
-
-                            <p class="lecture-resume-text">
-                                Add the summary/abstract of this keynote lecture here
-                                once the speaker confirms the final title and abstract.
-                            </p>
-
-                            <ul class="lecture-highlights">
-                                <li>Main topic and technical context of the presentation.</li>
-                                <li>Key methods, findings, or system approaches discussed.</li>
-                                <li>Takeaways for energy and environmental research.</li>
-                            </ul>
-                        </div>
-
-                        <h3 class="speaker-bio-heading">Biography</h3>
-
-                        <p class="speaker-bio">
-                            Add Prof. Muthanna Al-Dahhan's biography and affiliation details here.
-                        </p>
-
-                        <span class="speaker-keywords-label">Keywords</span>
-
-                        <div class="speaker-keywords">
-                            <span>Multiphase Systems</span>
-                            <span>Reaction Engineering</span>
-                            <span>Clean Energy</span>
-                        </div>
-
-                        <div class="speaker-profiles-bar">
-                            <span class="speaker-profiles-title">Academic Profiles</span>
-
-                            <div class="speaker-links">
-                                <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">RG</span>
-                                    ResearchGate <span>↗</span>
-                                </a>
-
-                                <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">GS</span>
-                                    Google Scholar <span>↗</span>
-                                </a>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </article>
-
-            <!-- SPEAKER 04 -->
-
-            <article class="speaker-accordion-item" id="speaker-04">
-
-                <div class="speaker-summary-header" role="button" tabindex="0"
-                    aria-expanded="false" aria-controls="panel-speaker-04">
-
-                    <div class="speaker-portrait-frame">
-                        <img class="speaker-photo-img"
-                            src="./key%204.jpg"
-                            data-base="./key%204"
-                            alt="Prof. Toufik Boushaki portrait">
-
-                        <div class="speaker-photo-number">04</div>
-                        <div class="speaker-photo-caption">Keynote</div>
-                    </div>
-
-                    <div class="speaker-header-info">
-                        <span class="speaker-role-tag">Keynote Speaker</span>
-
-                        <h2>Prof. Toufik Boushaki</h2>
-
-                        <p class="speaker-affiliation">
-                            IEES Keynote Speaker · Affiliation & Country
-                        </p>
-
-                        <p class="speaker-preview-title">
-                            <span>Lecture:</span>
-                            Keynote Lecture Title — Update with Confirmed Speaker Title
-                        </p>
-                    </div>
-
-                    <button type="button" class="speaker-expand-btn">
-                        <span class="btn-text">Show Resume</span>
-                        <span class="expand-chevron">▼</span>
-                    </button>
-
-                </div>
-
-                <div class="speaker-collapse-panel" id="panel-speaker-04">
-                    <div class="speaker-details-inner">
-
-                        <div class="lecture-box">
-                            <span class="lecture-label">Keynote Lecture</span>
-
-                            <p class="lecture-title">
-                                Keynote Lecture Title — Update with Confirmed Speaker Title
-                            </p>
-
-                            <h3 class="lecture-resume-heading">Lecture Resume</h3>
-
-                            <p class="lecture-resume-text">
-                                Add the summary/abstract of this keynote lecture here
-                                once the speaker confirms the final title and abstract.
-                            </p>
-
-                            <ul class="lecture-highlights">
-                                <li>Main topic and technical context of the presentation.</li>
-                                <li>Key methods, findings, or system approaches discussed.</li>
-                                <li>Takeaways for energy and environmental research.</li>
-                            </ul>
-                        </div>
-
-                        <h3 class="speaker-bio-heading">Biography</h3>
-
-                        <p class="speaker-bio">
-                            Add Prof. Toufik Boushaki's biography and affiliation details here.
-                        </p>
-
-                        <span class="speaker-keywords-label">Keywords</span>
-
-                        <div class="speaker-keywords">
-                            <span>Thermal Engineering</span>
-                            <span>Energy Conversion</span>
-                            <span>Heat Transfer</span>
-                        </div>
-
-                        <div class="speaker-profiles-bar">
-                            <span class="speaker-profiles-title">Academic Profiles</span>
-
-                            <div class="speaker-links">
-                                <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">RG</span>
-                                    ResearchGate <span>↗</span>
-                                </a>
-
-                                <a href="#" target="_blank" rel="noopener noreferrer" class="speaker-profile-link">
-                                    <span class="profile-tag-pill">GS</span>
-                                    Google Scholar <span>↗</span>
-                                </a>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </article>
-
-            <!-- CLOSING NOTE -->
-
-            <section class="keynotes-note">
-
-                <h2>Knowledge. Innovation. Collaboration.</h2>
-
-                <p>
-                    Join leading researchers and professionals at IEES 2027 in Monastir
-                    to exchange ideas, explore scientific advances, and contribute to the
-                    development of sustainable energy and environmental solutions.
-                </p>
-
-            </section>
-
+            <p class="footer-about">A global forum for clean energy, sustainable technologies and engineering innovation.</p>
+            <p class="footer-action">Stay updated: <a href="contact.html#newsletter">Subscribe to our newsletter.</a></p>
+            <p class="footer-action">Need help? <a href="contact.html">Contact us.</a></p>
         </div>
 
-    </main>
-
-    <!-- ==========================================
-         FOOTER
-    ========================================== -->
-
-    <footer class="site-footer" id="site-footer">
-
-        <div class="footer-main">
-
-            <div class="footer-col footer-about">
-
-                <a href="index.html" class="footer-brand-row">
-                    <img src="./IEES%20LOGO.png" alt="IEES 2027 logo" class="footer-logo-lg">
-                    <span>IEES'27</span>
-                </a>
-
-                <p class="footer-slogan">
-                    Support research, innovation and sustainability
-                </p>
-
-                <p class="footer-copyright">
-                    © 2027 IEES 2027. All rights reserved.
-                </p>
-
+        <div class="footer-right">
+            <div class="footer-socials" aria-label="Social media">
+                <!-- Replace # with the official IEES social-media profiles. -->
+                <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.75Z"/></svg></a>
+                <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3 0-1.25-.1-2.4-.1-2.4 0-4.05 1.45-4.05 4.15v2.25H7.5V13h2.75v8h3.25Z"/></svg></a>
+                <a href="#" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 3H21l-6.56 7.5L22.15 21h-6.03l-4.72-6.17L6 21H3.24l7.02-8.02L2.85 3H9.03l4.27 5.65L18.24 3Zm-1.06 16.2h1.53L8.2 4.71H6.56L17.18 19.2Z"/></svg></a>
+                <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3Zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9ZM12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 1.8a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4Zm4.9-2.6a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Z"/></svg></a>
             </div>
-
-            <div class="footer-col">
-
-                <h3>Contact</h3>
-
-                <ul class="footer-list">
-                    <li>
-                        <a href="mailto:contact@iees-congress.org">
-                            contact@iees-congress.org
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="tel:+21600000000">
-                            +216 00 000 000
-                        </a>
-                    </li>
-                </ul>
-
-            </div>
-
-            <div class="footer-col">
-
-                <h3>Follow us</h3>
-
-                <div class="footer-socials" aria-label="Social media links">
-                    <a href="index.html" aria-label="LinkedIn">in</a>
-                    <a href="index.html" aria-label="X">𝕏</a>
-                    <a href="index.html" aria-label="Facebook">f</a>
-                    <a href="index.html" aria-label="YouTube">▶</a>
-                </div>
-
-                <form class="footer-subscribe" action="index.html" method="get" onsubmit="return false;">
-
-                    <label for="footer-subscribe-email" class="sr-only">
-                        Subscribe for updates
-                    </label>
-
-                    <input
-                        id="footer-subscribe-email"
-                        type="email"
-                        placeholder="Subscribe for updates">
-
-                    <button type="submit">Join</button>
-
-                </form>
-
-                <div class="footer-top-wrap">
-                    <a href="#top" class="footer-back-top">
-                        Back to top ↑
-                    </a>
-                </div>
-
-            </div>
-
+            <p class="footer-copy">© IEES. All rights reserved.</p>
         </div>
+    </div>
+</footer>
 
-    </footer>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
-    <!-- ==========================================
-         KEYNOTE SPEAKERS JAVASCRIPT
-    ========================================== -->
+<script>
+(function () {
+    /* ---------- Site header, back-to-top, mobile menu (same as homepage) ---------- */
+    const menuToggle = document.getElementById('menu-toggle');
+    const header = document.querySelector('.site-header');
+    const toTop = document.getElementById('back-to-top');
+    const onScroll = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 40);
+        toTop.classList.toggle('is-visible', window.scrollY > 600);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-
-            /* --------------------------------------
-               1. AUTOMATIC IMAGE EXTENSION DETECTION
-            -------------------------------------- */
-
-            document.querySelectorAll('.speaker-photo-img').forEach(function (img) {
-
-                const extensions = ['.jpg', '.jpeg', '.png', '.webp'];
-                let attempt = 1;
-                const base = img.getAttribute('data-base');
-
-                img.addEventListener('error', function () {
-
-                    if (attempt < extensions.length) {
-                        img.src = base + extensions[attempt];
-                        attempt++;
-                    } else {
-                        img.style.display = 'none';
-                    }
-
-                });
-
-            });
-
-
-            /* --------------------------------------
-               2. OPEN / CLOSE INDIVIDUAL SPEAKER
-            -------------------------------------- */
-
-            function setSpeakerOpen(item, open) {
-
-                const header = item.querySelector('.speaker-summary-header');
-                const btnText = item.querySelector('.speaker-expand-btn .btn-text');
-                const panel = item.querySelector('.speaker-collapse-panel');
-
-                item.classList.toggle('is-open', open);
-
-                if (header) {
-                    header.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.querySelectorAll('.nav-dropdown > .nav-link').forEach(link => {
+        link.addEventListener('click', event => {
+            if (window.matchMedia('(max-width: 900px)').matches) {
+                const menu = link.nextElementSibling;
+                if (menu) {
+                    event.preventDefault();
+                    const isOpen = menu.classList.contains('is-open');
+                    document.querySelectorAll('.dropdown-menu').forEach(item => item.classList.remove('is-open'));
+                    if (!isOpen) menu.classList.add('is-open');
                 }
-
-                if (panel) {
-                    panel.setAttribute('aria-hidden', open ? 'false' : 'true');
-                }
-
-                if (btnText) {
-                    btnText.textContent = open ? 'Hide Resume' : 'Show Resume';
-                }
-
             }
-
-
-            /* --------------------------------------
-               3. INDIVIDUAL ACCORDION FUNCTIONALITY
-            -------------------------------------- */
-
-            document.querySelectorAll('.speaker-accordion-item').forEach(function (item) {
-
-                const header = item.querySelector('.speaker-summary-header');
-                const btn = item.querySelector('.speaker-expand-btn');
-
-                function toggleItem(e) {
-
-                    if (e && e.target.closest('a')) return;
-
-                    const willOpen = !item.classList.contains('is-open');
-
-                    setSpeakerOpen(item, willOpen);
-
-                }
-
-                if (header) {
-
-                    header.addEventListener('click', function (e) {
-
-                        // The button has its own click handler.
-                        if (e.target.closest('.speaker-expand-btn')) return;
-
-                        toggleItem(e);
-
-                    });
-
-                    header.addEventListener('keydown', function (e) {
-
-                        // Prevent double toggling when the button receives keyboard input.
-                        if (e.target !== header) return;
-
-                        if (e.key === 'Enter' || e.key === ' ') {
-
-                            e.preventDefault();
-                            toggleItem(e);
-
-                        }
-
-                    });
-
-                }
-
-                if (btn) {
-
-                    btn.addEventListener('click', function (e) {
-
-                        e.stopPropagation();
-                        toggleItem(e);
-
-                    });
-
-                }
-
-                // Initialize all speakers as closed.
-                setSpeakerOpen(item, false);
-
-            });
-
-
-            /* --------------------------------------
-               4. EXPAND ALL / COLLAPSE ALL
-            -------------------------------------- */
-
-            const toggleAllBtn = document.getElementById('toggle-all-speakers');
-
-            if (toggleAllBtn) {
-
-                toggleAllBtn.addEventListener('click', function () {
-
-                    const items = Array.from(
-                        document.querySelectorAll('.speaker-accordion-item')
-                    );
-
-                    if (items.length === 0) return;
-
-                    const allOpen = items.every(function (item) {
-                        return item.classList.contains('is-open');
-                    });
-
-                    const nextState = !allOpen;
-
-                    items.forEach(function (item) {
-                        setSpeakerOpen(item, nextState);
-                    });
-
-                    toggleAllBtn.textContent = nextState
-                        ? 'Collapse All Resumes'
-                        : 'Expand All Resumes';
-
-                });
-
-            }
-
         });
-    </script>
+    });
+    document.querySelectorAll('.dropdown-menu a, .mobile-submit, .mobile-register, .main-navigation > .nav-links > li:not(.nav-dropdown) > .nav-link').forEach(link => {
+        link.addEventListener('click', () => { if (menuToggle) menuToggle.checked = false; });
+    });
 
-    <!-- Main website JavaScript: included only once -->
-    <script src="script.js"></script>
+    /* ---------- Speaker photos: detect .jpg / .jpeg / .png / .webp automatically ---------- */
+    const extensions = ['.jpg', '.jpeg', '.png', '.webp'];
+    document.querySelectorAll('.kn-card .kn-img').forEach(img => {
+        let attempt = 1;
+        const base = img.getAttribute('data-base');
+        img.addEventListener('error', () => {
+            if (attempt < extensions.length) { img.src = base + extensions[attempt++]; }
+            else { img.style.display = 'none'; }
+        });
+    });
 
+    /* ---------- Speaker detail window ---------- */
+    const dialog = document.getElementById('kn-dialog');
+    const cards = Array.from(document.querySelectorAll('.kn-card'));
+    const el = id => document.getElementById(id);
+    let current = 0;
+    let lastFocus = null;
+
+    function fill(index) {
+        current = (index + cards.length) % cards.length;
+        const card = cards[current];
+        el('kn-d-role').textContent = card.querySelector('.kn-role').textContent;
+        el('kn-d-name').textContent = card.querySelector('.kn-name').textContent;
+        const aff = card.querySelector('.kn-aff');
+        el('kn-d-aff').textContent = aff.textContent;
+        el('kn-d-aff').classList.toggle('kn-pending', aff.classList.contains('kn-pending'));
+        el('kn-d-body').innerHTML = card.querySelector('.kn-detail').innerHTML;
+        el('kn-d-initials').textContent = card.querySelector('.kn-initials').textContent;
+        const src = card.querySelector('.kn-img');
+        const dImg = el('kn-d-img');
+        if (src && src.style.display !== 'none' && src.getAttribute('src')) {
+            dImg.style.display = '';
+            dImg.src = src.getAttribute('src');
+            dImg.alt = src.alt;
+        } else {
+            dImg.style.display = 'none';
+        }
+        el('kn-d-count').textContent = (current + 1) + ' of ' + cards.length;
+        el('kn-d-scroll').scrollTop = 0;
+    }
+
+    function openDialog(index) {
+        lastFocus = document.activeElement;
+        fill(index);
+        if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
+        document.body.style.overflow = 'hidden';
+    }
+
+    cards.forEach((card, i) => {
+        card.querySelector('.kn-open').addEventListener('click', () => openDialog(i));
+    });
+    el('kn-close').addEventListener('click', () => dialog.close());
+    el('kn-prev').addEventListener('click', () => fill(current - 1));
+    el('kn-next').addEventListener('click', () => fill(current + 1));
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => {
+        document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus();
+    });
+    dialog.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') fill(current - 1);
+        if (e.key === 'ArrowRight') fill(current + 1);
+    });
+
+    /* Direct link, e.g. keynote-speakers.html#speaker-02 */
+    const match = location.hash.match(/^#speaker-(\d+)$/);
+    if (match) {
+        const idx = cards.findIndex(c => c.id === 'speaker-' + match[1]);
+        if (idx > -1) openDialog(idx);
+    }
+})();
+</script>
 </body>
 </html>
