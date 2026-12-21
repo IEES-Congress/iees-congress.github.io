@@ -69,71 +69,46 @@
         .fe-sub:first-of-type { margin-top: 0; }
         .fe-hint { margin: 0 0 14px; color: var(--muted); font-size: .95rem; line-height: 1.65; }
 
-        /* ---------- FEE TABLES ---------- */
-        .fe-table-wrap {
-            overflow-x: auto;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: #fff;
-            box-shadow: var(--shadow);
-        }
-        .fe-table { width: 100%; min-width: 620px; border-collapse: collapse; }
-        .fe-table th, .fe-table td { padding: 17px 20px; border-bottom: 1px solid #E3EFE9; text-align: center; vertical-align: middle; }
-        .fe-table thead th {
-            background: linear-gradient(110deg, var(--green-900), var(--green-700));
-            color: #fff;
-            font-size: .9rem;
-            font-weight: 800;
-            border-bottom: 1px solid rgba(255, 255, 255, .18);
-        }
-        .fe-table thead tr:nth-child(2) th { background: var(--green-700); font-size: .86rem; font-weight: 700; }
+        /* ---------- FEES: compact tables + conditions ---------- */
+        .fe-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+        .fe-sub { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; color: var(--green-900); font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; }
+        .fe-sub span { color: var(--muted); font-size: .82rem; font-weight: 700; }
+        .fe-table-wrap + .fe-sub { margin-top: 26px; }
+        .fe-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: var(--shadow); }
+
+        .fe-table { display: table; width: 100%; border-collapse: collapse; table-layout: auto; font-size: .92rem; }
+        .fe-table thead { display: table-header-group; }
+        .fe-table tbody { display: table-row-group; }
+        .fe-table tr { display: table-row; }
+        .fe-table th, .fe-table td { display: table-cell; padding: 11px 14px; border-bottom: 1px solid #E3EFE9; text-align: center; vertical-align: middle; }
+        .fe-table thead th { background: var(--green-700); color: #fff; font-size: .84rem; font-weight: 800; line-height: 1.3; border-bottom: 0; }
+        .fe-table thead th small { display: block; margin-top: 1px; color: rgba(255, 255, 255, .78); font-size: .74rem; font-weight: 600; }
         .fe-table th:first-child, .fe-table td:first-child { text-align: left; }
-        .fe-table tbody th { color: var(--green-900); font-size: .98rem; font-weight: 700; }
+        .fe-table tbody th { color: var(--ink); font-size: .92rem; font-weight: 700; }
         .fe-table tbody tr:nth-child(even) { background: var(--green-wash); }
         .fe-table tbody tr:last-child th, .fe-table tbody tr:last-child td { border-bottom: 0; }
         .fe-table tbody tr:hover { background: var(--green-pale); }
-        .fe-price { color: var(--green-800); font-family: "Manrope", sans-serif; font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; }
-        .fe-price small { margin-left: 3px; color: var(--muted); font-family: "Inter", sans-serif; font-size: .82rem; font-weight: 700; }
-        .fe-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #FBEEDD; color: #A8611F; font-size: .86rem; font-weight: 800; }
-        .fe-table td.is-wide { background: rgba(255, 255, 255, .55); }
+        .fe-table.fe-4 { min-width: 470px; }
+        .fe-price { color: var(--green-800); font-family: "Manrope", sans-serif; font-size: 1.02rem; font-weight: 800; white-space: nowrap; }
+        .fe-price small { margin-left: 3px; color: var(--muted); font-family: "Inter", sans-serif; font-size: .76rem; font-weight: 700; }
+        .fe-tag { display: inline-block; padding: 2px 11px; border-radius: 999px; background: #FBEEDD; color: #A8611F; font-size: .84rem; font-weight: 800; }
 
-        /* ---------- INCLUDED + CONDITIONS ---------- */
+        /* Side column */
+        .fe-side { display: grid; gap: 20px; }
         .fe-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-        .fe-box {
-            position: relative;
-            padding: 24px 26px 24px 30px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: #fff;
-            box-shadow: var(--shadow);
-        }
-        .fe-box::before { content: ""; position: absolute; top: 20px; bottom: 20px; left: 0; width: 4px; border-radius: 0 4px 4px 0; background: var(--green); }
+        .fe-box { position: relative; padding: 22px 24px 22px 28px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+        .fe-box::before { content: ""; position: absolute; top: 18px; bottom: 18px; left: 0; width: 4px; border-radius: 0 4px 4px 0; background: var(--green); }
         .fe-box.is-orange::before { background: var(--orange); }
-        .fe-box h3 { margin: 0 0 8px; color: var(--green-900); font-size: 1.15rem; }
-        .fe-box p { margin: 0; color: var(--muted); font-size: .96rem; line-height: 1.7; }
+        .fe-box h3 { margin: 0 0 10px; color: var(--green-900); font-size: 1.12rem; }
+        .fe-box p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.7; }
 
-        .fe-checks { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-        .fe-checks li {
-            position: relative;
-            padding: 14px 18px 14px 48px;
-            border: 1px solid #E2EEE8;
-            border-radius: 10px;
-            background: #fff;
-            color: #254A3D;
-            font-size: .96rem;
-            line-height: 1.65;
-        }
-        .fe-checks li::before {
-            content: "";
-            position: absolute;
-            top: 17px;
-            left: 18px;
-            width: 14px;
-            height: 8px;
-            border-left: 2.5px solid var(--green);
-            border-bottom: 2.5px solid var(--green);
-            transform: rotate(-45deg);
-        }
+        .fe-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+        .fe-list li { color: var(--muted); font-size: .94rem; line-height: 1.65; }
+        .fe-list strong { display: block; color: var(--green-800); font-size: .9rem; }
+
+        .fe-checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 11px; }
+        .fe-checks li { position: relative; padding-left: 30px; color: #254A3D; font-size: .94rem; line-height: 1.6; }
+        .fe-checks li::before { content: ""; position: absolute; top: 6px; left: 2px; width: 12px; height: 7px; border-left: 2.5px solid var(--green); border-bottom: 2.5px solid var(--green); transform: rotate(-45deg); }
 
         /* ---------- PAYMENT ---------- */
         .fe-pay { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
@@ -223,6 +198,9 @@
         .fe-print:hover { background: var(--green-900); }
 
         /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 1020px) {
+            .fe-layout { grid-template-columns: 1fr; }
+        }
         @media (max-width: 980px) {
             .fe-duo, .fe-pay { grid-template-columns: 1fr; }
         }
@@ -349,97 +327,121 @@
                 <span>Monastir, Tunisia</span>
             </div>
 
-            <h3 class="fe-sub">Registration packages</h3>
-            <p class="fe-hint">Choose a package with hotel accommodation (3 or 2 nights) or registration only.</p>
-            <div class="fe-table-wrap">
-                <table class="fe-table">
-                    <thead>
-                        <tr>
-                            <th rowspan="2" scope="col">Participant category</th>
-                            <th colspan="2" scope="colgroup">With accommodation</th>
-                            <th rowspan="2" scope="col">Without accommodation</th>
-                        </tr>
-                        <tr>
-                            <th scope="col">3 nights</th>
-                            <th scope="col">2 nights</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">Local academics</th>
-                            <td><span class="fe-price">600<small>TND</small></span></td>
-                            <td><span class="fe-price">500<small>TND</small></span></td>
-                            <td><span class="fe-price">200<small>TND</small></span></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Local industrials</th>
-                            <td><span class="fe-price">800<small>TND</small></span></td>
-                            <td><span class="fe-price">700<small>TND</small></span></td>
-                            <td><span class="fe-price">300<small>TND</small></span></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Maghreb participants</th>
-                            <td colspan="3" class="is-wide"><span class="fe-price">270<small>€</small></span></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Other participants</th>
-                            <td colspan="3" class="is-wide"><span class="fe-price">350<small>€</small></span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <div class="fe-layout">
 
-            <h3 class="fe-sub">Accompanying persons and extras</h3>
-            <p class="fe-hint">Accommodation extras are charged per night.</p>
-            <div class="fe-table-wrap">
-                <table class="fe-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Extra</th>
-                            <th scope="col">Tunisian (TND)</th>
-                            <th scope="col">International (€)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">Accompanying adult</th>
-                            <td><span class="fe-price">140<small>TND / night</small></span></td>
-                            <td><span class="fe-price">70<small>€ / night</small></span></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Single supplement</th>
-                            <td><span class="fe-price">50<small>TND / night</small></span></td>
-                            <td><span class="fe-price">20<small>€ / night</small></span></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Accompanying child, under 2 years</th>
-                            <td colspan="2" class="is-wide"><span class="fe-tag">Free</span></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Accompanying child, 2 to 12 years, with 2 adults</th>
-                            <td colspan="2" class="is-wide"><span class="fe-tag">50%</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+                <!-- Tables -->
+                <div class="fe-tables">
 
-            <h3 class="fe-sub">What the options cover</h3>
-            <div class="fe-duo">
-                <article class="fe-box">
-                    <h3>With accommodation</h3>
-                    <p>Congress registration and hotel accommodation for 3 nights or 2 nights, according to the package you choose.</p>
-                </article>
-                <article class="fe-box is-orange">
-                    <h3>Without accommodation</h3>
-                    <p>Congress participation only. Participants arrange their own accommodation.</p>
-                </article>
-            </div>
+                    <h3 class="fe-sub">Tunisian participants <span>Fees in TND</span></h3>
+                    <div class="fe-table-wrap">
+                        <table class="fe-table fe-4">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">3 nights<small>with accommodation</small></th>
+                                    <th scope="col">2 nights<small>with accommodation</small></th>
+                                    <th scope="col">Registration only<small>no accommodation</small></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Local academics</th>
+                                    <td><span class="fe-price">600<small>TND</small></span></td>
+                                    <td><span class="fe-price">500<small>TND</small></span></td>
+                                    <td><span class="fe-price">200<small>TND</small></span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Local industrials</th>
+                                    <td><span class="fe-price">800<small>TND</small></span></td>
+                                    <td><span class="fe-price">700<small>TND</small></span></td>
+                                    <td><span class="fe-price">300<small>TND</small></span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
 
-            <ul class="fe-checks">
-                <li>At least one author of each accepted paper must register and pay the registration fee for the paper to be included in the programme.</li>
-                <li>Final inclusions, such as meals and coffee breaks, will be confirmed with the registration terms.</li>
-                <li>Cancellation and refund conditions will be announced with the registration terms.</li>
-            </ul>
+                    <h3 class="fe-sub">Maghreb and international participants <span>Fees in euros</span></h3>
+                    <div class="fe-table-wrap">
+                        <table class="fe-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Registration fee</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Maghreb participants</th>
+                                    <td><span class="fe-price">270<small>€</small></span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Other participants</th>
+                                    <td><span class="fe-price">350<small>€</small></span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="fe-sub">Accompanying persons and extras <span>Charged per night</span></h3>
+                    <div class="fe-table-wrap">
+                        <table class="fe-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Item</th>
+                                    <th scope="col">Tunisian</th>
+                                    <th scope="col">International</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Accompanying adult</th>
+                                    <td><span class="fe-price">140<small>TND / night</small></span></td>
+                                    <td><span class="fe-price">70<small>€ / night</small></span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Single supplement</th>
+                                    <td><span class="fe-price">50<small>TND / night</small></span></td>
+                                    <td><span class="fe-price">20<small>€ / night</small></span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Child under 2 years</th>
+                                    <td><span class="fe-tag">Free</span></td>
+                                    <td><span class="fe-tag">Free</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Child 2 to 12 years, with 2 adults</th>
+                                    <td><span class="fe-tag">50%</span></td>
+                                    <td><span class="fe-tag">50%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <!-- Included + conditions -->
+                <aside class="fe-side">
+                    <article class="fe-box">
+                        <h3>What your registration includes</h3>
+                        <ul class="fe-list">
+                            <li><strong>With accommodation</strong>All scientific sessions, coffee breaks, congress materials and hotel accommodation for 2 or 3 nights, depending on the package.</li>
+                            <li><strong>Registration only</strong>All scientific sessions, coffee breaks and congress materials. Participants arrange their own accommodation.</li>
+                        </ul>
+                    </article>
+
+                    <article class="fe-box is-orange">
+                        <h3>Registration conditions</h3>
+                        <ul class="fe-checks">
+                            <li>Prices are package prices and are billed as participation fees.</li>
+                            <li>Extra fees, such as accompanying persons and single supplements, are paid in cash at the registration desk.</li>
+                            <li>At least one author of each accepted paper must register and pay for the paper to be included in the programme.</li>
+                            <li>In case of withdrawal or cancellation, the fees paid are non-refundable.</li>
+                            <li>A special discount is available for groups of 8 or more registrations.</li>
+                        </ul>
+                    </article>
+                </aside>
+
+            </div>
 
         </div>
     </section>
