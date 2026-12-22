@@ -274,7 +274,7 @@
             <!--
               THESE THREE CARDS ARE SAMPLES (same journal repeated).
               TO UPDATE LATER, for each card change:
-              1. the cover file name in data-base (default ./EMJE → jpg, jpeg, png or webp is detected automatically)
+              1. the cover file name in data-base (default ./EMJEI → webp, jpg, jpeg or png is detected automatically)
               2. the journal name, publisher line and description
               3. the chips (indexing, impact factor)
               4. the two links (journal page and manuscript submission)
@@ -283,7 +283,7 @@
 
                 <article class="pp-card">
                     <div class="pp-cover">
-                        <img src="./EMJE.jpg" data-base="./EMJE" alt="Cover of the Euro-Mediterranean Journal for Environmental Integration" loading="lazy">
+                        <img src="./EMJEI.webp" data-base="./EMJEI" alt="Cover of the Euro-Mediterranean Journal for Environmental Integration" loading="lazy">
                         <div class="pp-initials" aria-hidden="true">EMJEI</div>
                     </div>
                     <div class="pp-body">
@@ -305,7 +305,7 @@
 
                 <article class="pp-card">
                     <div class="pp-cover">
-                        <img src="./EMJE.jpg" data-base="./EMJE" alt="Cover of the Euro-Mediterranean Journal for Environmental Integration" loading="lazy">
+                        <img src="./EMJEI.webp" data-base="./EMJEI" alt="Cover of the Euro-Mediterranean Journal for Environmental Integration" loading="lazy">
                         <div class="pp-initials" aria-hidden="true">EMJEI</div>
                     </div>
                     <div class="pp-body">
@@ -327,7 +327,7 @@
 
                 <article class="pp-card">
                     <div class="pp-cover">
-                        <img src="./EMJE.jpg" data-base="./EMJE" alt="Cover of the Euro-Mediterranean Journal for Environmental Integration" loading="lazy">
+                        <img src="./EMJEI.webp" data-base="./EMJEI" alt="Cover of the Euro-Mediterranean Journal for Environmental Integration" loading="lazy">
                         <div class="pp-initials" aria-hidden="true">EMJEI</div>
                     </div>
                     <div class="pp-body">
@@ -430,7 +430,7 @@
 
     /* Journal covers: detect .jpg / .jpeg / .png / .webp automatically.
        If no cover file is found, a green "EMJEI" placeholder is shown instead. */
-    const extensions = ['.jpg', '.jpeg', '.png', '.webp'];
+    const extensions = ['.webp', '.jpg', '.jpeg', '.png'];
     document.querySelectorAll('.pp-cover img').forEach(img => {
         let attempt = 1;
         const base = img.getAttribute('data-base');
