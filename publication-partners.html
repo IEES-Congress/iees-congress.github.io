@@ -133,7 +133,7 @@
         .pp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
         .pp-chips li { padding: 4px 12px; border: 1px solid #CFE5DB; border-radius: 999px; background: var(--green-wash); color: var(--green-800); font-size: .8rem; font-weight: 700; }
 
-        .pp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: auto; }
+        .pp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: auto; }
         .pp-btn {
             display: inline-flex;
             align-items: center;
@@ -148,26 +148,20 @@
         }
         .pp-btn span { color: var(--orange-light); }
         .pp-btn:hover { background: var(--green-900); }
-        .pp-link { color: var(--green-700); font-size: .92rem; font-weight: 800; border-bottom: 2px solid var(--orange); }
-        .pp-link:hover { color: var(--green-900); }
-        .pp-btn:focus-visible, .pp-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-
-        /* More partners note */
-        .pp-note {
-            display: flex;
+        .pp-link {
+            display: inline-flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            margin-top: 30px;
-            padding: 24px 30px;
-            border: 1px solid #F2D9BE;
-            border-left: 4px solid var(--orange);
-            border-radius: var(--radius);
-            background: #FFFAF3;
+            padding: 11px 20px;
+            border: 1px solid #BFE0D2;
+            border-radius: 999px;
+            background: var(--green-pale);
+            color: var(--green-800);
+            font-size: .92rem;
+            font-weight: 800;
+            transition: background .25s ease, border-color .25s ease;
         }
-        .pp-note h3 { margin: 0 0 4px; color: #7A4A1E; font-size: 1.1rem; }
-        .pp-note p { margin: 0; color: #5C4430; font-size: .96rem; line-height: 1.65; }
-        .pp-note a { flex: 0 0 auto; color: #7A4A1E; font-size: .98rem; font-weight: 800; border-bottom: 2px solid var(--orange); }
+        .pp-link:hover { border-color: #A7D7C1; background: #D7F0E4; color: var(--green-900); }
+        .pp-btn:focus-visible, .pp-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
         /* ---------- RESPONSIVE ---------- */
         @media (max-width: 1020px) {
@@ -177,10 +171,9 @@
             .pp-section { padding: 52px 0 60px; }
             .pp-grid { grid-template-columns: 1fr; }
             .pp-cover { min-height: 230px; }
-            .pp-note { flex-direction: column; align-items: flex-start; padding: 20px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .pp-card, .pp-cover img, .pp-btn { transition: none; }
+            .pp-card, .pp-cover img, .pp-btn, .pp-link { transition: none; }
             .pp-card:hover, .pp-card:hover .pp-cover img { transform: none; }
         }
     </style>
@@ -356,13 +349,6 @@
 
             </div>
 
-            <div class="pp-note">
-                <div>
-                    <h3>More partners to be announced</h3>
-                    <p>Additional publication partners will be listed here as agreements are confirmed.</p>
-                </div>
-                <a href="contact.html">Ask about publication</a>
-            </div>
 
         </div>
     </section>
