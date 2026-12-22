@@ -416,22 +416,44 @@
     </section>
 
     <!-- PARTNERS -->
-    <section class="partners-section section-padding" id="sponsors">
-        <div class="container">
-            <div class="section-heading">
-                <p class="section-kicker">Collaboration and support</p>
-                <h2>Our sponsors <span class="heading-green">and partners</span></h2>
-                <p>We value the support of academic institutions, scientific organizations and industry partners.</p>
-            </div>
-            <div class="partners-placeholder">
-                <div class="partner-placeholder-card"><span class="partner-symbol">＋</span><span>Institutional partner</span></div>
-                <div class="partner-placeholder-card"><span class="partner-symbol">◈</span><span>Scientific partner</span></div>
-                <div class="partner-placeholder-card"><span class="partner-symbol">⌘</span><span>Industry partner</span></div>
-                <div class="partner-placeholder-card"><span class="partner-symbol">✳</span><span>Supporting organization</span></div>
-            </div>
-            <p class="partners-note">Partner and sponsor information will be announced.</p>
+<!-- PARTNERS -->
+<section class="partners-section section-padding" id="sponsors">
+    <div class="container">
+        <div class="section-heading">
+            <p class="section-kicker">Collaboration and support</p>
+            <h2>Our sponsors <span class="heading-green">and partners</span></h2>
+            <p>We value the support of academic institutions, scientific organizations and industry partners.</p>
         </div>
-    </section>
+
+        <div class="logo-slider">
+            <button type="button" class="logo-arrow" data-dir="-1" aria-label="Previous logos">‹</button>
+            <ul class="logo-track">
+                <li><img src="./Gabes%20univ%20logo.jpg" alt="University of Gabès"></li>
+                <li><img src="./ENIG%20logo.png" alt="ENIG"></li>
+                <li><img src="./FS%20GABES%20LOGO.png" alt="Faculty of Sciences of Gabès"></li>
+                <li><img src="./IPEIG%20gabes.png" alt="IPEIG"></li>
+                <li><img src="./issat%20gabes%20logo.png" alt="ISSAT Gabès"></li>
+                <li><img src="./issteg%20gabes.jpg" alt="ISSTEG"></li>
+                <li><img src="./Gafsa%20univ%20logo.png" alt="University of Gafsa"></li>
+                <li><img src="./ATSR%20logo.png" alt="ATSR"></li>
+                <li><img src="./LTA%20logo.png" alt="LTA"></li>
+                <li><img src="./laphym%20logo.png" alt="LaPhyM"></li>
+                <li><img src="./CRTEn%20logo.png" alt="CRTEn"></li>
+                <li><img src="./ED%20SIS.webp" alt="Doctoral School SIS"></li>
+                <li><img src="./ED%20FSGabes.jpg" alt="Doctoral School, FS Gabès"></li>
+                <li><img src="./GCT%20logo.png" alt="Groupe Chimique Tunisien"></li>
+            </ul>
+            <button type="button" class="logo-arrow" data-dir="1" aria-label="Next logos">›</button>
+        </div>
+
+        <div class="sponsor-box">
+            <p class="section-kicker">Sponsorship opportunities</p>
+            <h3>Interested in supporting IEES 2027?</h3>
+            <p>For sponsorship and partnership inquiries, please contact our organizing committee.</p>
+            <a class="button button-primary" href="mailto:YOUR-EMAIL@example.com?subject=IEES%202027%20Sponsorship">Become a Sponsor ↗</a>
+        </div>
+    </div>
+</section>
 
     <!-- CONTACT -->
     <section class="contact-strip">
@@ -501,6 +523,12 @@
     document.querySelectorAll('.dropdown-menu a, .mobile-submit, .mobile-register, .main-navigation > .nav-links > li:not(.nav-dropdown) > .nav-link').forEach(link => {
         link.addEventListener('click', () => { if (menuToggle) menuToggle.checked = false; });
     });
+    const track = document.querySelector('.logo-track');
+document.querySelectorAll('.logo-arrow').forEach(btn => {
+    btn.addEventListener('click', () => {
+        track.scrollBy({ left: btn.dataset.dir * track.clientWidth, behavior: 'smooth' });
+    });
+});
 </script>
 </body>
 </html>
