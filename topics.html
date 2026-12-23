@@ -69,7 +69,10 @@
         .tk-section .venue-facts { margin: 0 0 38px; }
 
         .tk-layout {
-            display: block;
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr);
+            gap: 40px;
+            align-items: start;
         }
 
         /* Track index (left, follows the page on desktop) */
@@ -109,20 +112,6 @@
             font-size: .95rem;
             font-weight: 800;
         }
-.tk-n-icon {
-            grid-row: auto;
-            display: inline-flex;
-            width: 34px;
-            height: 34px;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            background: var(--green-pale);
-            color: var(--green-700);
-            font-family: "DM Sans", sans-serif;
-            font-size: 1.1rem;
-            line-height: 1;
-        }
         .tk-c { font-size: .85rem; font-weight: 800; color: var(--orange); line-height: 1.3; }
         .tk-t {
             display: -webkit-box;
@@ -136,16 +125,10 @@
         .tk-index a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 
         /* Track blocks */
-        .tk-list {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 24px;
-            min-width: 0;
-            align-items: stretch;
-        }
+        .tk-list { min-width: 0; }
         .tk-track {
             scroll-margin-top: 116px;
-            margin: 0;
+            margin-bottom: 24px;
             overflow: hidden;
             border: 1px solid var(--line);
             border-radius: var(--radius);
@@ -172,11 +155,6 @@
             font-size: 1.5rem;
             font-weight: 800;
         }
-.tk-badge-icon {
-            font-family: "DM Sans", sans-serif;
-            font-size: 2rem;
-            line-height: 1;
-        }
         .tk-code {
             display: inline-block;
             margin-bottom: 8px;
@@ -198,63 +176,12 @@
         .tk-head p { margin: 0; color: var(--muted); font-size: .98rem; line-height: 1.7; }
 
         .tk-body { padding: 24px 32px 30px; }
-        .tk-topics-dropdown {
-            border: 1px solid #E2EEE8;
-            border-radius: 12px;
-            background: #FBFEFC;
-            overflow: hidden;
-        }
-        .tk-topics-dropdown summary {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 18px;
-            padding: 16px 19px;
+        .tk-body h4 {
+            margin: 0 0 14px;
             color: var(--green-800);
-            font-size: .96rem;
+            font-size: .95rem;
             font-weight: 800;
-            cursor: pointer;
-            list-style: none;
-            transition: background .2s ease, color .2s ease;
         }
-        .tk-topics-dropdown summary::-webkit-details-marker { display: none; }
-        .tk-topics-dropdown summary:hover,
-        .tk-topics-dropdown[open] summary {
-            background: var(--green-wash);
-            color: var(--green-900);
-        }
-        .tk-dropdown-icon {
-            position: relative;
-            flex: 0 0 25px;
-            width: 25px;
-            height: 25px;
-            border-radius: 50%;
-            background: var(--green-pale);
-        }
-        .tk-dropdown-icon::before,
-        .tk-dropdown-icon::after {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 11px;
-            height: 2px;
-            border-radius: 2px;
-            background: var(--green-700);
-            content: "";
-            transform: translate(-50%, -50%);
-        }
-        .tk-dropdown-icon::after {
-            transform: translate(-50%, -50%) rotate(90deg);
-            transition: transform .2s ease;
-        }
-        .tk-topics-dropdown[open] .tk-dropdown-icon::after {
-            transform: translate(-50%, -50%) rotate(0);
-        }
-        .tk-topics-dropdown .tk-topics {
-            margin: 0;
-            padding: 0 18px 18px;
-        }
-        .tk-topics-dropdown .tk-topics li { background: #fff; }
         .tk-topics {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -304,18 +231,27 @@
 
         /* ---------- RESPONSIVE ---------- */
         @media (max-width: 1020px) {
-            .tk-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+            .tk-layout { grid-template-columns: 1fr; gap: 26px; }
+            .tk-index {
+                position: static;
+                display: flex;
+                gap: 8px;
+                max-height: none;
+                padding: 10px;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+            .tk-index-title, .tk-t { display: none; }
+            .tk-index a { flex: 0 0 auto; display: flex; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; }
+            .tk-index a.is-active { border-color: #BFE0D2; }
             .tk-track { scroll-margin-top: 96px; }
         }
         @media (max-width: 700px) {
             .tk-section { padding: 52px 0 64px; }
-            .tk-list { grid-template-columns: 1fr; gap: 18px; }
-            .tk-head { grid-template-columns: 54px minmax(0, 1fr); gap: 14px; padding: 22px 20px; }
+            .tk-head { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; }
             .tk-badge { width: 54px; height: 54px; border-radius: 13px; font-size: 1.25rem; }
             .tk-body { padding: 20px 20px 24px; }
             .tk-topics { grid-template-columns: 1fr; }
-            .tk-topics-dropdown summary { padding: 14px 15px; }
-            .tk-topics-dropdown .tk-topics { padding: 0 12px 14px; }
             .tk-note { padding: 18px 20px; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -423,12 +359,27 @@
             </div>
 
             <div class="tk-layout">
-<!-- Track details -->
+
+                <!-- Track index -->
+                <nav class="tk-index" id="tk-index" aria-label="Jump to a track">
+                    <p class="tk-index-title">Jump to a track</p>
+                    <a href="#track-resd"><span class="tk-n">01</span><b class="tk-c">RESD</b><span class="tk-t">Renewable Energies and Sustainable Development</span></a>
+                    <a href="#track-hefcft"><span class="tk-n">02</span><b class="tk-c">HEFCFT</b><span class="tk-t">Hydrogen Energy, Fuel Cells and Clean Fuels Technologies</span></a>
+                    <a href="#track-sesem"><span class="tk-n">03</span><b class="tk-c">SESEM</b><span class="tk-t">Smart Energy Systems, Storage and Energy Management</span></a>
+                    <a href="#track-aidste"><span class="tk-n">04</span><b class="tk-c">AIDSTE</b><span class="tk-t">Artificial Intelligence, Data Science and Digital Technologies</span></a>
+                    <a href="#track-amnfm"><span class="tk-n">05</span><b class="tk-c">AMNFM</b><span class="tk-t">Advanced Materials, Nanomaterials and Functional Materials</span></a>
+                    <a href="#track-mmmm"><span class="tk-n">06</span><b class="tk-c">MMMM</b><span class="tk-t">Magnetic, Multiferroic and Magnetoelectric Materials</span></a>
+                    <a href="#track-fmth"><span class="tk-n">07</span><b class="tk-c">FMTH</b><span class="tk-t">Fluid Mechanics, Thermodynamics and Heat Transfer</span></a>
+                    <a href="#track-bbbm"><span class="tk-n">08</span><b class="tk-c">BBBM</b><span class="tk-t">Biotechnology, Biomass and Bio-based Materials</span></a>
+                    <a href="#track-wresce"><span class="tk-n">09</span><b class="tk-c">WRESCE</b><span class="tk-t">Water Resources, Environmental Sustainability and Circular Economy</span></a>
+                </nav>
+
+                <!-- Track details -->
                 <div class="tk-list">
 
                     <article class="tk-track" id="track-resd">
                         <div class="tk-head">
-                            <div class="tk-badge tk-badge-icon" aria-hidden="true">☀</div>
+                            <div class="tk-badge" aria-hidden="true">01</div>
                             <div>
                                 <span class="tk-code">RESD</span>
                                 <h3>Renewable Energies and Sustainable Development</h3>
@@ -436,9 +387,8 @@
                             </div>
                         </div>
                         <div class="tk-body">
-                            <details class="tk-topics-dropdown">
-    <summary><span>Suggested topics</span><span class="tk-dropdown-icon" aria-hidden="true"></span></summary>
-    <ul class="tk-topics">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
                                 <li>Solar Energy Technologies: Photovoltaic and Solar Thermal Systems</li>
                                 <li>Wind Energy Systems and Wind Power Generation</li>
                                 <li>Hydropower, Marine and Emerging Renewable Energy Technologies</li>
@@ -446,13 +396,12 @@
                                 <li>Sustainable Energy Conversion, Utilization and Efficiency</li>
                                 <li>Renewable Energy Policies, Economics and Sustainable Development</li>
                             </ul>
-</details>
                         </div>
                     </article>
 
                     <article class="tk-track" id="track-hefcft">
                         <div class="tk-head">
-                            <div class="tk-badge tk-badge-icon" aria-hidden="true">H₂</div>
+                            <div class="tk-badge" aria-hidden="true">02</div>
                             <div>
                                 <span class="tk-code">HEFCFT</span>
                                 <h3>Hydrogen Energy, Fuel Cells and Clean Fuels Technologies</h3>
@@ -460,9 +409,8 @@
                             </div>
                         </div>
                         <div class="tk-body">
-                            <details class="tk-topics-dropdown">
-    <summary><span>Suggested topics</span><span class="tk-dropdown-icon" aria-hidden="true"></span></summary>
-    <ul class="tk-topics">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
                                 <li>Green Hydrogen Production and Electrolysis Technologies</li>
                                 <li>Hydrogen Storage, Transportation and Distribution</li>
                                 <li>Fuel Cell Technologies and Applications</li>
@@ -470,13 +418,12 @@
                                 <li>Biofuels, Synthetic Fuels and Alternative Clean Fuels</li>
                                 <li>Hydrogen Safety, Infrastructure and Economic Feasibility</li>
                             </ul>
-</details>
                         </div>
                     </article>
 
                     <article class="tk-track" id="track-sesem">
                         <div class="tk-head">
-                            <div class="tk-badge tk-badge-icon" aria-hidden="true">ϟ</div>
+                            <div class="tk-badge" aria-hidden="true">03</div>
                             <div>
                                 <span class="tk-code">SESEM</span>
                                 <h3>Smart Energy Systems, Storage and Energy Management</h3>
@@ -484,9 +431,8 @@
                             </div>
                         </div>
                         <div class="tk-body">
-                            <details class="tk-topics-dropdown">
-    <summary><span>Suggested topics</span><span class="tk-dropdown-icon" aria-hidden="true"></span></summary>
-    <ul class="tk-topics">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
                                 <li>Smart Grids, Microgrids and Distributed Energy Systems</li>
                                 <li>Energy Storage Technologies: Batteries, Thermal and Mechanical Storage</li>
                                 <li>Energy Management, Optimization and Demand-Side Management</li>
@@ -494,13 +440,12 @@
                                 <li>Smart Buildings, Energy-Efficient HVAC and Intelligent Control</li>
                                 <li>Electric Vehicles, Charging Infrastructure and Vehicle-to-Grid Technologies</li>
                             </ul>
-</details>
                         </div>
                     </article>
 
                     <article class="tk-track" id="track-aidste">
                         <div class="tk-head">
-                            <div class="tk-badge tk-badge-icon" aria-hidden="true">AI</div>
+                            <div class="tk-badge" aria-hidden="true">04</div>
                             <div>
                                 <span class="tk-code">AIDSTE</span>
                                 <h3>Artificial Intelligence, Data Science and Digital Technologies for Energy and Environment</h3>
@@ -508,9 +453,8 @@
                             </div>
                         </div>
                         <div class="tk-body">
-                            <details class="tk-topics-dropdown">
-    <summary><span>Suggested topics</span><span class="tk-dropdown-icon" aria-hidden="true"></span></summary>
-    <ul class="tk-topics">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
                                 <li>Artificial Intelligence and Machine Learning Applications</li>
                                 <li>Big Data Analytics and Predictive Modeling</li>
                                 <li>Digital Twins, Simulation and Virtual Energy Systems</li>
@@ -518,13 +462,12 @@
                                 <li>Optimization Algorithms and Intelligent Decision-Making</li>
                                 <li>Robotics, Automation and Industry 4.0 for Energy and Environmental Applications</li>
                             </ul>
-</details>
                         </div>
                     </article>
 
                     <article class="tk-track" id="track-amnfm">
                         <div class="tk-head">
-                            <div class="tk-badge tk-badge-icon" aria-hidden="true">◈</div>
+                            <div class="tk-badge" aria-hidden="true">05</div>
                             <div>
                                 <span class="tk-code">AMNFM</span>
                                 <h3>Advanced Materials, Nanomaterials and Functional Materials</h3>
@@ -532,9 +475,8 @@
                             </div>
                         </div>
                         <div class="tk-body">
-                            <details class="tk-topics-dropdown">
-    <summary><span>Suggested topics</span><span class="tk-dropdown-icon" aria-hidden="true"></span></summary>
-    <ul class="tk-topics">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
                                 <li>Nanomaterials and Nanostructured Materials</li>
                                 <li>Advanced Materials for Energy Conversion and Storage</li>
                                 <li>Functional Materials and Smart Materials</li>
@@ -542,13 +484,12 @@
                                 <li>Thermal, Mechanical and Structural Properties of Advanced Materials</li>
                                 <li>Materials Synthesis, Characterization and Manufacturing</li>
                             </ul>
-</details>
                         </div>
                     </article>
 
                     <article class="tk-track" id="track-mmmm">
                         <div class="tk-head">
-                            <div class="tk-badge tk-badge-icon" aria-hidden="true">⚙</div>
+                            <div class="tk-badge" aria-hidden="true">06</div>
                             <div>
                                 <span class="tk-code">MMMM</span>
                                 <h3>Magnetic, Multiferroic and Magnetoelectric Materials</h3>
@@ -556,9 +497,8 @@
                             </div>
                         </div>
                         <div class="tk-body">
-                            <details class="tk-topics-dropdown">
-    <summary><span>Suggested topics</span><span class="tk-dropdown-icon" aria-hidden="true"></span></summary>
-    <ul class="tk-topics">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
                                 <li>Magnetic Materials and Magnetic Nanostructures</li>
                                 <li>Multiferroic Materials and Coupled Ferroic Properties</li>
                                 <li>Magnetoelectric Materials and Magnetoelectric Coupling</li>
@@ -566,13 +506,12 @@
                                 <li>Magnetic Characterization, Modeling and Simulation</li>
                                 <li>Functional Magnetic Materials for Energy and Electronic Applications</li>
                             </ul>
-</details>
                         </div>
                     </article>
 
                     <article class="tk-track" id="track-fmth">
                         <div class="tk-head">
-                            <div class="tk-badge tk-badge-icon" aria-hidden="true">≋</div>
+                            <div class="tk-badge" aria-hidden="true">07</div>
                             <div>
                                 <span class="tk-code">FMTH</span>
                                 <h3>Fluid Mechanics, Thermodynamics and Heat Transfer</h3>
@@ -580,9 +519,8 @@
                             </div>
                         </div>
                         <div class="tk-body">
-                            <details class="tk-topics-dropdown">
-    <summary><span>Suggested topics</span><span class="tk-dropdown-icon" aria-hidden="true"></span></summary>
-    <ul class="tk-topics">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
                                 <li>Computational Fluid Dynamics (CFD) and Numerical Heat Transfer</li>
                                 <li>Applied Thermodynamics and Energy Conversion Systems</li>
                                 <li>Heat Exchangers, Thermal Management and Heat Transfer Enhancement</li>
@@ -590,13 +528,12 @@
                                 <li>Organic Rankine Cycles, Waste Heat Recovery and Cogeneration</li>
                                 <li>Turbulent Flows, Multiphase Flows and Fluid Machinery</li>
                             </ul>
-</details>
                         </div>
                     </article>
 
                     <article class="tk-track" id="track-bbbm">
                         <div class="tk-head">
-                            <div class="tk-badge tk-badge-icon" aria-hidden="true">⌂</div>
+                            <div class="tk-badge" aria-hidden="true">08</div>
                             <div>
                                 <span class="tk-code">BBBM</span>
                                 <h3>Biotechnology, Biomass and Bio-based Materials</h3>
@@ -604,9 +541,8 @@
                             </div>
                         </div>
                         <div class="tk-body">
-                            <details class="tk-topics-dropdown">
-    <summary><span>Suggested topics</span><span class="tk-dropdown-icon" aria-hidden="true"></span></summary>
-    <ul class="tk-topics">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
                                 <li>Biomass Conversion and Bioenergy Production</li>
                                 <li>Biofuels and Biorefineries</li>
                                 <li>Biochemical and Thermochemical Conversion Processes</li>
@@ -614,13 +550,12 @@
                                 <li>Bio-based Materials, Biopolymers and Biocomposites</li>
                                 <li>Waste Valorization and Sustainable Bioproducts</li>
                             </ul>
-</details>
                         </div>
                     </article>
 
                     <article class="tk-track" id="track-wresce">
                         <div class="tk-head">
-                            <div class="tk-badge tk-badge-icon" aria-hidden="true">♻</div>
+                            <div class="tk-badge" aria-hidden="true">09</div>
                             <div>
                                 <span class="tk-code">WRESCE</span>
                                 <h3>Water Resources, Environmental Sustainability and Circular Economy</h3>
@@ -628,9 +563,8 @@
                             </div>
                         </div>
                         <div class="tk-body">
-                            <details class="tk-topics-dropdown">
-    <summary><span>Suggested topics</span><span class="tk-dropdown-icon" aria-hidden="true"></span></summary>
-    <ul class="tk-topics">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
                                 <li>Water Resources Management and Sustainable Water Supply</li>
                                 <li>Water and Wastewater Treatment Technologies</li>
                                 <li>Desalination, Membrane Technologies and Water Reuse</li>
@@ -638,7 +572,6 @@
                                 <li>Circular Economy, Industrial Ecology and Resource Recovery</li>
                                 <li>Climate Change, Environmental Impact and Sustainable Development</li>
                             </ul>
-</details>
                         </div>
                     </article>
 
@@ -725,6 +658,31 @@
     document.querySelectorAll('.dropdown-menu a, .mobile-submit, .mobile-register, .main-navigation > .nav-links > li:not(.nav-dropdown) > .nav-link').forEach(link => {
         link.addEventListener('click', () => { if (menuToggle) menuToggle.checked = false; });
     });
+
+    /* ---------- Track index: highlight the track being read ---------- */
+    const indexLinks = Array.from(document.querySelectorAll('#tk-index a'));
+    const tracks = Array.from(document.querySelectorAll('.tk-track'));
+    const index = document.getElementById('tk-index');
+
+    function setActive(id) {
+        indexLinks.forEach(a => {
+            const on = a.getAttribute('href') === '#' + id;
+            a.classList.toggle('is-active', on);
+            if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+            if (on && index.scrollWidth > index.clientWidth) {
+                /* mobile chip row: keep the active chip visible */
+                index.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+            }
+        });
+    }
+
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+        }, { rootMargin: '-30% 0px -60% 0px' });
+        tracks.forEach(t => io.observe(t));
+    }
+    if (tracks.length) setActive(location.hash && document.querySelector(location.hash + '.tk-track') ? location.hash.slice(1) : tracks[0].id);
 })();
 </script>
 </body>
