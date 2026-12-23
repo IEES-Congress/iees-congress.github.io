@@ -1,80 +1,689 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Venue &amp; Travel | IEES 2027</title>
-<link rel="icon" type="image/png" href="./IEES%20LOGO.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<style>
-.v-hero{padding:85px 20px;text-align:center;color:#fff;background:linear-gradient(135deg,rgba(5,150,105,.45),rgba(4,120,87,.62)),url("iees-2027-hero-background.webp.jpg") center/cover #047857;text-shadow:0 2px 8px rgba(0,0,0,.35)}
-.v-hero .eyebrow{color:#d1fae5;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
-.v-hero h1{color:#fff;font-size:clamp(34px,5vw,48px);margin:0 0 16px}.v-hero p:last-child{max-width:760px;margin:0 auto;color:#f0fdf4}
-@media(max-width:600px){.v-hero{padding:60px 20px}}
-.facts{padding:0;margin:0 0 22px;list-style:none}.facts li{margin-bottom:8px;color:var(--muted)}.facts b{color:var(--green-900)}
-.sec{padding:68px 0}.sec.tint{background:var(--green-wash)}
-.ph{min-height:200px;background-size:cover;background-position:center}
-.split{display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
-.split .ph{min-height:340px}.split>div:last-child{padding:34px}
-.tag{display:inline-block;padding:4px 13px;margin-bottom:14px;border-radius:99px;background:#FFF0C7;color:#8A5A00;font-weight:700;font-size:.85rem}
-.btn-hotel{margin:10px 0 0 8px;border:1.5px solid var(--green-700);color:var(--green-900)}
-.map-row{margin:30px 0 0;text-align:center}
-.btn-map{background:var(--green-700);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);transition:transform .25s}
-.card:hover{transform:translateY(-4px)}.card h3{color:var(--green-900);margin-bottom:8px}.card p{margin:0;font-size:15px}
-.card .ph{margin:-24px -24px 20px}
-@media(max-width:800px){.split{grid-template-columns:1fr}.split .ph{min-height:230px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Congress Tracks | IEES 2027</title>
+    <meta name="description" content="Explore the nine main thematic tracks and detailed research topics of the Fifth International Congress on Energetic and Environmental Systems (IEES 2027), 01–03 June 2027, Monastir, Tunisia.">
+    <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==========================================================
+           IEES 2027 — CONGRESS TRACKS PAGE
+           Uses the site's design tokens from style.css
+        ========================================================== */
+
+        :root {
+            --emerald-100: #d1fae5;
+            --emerald-700: #047857;
+        }
+
+        /* ---------- HERO (same design as the Keynote Speakers page) ---------- */
+        .tracks-hero {
+            background-color: var(--emerald-700);
+            background-image:
+                linear-gradient(135deg, rgba(5, 150, 105, 0.45), rgba(4, 120, 87, 0.62)),
+                url('iees-2027-hero-background.webp.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 85px 20px;
+            text-align: center;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+        .tracks-hero .eyebrow {
+            color: var(--emerald-100);
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        .tracks-hero h1 {
+            color: #ffffff;
+            font-size: clamp(34px, 5vw, 48px);
+            margin: 0 0 16px;
+        }
+        .tracks-hero p {
+            max-width: 760px;
+            margin: 0 auto;
+            color: #f0fdf4;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+        @media (max-width: 600px) {
+            .tracks-hero { padding: 60px 20px; }
+        }
+
+        /* ---------- TRACKS SECTION ---------- */
+        .tk-section {
+            padding: 72px 0 88px;
+            background: var(--green-wash);
+        }
+        .tk-section .section-heading { margin-bottom: 30px; }
+        .tk-section .venue-facts { margin: 0 0 38px; }
+
+        .tk-layout {
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr);
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* Track index (left, follows the page on desktop) */
+        .tk-index {
+            position: sticky;
+            top: 116px;
+            max-height: calc(100dvh - 140px);
+            overflow-y: auto;
+            padding: 14px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: #fff;
+            box-shadow: var(--shadow);
+        }
+        .tk-index-title {
+            margin: 4px 10px 10px;
+            color: var(--muted);
+            font-size: .85rem;
+            font-weight: 800;
+        }
+        .tk-index a {
+            display: grid;
+            grid-template-columns: 34px minmax(0, 1fr);
+            column-gap: 10px;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: var(--ink);
+            transition: background .25s ease, color .25s ease;
+        }
+        .tk-index a:hover { background: var(--green-wash); }
+        .tk-index a.is-active { background: var(--green-pale); color: var(--green-900); }
+        .tk-n {
+            grid-row: 1 / span 2;
+            color: var(--green-700);
+            font-family: "Manrope", sans-serif;
+            font-size: .95rem;
+            font-weight: 800;
+        }
+        .tk-c { font-size: .85rem; font-weight: 800; color: var(--orange); line-height: 1.3; }
+        .tk-t {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            font-size: .86rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .tk-index a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+        /* Track blocks */
+        .tk-list { min-width: 0; }
+        .tk-track {
+            scroll-margin-top: 116px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: #fff;
+            box-shadow: var(--shadow);
+        }
+        .tk-head {
+            display: grid;
+            grid-template-columns: 68px minmax(0, 1fr);
+            gap: 22px;
+            padding: 28px 32px;
+            border-bottom: 1px solid var(--line);
+            background: linear-gradient(105deg, #fff 0%, var(--green-wash) 100%);
+        }
+        .tk-badge {
+            display: grid;
+            width: 68px;
+            height: 68px;
+            place-items: center;
+            border-radius: 16px;
+            background: linear-gradient(155deg, var(--green-700), var(--green-950));
+            color: #fff;
+            font-family: "Manrope", sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+        .tk-code {
+            display: inline-block;
+            margin-bottom: 8px;
+            padding: 3px 11px;
+            border-radius: 999px;
+            background: #FBEEDD;
+            color: #A8611F;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .04em;
+        }
+        .tk-head h3 {
+            margin: 0 0 8px;
+            color: var(--green-900);
+            font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+            line-height: 1.3;
+            letter-spacing: -.02em;
+        }
+        .tk-head p { margin: 0; color: var(--muted); font-size: .98rem; line-height: 1.7; }
+
+        .tk-body { padding: 24px 32px 30px; }
+        .tk-body h4 {
+            margin: 0 0 14px;
+            color: var(--green-800);
+            font-size: .95rem;
+            font-weight: 800;
+        }
+        .tk-topics {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 16px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .tk-topics li {
+            position: relative;
+            padding: 13px 16px 13px 40px;
+            border: 1px solid #E2EEE8;
+            border-radius: 10px;
+            background: #FBFEFC;
+            color: #254A3D;
+            font-size: .93rem;
+            line-height: 1.55;
+            transition: border-color .25s ease, background .25s ease;
+        }
+        .tk-topics li:hover { border-color: #A7D7C1; background: var(--green-wash); }
+        .tk-topics li::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 17px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 0 4px #E2F7EE;
+        }
+
+        /* Note to authors */
+        .tk-note {
+            display: flex;
+            gap: 14px;
+            padding: 22px 26px;
+            border: 1px solid #F2D9BE;
+            border-left: 4px solid var(--orange);
+            border-radius: 12px;
+            background: #FFFAF3;
+            color: #5C4430;
+            font-size: .98rem;
+            line-height: 1.75;
+        }
+        .tk-note strong { color: #7A4A1E; }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 1020px) {
+            .tk-layout { grid-template-columns: 1fr; gap: 26px; }
+            .tk-index {
+                position: static;
+                display: flex;
+                gap: 8px;
+                max-height: none;
+                padding: 10px;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+            .tk-index-title, .tk-t { display: none; }
+            .tk-index a { flex: 0 0 auto; display: flex; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; }
+            .tk-index a.is-active { border-color: #BFE0D2; }
+            .tk-track { scroll-margin-top: 96px; }
+        }
+        @media (max-width: 700px) {
+            .tk-section { padding: 52px 0 64px; }
+            .tk-head { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; }
+            .tk-badge { width: 54px; height: 54px; border-radius: 13px; font-size: 1.25rem; }
+            .tk-body { padding: 20px 20px 24px; }
+            .tk-topics { grid-template-columns: 1fr; }
+            .tk-note { padding: 18px 20px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .tk-index a, .tk-topics li { transition: none; }
+        }
+    </style>
 </head>
-<body>
-<header class="site-header"><div class="header-container">
-<a href="index.html" class="logo"><img src="./IEES%20LOGO.png" alt="IEES 2027 home"></a>
-<input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open navigation">
-<label for="menu-toggle" class="menu-button"><span></span><span></span><span></span></label>
-<nav class="main-navigation" aria-label="Main navigation"><ul class="nav-links">
-<li class="nav-dropdown"><a href="index.html" class="nav-link">Home</a><ul class="dropdown-menu"><li><a href="index.html#welcome">Welcome</a></li><li><a href="index.html#iees-series">IEES Series</a></li><li><a href="index.html#sponsors">Sponsors</a></li></ul></li>
-<li class="nav-dropdown"><a href="committees.html" class="nav-link active">IEES '27</a><ul class="dropdown-menu"><li><a href="committees.html">Committees</a></li><li><a href="topics.html">Tracks</a></li><li><a href="keynote-speakers.html">Speakers</a></li><li><a href="scientific-programme.html">Program</a></li><li><a href="venue-travel.html">Venue</a></li></ul></li>
-<li class="nav-dropdown"><a href="submission.html" class="nav-link">Submission</a><ul class="dropdown-menu"><li><a href="guidelines.html">Guidelines</a></li><li><a href="submission.html">Submit</a></li></ul></li>
-<li class="nav-dropdown"><a href="proceedings.html" class="nav-link">Publications</a><ul class="dropdown-menu"><li><a href="proceedings.html">Proceedings</a></li><li><a href="best-paper-awards.html">Paper Awards</a></li><li><a href="publication-partners.html">Journal Partners</a></li></ul></li>
-<li class="nav-dropdown"><a href="registration.html" class="nav-link">Registration</a><ul class="dropdown-menu"><li><a href="registration-fees.html">Fees &amp; Payment</a></li><li><a href="register.html">Register</a></li></ul></li>
-<li><a href="archive.html" class="nav-link">IEES Archive</a></li><li><a href="contact.html" class="nav-link">Contact</a></li>
-</ul><div class="mobile-nav-actions"><a href="submission.html" class="mobile-submit">Submit</a><a href="register.html" class="mobile-register">Register</a></div></nav>
-<div class="header-actions"><a href="submission.html" class="header-button header-submit">Submit <span>↗</span></a><a href="register.html" class="header-button header-register">Register <span>↗</span></a></div>
-</div></header>
+<body id="top">
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="index.html" class="logo" aria-label="IEES 2027 home">
+            <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
+        </a>
+
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open navigation">
+        <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </label>
+
+        <nav class="main-navigation" aria-label="Main navigation">
+            <ul class="nav-links">
+                <li class="nav-dropdown">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#welcome">Welcome</a></li>
+                        <li><a href="index.html#iees-series">IEES Series</a></li>
+                        <li><a href="index.html#sponsors">Sponsors</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="committees.html" class="nav-link active">IEES '27</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="committees.html">Committees</a></li>
+                        <li><a href="topics.html" aria-current="page">Congress Tracks</a></li>
+                        <li><a href="keynote-speakers.html">Speakers</a></li>
+                        <li><a href="scientific-programme.html">Scientific Programme</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="submission.html" class="nav-link">Submission</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="guidelines.html">Guidelines</a></li>
+                        <li><a href="submission.html">Submit</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="proceedings.html" class="nav-link">Publications</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="proceedings.html">Proceedings</a></li>
+                        <li><a href="best-paper-awards.html">Paper Awards</a></li>
+                        <li><a href="publication-partners.html">Journal Partners</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="registration.html" class="nav-link">Registration</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="registration-fees.html">Fees &amp; Payment</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </li>
+                <li><a href="archive.html" class="nav-link">IEES Archive</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-nav-actions">
+                <a href="submission.html" class="mobile-submit">Submit <span>↗</span></a>
+                <a href="register.html" class="mobile-register">Register <span>↗</span></a>
+            </div>
+        </nav>
+
+        <div class="header-actions">
+            <a href="submission.html" class="header-button header-submit">Submit <span>↗</span></a>
+            <a href="register.html" class="header-button header-register">Register <span>↗</span></a>
+        </div>
+    </div>
+</header>
 
 <main>
-<section class="v-hero"><p class="eyebrow">Fifth Edition · IEES 2027</p><h1>Venue &amp; Travel</h1><p>Plan your participation in IEES 2027 and discover information about the congress venue, travel, accommodation and your stay in Tunisia.</p></section>
-<section class="sec"><div class="container"><div class="section-heading section-heading-split"><div><p class="section-kicker">Where we meet</p><h2>Congress <span class="heading-green">venue</span></h2></div><div class="section-heading-aside"><p>The congress hotel and what your stay includes.</p></div></div>
-<!-- HOTEL: replace the photo (hotel.jpg), name, location and website link once confirmed -->
-<div class="split"><div class="ph" style="background-image:url('hotel.jpg'),linear-gradient(135deg,#087F68,#1CB08F)" role="img" aria-label="Congress hotel"></div>
-<div><span class="tag">IEES 2027 · Official venue</span><h3>Hotel to be announced</h3>
-<ul class="facts">
-<li><b>Dates:</b> 01–03 June 2027</li>
-<li><b>Location:</b> Monastir, Tunisia</li>
-<li><b>Address:</b> to be added</li>
-<li><b>Included with accommodation packages:</b> hotel stay, scientific sessions, coffee breaks and congress materials</li>
-</ul>
-<a class="button btn-map" href="registration-fees.html">Accommodation &amp; fees →</a>
-<!-- Hotel website: replace # with the hotel link -->
-<a class="button btn-hotel" href="#">Hotel website ↗</a>
-</div></div></div></section>
 
-<section class="sec tint"><div class="container"><div class="section-heading section-heading-split"><div><p class="section-kicker">Travel</p><h2>Getting <span class="heading-green">there</span></h2></div><div class="section-heading-aside"><p>Monastir can be reached through three airports.</p></div></div><div class="grid"><article class="card"><h3>Monastir airport (MIR)</h3><p>Closest airport. Take a taxi to the city, about 8–12 TND.</p></article><article class="card"><h3>Enfidha airport (NBE)</h3><p>Continue to Monastir by taxi or private transfer.</p></article><article class="card"><h3>Tunis-Carthage (TUN)</h3><p>About 160 km away. Take a train, a louage (shared taxi) or a private transfer.</p></article></div></div></section>
-<section class="sec"><div class="container"><div class="section-heading section-heading-split"><div><p class="section-kicker">Discover</p><h2>Explore <span class="heading-green">Monastir</span></h2></div><div class="section-heading-aside"><p>Places to see in Monastir during your stay.</p></div></div><div class="grid"><article class="card"><div class="ph " style="background-image:url('ribat.jpg'),linear-gradient(135deg,#087F68,#1CB08F)" role="img" aria-label="Photo of Monastir"></div><h3>Ribat of Monastir</h3><p>A historic coastal fortress with views over the sea.</p></article><article class="card"><div class="ph " style="background-image:url('mausoleum.jpg'),linear-gradient(135deg,#087F68,#1CB08F)" role="img" aria-label="Photo of Monastir"></div><h3>Bourguiba Mausoleum</h3><p>The resting place of Tunisia’s first president.</p></article><article class="card"><div class="ph " style="background-image:url('marina.jpg'),linear-gradient(135deg,#087F68,#1CB08F)" role="img" aria-label="Photo of Monastir"></div><h3>Monastir Marina</h3><p>Cafés and seaside walks near the old town.</p></article></div><p class="map-row"><a class="button btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Monastir+Tunisia" target="_blank" rel="noopener">📍 View the Monastir map ↗</a></p></div></section>
-<section class="sec tint"><div class="container"><div class="section-heading section-heading-split"><div><p class="section-kicker">Before you travel</p><h2>Good to <span class="heading-green">know</span></h2></div><div class="section-heading-aside"><p>Practical tips to prepare your visit.</p></div></div><div class="grid"><article class="card"><h3>Weather</h3><p>June is usually warm and sunny. Bring light clothes.</p></article><article class="card"><h3>Currency</h3><p>Tunisian dinar (TND). Exchange money after you arrive.</p></article><article class="card"><h3>Visa</h3><p>Check the entry rules for your nationality before booking.</p></article><article class="card"><h3>Power</h3><p>230 V, European-style two-pin sockets.</p></article></div></div></section>
-<section class="submission-banner"><div class="container submission-banner-content"><div><h2>Planning your visit?</h2><p>Contact us with any travel question.</p></div><div class="submission-actions"><a href="register.html" class="button button-light">Register</a><a href="contact.html" class="button button-outline-light">Contact us</a></div></div></section>
+    <!-- HERO (same design and size as the Keynote Speakers page) -->
+    <section class="tracks-hero">
+        <div class="eyebrow">Fifth Edition · IEES 2027</div>
+        <h1>Congress Tracks</h1>
+        <p>Explore the broad scientific scope of IEES 2027 through its nine main thematic tracks and their detailed research topics.</p>
+    </section>
+
+    <!-- TRACKS -->
+    <section class="tk-section" id="tracks" aria-labelledby="tracks-title">
+        <div class="container">
+
+            <div class="section-heading section-heading-split">
+                <div>
+                    <p class="section-kicker">Scientific scope</p>
+                    <h2 id="tracks-title">Explore the <span class="heading-green">congress tracks</span></h2>
+                </div>
+                <div class="section-heading-aside">
+                    <p>IEES 2027 welcomes contributions across energy, engineering, materials science, digital technologies and environmental sustainability. Choose a track to see its suggested topics.</p>
+                </div>
+            </div>
+
+            <div class="venue-facts">
+                <span>9 main tracks</span>
+                <span>54 suggested topics</span>
+                <span>01–03 June 2027</span>
+            </div>
+
+            <div class="tk-layout">
+
+                <!-- Track index -->
+                <nav class="tk-index" id="tk-index" aria-label="Jump to a track">
+                    <p class="tk-index-title">Jump to a track</p>
+                    <a href="#track-resd"><span class="tk-n">01</span><b class="tk-c">RESD</b><span class="tk-t">Renewable Energies and Sustainable Development</span></a>
+                    <a href="#track-hefcft"><span class="tk-n">02</span><b class="tk-c">HEFCFT</b><span class="tk-t">Hydrogen Energy, Fuel Cells and Clean Fuels Technologies</span></a>
+                    <a href="#track-sesem"><span class="tk-n">03</span><b class="tk-c">SESEM</b><span class="tk-t">Smart Energy Systems, Storage and Energy Management</span></a>
+                    <a href="#track-aidste"><span class="tk-n">04</span><b class="tk-c">AIDSTE</b><span class="tk-t">Artificial Intelligence, Data Science and Digital Technologies</span></a>
+                    <a href="#track-amnfm"><span class="tk-n">05</span><b class="tk-c">AMNFM</b><span class="tk-t">Advanced Materials, Nanomaterials and Functional Materials</span></a>
+                    <a href="#track-mmmm"><span class="tk-n">06</span><b class="tk-c">MMMM</b><span class="tk-t">Magnetic, Multiferroic and Magnetoelectric Materials</span></a>
+                    <a href="#track-fmth"><span class="tk-n">07</span><b class="tk-c">FMTH</b><span class="tk-t">Fluid Mechanics, Thermodynamics and Heat Transfer</span></a>
+                    <a href="#track-bbbm"><span class="tk-n">08</span><b class="tk-c">BBBM</b><span class="tk-t">Biotechnology, Biomass and Bio-based Materials</span></a>
+                    <a href="#track-wresce"><span class="tk-n">09</span><b class="tk-c">WRESCE</b><span class="tk-t">Water Resources, Environmental Sustainability and Circular Economy</span></a>
+                </nav>
+
+                <!-- Track details -->
+                <div class="tk-list">
+
+                    <article class="tk-track" id="track-resd">
+                        <div class="tk-head">
+                            <div class="tk-badge" aria-hidden="true">01</div>
+                            <div>
+                                <span class="tk-code">RESD</span>
+                                <h3>Renewable Energies and Sustainable Development</h3>
+                                <p>Research on renewable energy resources, conversion technologies and their contribution to sustainable development.</p>
+                            </div>
+                        </div>
+                        <div class="tk-body">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
+                                <li>Solar Energy Technologies: Photovoltaic and Solar Thermal Systems</li>
+                                <li>Wind Energy Systems and Wind Power Generation</li>
+                                <li>Hydropower, Marine and Emerging Renewable Energy Technologies</li>
+                                <li>Renewable Energy Integration and Hybrid Energy Systems</li>
+                                <li>Sustainable Energy Conversion, Utilization and Efficiency</li>
+                                <li>Renewable Energy Policies, Economics and Sustainable Development</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="tk-track" id="track-hefcft">
+                        <div class="tk-head">
+                            <div class="tk-badge" aria-hidden="true">02</div>
+                            <div>
+                                <span class="tk-code">HEFCFT</span>
+                                <h3>Hydrogen Energy, Fuel Cells and Clean Fuels Technologies</h3>
+                                <p>Research addressing hydrogen production and utilization, fuel cells, and emerging clean fuel pathways.</p>
+                            </div>
+                        </div>
+                        <div class="tk-body">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
+                                <li>Green Hydrogen Production and Electrolysis Technologies</li>
+                                <li>Hydrogen Storage, Transportation and Distribution</li>
+                                <li>Fuel Cell Technologies and Applications</li>
+                                <li>Hydrogen-Based Energy Systems and Power-to-X Technologies</li>
+                                <li>Biofuels, Synthetic Fuels and Alternative Clean Fuels</li>
+                                <li>Hydrogen Safety, Infrastructure and Economic Feasibility</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="tk-track" id="track-sesem">
+                        <div class="tk-head">
+                            <div class="tk-badge" aria-hidden="true">03</div>
+                            <div>
+                                <span class="tk-code">SESEM</span>
+                                <h3>Smart Energy Systems, Storage and Energy Management</h3>
+                                <p>Research on intelligent energy infrastructure, storage solutions, system integration and optimized energy use.</p>
+                            </div>
+                        </div>
+                        <div class="tk-body">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
+                                <li>Smart Grids, Microgrids and Distributed Energy Systems</li>
+                                <li>Energy Storage Technologies: Batteries, Thermal and Mechanical Storage</li>
+                                <li>Energy Management, Optimization and Demand-Side Management</li>
+                                <li>Renewable Energy Forecasting and Grid Integration</li>
+                                <li>Smart Buildings, Energy-Efficient HVAC and Intelligent Control</li>
+                                <li>Electric Vehicles, Charging Infrastructure and Vehicle-to-Grid Technologies</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="tk-track" id="track-aidste">
+                        <div class="tk-head">
+                            <div class="tk-badge" aria-hidden="true">04</div>
+                            <div>
+                                <span class="tk-code">AIDSTE</span>
+                                <h3>Artificial Intelligence, Data Science and Digital Technologies for Energy and Environment</h3>
+                                <p>Digital methods, intelligent algorithms and connected technologies applied to energy and environmental systems.</p>
+                            </div>
+                        </div>
+                        <div class="tk-body">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
+                                <li>Artificial Intelligence and Machine Learning Applications</li>
+                                <li>Big Data Analytics and Predictive Modeling</li>
+                                <li>Digital Twins, Simulation and Virtual Energy Systems</li>
+                                <li>Internet of Things (IoT), Smart Sensors and Monitoring Systems</li>
+                                <li>Optimization Algorithms and Intelligent Decision-Making</li>
+                                <li>Robotics, Automation and Industry 4.0 for Energy and Environmental Applications</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="tk-track" id="track-amnfm">
+                        <div class="tk-head">
+                            <div class="tk-badge" aria-hidden="true">05</div>
+                            <div>
+                                <span class="tk-code">AMNFM</span>
+                                <h3>Advanced Materials, Nanomaterials and Functional Materials</h3>
+                                <p>Materials research spanning synthesis, characterization, properties and applications in advanced technologies.</p>
+                            </div>
+                        </div>
+                        <div class="tk-body">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
+                                <li>Nanomaterials and Nanostructured Materials</li>
+                                <li>Advanced Materials for Energy Conversion and Storage</li>
+                                <li>Functional Materials and Smart Materials</li>
+                                <li>Materials for Photovoltaic, Solar Thermal and Hydrogen Technologies</li>
+                                <li>Thermal, Mechanical and Structural Properties of Advanced Materials</li>
+                                <li>Materials Synthesis, Characterization and Manufacturing</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="tk-track" id="track-mmmm">
+                        <div class="tk-head">
+                            <div class="tk-badge" aria-hidden="true">06</div>
+                            <div>
+                                <span class="tk-code">MMMM</span>
+                                <h3>Magnetic, Multiferroic and Magnetoelectric Materials</h3>
+                                <p>Fundamental and applied research on magnetic and coupled ferroic materials, devices and characterization.</p>
+                            </div>
+                        </div>
+                        <div class="tk-body">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
+                                <li>Magnetic Materials and Magnetic Nanostructures</li>
+                                <li>Multiferroic Materials and Coupled Ferroic Properties</li>
+                                <li>Magnetoelectric Materials and Magnetoelectric Coupling</li>
+                                <li>Spintronics, Magnetoresistive and Magnetic Memory Devices</li>
+                                <li>Magnetic Characterization, Modeling and Simulation</li>
+                                <li>Functional Magnetic Materials for Energy and Electronic Applications</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="tk-track" id="track-fmth">
+                        <div class="tk-head">
+                            <div class="tk-badge" aria-hidden="true">07</div>
+                            <div>
+                                <span class="tk-code">FMTH</span>
+                                <h3>Fluid Mechanics, Thermodynamics and Heat Transfer</h3>
+                                <p>Research in fluid flow, thermal sciences, energy conversion, refrigeration and thermal system performance.</p>
+                            </div>
+                        </div>
+                        <div class="tk-body">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
+                                <li>Computational Fluid Dynamics (CFD) and Numerical Heat Transfer</li>
+                                <li>Applied Thermodynamics and Energy Conversion Systems</li>
+                                <li>Heat Exchangers, Thermal Management and Heat Transfer Enhancement</li>
+                                <li>Refrigeration, Air Conditioning and Heat Pump Technologies</li>
+                                <li>Organic Rankine Cycles, Waste Heat Recovery and Cogeneration</li>
+                                <li>Turbulent Flows, Multiphase Flows and Fluid Machinery</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="tk-track" id="track-bbbm">
+                        <div class="tk-head">
+                            <div class="tk-badge" aria-hidden="true">08</div>
+                            <div>
+                                <span class="tk-code">BBBM</span>
+                                <h3>Biotechnology, Biomass and Bio-based Materials</h3>
+                                <p>Biological and thermochemical pathways for biomass valorization, bioenergy and sustainable materials.</p>
+                            </div>
+                        </div>
+                        <div class="tk-body">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
+                                <li>Biomass Conversion and Bioenergy Production</li>
+                                <li>Biofuels and Biorefineries</li>
+                                <li>Biochemical and Thermochemical Conversion Processes</li>
+                                <li>Biotechnological Processes for Environmental Applications</li>
+                                <li>Bio-based Materials, Biopolymers and Biocomposites</li>
+                                <li>Waste Valorization and Sustainable Bioproducts</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="tk-track" id="track-wresce">
+                        <div class="tk-head">
+                            <div class="tk-badge" aria-hidden="true">09</div>
+                            <div>
+                                <span class="tk-code">WRESCE</span>
+                                <h3>Water Resources, Environmental Sustainability and Circular Economy</h3>
+                                <p>Research on sustainable water systems, environmental protection, resource efficiency and circular approaches.</p>
+                            </div>
+                        </div>
+                        <div class="tk-body">
+                            <h4>Suggested topics</h4>
+                            <ul class="tk-topics">
+                                <li>Water Resources Management and Sustainable Water Supply</li>
+                                <li>Water and Wastewater Treatment Technologies</li>
+                                <li>Desalination, Membrane Technologies and Water Reuse</li>
+                                <li>Environmental Pollution Monitoring, Assessment and Remediation</li>
+                                <li>Circular Economy, Industrial Ecology and Resource Recovery</li>
+                                <li>Climate Change, Environmental Impact and Sustainable Development</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <aside class="tk-note">
+                        <p style="margin:0;color:inherit"><strong>Note to authors:</strong> The subtopics listed under each main track are indicative and are intended to illustrate the scientific scope of the congress. Contributions addressing related or interdisciplinary subjects are also welcome.</p>
+                    </aside>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION (same banner as the homepage) -->
+    <section class="submission-banner">
+        <div class="container submission-banner-content">
+            <div>
+                <p class="section-kicker">Call for scientific contributions</p>
+                <h2>Find your track.<br><span>Share your research.</span></h2>
+                <p>Researchers, academics, engineers and industry professionals are invited to contribute to the scientific discussions of IEES 2027.</p>
+            </div>
+            <div class="submission-actions">
+                <a href="submission.html" class="button button-light">Submit your paper <span>↗</span></a>
+                <a href="register.html" class="button button-outline-light">Register <span>↗</span></a>
+            </div>
+        </div>
+        <div class="cta-decoration cta-decoration-one"></div><div class="cta-decoration cta-decoration-two"></div>
+    </section>
+
 </main>
-<footer class="site-footer"><div class="container footer-compact">
-<div class="footer-left"><a href="index.html" class="footer-brand-row"><img src="./IEES%20LOGO.png" alt="IEES logo"><span>International Congress on<br>Energetic and Environmental Systems</span></a>
-<p class="footer-about">A global forum for clean energy, sustainable technologies and engineering innovation.</p>
-<p class="footer-action">Need help? <a href="contact.html">Contact us.</a></p></div>
-<div class="footer-right"><p class="footer-copy">© IEES. All rights reserved.</p></div>
-</div></footer>
+
+<footer class="site-footer">
+    <div class="container footer-compact">
+        <div class="footer-left">
+            <a href="index.html" class="footer-brand-row" aria-label="IEES 2027 home">
+                <img src="./IEES%20LOGO.png" alt="IEES logo">
+                <span>International Congress on<br>Energetic and Environmental Systems</span>
+            </a>
+            <p class="footer-about">A global forum for clean energy, sustainable technologies and engineering innovation.</p>
+            <p class="footer-action">Stay updated: <a href="contact.html#newsletter">Subscribe to our newsletter.</a></p>
+            <p class="footer-action">Need help? <a href="contact.html">Contact us.</a></p>
+        </div>
+
+        <div class="footer-right">
+            <div class="footer-socials" aria-label="Social media">
+                <!-- Replace # with the official IEES social-media profiles. -->
+                <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.75Z"/></svg></a>
+                <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3 0-1.25-.1-2.4-.1-2.4 0-4.05 1.45-4.05 4.15v2.25H7.5V13h2.75v8h3.25Z"/></svg></a>
+                <a href="#" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 3H21l-6.56 7.5L22.15 21h-6.03l-4.72-6.17L6 21H3.24l7.02-8.02L2.85 3H9.03l4.27 5.65L18.24 3Zm-1.06 16.2h1.53L8.2 4.71H6.56L17.18 19.2Z"/></svg></a>
+                <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3Zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9ZM12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 1.8a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4Zm4.9-2.6a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Z"/></svg></a>
+            </div>
+            <p class="footer-copy">© IEES. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
 <script>
-document.querySelectorAll('.nav-dropdown > .nav-link').forEach(l => l.addEventListener('click', e => {
-  if (matchMedia('(max-width: 900px)').matches) { e.preventDefault(); l.nextElementSibling.classList.toggle('is-open'); }
-}));
+(function () {
+    /* ---------- Site header, back-to-top, mobile menu (same as homepage) ---------- */
+    const menuToggle = document.getElementById('menu-toggle');
+    const header = document.querySelector('.site-header');
+    const toTop = document.getElementById('back-to-top');
+    const onScroll = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 40);
+        toTop.classList.toggle('is-visible', window.scrollY > 600);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    document.querySelectorAll('.nav-dropdown > .nav-link').forEach(link => {
+        link.addEventListener('click', event => {
+            if (window.matchMedia('(max-width: 900px)').matches) {
+                const menu = link.nextElementSibling;
+                if (menu) {
+                    event.preventDefault();
+                    const isOpen = menu.classList.contains('is-open');
+                    document.querySelectorAll('.dropdown-menu').forEach(item => item.classList.remove('is-open'));
+                    if (!isOpen) menu.classList.add('is-open');
+                }
+            }
+        });
+    });
+    document.querySelectorAll('.dropdown-menu a, .mobile-submit, .mobile-register, .main-navigation > .nav-links > li:not(.nav-dropdown) > .nav-link').forEach(link => {
+        link.addEventListener('click', () => { if (menuToggle) menuToggle.checked = false; });
+    });
+
+    /* ---------- Track index: highlight the track being read ---------- */
+    const indexLinks = Array.from(document.querySelectorAll('#tk-index a'));
+    const tracks = Array.from(document.querySelectorAll('.tk-track'));
+    const index = document.getElementById('tk-index');
+
+    function setActive(id) {
+        indexLinks.forEach(a => {
+            const on = a.getAttribute('href') === '#' + id;
+            a.classList.toggle('is-active', on);
+            if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+            if (on && index.scrollWidth > index.clientWidth) {
+                /* mobile chip row: keep the active chip visible */
+                index.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+            }
+        });
+    }
+
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+        }, { rootMargin: '-30% 0px -60% 0px' });
+        tracks.forEach(t => io.observe(t));
+    }
+    if (tracks.length) setActive(location.hash && document.querySelector(location.hash + '.tk-track') ? location.hash.slice(1) : tracks[0].id);
+})();
 </script>
 </body>
 </html>
