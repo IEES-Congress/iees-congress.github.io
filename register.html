@@ -1,12 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | IEES 2027</title>
+<link rel="icon" type="image/png" href="./IEES%20LOGO.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.reg-hero{padding:85px 20px;text-align:center;background:linear-gradient(135deg,rgba(5,150,105,.45),rgba(4,120,87,.7)),url("iees-2027-hero-background.webp.jpg") center/cover #047857}
+.reg-hero h1{color:#fff;margin-bottom:12px}.reg-hero p{color:#f0fdf4;margin:0}
+.reg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:26px;padding:56px 0;align-items:start}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+.box h2{font-size:1.25rem!important;margin-bottom:16px;color:var(--green-900)}
+.opts,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts label{display:flex;gap:10px;align-items:center;margin:0;padding:15px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.opts label:has(:checked){border-color:var(--green-700);background:var(--green-pale)}
+.reg input[type=radio],.reg input[type=checkbox]{width:auto;accent-color:var(--green-700)}
+.side{position:sticky;top:110px}
+.total{font:800 2rem "Manrope",sans-serif;color:var(--green-800);margin:6px 0 12px}
+.side p{font-size:.93rem;overflow-wrap:anywhere}
+.reg .button{width:100%;background:var(--green-700);color:#fff;cursor:pointer;margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:900px){.reg{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:600px){.opts,.fields{grid-template-columns:1fr}.box{padding:20px}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="header-container">
+<a href="index.html" class="logo"><img src="./IEES%20LOGO.png" alt="IEES 2027 home"></a>
+<input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open navigation">
+<label for="menu-toggle" class="menu-button"><span></span><span></span><span></span></label>
+<nav class="main-navigation" aria-label="Main navigation"><ul class="nav-links">
+<li class="nav-dropdown"><a href="index.html" class="nav-link">Home</a><ul class="dropdown-menu"><li><a href="index.html#welcome">Welcome</a></li><li><a href="index.html#iees-series">IEES Series</a></li><li><a href="index.html#sponsors">Sponsors</a></li></ul></li>
+<li class="nav-dropdown"><a href="committees.html" class="nav-link">IEES '27</a><ul class="dropdown-menu"><li><a href="committees.html">Committees</a></li><li><a href="topics.html">Tracks</a></li><li><a href="keynote-speakers.html">Speakers</a></li><li><a href="scientific-programme.html">Program</a></li><li><a href="venue-travel.html">Venue</a></li></ul></li>
+<li class="nav-dropdown"><a href="submission.html" class="nav-link">Submission</a><ul class="dropdown-menu"><li><a href="guidelines.html">Guidelines</a></li><li><a href="submission.html">Submit</a></li></ul></li>
+<li class="nav-dropdown"><a href="proceedings.html" class="nav-link">Publications</a><ul class="dropdown-menu"><li><a href="proceedings.html">Proceedings</a></li><li><a href="best-paper-awards.html">Paper Awards</a></li><li><a href="publication-partners.html">Journal Partners</a></li></ul></li>
+<li class="nav-dropdown"><a href="registration.html" class="nav-link active">Registration</a><ul class="dropdown-menu"><li><a href="registration-fees.html">Fees &amp; Payment</a></li><li><a href="register.html">Register</a></li></ul></li>
+<li><a href="archive.html" class="nav-link">IEES Archive</a></li><li><a href="contact.html" class="nav-link">Contact</a></li>
+</ul><div class="mobile-nav-actions"><a href="submission.html" class="mobile-submit">Submit</a><a href="register.html" class="mobile-register">Register</a></div></nav>
+<div class="header-actions"><a href="submission.html" class="header-button header-submit">Submit <span>↗</span></a><a href="register.html" class="header-button header-register">Register <span>↗</span></a></div>
+</div></header>
+
 <main>
-    <section class="page-hero">
-        <h1>Registration</h1>
-        <p>Register for IEES 2027 before 15 April 2027.</p>
-    </section>
-    <div class="page-content">
-        <div class="content-card">
-            <iframe src="PASTE-YOUR-FORM-LINK-HERE" title="IEES 2027 registration form"
-                    width="100%" height="1200" style="border:0">Loading…</iframe>
-        </div>
-    </div>
+<section class="reg-hero"><h1>Registration</h1><p>IEES 2027 · 01–03 June 2027 · Monastir, Tunisia<br>Register by 15 April 2027</p></section>
+<form class="container reg" id="form">
+<div>
+<div class="box"><h2>Participant category</h2><div class="opts">
+<label><input type="radio" name="category" value="Tunisian academic" required>Tunisian academic</label>
+<label><input type="radio" name="category" value="Tunisian industrial">Tunisian industrial</label>
+<label><input type="radio" name="category" value="Maghreb">Maghreb · 270 €</label>
+<label><input type="radio" name="category" value="International">International · 350 €</label>
+</div></div>
+<div class="box" id="packs" hidden><h2>Package</h2><div class="opts">
+<label><input type="radio" name="package" value="3">3 nights with hotel</label>
+<label><input type="radio" name="package" value="2">2 nights with hotel</label>
+<label><input type="radio" name="package" value="0">Registration only</label>
+</div></div>
+<div class="box"><h2>Your details</h2><div class="fields">
+<label>Full name<input name="name" required></label>
+<label>Email<input type="email" name="email" required></label>
+<label>Phone<input type="tel" name="phone"></label>
+<label>Institution<input name="institution" required></label>
+<label>Country<input name="country" required></label>
+<label>Paper ID, if presenting<input name="paper"></label>
+</div></div>
+<div class="box" id="extras"><h2>Extras, paid in cash at the desk</h2><div class="fields">
+<label>Accompanying adults<input type="number" name="adults" min="0" max="5" value="0"></label>
+<label>Children<input type="number" name="children" min="0" max="5" value="0"></label>
+</div><label><input type="checkbox" name="single" value="Yes"> Single room supplement</label>
+<p>Under 2 years: free. Ages 2 to 12 with 2 adults: 50%.</p></div>
+</div>
+<aside class="side box">
+<h2>Your summary</h2>
+<div aria-live="polite"><div class="total" id="total">–</div><p id="extra"></p></div>
+<p id="pay">Choose a category to see how to pay.</p>
+<p>Groups of 8 or more get a special discount. Fees are non-refundable.</p>
+<label><input type="checkbox" required> I accept the registration conditions.</label>
+<input name="website" tabindex="-1" autocomplete="off" hidden>
+<button class="button" type="submit">Send registration</button>
+<p id="status" aria-live="polite"></p>
+</aside>
+</form>
 </main>
+
+<footer class="site-footer"><div class="container footer-compact">
+<div class="footer-left"><a href="index.html" class="footer-brand-row"><img src="./IEES%20LOGO.png" alt="IEES logo"><span>International Congress on<br>Energetic and Environmental Systems</span></a>
+<p class="footer-about">A global forum for clean energy, sustainable technologies and engineering innovation.</p>
+<p class="footer-action">Need help? <a href="contact.html">Contact us.</a></p></div>
+<div class="footer-right"><p class="footer-copy">© IEES. All rights reserved.</p></div>
+</div></footer>
+
+<script>
+// Paste your Google Apps Script web app link between the quotes
+const ENDPOINT = "";
+const $ = id => document.getElementById(id);
+const form = $('form');
+const prices = {'Tunisian academic':{3:600,2:500,0:200},'Tunisian industrial':{3:800,2:700,0:300}};
+let total = '';
+
+function update() {
+  const d = new FormData(form), cat = d.get('category') || '', pack = d.get('package');
+  const local = cat.startsWith('Tunisian');
+  $('packs').hidden = !local;
+  form.querySelectorAll('[name=package]').forEach(i => i.required = local);
+  const noHotel = local && pack === '0';
+  $('extras').hidden = noHotel;
+  total = local ? (pack === null ? '' : prices[cat][pack] + ' TND') : cat === 'Maghreb' ? '270 €' : cat ? '350 €' : '';
+  $('total').textContent = total || '–';
+  const adults = +d.get('adults'), single = d.get('single');
+  const rate = adults * (local ? 140 : 70) + (single ? (local ? 50 : 20) : 0);
+  $('extra').textContent = cat && !noHotel && rate ? 'Extras: ' + rate + (local ? ' TND' : ' €') + ' per night, not in the total.' : '';
+  $('pay').textContent = !cat ? 'Choose a category to see how to pay.' : local
+    ? 'Pay ATSR by postal or bank transfer. CCP 17706000000202361582, IBAN TN59 17706000000202361582. Reference: IEES 2027 Registration – your full name.'
+    : 'Pay in euros by bank transfer, with all charges paid by the sender. The account details will be published once confirmed.';
+}
+form.addEventListener('input', update);
+form.addEventListener('change', update);
+update();
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!ENDPOINT) { $('status').textContent = 'Online registration is not connected yet. Nothing was sent.'; return; }
+  const button = form.querySelector('button'), data = new URLSearchParams(new FormData(form));
+  data.set('total', total);
+  if (!data.get('category').startsWith('Tunisian')) data.set('package', 'With hotel');
+  if ($('extras').hidden) ['adults','children','single'].forEach(k => data.delete(k));
+  button.disabled = true;
+  $('status').textContent = 'Sending…';
+  try {
+    const result = await (await fetch(ENDPOINT, { method: 'POST', body: data })).json();
+    if (!result.ok) throw new Error();
+    form.reset(); update();
+    $('status').textContent = 'Registration sent. Thank you.';
+  } catch {
+    $('status').textContent = 'We could not confirm your registration. Please contact us before sending again.';
+  }
+  button.disabled = false;
+});
+
+document.querySelectorAll('.nav-dropdown > .nav-link').forEach(link => link.addEventListener('click', e => {
+  if (matchMedia('(max-width: 900px)').matches) { e.preventDefault(); link.nextElementSibling.classList.toggle('is-open'); }
+}));
+</script>
+</body>
+</html>
