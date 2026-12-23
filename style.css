@@ -2807,36 +2807,30 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
     .logo-track .is-copy, .see-all { display: none; }
 }
 /* IEES IN NUMBERS */
-.glance-section {
-    padding: 56px 0;
-    background:
-        radial-gradient(circle at 12% 20%, rgba(8,127,104,.18), transparent 38%),
-        radial-gradient(circle at 88% 85%, rgba(8,127,104,.16), transparent 38%),
-        #A9D8C3;
-}
+/* IEES IN NUMBERS */
+.glance-section { padding: 64px 0; background: #0B5A49; }
 .numbers-wrap { text-align: center; }
-.numbers-wrap .section-kicker { color: var(--green-950); }
-.numbers-wrap h2 { margin-bottom: 24px; color: var(--green-950); }
-.numbers-wrap h2 span { color: var(--green-900); }
-.numbers-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.numbers-wrap .section-kicker { color: var(--orange-light); }
+.numbers-wrap h2 { margin-bottom: 30px; color: #FFF; }
+.numbers-wrap h2 span { color: #6FD6B2; }
+.numbers-grid { display: flex; flex-wrap: wrap; gap: 18px; }
 .number-card {
     display: flex;
-    width: 140px;
+    flex: 1 1 150px;
     flex-direction: column;
     align-items: center;
-    padding: 18px 10px;
-    border: 1px solid #CFE5DB;
-    border-radius: 22px;
-    background: #FFF;
-    box-shadow: 0 8px 22px rgba(4,56,47,.12);
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    padding: 28px 12px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 24px;
+    background: rgba(255,255,255,.09);
+    transition: transform .25s ease, background .25s ease, border-color .25s ease;
 }
 .number-card:hover {
     transform: translateY(-5px);
-    border-color: var(--green-700);
-    box-shadow: 0 14px 28px rgba(4,56,47,.2);
+    border-color: #6FD6B2;
+    background: rgba(255,255,255,.14);
 }
-.number-card svg { width: 24px; height: 24px; margin-bottom: 8px; fill: none; stroke: var(--orange); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.number-card strong { color: var(--green-900); font-family: "Manrope", sans-serif; font-size: 1.5rem; line-height: 1.3; }
-.number-card small { color: #4A635B; font-size: 14px; }
+.number-card svg { width: 32px; height: 32px; margin-bottom: 12px; fill: none; stroke: var(--orange-light); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.number-card strong { color: #FFF; font-family: "Manrope", sans-serif; font-size: 1.9rem; line-height: 1.3; }
+.number-card small { color: #C5E5DA; font-size: 15px; }
 .hero-section.hero-congress { padding-bottom: 70px; }
