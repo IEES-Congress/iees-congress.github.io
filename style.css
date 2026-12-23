@@ -3051,3 +3051,242 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
     }
 }
 
+
+/* =========================================================
+   IEES 2027 — FEATURED EXPERTS
+   Four horizontal keynote speaker cards
+========================================================= */
+
+.home-speakers-section {
+    background: #FFFFFF;
+}
+
+/* Four speakers in one row */
+.home-speakers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 34px;
+}
+
+/* Speaker card */
+.home-speaker-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #E1EBE5;
+    border-radius: 17px;
+    background: #FFFFFF;
+    text-decoration: none;
+    box-shadow: 0 7px 24px rgba(13, 65, 50, .055);
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+.home-speaker-card:hover {
+    transform: translateY(-5px);
+    border-color: #A8D5C2;
+    box-shadow: 0 15px 32px rgba(13, 65, 50, .11);
+}
+
+/* Portrait */
+.home-speaker-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 4.1;
+    overflow: hidden;
+    background: linear-gradient(145deg, #DCEDE5, #B9D9CA);
+}
+
+.home-speaker-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transition: transform .55s ease;
+}
+
+.home-speaker-card:hover .home-speaker-photo img {
+    transform: scale(1.045);
+}
+
+/* Photo label */
+.home-speaker-photo-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 6px 11px;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 30px;
+    background: rgba(5, 56, 44, .78);
+    color: #FFFFFF;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    backdrop-filter: blur(6px);
+}
+
+/* Speaker information */
+.home-speaker-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 19px 19px;
+}
+
+.home-speaker-role {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #087F68;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.home-speaker-info h3 {
+    margin: 0 0 9px;
+    color: #164638;
+    font-family: "Manrope", sans-serif;
+    font-size: 1.06rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.home-speaker-affiliation {
+    margin: 0 0 18px;
+    color: #7A8982;
+    font-size: .83rem;
+    line-height: 1.55;
+}
+
+.home-speaker-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 13px;
+    border-top: 1px solid #E8EFEB;
+    width: 100%;
+    color: #087F68;
+    font-size: .84rem;
+    font-weight: 800;
+    transition: color .2s ease, gap .2s ease;
+}
+
+.home-speaker-link span {
+    color: #C77B36;
+    font-size: 1.05rem;
+}
+
+.home-speaker-card:hover .home-speaker-link {
+    gap: 13px;
+    color: #064B3D;
+}
+
+/* Bottom speaker announcement area */
+.home-speakers-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 28px;
+    padding: 26px 30px;
+    border: 1px solid #DCEAE2;
+    border-radius: 16px;
+    background: #F5F9F6;
+}
+
+.home-speakers-footer-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #B8793D;
+    font-size: .68rem;
+    font-weight: 850;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.home-speakers-footer h3 {
+    margin: 0 0 7px;
+    color: #164638;
+    font-family: "Manrope", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.home-speakers-footer p {
+    margin: 0;
+    color: #71817B;
+    font-size: .88rem;
+    line-height: 1.65;
+}
+
+.home-speakers-button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 21px;
+    border: 1px solid #087F68;
+    border-radius: 8px;
+    background: #087F68;
+    color: #FFFFFF;
+    font-size: .86rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background .25s ease, transform .25s ease;
+}
+
+.home-speakers-button:hover {
+    transform: translateY(-2px);
+    background: #064B3D;
+}
+
+.home-speakers-button span {
+    font-size: 1.05rem;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+    .home-speakers-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .home-speaker-photo {
+        aspect-ratio: 4 / 3.7;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .home-speakers-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .home-speaker-photo {
+        aspect-ratio: 4 / 3.2;
+    }
+
+    .home-speaker-info {
+        padding: 20px;
+    }
+
+    .home-speakers-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 23px;
+    }
+
+    .home-speakers-button {
+        width: 100%;
+    }
+}
