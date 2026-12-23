@@ -69,10 +69,7 @@
         .tk-section .venue-facts { margin: 0 0 38px; }
 
         .tk-layout {
-            display: grid;
-            grid-template-columns: 300px minmax(0, 1fr);
-            gap: 40px;
-            align-items: start;
+            display: block;
         }
 
         /* Track index (left, follows the page on desktop) */
@@ -139,10 +136,16 @@
         .tk-index a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 
         /* Track blocks */
-        .tk-list { min-width: 0; }
+        .tk-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            min-width: 0;
+            align-items: stretch;
+        }
         .tk-track {
             scroll-margin-top: 116px;
-            margin-bottom: 24px;
+            margin: 0;
             overflow: hidden;
             border: 1px solid var(--line);
             border-radius: var(--radius);
@@ -301,29 +304,18 @@
 
         /* ---------- RESPONSIVE ---------- */
         @media (max-width: 1020px) {
-            .tk-layout { grid-template-columns: 1fr; gap: 26px; }
-            .tk-index {
-                position: static;
-                display: flex;
-                gap: 8px;
-                max-height: none;
-                padding: 10px;
-                overflow-x: auto;
-                overflow-y: hidden;
-            }
-            .tk-index-title, .tk-t { display: none; }
-            .tk-index a { flex: 0 0 auto; display: flex; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; }
-            .tk-index a.is-active { border-color: #BFE0D2; }
+            .tk-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
             .tk-track { scroll-margin-top: 96px; }
         }
         @media (max-width: 700px) {
             .tk-section { padding: 52px 0 64px; }
-            .tk-head { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; }
+            .tk-list { grid-template-columns: 1fr; gap: 18px; }
+            .tk-head { grid-template-columns: 54px minmax(0, 1fr); gap: 14px; padding: 22px 20px; }
             .tk-badge { width: 54px; height: 54px; border-radius: 13px; font-size: 1.25rem; }
             .tk-body { padding: 20px 20px 24px; }
             .tk-topics { grid-template-columns: 1fr; }
-             .tk-topics-dropdown summary { padding: 14px 15px; }
-             .tk-topics-dropdown .tk-topics { padding: 0 12px 14px; }
+            .tk-topics-dropdown summary { padding: 14px 15px; }
+            .tk-topics-dropdown .tk-topics { padding: 0 12px 14px; }
             .tk-note { padding: 18px 20px; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -431,22 +423,7 @@
             </div>
 
             <div class="tk-layout">
-
-                <!-- Track index -->
-                <nav class="tk-index" id="tk-index" aria-label="Jump to a track">
-                    <p class="tk-index-title">Jump to a track</p>
-                    <a href="#track-resd"><span class="tk-n tk-n-icon" aria-hidden="true">☀</span><b class="tk-c">RESD</b><span class="tk-t">Renewable Energies and Sustainable Development</span></a>
-                    <a href="#track-hefcft"><span class="tk-n tk-n-icon" aria-hidden="true">H₂</span><b class="tk-c">HEFCFT</b><span class="tk-t">Hydrogen Energy, Fuel Cells and Clean Fuels Technologies</span></a>
-                    <a href="#track-sesem"><span class="tk-n tk-n-icon" aria-hidden="true">ϟ</span><b class="tk-c">SESEM</b><span class="tk-t">Smart Energy Systems, Storage and Energy Management</span></a>
-                    <a href="#track-aidste"><span class="tk-n tk-n-icon" aria-hidden="true">AI</span><b class="tk-c">AIDSTE</b><span class="tk-t">Artificial Intelligence, Data Science and Digital Technologies</span></a>
-                    <a href="#track-amnfm"><span class="tk-n tk-n-icon" aria-hidden="true">◈</span><b class="tk-c">AMNFM</b><span class="tk-t">Advanced Materials, Nanomaterials and Functional Materials</span></a>
-                    <a href="#track-mmmm"><span class="tk-n tk-n-icon" aria-hidden="true">⚙</span><b class="tk-c">MMMM</b><span class="tk-t">Magnetic, Multiferroic and Magnetoelectric Materials</span></a>
-                    <a href="#track-fmth"><span class="tk-n tk-n-icon" aria-hidden="true">≋</span><b class="tk-c">FMTH</b><span class="tk-t">Fluid Mechanics, Thermodynamics and Heat Transfer</span></a>
-                    <a href="#track-bbbm"><span class="tk-n tk-n-icon" aria-hidden="true">⌂</span><b class="tk-c">BBBM</b><span class="tk-t">Biotechnology, Biomass and Bio-based Materials</span></a>
-                    <a href="#track-wresce"><span class="tk-n tk-n-icon" aria-hidden="true">♻</span><b class="tk-c">WRESCE</b><span class="tk-t">Water Resources, Environmental Sustainability and Circular Economy</span></a>
-                </nav>
-
-                <!-- Track details -->
+<!-- Track details -->
                 <div class="tk-list">
 
                     <article class="tk-track" id="track-resd">
@@ -748,31 +725,6 @@
     document.querySelectorAll('.dropdown-menu a, .mobile-submit, .mobile-register, .main-navigation > .nav-links > li:not(.nav-dropdown) > .nav-link').forEach(link => {
         link.addEventListener('click', () => { if (menuToggle) menuToggle.checked = false; });
     });
-
-    /* ---------- Track index: highlight the track being read ---------- */
-    const indexLinks = Array.from(document.querySelectorAll('#tk-index a'));
-    const tracks = Array.from(document.querySelectorAll('.tk-track'));
-    const index = document.getElementById('tk-index');
-
-    function setActive(id) {
-        indexLinks.forEach(a => {
-            const on = a.getAttribute('href') === '#' + id;
-            a.classList.toggle('is-active', on);
-            if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-            if (on && index.scrollWidth > index.clientWidth) {
-                /* mobile chip row: keep the active chip visible */
-                index.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
-            }
-        });
-    }
-
-    if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
-        }, { rootMargin: '-30% 0px -60% 0px' });
-        tracks.forEach(t => io.observe(t));
-    }
-    if (tracks.length) setActive(location.hash && document.querySelector(location.hash + '.tk-track') ? location.hash.slice(1) : tracks[0].id);
 })();
 </script>
 </body>
