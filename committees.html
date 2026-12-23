@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#ffffff">
-    <title>Congress Tracks | IEES 2027</title>
-    <meta name="description" content="Explore the nine main thematic tracks and detailed research topics of the Fifth International Congress on Energetic and Environmental Systems (IEES 2027), 01–03 June 2027, Monastir, Tunisia.">
+    <title>Congress Committees | IEES 2027</title>
+    <meta name="description" content="Meet the people behind IEES 2027: institutional supporters, congress chairs, organizing committee, scientific committee and the review and publication committees of the Fifth International Congress on Energetic and Environmental Systems.">
     <link rel="icon" type="image/png" href="./IEES%20LOGO.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 
     <style>
         /* ==========================================================
-           IEES 2027 — CONGRESS TRACKS PAGE
+           IEES 2027 — CONGRESS COMMITTEES PAGE
            Uses the site's design tokens from style.css
         ========================================================== */
 
@@ -23,8 +23,8 @@
             --emerald-700: #047857;
         }
 
-        /* ---------- HERO (same design as the Keynote Speakers page) ---------- */
-        .tracks-hero {
+        /* ---------- HERO (same design and size as Keynote Speakers / Tracks) ---------- */
+        .committees-hero {
             background-color: var(--emerald-700);
             background-image:
                 linear-gradient(135deg, rgba(5, 150, 105, 0.45), rgba(4, 120, 87, 0.62)),
@@ -36,7 +36,7 @@
             text-align: center;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
         }
-        .tracks-hero .eyebrow {
+        .committees-hero .eyebrow {
             color: var(--emerald-100);
             font-size: 13px;
             letter-spacing: 3px;
@@ -44,12 +44,12 @@
             margin-bottom: 16px;
             font-weight: 700;
         }
-        .tracks-hero h1 {
+        .committees-hero h1 {
             color: #ffffff;
             font-size: clamp(34px, 5vw, 48px);
             margin: 0 0 16px;
         }
-        .tracks-hero p {
+        .committees-hero p {
             max-width: 760px;
             margin: 0 auto;
             color: #f0fdf4;
@@ -57,77 +57,169 @@
             font-size: 17px;
         }
         @media (max-width: 600px) {
-            .tracks-hero { padding: 60px 20px; }
+            .committees-hero { padding: 60px 20px; }
         }
 
-        /* ---------- TRACKS SECTION ---------- */
-        .tk-section {
-            padding: 72px 0 88px;
-            background: var(--green-wash);
-        }
-        .tk-section .section-heading { margin-bottom: 30px; }
-        .tk-section .venue-facts { margin: 0 0 38px; }
+        /* ---------- PAGE SECTIONS ---------- */
+        .cm-section { padding: 76px 0; scroll-margin-top: 90px; background: #fff; }
+        .cm-section.cm-alt { background: var(--green-wash); }
+        .cm-section .section-heading { margin-bottom: 36px; }
 
-        .tk-layout {
+        .cm-intro { padding: 70px 0 56px; background: #fff; }
+        .cm-intro .section-heading { margin-bottom: 28px; }
+        .cm-index { display: flex; flex-wrap: wrap; gap: 10px; }
+        .cm-index a {
+            padding: 9px 18px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #fff;
+            color: var(--green-800);
+            font-size: .9rem;
+            font-weight: 700;
+            transition: border-color .25s ease, background .25s ease, color .25s ease;
+        }
+        .cm-index a:hover { border-color: var(--green-700); background: var(--green-pale); color: var(--green-900); }
+        .cm-index a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+
+        /* ---------- PERSON CARDS ---------- */
+        .cm-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+        .cm-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            max-width: 100%;
+            padding: 16px 26px 16px 16px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: #fff;
+            box-shadow: var(--shadow);
+            transition: box-shadow .3s ease, border-color .3s ease;
+        }
+        .cm-card:hover { border-color: #BFE0D2; box-shadow: var(--shadow-hover); }
+        .cm-card.is-lead { border-color: #BFE0D2; background: linear-gradient(150deg, #fff 55%, var(--green-pale)); }
+        .cm-avatar {
             display: grid;
-            grid-template-columns: 300px minmax(0, 1fr);
-            gap: 40px;
-            align-items: start;
+            flex: 0 0 48px;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green-pale);
+            color: var(--green-800);
+            font-family: "Manrope", sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: .02em;
         }
+        .cm-card.is-lead .cm-avatar { background: linear-gradient(155deg, var(--green-700), var(--green-950)); color: #fff; }
+        .cm-info { min-width: 0; }
+        .cm-role {
+            display: inline-block;
+            margin-bottom: 6px;
+            padding: 3px 11px;
+            border-radius: 999px;
+            background: #FBEEDD;
+            color: #A8611F;
+            font-size: .78rem;
+            font-weight: 800;
+        }
+        .cm-info h3 {
+            margin: 0 0 4px;
+            color: var(--green-900);
+            font-size: 1.12rem;
+            line-height: 1.3;
+            letter-spacing: -.015em;
+        }
+        .cm-info p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+        .cm-info p.cm-position { color: var(--green-700); font-weight: 700; }
+        .cm-tba { color: var(--muted) !important; font-style: italic; font-weight: 500 !important; }
+        .cm-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            color: var(--green-700);
+            font-size: .88rem;
+            font-weight: 800;
+        }
+        .cm-link span { color: var(--orange); }
+        .cm-link:hover { color: var(--green-900); }
 
-        /* Track index (left, follows the page on desktop) */
-        .tk-index {
-            position: sticky;
-            top: 116px;
-            max-height: calc(100dvh - 140px);
-            overflow-y: auto;
-            padding: 14px;
+        /* ---------- MEMBERS PANEL WITH "EXPLORE" BUTTON ---------- */
+        .cm-panel {
+            margin-top: 24px;
+            overflow: hidden;
             border: 1px solid var(--line);
             border-radius: var(--radius);
             background: #fff;
             box-shadow: var(--shadow);
         }
-        .tk-index-title {
-            margin: 4px 10px 10px;
-            color: var(--muted);
-            font-size: .85rem;
-            font-weight: 800;
-        }
-        .tk-index a {
-            display: grid;
-            grid-template-columns: 34px minmax(0, 1fr);
-            column-gap: 10px;
+        .cm-panel-top {
+            display: flex;
             align-items: center;
-            padding: 10px 12px;
-            border-radius: 10px;
-            color: var(--ink);
-            transition: background .25s ease, color .25s ease;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 24px 28px;
         }
-        .tk-index a:hover { background: var(--green-wash); }
-        .tk-index a.is-active { background: var(--green-pale); color: var(--green-900); }
-        .tk-n {
-            grid-row: 1 / span 2;
-            color: var(--green-700);
-            font-family: "Manrope", sans-serif;
-            font-size: .95rem;
+        .cm-panel-top h3 { margin: 0 0 4px; color: var(--green-900); font-size: 1.2rem; }
+        .cm-panel-top p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.6; }
+        .cm-count {
+            flex: 0 0 auto;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--green-pale);
+            color: var(--green-800);
+            font-size: .82rem;
             font-weight: 800;
         }
-        .tk-c { font-size: .85rem; font-weight: 800; color: var(--orange); line-height: 1.3; }
-        .tk-t {
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            font-size: .86rem;
-            font-weight: 600;
-            line-height: 1.4;
+        .cm-accordion summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 28px;
+            background: linear-gradient(110deg, var(--green-900), var(--green-700));
+            color: #fff;
+            font-size: .98rem;
+            font-weight: 800;
+            cursor: pointer;
+            list-style: none;
+            transition: filter .25s ease;
         }
-        .tk-index a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+        .cm-accordion summary::-webkit-details-marker { display: none; }
+        .cm-accordion summary:hover { filter: brightness(1.08); }
+        .cm-accordion summary::after { content: "+"; font-size: 1.5rem; line-height: 1; font-weight: 400; }
+        .cm-accordion[open] summary::after { content: "−"; }
+        .cm-accordion summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+        .cm-accordion-content { padding: 26px 28px 28px; }
+        .cm-accordion-content > p { margin: 0; color: var(--muted); font-size: .96rem; line-height: 1.7; }
 
-        /* Track blocks */
-        .tk-list { min-width: 0; }
-        .tk-track {
-            scroll-margin-top: 116px;
+        .cm-members-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
+        .cm-member {
+            position: relative;
+            padding: 14px 16px 14px 20px;
+            border: 1px solid #E2EEE8;
+            border-radius: 10px;
+            background: #FBFEFC;
+            transition: border-color .25s ease, background .25s ease;
+        }
+        .cm-member:hover { border-color: #A7D7C1; background: var(--green-wash); }
+        .cm-member::before {
+            content: "";
+            position: absolute;
+            top: 14px;
+            bottom: 14px;
+            left: 0;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: var(--green);
+        }
+        .cm-member h4 { margin: 0 0 2px; color: var(--green-900); font-size: .96rem; line-height: 1.4; }
+        .cm-member p { margin: 0; color: var(--muted); font-size: .85rem; }
+
+        /* ---------- EDITORIAL & TECHNICAL REVIEW ---------- */
+        .cm-committee {
             margin-bottom: 24px;
             overflow: hidden;
             border: 1px solid var(--line);
@@ -135,127 +227,52 @@
             background: #fff;
             box-shadow: var(--shadow);
         }
-        .tk-head {
+        .cm-committee-head {
             display: grid;
-            grid-template-columns: 68px minmax(0, 1fr);
-            gap: 22px;
-            padding: 28px 32px;
+            grid-template-columns: 52px minmax(0, 1fr);
+            gap: 20px;
+            padding: 28px 30px;
             border-bottom: 1px solid var(--line);
             background: linear-gradient(105deg, #fff 0%, var(--green-wash) 100%);
         }
-        .tk-badge {
+        .cm-badge {
             display: grid;
-            width: 68px;
-            height: 68px;
+            width: 52px;
+            height: 52px;
             place-items: center;
-            border-radius: 16px;
+            border-radius: 14px;
             background: linear-gradient(155deg, var(--green-700), var(--green-950));
             color: #fff;
             font-family: "Manrope", sans-serif;
-            font-size: 1.5rem;
+            font-size: 1rem;
             font-weight: 800;
         }
-        .tk-code {
-            display: inline-block;
-            margin-bottom: 8px;
-            padding: 3px 11px;
-            border-radius: 999px;
-            background: #FBEEDD;
-            color: #A8611F;
-            font-size: .78rem;
-            font-weight: 800;
-            letter-spacing: .04em;
-        }
-        .tk-head h3 {
-            margin: 0 0 8px;
-            color: var(--green-900);
-            font-size: clamp(1.2rem, 1.7vw, 1.45rem);
-            line-height: 1.3;
-            letter-spacing: -.02em;
-        }
-        .tk-head p { margin: 0; color: var(--muted); font-size: .98rem; line-height: 1.7; }
-
-        .tk-body { padding: 24px 32px 30px; }
-        .tk-body h4 {
-            margin: 0 0 14px;
-            color: var(--green-800);
-            font-size: .95rem;
-            font-weight: 800;
-        }
-        .tk-topics {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px 16px;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-        .tk-topics li {
-            position: relative;
-            padding: 13px 16px 13px 40px;
-            border: 1px solid #E2EEE8;
-            border-radius: 10px;
-            background: #FBFEFC;
-            color: #254A3D;
-            font-size: .93rem;
-            line-height: 1.55;
-            transition: border-color .25s ease, background .25s ease;
-        }
-        .tk-topics li:hover { border-color: #A7D7C1; background: var(--green-wash); }
-        .tk-topics li::before {
-            content: "";
-            position: absolute;
-            top: 20px;
-            left: 17px;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--green);
-            box-shadow: 0 0 0 4px #E2F7EE;
-        }
-
-        /* Note to authors */
-        .tk-note {
-            display: flex;
-            gap: 14px;
-            padding: 22px 26px;
-            border: 1px solid #F2D9BE;
-            border-left: 4px solid var(--orange);
-            border-radius: 12px;
-            background: #FFFAF3;
-            color: #5C4430;
-            font-size: .98rem;
-            line-height: 1.75;
-        }
-        .tk-note strong { color: #7A4A1E; }
+        .cm-committee-head h3 { margin: 0 0 6px; color: var(--green-900); font-size: 1.3rem; letter-spacing: -.02em; }
+        .cm-committee-head p { margin: 0; color: var(--muted); font-size: .98rem; line-height: 1.7; }
+        .cm-committee-body { padding: 24px 30px 28px; }
+        .cm-committee-body h4 { margin: 0 0 14px; color: var(--green-800); font-size: .95rem; font-weight: 800; }
+        .cm-committee .cm-card { background: var(--green-wash); box-shadow: none; }
+        .cm-committee .cm-card:hover { background: #fff; }
+        .cm-row { display: flex; align-items: baseline; gap: 14px; padding: 18px 30px; border-bottom: 1px solid var(--line); }
+        .cm-row small { flex: 0 0 110px; color: var(--green-700); font-size: .85rem; font-weight: 800; }
+        .cm-row span { color: var(--muted); font-size: .96rem; }
 
         /* ---------- RESPONSIVE ---------- */
-        @media (max-width: 1020px) {
-            .tk-layout { grid-template-columns: 1fr; gap: 26px; }
-            .tk-index {
-                position: static;
-                display: flex;
-                gap: 8px;
-                max-height: none;
-                padding: 10px;
-                overflow-x: auto;
-                overflow-y: hidden;
-            }
-            .tk-index-title, .tk-t { display: none; }
-            .tk-index a { flex: 0 0 auto; display: flex; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; }
-            .tk-index a.is-active { border-color: #BFE0D2; }
-            .tk-track { scroll-margin-top: 96px; }
-        }
-        @media (max-width: 700px) {
-            .tk-section { padding: 52px 0 64px; }
-            .tk-head { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; }
-            .tk-badge { width: 54px; height: 54px; border-radius: 13px; font-size: 1.25rem; }
-            .tk-body { padding: 20px 20px 24px; }
-            .tk-topics { grid-template-columns: 1fr; }
-            .tk-note { padding: 18px 20px; }
+        @media (max-width: 680px) {
+            .cm-section { padding: 52px 0; }
+            .cm-intro { padding: 48px 0 40px; }
+            .cm-grid { flex-direction: column; }
+            .cm-card { width: 100%; padding: 14px 16px; }
+            .cm-members-list { grid-template-columns: 1fr; }
+            .cm-panel-top { flex-direction: column; align-items: flex-start; padding: 20px; }
+            .cm-accordion summary { padding: 16px 20px; }
+            .cm-accordion-content { padding: 20px; }
+            .cm-committee-head { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; }
+            .cm-committee-body { padding: 20px; }
+            .cm-row { flex-direction: column; gap: 2px; padding: 16px 20px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .tk-index a, .tk-topics li { transition: none; }
+            .cm-card, .cm-index a, .cm-member, .cm-accordion summary { transition: none; }
         }
     </style>
 </head>
@@ -285,8 +302,8 @@
                 <li class="nav-dropdown">
                     <a href="committees.html" class="nav-link active">IEES '27</a>
                     <ul class="dropdown-menu">
-                        <li><a href="committees.html">Committees</a></li>
-                        <li><a href="topics.html" aria-current="page">Congress Tracks</a></li>
+                        <li><a href="committees.html" aria-current="page">Committees</a></li>
+                        <li><a href="topics.html">Congress Tracks</a></li>
                         <li><a href="keynote-speakers.html">Speakers</a></li>
                         <li><a href="scientific-programme.html">Scientific Programme</a></li>
                     </ul>
@@ -331,256 +348,285 @@
 
 <main>
 
-    <!-- HERO (same design and size as the Keynote Speakers page) -->
-    <section class="tracks-hero">
+    <!-- HERO (same design and size as the other inner pages) -->
+    <section class="committees-hero">
         <div class="eyebrow">Fifth Edition · IEES 2027</div>
-        <h1>Congress Tracks</h1>
-        <p>Explore the broad scientific scope of IEES 2027 through its nine main thematic tracks and their detailed research topics.</p>
+        <h1>Congress Committees</h1>
+        <p>The people, institutions and academic teams contributing to the organization, scientific direction and international reach of the Fifth International Congress on Energetic and Environmental Systems.</p>
     </section>
 
-    <!-- TRACKS -->
-    <section class="tk-section" id="tracks" aria-labelledby="tracks-title">
+    <!-- INTRO + INDEX -->
+    <section class="cm-intro" aria-labelledby="committees-title">
         <div class="container">
-
             <div class="section-heading section-heading-split">
                 <div>
-                    <p class="section-kicker">Scientific scope</p>
-                    <h2 id="tracks-title">Explore the <span class="heading-green">congress tracks</span></h2>
+                    <p class="section-kicker">Organization</p>
+                    <h2 id="committees-title">People behind <span class="heading-green">IEES 2027</span></h2>
                 </div>
                 <div class="section-heading-aside">
-                    <p>IEES 2027 welcomes contributions across energy, engineering, materials science, digital technologies and environmental sustainability. Choose a track to see its suggested topics.</p>
+                    <p>IEES 2027 brings together academic leaders, researchers and professionals whose expertise supports the congress programme and its scientific activities.</p>
+                </div>
+            </div>
+            <nav class="cm-index" aria-label="Committee sections">
+                <a href="#institutional-support">Institutional Support</a>
+                <a href="#congress-chairs">Congress Chairs</a>
+                <a href="#organizing-committee">Organizing Committee</a>
+                <a href="#scientific-committee">Scientific Committee</a>
+                <a href="#editorial-technical">Editorial and Technical Review</a>
+            </nav>
+        </div>
+    </section>
+
+    <!-- INSTITUTIONAL SUPPORT -->
+    <section class="cm-section cm-alt" id="institutional-support" aria-labelledby="support-title">
+        <div class="container">
+            <div class="section-heading section-heading-split">
+                <div>
+                    <p class="section-kicker">Institutional framework</p>
+                    <h2 id="support-title">With the <span class="heading-green">support of</span></h2>
+                </div>
+                <div class="section-heading-aside">
+                    <p>Institutional support and official representation for the organization of IEES 2027.</p>
+                </div>
+            </div>
+            <div class="cm-grid">
+                <article class="cm-card is-lead">
+                    <div class="cm-avatar" aria-hidden="true">MR</div>
+                    <div class="cm-info">
+                        <h3>Prof. Mehrez Romdhane</h3>
+                        <p class="cm-position">President of the University of Gabès</p>
+                    </div>
+                </article>
+                <article class="cm-card">
+                    <div class="cm-avatar" aria-hidden="true">KK</div>
+                    <div class="cm-info">
+                        <h3>Prof. Kamel Khirouni</h3>
+                        <p class="cm-position">Director of the Doctoral School</p>
+                    </div>
+                </article>
+                <article class="cm-card">
+                    <div class="cm-avatar" aria-hidden="true">HD</div>
+                    <div class="cm-info">
+                        <h3>Prof. Hassen Dahmen</h3>
+                        <p class="cm-position">Director of the Doctoral School SIS</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONGRESS CHAIRS -->
+    <section class="cm-section" id="congress-chairs" aria-labelledby="chairs-title">
+        <div class="container">
+            <div class="section-heading section-heading-split">
+                <div>
+                    <p class="section-kicker">Congress leadership</p>
+                    <h2 id="chairs-title">Congress <span class="heading-green">Chairs</span></h2>
+                </div>
+                <div class="section-heading-aside">
+                    <p>Academic leadership guiding the overall vision and strategic direction of the congress.</p>
+                </div>
+            </div>
+            <div class="cm-grid">
+                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">MR</div><div class="cm-info"><span class="cm-role">Honorary Chair</span><h3>Prof. Mehrez Romdhane</h3></div></article>
+                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">LE</div><div class="cm-info"><span class="cm-role">Chair</span><h3>Prof. Lassaad El Mir</h3></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">IT</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Ismail Trabelsi</h3></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">AF</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Ali Fellah</h3></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">BM</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Besma Mellah</h3></div></article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORGANIZING COMMITTEE -->
+    <section class="cm-section cm-alt" id="organizing-committee" aria-labelledby="org-title">
+        <div class="container">
+            <div class="section-heading section-heading-split">
+                <div>
+                    <p class="section-kicker">Congress coordination</p>
+                    <h2 id="org-title">Organizing <span class="heading-green">Committee</span></h2>
+                </div>
+                <div class="section-heading-aside">
+                    <p>Responsible for the practical coordination, participant experience and on-site delivery of IEES 2027.</p>
+                </div>
+            </div>
+            <div class="cm-grid">
+                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">NH</div><div class="cm-info"><span class="cm-role">Chair</span><h3>Dr. Noureddine Hamdi</h3></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">MB</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Dr. Mohamed Shili Bouhdima</h3></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">YB</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Dr. Yasmina Boukhchana</h3></div></article>
+            </div>
+
+            <div class="cm-panel">
+                <div class="cm-panel-top">
+                    <div>
+                        <h3>Committee members</h3>
+                        <p>Members supporting the organization and delivery of the congress.</p>
+                    </div>
+                    <span class="cm-count">13 members</span>
+                </div>
+                <details class="cm-accordion">
+                    <summary>Explore Organizing Committee Members</summary>
+                    <div class="cm-accordion-content">
+                        <div class="cm-members-list">
+                            <div class="cm-member"><h4>Dr. Ferid Ben Nasr</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Mohieddine Ben Salah</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Nafti Mohamed Bessadok</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Baha Chamam</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Mokhtar Chnib</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Mohsen Erouel</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Faouzi Ghribi</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Mouna Hamed</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Souha Harabi</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Sana Jmai</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Malek Madani</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Abdelmajid Saoud</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Dr. Salwa Yahia</h4><p>Tunisia</p></div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCIENTIFIC COMMITTEE -->
+    <section class="cm-section" id="scientific-committee" aria-labelledby="sci-title">
+        <div class="container">
+            <div class="section-heading section-heading-split">
+                <div>
+                    <p class="section-kicker">Scientific governance</p>
+                    <h2 id="sci-title">Scientific <span class="heading-green">Committee</span></h2>
+                </div>
+                <div class="section-heading-aside">
+                    <p>An international network of academics and specialists supporting the scientific scope, quality and relevance of the congress.</p>
+                </div>
+            </div>
+            <div class="cm-grid">
+                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Chair</span><h3 class="cm-tba">To be announced</h3></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3 class="cm-tba">To be announced</h3></div></article>
+                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3 class="cm-tba">To be announced</h3></div></article>
+            </div>
+
+            <div class="cm-panel">
+                <div class="cm-panel-top">
+                    <div>
+                        <h3>International Scientific Committee</h3>
+                        <p>Researchers and academic experts from Tunisia and abroad contributing to the congress tracks.</p>
+                    </div>
+                    <span class="cm-count">25 members</span>
+                </div>
+                <details class="cm-accordion">
+                    <summary>Explore Scientific Committee Members</summary>
+                    <div class="cm-accordion-content">
+                        <div class="cm-members-list">
+                            <div class="cm-member"><h4>Prof. Sahbi Alaya</h4></div>
+                            <div class="cm-member"><h4>Prof. A. M. Al-Kelsh</h4><p>Libya</p></div>
+                            <div class="cm-member"><h4>Prof. Muslum Arici</h4><p>Turkey</p></div>
+                            <div class="cm-member"><h4>Prof. M. El Hadi Attia</h4><p>Algeria</p></div>
+                            <div class="cm-member"><h4>Prof. Zouhaier Ben Ayadi</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Nabil Ben Mansour</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Salwa Bouadila</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Noureddine Bouguila</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. A. Bouloufa</h4><p>Algeria</p></div>
+                            <div class="cm-member"><h4>Prof. Chaker Bouzidi</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Juan C. Bruno</h4><p>Spain</p></div>
+                            <div class="cm-member"><h4>Prof. Hassen Dahman</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Fadhel El Kamel</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Sami Guiza</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Nejib Ihzez</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Kamel Khirouni</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Akrem Krichene</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Mohamed A. Lemine</h4><p>KSA</p></div>
+                            <div class="cm-member"><h4>A.P. Slah Mansouri</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Zouhaier Mehrez</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>A.P. Ferid Mezdari</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. A. Nemamcha</h4><p>Algeria</p></div>
+                            <div class="cm-member"><h4>Prof. Marco Noro</h4><p>Italy</p></div>
+                            <div class="cm-member"><h4>A.P. Mourad Nouiri</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4>Prof. Mabrouk Zemzmi</h4><p>Tunisia</p></div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDITORIAL AND TECHNICAL REVIEW -->
+    <section class="cm-section cm-alt" id="editorial-technical" aria-labelledby="edit-title">
+        <div class="container">
+            <div class="section-heading section-heading-split">
+                <div>
+                    <p class="section-kicker">Programme and editorial coordination</p>
+                    <h2 id="edit-title">Editorial and <span class="heading-green">technical review</span></h2>
+                </div>
+                <div class="section-heading-aside">
+                    <p>Two dedicated committees coordinate the peer-review process and the publication of accepted contributions.</p>
                 </div>
             </div>
 
-            <div class="venue-facts">
-                <span>9 main tracks</span>
-                <span>54 suggested topics</span>
-                <span>01–03 June 2027</span>
-            </div>
-
-            <div class="tk-layout">
-
-                <!-- Track index -->
-                <nav class="tk-index" id="tk-index" aria-label="Jump to a track">
-                    <p class="tk-index-title">Jump to a track</p>
-                    <a href="#track-resd"><span class="tk-n">01</span><b class="tk-c">RESD</b><span class="tk-t">Renewable Energies and Sustainable Development</span></a>
-                    <a href="#track-hefcft"><span class="tk-n">02</span><b class="tk-c">HEFCFT</b><span class="tk-t">Hydrogen Energy, Fuel Cells and Clean Fuels Technologies</span></a>
-                    <a href="#track-sesem"><span class="tk-n">03</span><b class="tk-c">SESEM</b><span class="tk-t">Smart Energy Systems, Storage and Energy Management</span></a>
-                    <a href="#track-aidste"><span class="tk-n">04</span><b class="tk-c">AIDSTE</b><span class="tk-t">Artificial Intelligence, Data Science and Digital Technologies</span></a>
-                    <a href="#track-amnfm"><span class="tk-n">05</span><b class="tk-c">AMNFM</b><span class="tk-t">Advanced Materials, Nanomaterials and Functional Materials</span></a>
-                    <a href="#track-mmmm"><span class="tk-n">06</span><b class="tk-c">MMMM</b><span class="tk-t">Magnetic, Multiferroic and Magnetoelectric Materials</span></a>
-                    <a href="#track-fmth"><span class="tk-n">07</span><b class="tk-c">FMTH</b><span class="tk-t">Fluid Mechanics, Thermodynamics and Heat Transfer</span></a>
-                    <a href="#track-bbbm"><span class="tk-n">08</span><b class="tk-c">BBBM</b><span class="tk-t">Biotechnology, Biomass and Bio-based Materials</span></a>
-                    <a href="#track-wresce"><span class="tk-n">09</span><b class="tk-c">WRESCE</b><span class="tk-t">Water Resources, Environmental Sustainability and Circular Economy</span></a>
-                </nav>
-
-                <!-- Track details -->
-                <div class="tk-list">
-
-                    <article class="tk-track" id="track-resd">
-                        <div class="tk-head">
-                            <div class="tk-badge" aria-hidden="true">01</div>
-                            <div>
-                                <span class="tk-code">RESD</span>
-                                <h3>Renewable Energies and Sustainable Development</h3>
-                                <p>Research on renewable energy resources, conversion technologies and their contribution to sustainable development.</p>
-                            </div>
-                        </div>
-                        <div class="tk-body">
-                            <h4>Suggested topics</h4>
-                            <ul class="tk-topics">
-                                <li>Solar Energy Technologies: Photovoltaic and Solar Thermal Systems</li>
-                                <li>Wind Energy Systems and Wind Power Generation</li>
-                                <li>Hydropower, Marine and Emerging Renewable Energy Technologies</li>
-                                <li>Renewable Energy Integration and Hybrid Energy Systems</li>
-                                <li>Sustainable Energy Conversion, Utilization and Efficiency</li>
-                                <li>Renewable Energy Policies, Economics and Sustainable Development</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <article class="tk-track" id="track-hefcft">
-                        <div class="tk-head">
-                            <div class="tk-badge" aria-hidden="true">02</div>
-                            <div>
-                                <span class="tk-code">HEFCFT</span>
-                                <h3>Hydrogen Energy, Fuel Cells and Clean Fuels Technologies</h3>
-                                <p>Research addressing hydrogen production and utilization, fuel cells, and emerging clean fuel pathways.</p>
-                            </div>
-                        </div>
-                        <div class="tk-body">
-                            <h4>Suggested topics</h4>
-                            <ul class="tk-topics">
-                                <li>Green Hydrogen Production and Electrolysis Technologies</li>
-                                <li>Hydrogen Storage, Transportation and Distribution</li>
-                                <li>Fuel Cell Technologies and Applications</li>
-                                <li>Hydrogen-Based Energy Systems and Power-to-X Technologies</li>
-                                <li>Biofuels, Synthetic Fuels and Alternative Clean Fuels</li>
-                                <li>Hydrogen Safety, Infrastructure and Economic Feasibility</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <article class="tk-track" id="track-sesem">
-                        <div class="tk-head">
-                            <div class="tk-badge" aria-hidden="true">03</div>
-                            <div>
-                                <span class="tk-code">SESEM</span>
-                                <h3>Smart Energy Systems, Storage and Energy Management</h3>
-                                <p>Research on intelligent energy infrastructure, storage solutions, system integration and optimized energy use.</p>
-                            </div>
-                        </div>
-                        <div class="tk-body">
-                            <h4>Suggested topics</h4>
-                            <ul class="tk-topics">
-                                <li>Smart Grids, Microgrids and Distributed Energy Systems</li>
-                                <li>Energy Storage Technologies: Batteries, Thermal and Mechanical Storage</li>
-                                <li>Energy Management, Optimization and Demand-Side Management</li>
-                                <li>Renewable Energy Forecasting and Grid Integration</li>
-                                <li>Smart Buildings, Energy-Efficient HVAC and Intelligent Control</li>
-                                <li>Electric Vehicles, Charging Infrastructure and Vehicle-to-Grid Technologies</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <article class="tk-track" id="track-aidste">
-                        <div class="tk-head">
-                            <div class="tk-badge" aria-hidden="true">04</div>
-                            <div>
-                                <span class="tk-code">AIDSTE</span>
-                                <h3>Artificial Intelligence, Data Science and Digital Technologies for Energy and Environment</h3>
-                                <p>Digital methods, intelligent algorithms and connected technologies applied to energy and environmental systems.</p>
-                            </div>
-                        </div>
-                        <div class="tk-body">
-                            <h4>Suggested topics</h4>
-                            <ul class="tk-topics">
-                                <li>Artificial Intelligence and Machine Learning Applications</li>
-                                <li>Big Data Analytics and Predictive Modeling</li>
-                                <li>Digital Twins, Simulation and Virtual Energy Systems</li>
-                                <li>Internet of Things (IoT), Smart Sensors and Monitoring Systems</li>
-                                <li>Optimization Algorithms and Intelligent Decision-Making</li>
-                                <li>Robotics, Automation and Industry 4.0 for Energy and Environmental Applications</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <article class="tk-track" id="track-amnfm">
-                        <div class="tk-head">
-                            <div class="tk-badge" aria-hidden="true">05</div>
-                            <div>
-                                <span class="tk-code">AMNFM</span>
-                                <h3>Advanced Materials, Nanomaterials and Functional Materials</h3>
-                                <p>Materials research spanning synthesis, characterization, properties and applications in advanced technologies.</p>
-                            </div>
-                        </div>
-                        <div class="tk-body">
-                            <h4>Suggested topics</h4>
-                            <ul class="tk-topics">
-                                <li>Nanomaterials and Nanostructured Materials</li>
-                                <li>Advanced Materials for Energy Conversion and Storage</li>
-                                <li>Functional Materials and Smart Materials</li>
-                                <li>Materials for Photovoltaic, Solar Thermal and Hydrogen Technologies</li>
-                                <li>Thermal, Mechanical and Structural Properties of Advanced Materials</li>
-                                <li>Materials Synthesis, Characterization and Manufacturing</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <article class="tk-track" id="track-mmmm">
-                        <div class="tk-head">
-                            <div class="tk-badge" aria-hidden="true">06</div>
-                            <div>
-                                <span class="tk-code">MMMM</span>
-                                <h3>Magnetic, Multiferroic and Magnetoelectric Materials</h3>
-                                <p>Fundamental and applied research on magnetic and coupled ferroic materials, devices and characterization.</p>
-                            </div>
-                        </div>
-                        <div class="tk-body">
-                            <h4>Suggested topics</h4>
-                            <ul class="tk-topics">
-                                <li>Magnetic Materials and Magnetic Nanostructures</li>
-                                <li>Multiferroic Materials and Coupled Ferroic Properties</li>
-                                <li>Magnetoelectric Materials and Magnetoelectric Coupling</li>
-                                <li>Spintronics, Magnetoresistive and Magnetic Memory Devices</li>
-                                <li>Magnetic Characterization, Modeling and Simulation</li>
-                                <li>Functional Magnetic Materials for Energy and Electronic Applications</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <article class="tk-track" id="track-fmth">
-                        <div class="tk-head">
-                            <div class="tk-badge" aria-hidden="true">07</div>
-                            <div>
-                                <span class="tk-code">FMTH</span>
-                                <h3>Fluid Mechanics, Thermodynamics and Heat Transfer</h3>
-                                <p>Research in fluid flow, thermal sciences, energy conversion, refrigeration and thermal system performance.</p>
-                            </div>
-                        </div>
-                        <div class="tk-body">
-                            <h4>Suggested topics</h4>
-                            <ul class="tk-topics">
-                                <li>Computational Fluid Dynamics (CFD) and Numerical Heat Transfer</li>
-                                <li>Applied Thermodynamics and Energy Conversion Systems</li>
-                                <li>Heat Exchangers, Thermal Management and Heat Transfer Enhancement</li>
-                                <li>Refrigeration, Air Conditioning and Heat Pump Technologies</li>
-                                <li>Organic Rankine Cycles, Waste Heat Recovery and Cogeneration</li>
-                                <li>Turbulent Flows, Multiphase Flows and Fluid Machinery</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <article class="tk-track" id="track-bbbm">
-                        <div class="tk-head">
-                            <div class="tk-badge" aria-hidden="true">08</div>
-                            <div>
-                                <span class="tk-code">BBBM</span>
-                                <h3>Biotechnology, Biomass and Bio-based Materials</h3>
-                                <p>Biological and thermochemical pathways for biomass valorization, bioenergy and sustainable materials.</p>
-                            </div>
-                        </div>
-                        <div class="tk-body">
-                            <h4>Suggested topics</h4>
-                            <ul class="tk-topics">
-                                <li>Biomass Conversion and Bioenergy Production</li>
-                                <li>Biofuels and Biorefineries</li>
-                                <li>Biochemical and Thermochemical Conversion Processes</li>
-                                <li>Biotechnological Processes for Environmental Applications</li>
-                                <li>Bio-based Materials, Biopolymers and Biocomposites</li>
-                                <li>Waste Valorization and Sustainable Bioproducts</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <article class="tk-track" id="track-wresce">
-                        <div class="tk-head">
-                            <div class="tk-badge" aria-hidden="true">09</div>
-                            <div>
-                                <span class="tk-code">WRESCE</span>
-                                <h3>Water Resources, Environmental Sustainability and Circular Economy</h3>
-                                <p>Research on sustainable water systems, environmental protection, resource efficiency and circular approaches.</p>
-                            </div>
-                        </div>
-                        <div class="tk-body">
-                            <h4>Suggested topics</h4>
-                            <ul class="tk-topics">
-                                <li>Water Resources Management and Sustainable Water Supply</li>
-                                <li>Water and Wastewater Treatment Technologies</li>
-                                <li>Desalination, Membrane Technologies and Water Reuse</li>
-                                <li>Environmental Pollution Monitoring, Assessment and Remediation</li>
-                                <li>Circular Economy, Industrial Ecology and Resource Recovery</li>
-                                <li>Climate Change, Environmental Impact and Sustainable Development</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <aside class="tk-note">
-                        <p style="margin:0;color:inherit"><strong>Note to authors:</strong> The subtopics listed under each main track are indicative and are intended to illustrate the scientific scope of the congress. Contributions addressing related or interdisciplinary subjects are also welcome.</p>
-                    </aside>
-
+            <!-- PEER REVIEW -->
+            <article class="cm-committee">
+                <div class="cm-committee-head">
+                    <div class="cm-badge" aria-hidden="true">PR</div>
+                    <div>
+                        <h3>Peer Review Committee</h3>
+                        <p>Coordinates reviewer assignments, evaluation procedures, review follow-up and the consistency of assessment.</p>
+                    </div>
                 </div>
-            </div>
+                <div class="cm-row"><small>Coordinator</small><span class="cm-tba">To be announced</span></div>
+                <details class="cm-accordion">
+                    <summary>Explore Reviewers</summary>
+                    <div class="cm-accordion-content">
+                        <p>The names of all reviewers will be added here at the end of the congress.</p>
+                    </div>
+                </details>
+            </article>
+
+            <!-- PUBLICATIONS -->
+            <article class="cm-committee">
+                <div class="cm-committee-head">
+                    <div class="cm-badge" aria-hidden="true">PB</div>
+                    <div>
+                        <h3>Publications Committee</h3>
+                        <p>Coordinates the preparation of the proceedings, author instructions and communication with publication partners. Its members are editors-in-chief of the partner journals.</p>
+                    </div>
+                </div>
+                <div class="cm-committee-body">
+                    <h4>Editors-in-Chief</h4>
+                    <!--
+                      UPDATE EACH CARD BELOW: replace "Editor name", "Journal name" and the # in href with the real link.
+                      To add another editor, copy one whole <article class="cm-card"> block.
+                    -->
+                    <div class="cm-grid">
+                        <article class="cm-card">
+                            <div class="cm-avatar" aria-hidden="true">EC</div>
+                            <div class="cm-info">
+                                <span class="cm-role">Editor-in-Chief</span>
+                                <h3 class="cm-tba">Editor name</h3>
+                                <p>Journal name</p>
+                                <a href="#" class="cm-link" target="_blank" rel="noopener noreferrer">Visit the journal <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+                        <article class="cm-card">
+                            <div class="cm-avatar" aria-hidden="true">EC</div>
+                            <div class="cm-info">
+                                <span class="cm-role">Editor-in-Chief</span>
+                                <h3 class="cm-tba">Editor name</h3>
+                                <p>Journal name</p>
+                                <a href="#" class="cm-link" target="_blank" rel="noopener noreferrer">Visit the journal <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+                        <article class="cm-card">
+                            <div class="cm-avatar" aria-hidden="true">EC</div>
+                            <div class="cm-info">
+                                <span class="cm-role">Editor-in-Chief</span>
+                                <h3 class="cm-tba">Editor name</h3>
+                                <p>Journal name</p>
+                                <a href="#" class="cm-link" target="_blank" rel="noopener noreferrer">Visit the journal <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </article>
+
         </div>
     </section>
 
@@ -588,13 +634,13 @@
     <section class="submission-banner">
         <div class="container submission-banner-content">
             <div>
-                <p class="section-kicker">Call for scientific contributions</p>
-                <h2>Find your track.<br><span>Share your research.</span></h2>
-                <p>Researchers, academics, engineers and industry professionals are invited to contribute to the scientific discussions of IEES 2027.</p>
+                <p class="section-kicker">Join the congress</p>
+                <h2>Join the scientific<br><span>exchange.</span></h2>
+                <p>Explore the congress tracks, prepare your contribution and consult the author guidelines for submission requirements.</p>
             </div>
             <div class="submission-actions">
-                <a href="submission.html" class="button button-light">Submit your paper <span>↗</span></a>
-                <a href="register.html" class="button button-outline-light">Register <span>↗</span></a>
+                <a href="guidelines.html" class="button button-light">Author guidelines <span>↗</span></a>
+                <a href="topics.html" class="button button-outline-light">Congress tracks <span>↗</span></a>
             </div>
         </div>
         <div class="cta-decoration cta-decoration-one"></div><div class="cta-decoration cta-decoration-two"></div>
@@ -631,7 +677,7 @@
 
 <script>
 (function () {
-    /* ---------- Site header, back-to-top, mobile menu (same as homepage) ---------- */
+    /* Site header, back-to-top and mobile menu (same as the homepage) */
     const menuToggle = document.getElementById('menu-toggle');
     const header = document.querySelector('.site-header');
     const toTop = document.getElementById('back-to-top');
@@ -658,31 +704,6 @@
     document.querySelectorAll('.dropdown-menu a, .mobile-submit, .mobile-register, .main-navigation > .nav-links > li:not(.nav-dropdown) > .nav-link').forEach(link => {
         link.addEventListener('click', () => { if (menuToggle) menuToggle.checked = false; });
     });
-
-    /* ---------- Track index: highlight the track being read ---------- */
-    const indexLinks = Array.from(document.querySelectorAll('#tk-index a'));
-    const tracks = Array.from(document.querySelectorAll('.tk-track'));
-    const index = document.getElementById('tk-index');
-
-    function setActive(id) {
-        indexLinks.forEach(a => {
-            const on = a.getAttribute('href') === '#' + id;
-            a.classList.toggle('is-active', on);
-            if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-            if (on && index.scrollWidth > index.clientWidth) {
-                /* mobile chip row: keep the active chip visible */
-                index.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
-            }
-        });
-    }
-
-    if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
-        }, { rootMargin: '-30% 0px -60% 0px' });
-        tracks.forEach(t => io.observe(t));
-    }
-    if (tracks.length) setActive(location.hash && document.querySelector(location.hash + '.tk-track') ? location.hash.slice(1) : tracks[0].id);
 })();
 </script>
 </body>
