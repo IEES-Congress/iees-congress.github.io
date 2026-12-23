@@ -2835,35 +2835,37 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
 .number-card small { color: #C5E5DA; font-size: 15px; }
 .hero-section.hero-congress { padding-bottom: 70px; }
 
+
 /* =========================================================
    IEES 2027 — LATEST UPDATES
-   Four vertically stacked announcement cards
+   Three horizontal image cards
+   Inspired by Eventum Global
 ========================================================= */
 
 .updates-preview-section {
     background: #F7FAF8;
 }
 
-/* One card per row */
+/* Three cards in one horizontal row */
 .updates-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 22px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 21px;
     width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
+    margin: 34px auto 0;
+    align-items: stretch;
 }
 
-/* Main card */
+/* Individual card */
 .update-card {
-    display: grid;
-    grid-template-columns: 270px minmax(0, 1fr);
+    display: flex;
     min-width: 0;
+    flex-direction: column;
     overflow: hidden;
-    border: 1px solid #E1EBE5;
+    border: 1px solid #DCE9E3;
     border-radius: 19px;
     background: #FFFFFF;
-    box-shadow: 0 7px 24px rgba(13, 65, 50, .045);
+    box-shadow: 0 7px 25px rgba(13, 65, 50, .055);
     transition:
         transform .25s ease,
         box-shadow .25s ease,
@@ -2871,15 +2873,16 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
 }
 
 .update-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(28, 176, 143, .45);
-    box-shadow: 0 14px 32px rgba(13, 65, 50, .09);
+    transform: translateY(-5px);
+    border-color: #A8D5C2;
+    box-shadow: 0 15px 35px rgba(13, 65, 50, .10);
 }
 
-/* Image */
+/* Image area */
 .update-card-image-wrap {
     position: relative;
-    min-height: 245px;
+    width: 100%;
+    height: 190px;
     overflow: hidden;
     background: #EAF2EE;
 }
@@ -2888,7 +2891,6 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
     display: block;
     width: 100%;
     height: 100%;
-    min-height: 245px;
     object-fit: cover;
     transition: transform .45s ease;
 }
@@ -2897,22 +2899,22 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
     transform: scale(1.045);
 }
 
-/* Card content */
+/* Card text */
 .update-card-content {
     display: flex;
-    min-width: 0;
+    flex: 1;
     flex-direction: column;
     align-items: flex-start;
-    padding: 25px 29px;
+    padding: 23px 23px 21px;
 }
 
 .update-card-label {
     display: inline-block;
-    margin-bottom: 11px;
+    margin-bottom: 12px;
     color: #B8793D;
-    font-size: .67rem;
+    font-size: .66rem;
     font-weight: 850;
-    letter-spacing: .13em;
+    letter-spacing: .12em;
     text-transform: uppercase;
 }
 
@@ -2920,15 +2922,15 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
     margin: 0 0 10px;
     color: #164638;
     font-family: "Manrope", sans-serif;
-    font-size: clamp(1.12rem, 1.7vw, 1.35rem);
+    font-size: 1.13rem;
     font-weight: 800;
     line-height: 1.4;
 }
 
 .update-card-content > p {
-    margin: 0 0 17px;
+    margin: 0 0 20px;
     color: #71817B;
-    font-size: .9rem;
+    font-size: .88rem;
     line-height: 1.7;
 }
 
@@ -2936,7 +2938,7 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
 .update-read-more {
     width: 100%;
     margin-top: auto;
-    padding-top: 13px;
+    padding-top: 14px;
     border-top: 1px solid #E8EFEB;
 }
 
@@ -2964,27 +2966,24 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
 
 .update-read-arrow {
     display: inline-flex;
-    width: 30px;
-    height: 30px;
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
     align-items: center;
     justify-content: center;
     border: 1px solid #D6E9DF;
     border-radius: 50%;
     color: #087F68;
     font-size: 1.05rem;
-    transition:
-        transform .25s ease,
-        background .25s ease,
-        color .25s ease;
+    transition: all .25s ease;
 }
 
 .update-read-more[open] .update-read-arrow {
     transform: rotate(90deg);
     background: #EAF5EF;
-    color: #087F68;
 }
 
-/* Expanded announcement */
+/* Expanded content */
 .update-full-text {
     padding-top: 15px;
     animation: updateReveal .25s ease;
@@ -2993,14 +2992,14 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
 .update-full-text p {
     margin: 0 0 13px;
     color: #71817B;
-    font-size: .87rem;
+    font-size: .86rem;
     line-height: 1.75;
 }
 
 .update-full-text a {
     display: inline-block;
     color: #087F68;
-    font-size: .85rem;
+    font-size: .84rem;
     font-weight: 800;
     text-decoration: none;
     transition: color .2s ease;
@@ -3023,49 +3022,32 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
     }
 }
 
-/* Tablet */
-@media (max-width: 800px) {
-    .update-card {
-        grid-template-columns: 220px minmax(0, 1fr);
-    }
-
-    .update-card-image-wrap,
-    .update-card-image {
-        min-height: 230px;
-    }
-
-    .update-card-content {
-        padding: 22px;
-    }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
+/* Tablet: two cards per row */
+@media (max-width: 900px) {
     .updates-grid {
-        gap: 19px;
-    }
-
-    .update-card {
-        grid-template-columns: 1fr;
-        border-radius: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
     }
 
     .update-card-image-wrap {
-        height: 210px;
-        min-height: 210px;
+        height: 180px;
+    }
+}
+
+/* Mobile: one card per row */
+@media (max-width: 600px) {
+    .updates-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 26px;
     }
 
-    .update-card-image {
-        height: 210px;
-        min-height: 210px;
+    .update-card-image-wrap {
+        height: 215px;
     }
 
     .update-card-content {
-        min-height: auto;
         padding: 21px;
     }
-
-    .update-card h3 {
-        font-size: 1.15rem;
-    }
 }
+
