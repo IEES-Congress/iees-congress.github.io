@@ -82,6 +82,22 @@
 .fx-photo:hover{outline:2px solid #E7A84F}
 @media(max-width:1000px){.fx-grid{grid-template-columns:1fr 1.5fr}.fx-side{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.fx-grid{grid-template-columns:minmax(0,1fr)}.fx-side{grid-template-columns:1fr}.fx-tab{padding:10px 8px}.fx-tab b{font-size:13px}.fx-list li{grid-template-columns:1fr;gap:0;padding-bottom:22px}}
+
+.rg-box{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(0,1fr);margin-top:30px;overflow:hidden;border:1px solid #DCE9E3;border-radius:16px;box-shadow:0 14px 40px rgba(13,65,50,.075)}
+.rg-scroll{overflow-x:auto}
+.rg-table{width:100%;height:100%;display:table;white-space:normal}
+.rg-table th,.rg-table td{padding:16px;border:0;border-right:1px solid #DCE9E3;border-bottom:1px solid #DCE9E3;text-align:center;background:#fff}
+.rg-table thead th{background:#064B3D;color:#fff;font-size:14px}
+.rg-table thead small{display:block;opacity:.8;font-weight:500}
+.rg-table th:first-child{text-align:left}
+.rg-table tbody th{color:#064B3D}
+.rg-table tbody tr:hover>*{background:#EAF7F2}
+.rg-table .rg-price{color:#A8611F;font-weight:800;font-size:18px;white-space:nowrap}
+.rg-info{display:flex;flex-direction:column;justify-content:center;padding:26px;background:#F5F8F6}
+.rg-info ul{margin:14px 0 22px;padding-left:18px;color:#52665E}
+.rg-info li::marker{color:#C77B36}
+@media(max-width:900px){.rg-box{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rg-table th,.rg-table td{padding:10px 6px;font-size:13px}.rg-table .rg-price{font-size:14px}.rg-table thead small{font-size:11px}}
 </style>
 </head>
 <body id="top">
@@ -340,6 +356,26 @@
             </div>
         </div>
     </section>
+    <!-- TOPICS -->
+    <section class="topics-section section-padding">
+        <div class="container">
+            <div class="section-heading section-heading-split">
+                <div><p class="section-kicker">Research and scientific exchange</p><h2>Explore the <span class="heading-green">congress tracks</span></h2></div>
+                <div class="section-heading-aside"><p>IEES 2027 welcomes contributions across a broad range of energy, engineering and environmental research fields.</p><a href="topics.html" class="text-link">View all tracks <span>→</span></a></div>
+            </div>
+
+            <div class="topics-grid">
+                <a class="topic-card" href="topics.html"><span class="topic-card-top"><span class="topic-number">01</span><span class="topic-arrow">↗</span></span><span class="topic-icon">♻</span><h3>Renewable energy</h3><p>Renewable technologies, sustainable development and clean energy solutions.</p><span class="topic-card-line"></span></a>
+                <a class="topic-card" href="topics.html"><span class="topic-card-top"><span class="topic-number">02</span><span class="topic-arrow">↗</span></span><span class="topic-icon topic-icon-text">H₂</span><h3>Hydrogen and fuel cells</h3><p>Hydrogen production, storage, fuel cells and emerging technologies.</p><span class="topic-card-line"></span></a>
+                <a class="topic-card" href="topics.html"><span class="topic-card-top"><span class="topic-number">03</span><span class="topic-arrow">↗</span></span><span class="topic-icon">ϟ</span><h3>Smart energy systems</h3><p>Intelligent energy networks, energy management and optimization.</p><span class="topic-card-line"></span></a>
+                <a class="topic-card" href="topics.html"><span class="topic-card-top"><span class="topic-number">04</span><span class="topic-arrow">↗</span></span><span class="topic-icon topic-icon-text">AI</span><h3>Artificial intelligence</h3><p>Digital solutions, data-driven modelling and intelligent technologies.</p><span class="topic-card-line"></span></a>
+                <a class="topic-card" href="topics.html"><span class="topic-card-top"><span class="topic-number">05</span><span class="topic-arrow">↗</span></span><span class="topic-icon">◈</span><h3>Advanced materials</h3><p>Advanced materials, nanomaterials and functional applications.</p><span class="topic-card-line"></span></a>
+                <a class="topic-card" href="topics.html"><span class="topic-card-top"><span class="topic-number">06</span><span class="topic-arrow">↗</span></span><span class="topic-icon">⚙</span><h3>Thermal engineering</h3><p>Thermal sciences, fluid mechanics and energy conversion systems.</p><span class="topic-card-line"></span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPEAKERS -->
 
 <!-- FEATURED EXPERTS / KEYNOTE SPEAKERS -->
 <section class="home-speakers-section section-padding" id="featured-speakers">
@@ -502,22 +538,28 @@
     </section>
 
     <!-- INFORMATION -->
-    <section class="information-section section-padding">
+    <section class="information-section section-padding" id="registration-fees">
         <div class="container">
-            <div class="section-heading">
-                <p class="section-kicker">Plan your participation</p>
-                <h2>Everything you need for <span class="heading-green">IEES 2027</span></h2>
-                <p>Essential information for authors, participants and visitors.</p>
-            </div>
-            <div class="information-grid">
-                <a href="#important-dates" class="information-card"><span class="information-icon">◷</span><span class="information-label">01 / PLAN AHEAD</span><h3>Important dates</h3><p>Follow the congress deadlines and announcements.</p><span class="information-arrow">↗</span></a>
-                <a href="keynote-speakers.html" class="information-card"><span class="information-icon">✦</span><span class="information-label">02 / INVITED TALKS</span><h3>Keynote speakers</h3><p>Discover keynote lectures and invited researchers.</p><span class="information-arrow">↗</span></a>
-                <a href="guidelines.html" class="information-card"><span class="information-icon">▤</span><span class="information-label">03 / FOR AUTHORS</span><h3>Author guidelines</h3><p>Prepare your contribution using the author instructions.</p><span class="information-arrow">↗</span></a>
-                <a href="registration-fees.html" class="information-card"><span class="information-icon">◎</span><span class="information-label">04 / TAKE PART</span><h3>Registration</h3><p>Find registration information and participation details.</p><span class="information-arrow">↗</span></a>
+            <p class="section-kicker">Registration</p>
+            <h2>Registration <span class="heading-green">fees</span></h2>
+            <p>Choose the category that matches how you will take part in IEES 2027.</p>
+            <div class="rg-box">
+                <div class="rg-scroll"><table class="rg-table">
+                    <thead><tr><th scope="col">Category</th><th scope="col">3 nights<small>with accommodation</small></th><th scope="col">2 nights<small>with accommodation</small></th><th scope="col">Registration only<small>no accommodation</small></th></tr></thead>
+                    <tbody><tr><th scope="row">Local academics</th><td class="rg-price">600 TND</td><td class="rg-price">500 TND</td><td class="rg-price">200 TND</td></tr><tr><th scope="row">Local industrials</th><td class="rg-price">800 TND</td><td class="rg-price">700 TND</td><td class="rg-price">300 TND</td></tr></tbody>
+                    <thead><tr><th scope="col">Category</th><th scope="col" colspan="3">Registration fee</th></tr></thead>
+                    <tbody><tr><th scope="row">Maghreb participants</th><td class="rg-price" colspan="3">270 €</td></tr><tr><th scope="row">International participants</th><td class="rg-price" colspan="3">350 €</td></tr></tbody>
+                </table></div>
+                <aside class="rg-info">
+                    <h3>Your participation</h3>
+                    <ul><li>All scientific sessions</li><li>Coffee breaks</li><li>Congress materials</li><li>Hotel stay with accommodation packages</li></ul>
+                    <a href="registration-fees.html" class="button button-series">Explore registration <span aria-hidden="true">→</span></a>
+                </aside>
             </div>
         </div>
     </section>
-        <!-- VENUE PREVIEW -->
+
+    <!-- VENUE PREVIEW -->
     <section class="venue-preview-section section-padding">
         <div class="container venue-preview-layout">
 <a href="venue-travel.html" class="venue-preview-image" aria-label="Venue and travel information, coastal view of Monastir, Tunisia">
