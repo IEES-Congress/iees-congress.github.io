@@ -685,5 +685,29 @@
     if (tracks.length) setActive(location.hash && document.querySelector(location.hash + '.tk-track') ? location.hash.slice(1) : tracks[0].id);
 })();
 </script>
+<style>
+.tk-n { font-size: 1.15rem; text-align: center; }
+.tk-track.tk-hide { display: none; }
+.tk-track.tk-show { animation: tkIn .45s ease; }
+@keyframes tkIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tk-track.tk-show { animation: none; } }
+</style>
+<script>
+(function () {
+    const icons = ['☀', 'H₂', 'ϟ', 'AI', '◈', '⚙', '≋', '⌂', '♻'];
+    document.querySelectorAll('.tk-badge').forEach((el, i) => el.textContent = icons[i]);
+    document.querySelectorAll('.tk-n').forEach((el, i) => { el.textContent = icons[i]; el.setAttribute('aria-hidden', 'true'); });
+    const tracks = Array.from(document.querySelectorAll('.tk-track'));
+    const links = Array.from(document.querySelectorAll('#tk-index a'));
+    function show(id) {
+        const chosen = tracks.find(t => t.id === id) || tracks[0];
+        tracks.forEach(t => { t.classList.toggle('tk-hide', t !== chosen); t.classList.toggle('tk-show', t === chosen); });
+        links.forEach(a => a.classList.toggle('is-active', a.hash === '#' + chosen.id));
+    }
+    links.forEach(a => a.addEventListener('click', () => show(a.hash.slice(1))));
+    window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+    show(location.hash.slice(1));
+})();
+</script>
 </body>
 </html>
