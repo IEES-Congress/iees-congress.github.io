@@ -10,7 +10,51 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
+<style>
+/* ===== IEES UPDATE: programme, hero, smaller sponsors ===== */
+.hero-layout{grid-template-columns:minmax(0,1fr)!important}
+.logo-track li{flex-basis:calc(100cqw / 7 - 14px);padding:10px}
+@media(max-width:900px){.logo-track li{flex-basis:calc(100cqw / 5 - 14px)}}
+@media(max-width:600px){.logo-track li{flex-basis:calc(100cqw / 3 - 14px)}}
+.ps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ps-card{display:grid;grid-template-columns:44px 1fr;align-items:center;column-gap:12px;padding-bottom:14px;overflow:hidden;border:1px solid #DCE9E3;border-radius:14px;background:#fff}
+.ps-card:hover,.ps-card:focus-visible{border-color:#087F68}
+.ps-photo{grid-column:1/-1;display:grid;place-items:center;aspect-ratio:16/8;margin-bottom:14px;background:#E3F0EA;color:#4A635B}
+.ps-photo img{width:100%;height:100%;object-fit:cover}
+.ps-icon{display:grid;place-items:center;width:44px;height:44px;margin-left:14px;border-radius:10px;background:#064B3D;color:#E7B77E;font-weight:800}
+.ps-card strong{padding-left:14px;color:#064B3D}
+.ps-actions{margin:28px 0 0;text-align:center}
+.ps-title{margin:64px 0 24px;text-align:center}
+.ps-schedule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative}
+.ps-radio{position:absolute;opacity:0;width:1px;height:1px}
+.ps-tab{grid-row:1;margin:0;padding:14px 8px;text-align:center;border-radius:10px;background:#fff;border:1px solid #DCE9E3;cursor:pointer}
+.ps-tab b,.ps-tab span{display:block}
+.ps-radio:checked+.ps-tab{background:#064B3D;color:#fff}
+.ps-radio:focus-visible+.ps-tab{outline:3px solid #C77B36}
+.ps-panel{display:none;grid-column:1/-1;grid-row:2;margin:10px 0 0;padding:6px 22px;list-style:none;background:#fff;border-radius:14px}
+#ps-d1:checked~.ps-p1,#ps-d2:checked~.ps-p2,#ps-d3:checked~.ps-p3{display:block}
+.ps-panel li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid #E7EEE9}
+.ps-panel li:last-child{border:0}
+.ps-panel time{color:#087F68;font-weight:800}
+.ps-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:36px}
+.ps-chips a{padding:10px 18px;border:1px solid #087F68;border-radius:999px;color:#064B3D;font-weight:700}
+.ps-chips a:hover{background:#087F68;color:#fff}
+@media(max-width:800px){.ps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ps-grid{grid-template-columns:1fr}.ps-panel li{grid-template-columns:1fr;gap:2px}.ps-tab b{font-size:14px}.ps-tab span{font-size:13px}}
+
+.logo-track li{flex-basis:calc(100cqw / 8 - 14px);height:auto;aspect-ratio:1;padding:8px}
+@media(max-width:900px){.logo-track li{flex-basis:calc(100cqw / 5 - 14px)}}
+@media(max-width:600px){.logo-track li{flex-basis:calc(100cqw / 4 - 14px);padding:6px}}
+.ps-panel{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;padding:18px}
+#ps-d1:checked~.ps-p1,#ps-d2:checked~.ps-p2,#ps-d3:checked~.ps-p3{display:grid}
+.ps-dayphoto{grid-column:auto;aspect-ratio:auto;min-height:240px;margin:0;border-radius:10px}
+.ps-panel ol{margin:0;padding:0;list-style:none}
+.ps-panel li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:18px 0}
+.ps-panel li span{color:#064B3D;font-weight:700}
+.ps-panel li small{color:#087F68;font-size:14px}
+@media(max-width:700px){.ps-panel{grid-template-columns:1fr}.ps-dayphoto{min-height:180px}}
+</style>
 </head>
 <body id="top">
 
@@ -453,8 +497,8 @@
             </div>
             <p class="ps-actions"><a href="topics.html" class="button button-series">View all sessions</a></p>
             <h2 class="ps-title">Conference schedule</h2>
-            <div class="ps-schedule"><input type="radio" name="ps-day" id="ps-d1" class="ps-radio" checked><label for="ps-d1" class="ps-tab"><b>01 June 2027</b><span>Tuesday</span></label><input type="radio" name="ps-day" id="ps-d2" class="ps-radio"><label for="ps-d2" class="ps-tab"><b>02 June 2027</b><span>Wednesday</span></label><input type="radio" name="ps-day" id="ps-d3" class="ps-radio"><label for="ps-d3" class="ps-tab"><b>03 June 2027</b><span>Thursday</span></label><ol class="ps-panel ps-p1"><li><time>08:30 – 09:30</time><span>Registration and welcome coffee</span></li><li><time>09:30 – 10:00</time><span>Opening ceremony</span></li><li><time>10:00 – 11:00</time><span>Keynote lecture</span></li><li><time>11:15 – 12:45</time><span>Technical session: Renewable energy</span></li><li><time>14:00 – 15:30</time><span>Technical session: Hydrogen and fuel cells</span></li><li><time>15:45 – 17:00</time><span>Poster session</span></li></ol><ol class="ps-panel ps-p2"><li><time>09:00 – 10:00</time><span>Keynote lecture</span></li><li><time>10:15 – 12:15</time><span>Technical session: Smart energy systems</span></li><li><time>12:15 – 13:45</time><span>Lunch break</span></li><li><time>13:45 – 15:15</time><span>Technical session: Artificial intelligence</span></li><li><time>15:30 – 17:00</time><span>Workshop</span></li></ol><ol class="ps-panel ps-p3"><li><time>09:00 – 10:00</time><span>Invited talk</span></li><li><time>10:15 – 11:45</time><span>Technical session: Advanced materials</span></li><li><time>11:45 – 13:00</time><span>Technical session: Thermal engineering</span></li><li><time>14:00 – 15:00</time><span>Best paper awards and closing</span></li></ol></div>
-            <p class="programme-disclaimer">Sample programme. Times and sessions are to be confirmed.</p>
+            <div class="ps-schedule"><input type="radio" name="ps-day" id="ps-d1" class="ps-radio" checked><label for="ps-d1" class="ps-tab"><b>01 June 2027</b><span>Tuesday</span></label><input type="radio" name="ps-day" id="ps-d2" class="ps-radio"><label for="ps-d2" class="ps-tab"><b>02 June 2027</b><span>Wednesday</span></label><input type="radio" name="ps-day" id="ps-d3" class="ps-radio"><label for="ps-d3" class="ps-tab"><b>03 June 2027</b><span>Thursday</span></label><div class="ps-panel ps-p1"><span class="ps-photo ps-dayphoto">Day 1 photo</span><ol><li><span>Registration and welcome</span><small>Time to be announced</small></li><li><span>Opening ceremony</span><small>Time to be announced</small></li><li><span>Keynote lectures</span><small>Time to be announced</small></li><li><span>Technical sessions</span><small>Time to be announced</small></li></ol></div><div class="ps-panel ps-p2"><span class="ps-photo ps-dayphoto">Day 2 photo</span><ol><li><span>Keynote lectures</span><small>Time to be announced</small></li><li><span>Technical sessions</span><small>Time to be announced</small></li><li><span>Poster session</span><small>Time to be announced</small></li><li><span>Scientific discussions</span><small>Time to be announced</small></li></ol></div><div class="ps-panel ps-p3"><span class="ps-photo ps-dayphoto">Day 3 photo</span><ol><li><span>Technical sessions</span><small>Time to be announced</small></li><li><span>Special sessions</span><small>Time to be announced</small></li><li><span>Workshops and tutorials</span><small>Time to be announced</small></li><li><span>Closing ceremony</span><small>Time to be announced</small></li></ol></div></div>
+            <p class="programme-disclaimer">The detailed programme and times will be announced.</p>
             <p class="ps-actions"><a href="scientific-programme.html" class="button button-series">Full programme</a></p>
             <nav class="ps-chips" aria-label="Congress highlights"><a href="keynote-speakers.html">Keynote lectures</a><a href="topics.html">Technical sessions</a><a href="scientific-programme.html">Workshops</a><a href="scientific-programme.html">Poster session</a><a href="registration.html">Participation</a><a href="#featured-speakers">IEES voices</a></nav>
         </div>
