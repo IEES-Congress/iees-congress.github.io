@@ -3290,3 +3290,16 @@ h3 { font-size: 1.15rem; line-height: 1.3; }
         width: 100%;
     }
 }
+
+
+/* ===== IEES UPDATE: icons, sponsors, unified colours ===== */
+:root{--green:#1CB08F;--green-700:#087F68;--green-900:#064B3D;--green-950:#064B3D;--green-800:#064B3D;--e-700:#087F68;--e-800:#064B3D;--e-900:#064B3D;--e-950:#064B3D;--orange:#C77B36;--o-500:#C77B36;--o-600:#C77B36;--o-400:#E7B77E;--ivory:#F5F8F6}
+.glance-section,.site-footer,.submission-banner{background:#064B3D}
+.contact-strip,.welcome-card-head{background:#087F68}
+.welcome-section,.deadlines-preview-section,.topics-section,.programme-overview-section,.venue-preview-section,.updates-preview-section,.series-fade,.partners-section{background-color:#F5F8F6}
+h2,.welcome-letter h2,.deadlines-preview-layout h2,.audience-intro h2,.series-fade h2{color:#064B3D}
+.hero-congress .hero-topic-panel.hero-topic-icons-only{display:grid;grid-template-columns:repeat(3,36px);width:max-content;max-width:none;gap:10px}
+.hero-congress .hero-topic-icons-only .hero-topic-chip,.hero-congress .hero-topic-icons-only .hero-topic-chip:hover,.hero-congress .hero-topic-icons-only .hero-topic-chip:focus-visible{width:36px;height:36px;min-height:0;padding:0;aspect-ratio:1;border:0;background:none;box-shadow:none;backdrop-filter:none}
+.hero-congress .hero-topic-icons-only .hero-topic-icon{width:36px;height:36px;flex-basis:36px;border-radius:9px;font-size:.9rem}
+@media (min-width:901px){.hero-congress .hero-topic-panel.hero-topic-icons-only{justify-self:end;margin-right:calc(16px - max(32px,(100vw - 1200px) / 2))}}
+.logo-track li{height:auto;aspect-ratio:1}
