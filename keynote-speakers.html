@@ -349,6 +349,22 @@
             .kn-dialog[open] { animation: none; }
         }
     </style>
+<style>
+/* Speaker portrait cards */
+.kn-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.kn-grid .kn-card { display: flex; flex-direction: column; }
+.kn-grid .kn-photo { aspect-ratio: 4 / 5; }
+.kn-grid .kn-photo::after { content: "View bio"; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(6, 75, 61, .65); color: #fff; font-weight: 800; opacity: 0; transition: opacity .3s ease; }
+.kn-grid .kn-card:hover .kn-photo::after { opacity: 1; }
+.kn-grid .kn-body { flex: 1; align-items: center; text-align: center; padding: 18px 16px 20px; }
+.kn-grid .kn-role, .kn-grid .kn-open { align-self: center; }
+.kn-grid .kn-role { margin-bottom: 10px; background: #FBEEDD; color: #A8611F; }
+.kn-grid .kn-name { font-size: 1.1rem; }
+.kn-grid .kn-aff { margin-bottom: 14px; }
+.kn-grid .kn-lecture-line { display: none; }
+@media (max-width: 1020px) { .kn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .kn-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
 </head>
 <body id="top">
 
