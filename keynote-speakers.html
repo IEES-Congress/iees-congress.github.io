@@ -365,6 +365,21 @@
 @media (max-width: 1020px) { .kn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .kn-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
+<style>
+.kn-summary { max-width: 860px; margin: 0 auto 40px; padding: 22px 26px; border: 1px dashed #A7D7C1; border-radius: 14px; background: #fff; text-align: center; }
+.kn-summary p { margin: 8px 0 0; }
+.kn-grid .kn-card { overflow: visible; border: 0; background: none; box-shadow: none; }
+.kn-grid .kn-card:hover { box-shadow: none; }
+.kn-grid .kn-photo { aspect-ratio: 3 / 4; border-radius: 16px; box-shadow: var(--shadow); }
+.kn-grid .kn-photo::after { content: "View bio"; inset: auto 14px 14px; padding: 10px; border-radius: 999px; background: #fff; color: #064B3D; text-align: center; opacity: 1; }
+.kn-grid .kn-card:hover .kn-photo::after { background: #C77B36; color: #fff; }
+.kn-grid .kn-body { align-items: flex-start; text-align: left; padding: 16px 2px 0; }
+.kn-grid .kn-name { order: -1; }
+.kn-grid .kn-role { align-self: flex-start; margin: 4px 0 6px; padding: 0; background: none; color: #A8611F; text-transform: uppercase; letter-spacing: .08em; }
+.kn-grid .kn-lecture-line { display: block; width: 100%; margin: 0; }
+.kn-grid .kn-open { position: static; width: 1px; height: 1px; margin: 0; overflow: hidden; opacity: 0; }
+.kn-grid .kn-card:focus-within { outline: 3px solid #C77B36; outline-offset: 4px; border-radius: 16px; }
+</style>
 </head>
 <body id="top">
 
@@ -453,20 +468,15 @@
     <section class="kn-section" id="speakers" aria-labelledby="speakers-title">
         <div class="container">
 
-            <div class="section-heading section-heading-split">
-                <div>
-                    <p class="section-kicker">Keynote lectures</p>
-                    <h2 id="speakers-title">Meet our <span class="heading-green">keynote speakers</span></h2>
-                </div>
-                <div class="section-heading-aside">
-                    <p>Select a speaker to read the lecture summary and biography. Details are added as each speaker confirms.</p>
-                </div>
+            <div class="section-heading">
+                <p class="section-kicker">Featured experts</p>
+                <h2 id="speakers-title">Invited <span class="heading-green">keynote speakers</span></h2>
+                <p>Researchers and experts sharing their work at IEES 2027, 01–03 June 2027, Monastir.</p>
             </div>
 
-            <div class="venue-facts">
-                <span>4 keynote lectures</span>
-                <span>01–03 June 2027</span>
-                <span>Monastir, Tunisia</span>
+            <div class="kn-summary">
+                <h3>Congress summary</h3>
+                <p>Congress summary to be added.</p>
             </div>
 
             <!--
@@ -487,7 +497,7 @@
                         <img class="kn-img" src="./key%201.jpg" data-base="./key%201" alt="Portrait of Prof. Hatem Dhaouadi" loading="lazy">
                     </div>
                     <div class="kn-body">
-                        <span class="kn-role">Keynote speaker</span>
+                        <span class="kn-role">Invited keynote speaker</span>
                         <h3 class="kn-name">Prof. Hatem Dhaouadi</h3>
                         <p class="kn-aff kn-pending">Affiliation to be announced</p>
                         <p class="kn-lecture-line"><small>Keynote lecture</small><span class="kn-pending">Title to be announced</span></p>
@@ -526,7 +536,7 @@
                         <img class="kn-img" src="./key%202.jpg" data-base="./key%202" alt="Portrait of Dr. Salah Jellali" loading="lazy">
                     </div>
                     <div class="kn-body">
-                        <span class="kn-role">Keynote speaker</span>
+                        <span class="kn-role">Invited keynote speaker</span>
                         <h3 class="kn-name">Dr. Salah Jellali</h3>
                         <p class="kn-aff kn-pending">Affiliation to be announced</p>
                         <p class="kn-lecture-line"><small>Keynote lecture</small><span class="kn-pending">Title to be announced</span></p>
@@ -565,7 +575,7 @@
                         <img class="kn-img" src="./key%203.jpg" data-base="./key%203" alt="Portrait of Prof. Muthanna Al-Dahhan" loading="lazy">
                     </div>
                     <div class="kn-body">
-                        <span class="kn-role">Keynote speaker</span>
+                        <span class="kn-role">Invited keynote speaker</span>
                         <h3 class="kn-name">Prof. Muthanna Al-Dahhan</h3>
                         <p class="kn-aff kn-pending">Affiliation to be announced</p>
                         <p class="kn-lecture-line"><small>Keynote lecture</small><span class="kn-pending">Title to be announced</span></p>
@@ -604,7 +614,7 @@
                         <img class="kn-img" src="./key%204.jpg" data-base="./key%204" alt="Portrait of Prof. Toufik Boushaki" loading="lazy">
                     </div>
                     <div class="kn-body">
-                        <span class="kn-role">Keynote speaker</span>
+                        <span class="kn-role">Invited keynote speaker</span>
                         <h3 class="kn-name">Prof. Toufik Boushaki</h3>
                         <p class="kn-aff kn-pending">Affiliation to be announced</p>
                         <p class="kn-lecture-line"><small>Keynote lecture</small><span class="kn-pending">Title to be announced</span></p>
