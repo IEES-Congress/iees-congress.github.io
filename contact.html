@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | IEES 2027</title>
+<link rel="icon" type="image/png" href="./IEES%20LOGO.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
+<style>
+.c-hero{padding:80px 20px;text-align:center;background:linear-gradient(135deg,rgba(5,150,105,.45),rgba(4,120,87,.7)),url("iees-2027-hero-background.webp.jpg") center/cover #047857}
+.c-hero h1{margin:0 0 12px;color:#fff}.c-hero p{margin:0;color:#f0fdf4}
+.c-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);margin-top:56px;margin-bottom:56px;overflow:hidden;background:#fff;border:1px solid #DCE9E3;border-radius:20px;box-shadow:0 14px 40px rgba(13,65,50,.09)}
+.c-info{padding:36px;background:#064B3D;color:#fff}.c-info h2,.c-info h3{color:#fff}
+.c-info dl{margin:24px 0}.c-info dt{color:#E7B77E;font-weight:800}.c-info dd{margin:0 0 18px;overflow-wrap:anywhere}.c-info a{color:#fff;text-decoration:underline}
+.c-form{padding:36px}.c-form fieldset{margin:0 0 20px;padding:0;border:0}.c-form legend{margin-bottom:10px;font-weight:800;color:#064B3D}
+.c-chips{display:flex;flex-wrap:wrap;gap:8px}.c-chips label{position:relative;margin:0;cursor:pointer}
+.c-chips input{position:absolute;opacity:0;width:1px;height:1px}
+.c-chips span{display:block;padding:9px 16px;border:1px solid #087F68;border-radius:999px;color:#064B3D;font-weight:700}
+.c-chips input:checked+span{background:#064B3D;color:#fff}.c-chips input:focus-visible+span{outline:3px solid #C77B36;outline-offset:2px}
+.c-help{min-height:24px;margin:10px 0 0}.c-help a{color:#087F68;font-weight:700}
+.c-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.c-fields label{display:block;margin:0;font-weight:700;color:#29433B}.c-wide{grid-column:1/-1}
+.c-page input:not([type=radio]),.c-page textarea{box-sizing:border-box;width:100%;margin-top:6px;padding:12px 14px;border:1px solid #C9DDD4;border-radius:10px;background:#fff;color:#10241F;font:inherit}
+.c-page button.button{margin-top:18px;border:0;background:#087F68;color:#fff;cursor:pointer}
+.c-news{padding:52px 20px;text-align:center;background:#EAF7F2}
+.c-news form{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.c-news input:not([type=hidden]){max-width:340px;margin:0!important}.c-news button.button{margin:0}
+@media(max-width:800px){.c-wrap{grid-template-columns:minmax(0,1fr)}.c-info,.c-form{padding:24px}.c-fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="site-header">
+    <div class="header-container">
+        <a href="index.html" class="logo" aria-label="IEES 2027 home">
+            <img src="./IEES%20LOGO.png" alt="IEES 2027 logo">
+        </a>
+
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open navigation">
+        <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </label>
+
+        <nav class="main-navigation" aria-label="Main navigation">
+            <ul class="nav-links">
+                <li class="nav-dropdown">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#welcome">Welcome</a></li>
+                        <li><a href="index.html#iees-series">IEES Series</a></li>
+                        <li><a href="index.html#sponsors">Sponsors</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-link" aria-haspopup="true">IEES '27</button>
+                    <ul class="dropdown-menu">
+                        <li><a href="committees.html">Committees</a></li>
+                        <li><a href="topics.html">Tracks</a></li>
+                        <li><a href="keynote-speakers.html">Speakers</a></li>
+                        <li><a href="scientific-programme.html">Program</a></li>
+                        <li><a href="venue-travel.html">Venue</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-link" aria-haspopup="true">Submission</button>
+                    <ul class="dropdown-menu">
+                        <li><a href="guidelines.html">Guidelines</a></li>
+                        <li><a href="submission.html">Submit</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-link" aria-haspopup="true">Publications</button>
+                    <ul class="dropdown-menu">
+                        <li><a href="proceedings.html">Proceedings</a></li>
+                        <li><a href="publication-partners.html">Journal Partners</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-link" aria-haspopup="true">Registration</button>
+                    <ul class="dropdown-menu">
+                        <li><a href="registration-fees.html">Fees &amp; Payment</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </li>
+                <li><a href="archive.html" class="nav-link">IEES Archive</a></li>
+                <li><a href="contact.html" class="nav-link active" aria-current="page">Contact</a></li>
+            </ul>
+            <div class="mobile-nav-actions">
+                <a href="submission.html" class="mobile-submit">Submit <span>↗</span></a>
+                <a href="register.html" class="mobile-register">Register <span>↗</span></a>
+            </div>
+        </nav>
+
+        <div class="header-actions">
+            <a href="submission.html" class="header-button header-submit">Submit <span>↗</span></a>
+            <a href="register.html" class="header-button header-register">Register <span>↗</span></a>
+        </div>
+    </div>
+</header>
+<main class="c-page">
+<section class="c-hero"><h1>Contact us</h1><p>Ask the IEES 2027 organizing team about the congress.</p></section>
+<div class="container c-wrap">
+<aside class="c-info">
+<h2>Congress secretariat</h2>
+<dl>
+<dt>Email</dt><dd><a href="mailto:iees.congress@gmail.com">iees.congress@gmail.com</a></dd>
+<dt>Telephone</dt><dd><a href="tel:+21697857446">(+216) 97 857 446</a></dd>
+<dt>Fax</dt><dd>(+216) 75 392 390</dd>
+</dl>
+<h3>IEES 2027</h3><p>01–03 June 2027<br>Monastir, Tunisia</p>
+</aside>
+<form class="c-form" action="https://formsubmit.co/iees.congress@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="IEES 2027 website message"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+<fieldset><legend>What is your question about?</legend><div class="c-chips"><label><input type="radio" name="topic" value="General question" data-link="" data-text="" checked><span>General question</span></label><label><input type="radio" name="topic" value="Paper submission" data-link="guidelines.html" data-text="Read the author guidelines"><span>Paper submission</span></label><label><input type="radio" name="topic" value="Registration and payment" data-link="registration-fees.html" data-text="See fees and payment"><span>Registration and payment</span></label><label><input type="radio" name="topic" value="Sponsorship" data-link="" data-text=""><span>Sponsorship</span></label><label><input type="radio" name="topic" value="Venue and travel" data-link="venue-travel.html" data-text="See venue and travel"><span>Venue and travel</span></label></div><p class="c-help" id="help" aria-live="polite"></p></fieldset>
+<div class="c-fields">
+<label>Full name<input name="name" autocomplete="name" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label class="c-wide">Institution<input name="institution" autocomplete="organization"></label>
+<label class="c-wide">Message<textarea name="message" rows="6" required></textarea></label>
+</div>
+<button class="button" type="submit">Send message</button>
+</form>
+</div>
+<section class="c-news" id="newsletter"><h2>Get congress updates</h2><p>Leave your email to receive IEES 2027 news.</p>
+<form action="https://formsubmit.co/iees.congress@gmail.com" method="POST"><input type="hidden" name="_subject" value="IEES 2027 newsletter request"><input type="email" name="email" aria-label="Your email" placeholder="Your email" required><button class="button" type="submit">Subscribe</button></form></section>
+</main>
+<footer class="site-footer">
+    <div class="container footer-compact">
+        <div class="footer-left">
+            <a href="index.html" class="footer-brand-row" aria-label="IEES 2027 home">
+                <img src="./IEES%20LOGO.png" alt="IEES logo">
+                <span>International Congress on<br>Energetic and Environmental Systems</span>
+            </a>
+            <p class="footer-about">A global forum for clean energy, sustainable technologies and engineering innovation.</p>
+            <p class="footer-action">Stay updated: <a href="contact.html#newsletter">Subscribe to our newsletter.</a></p>
+            <p class="footer-action">Need help? <a href="contact.html">Contact us.</a></p>
+        </div>
+
+        <div class="footer-right">
+            <div class="footer-socials" aria-label="Social media">
+                <!-- Replace # with the official IEES social-media profiles. -->
+                <a href="index.html" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.75Z"/></svg></a>
+                <a href="index.html" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3 0-1.25-.1-2.4-.1-2.4 0-4.05 1.45-4.05 4.15v2.25H7.5V13h2.75v8h3.25Z"/></svg></a>
+                <a href="index.html" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 3H21l-6.56 7.5L22.15 21h-6.03l-4.72-6.17L6 21H3.24l7.02-8.02L2.85 3H9.03l4.27 5.65L18.24 3Zm-1.06 16.2h1.53L8.2 4.71H6.56L17.18 19.2Z"/></svg></a>
+                <a href="index.html" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3Zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9ZM12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 1.8a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4Zm4.9-2.6a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Z"/></svg></a>
+            </div>
+            <p class="footer-copy">© IEES. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+<script>
+document.querySelectorAll('.nav-dropdown > .nav-link').forEach(l => l.addEventListener('click', e => {
+  if (matchMedia('(max-width: 900px)').matches) { e.preventDefault(); l.nextElementSibling.classList.toggle('is-open'); }
+}));
+const help = document.getElementById('help');
+document.querySelectorAll('[name=topic]').forEach(r => r.addEventListener('change', () => {
+  help.textContent = '';
+  if (r.dataset.link) { const a = document.createElement('a'); a.href = r.dataset.link; a.textContent = r.dataset.text; help.append(a); }
+}));
+</script>
+</body>
+</html>
