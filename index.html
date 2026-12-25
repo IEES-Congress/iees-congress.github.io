@@ -99,6 +99,17 @@
 @media(max-width:900px){.rg-box{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.rg-table th,.rg-table td{padding:10px 6px;font-size:13px}.rg-table .rg-price{font-size:14px}.rg-table thead small{font-size:11px}}
 </style>
+<style>
+.hp-title{margin:0 0 16px;color:#064B3D;font-size:1.25rem}
+.hp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.hp-card{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #DCE9E3;border-radius:18px;box-shadow:0 10px 28px rgba(13,65,50,.08)}
+.hp-wide{flex-direction:row;margin-bottom:36px}.hp-photo{min-height:220px;background-size:cover;background-position:center}
+.hp-wide .hp-photo{flex:0 0 38%}.hp-body{padding:22px}.hp-body h3{margin:12px 0 8px;color:#064B3D;font-size:1.1rem}.hp-body p{color:#526A61}
+.hp-tag{color:#087F68;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.hp-soon{display:inline-block;padding:5px 14px;border-radius:99px;background:#FFF0C7;color:#8A5A00;font-weight:800;font-size:.85rem}
+.hp-more{color:#087F68;font-weight:800}.hp-note{margin:20px 0 0;color:#526A61;font-size:.92rem}
+@media(max-width:800px){.hp-grid{grid-template-columns:minmax(0,1fr)}.hp-wide{flex-direction:column}.hp-wide .hp-photo{flex-basis:auto}}
+</style>
 </head>
 <body id="top">
 
@@ -470,21 +481,21 @@
 
 
     <!-- PUBLICATION OPPORTUNITIES -->
-    <section class="publication-preview-section section-padding">
-        <div class="container publication-preview-layout">
-            <div>
-                <p class="section-kicker">Research dissemination</p>
-                <h2>Give your research <span class="heading-green">a wider reach.</span></h2>
-                <p class="publication-preview-lead">IEES 2027 will provide information for authors on congress proceedings, paper recognition and journal-related publication opportunities.</p>
-                <a href="publication-partners.html" class="text-link">Explore publication information <span>→</span></a>
-            </div>
-            <div class="publication-preview-cards">
-                <a href="proceedings.html"><span>01</span><div><h3>Congress proceedings</h3><p>Publication information for accepted contributions.</p></div><b>↗</b></a>
-                <a href="best-paper-awards.html"><span>02</span><div><h3>Best paper awards</h3><p>Recognition information for outstanding contributions.</p></div><b>↗</b></a>
-                <a href="publication-partners.html"><span>03</span><div><h3>Journal partners</h3><p>Updates on journal collaborations and opportunities.</p></div><b>↗</b></a>
-            </div>
-        </div>
-    </section>
+    <section class="publication-preview-section section-padding hp">
+<div class="container">
+<div class="section-heading section-heading-split"><div><p class="section-kicker">Research dissemination</p><h2>Give your research <span class="heading-green">a wider reach.</span></h2></div><div class="section-heading-aside"><p>Information for authors on the congress proceedings and journal collaborations.</p><p><a class="hp-more" href="publication-partners.html">Explore publication information →</a></p></div></div>
+<!-- PHOTOS: add proceedings.jpg, journal-bcrec.jpg, journal-larhyss.jpg and journal-crc.jpg next to this page -->
+<h3 class="hp-title">Congress proceedings</h3>
+<article class="hp-card hp-wide"><div class="hp-photo" style="background-image:url('proceedings.jpg'),linear-gradient(135deg,#087F68,#1CB08F)" role="img" aria-label="IEES 2027 Proceedings cover"></div><div class="hp-body"><span class="hp-tag">Proceedings</span><h3>IEES 2027 Proceedings</h3><p>Publication information for accepted contributions will be announced here.</p><span class="hp-soon">Details coming soon</span></div></article>
+<h3 class="hp-title">Journal collaborations</h3>
+<div class="hp-grid">
+<article class="hp-card"><div class="hp-photo" style="background-image:url('journal-bcrec.jpg'),linear-gradient(135deg,#087F68,#1CB08F)" role="img" aria-label="Bulletin of Chemical Reaction Engineering &amp; Catalysis cover"></div><div class="hp-body"><span class="hp-tag">Scientific journal</span><h3>Bulletin of Chemical Reaction Engineering &amp; Catalysis</h3><p>Research in chemical reaction engineering and catalysis.</p><span class="hp-soon">Details coming soon</span></div></article>
+<article class="hp-card"><div class="hp-photo" style="background-image:url('journal-larhyss.jpg'),linear-gradient(135deg,#087F68,#1CB08F)" role="img" aria-label="LARHYSS Journal cover"></div><div class="hp-body"><span class="hp-tag">Scientific journal</span><h3>LARHYSS Journal</h3><p>Research on hydraulics, water resources and the environment.</p><span class="hp-soon">Details coming soon</span></div></article>
+<article class="hp-card"><div class="hp-photo" style="background-image:url('journal-crc.jpg'),linear-gradient(135deg,#087F68,#1CB08F)" role="img" aria-label="Comptes Rendus Chimie cover"></div><div class="hp-body"><span class="hp-tag">Scientific journal</span><h3>Comptes Rendus Chimie</h3><p>Chemistry research, published under the French Academy of Sciences.</p><span class="hp-soon">Details coming soon</span></div></article>
+</div>
+<p class="hp-note">Journal publication is subject to each journal’s scope and peer review.</p>
+</div>
+</section>
 
     <!-- PROGRAMME PREVIEW -->
     <section class="programme-overview-section fx" id="programme">
