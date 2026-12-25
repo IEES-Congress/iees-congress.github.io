@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
 <style>
 /* ===== IEES UPDATE: programme, hero, smaller sponsors ===== */
 .hero-layout{grid-template-columns:minmax(0,1fr)!important}
@@ -124,7 +124,7 @@
                     </ul>
                 </li>
                 <li class="nav-dropdown">
-                    <a href="committees.html" class="nav-link">IEES '27</a>
+                    <button type="button" class="nav-link" aria-haspopup="true">IEES '27</button>
                     <ul class="dropdown-menu">
                         <li><a href="committees.html">Committees</a></li>
                         <li><a href="topics.html"> Tracks</a></li>
@@ -134,14 +134,14 @@
                     </ul>
                 </li>
                 <li class="nav-dropdown">
-                    <a href="submission.html" class="nav-link">Submission</a>
+                    <button type="button" class="nav-link" aria-haspopup="true">Submission</button>
                     <ul class="dropdown-menu">
                         <li><a href="guidelines.html">Guidelines</a></li>
                         <li><a href="submission.html">Submit</a></li>
                     </ul>
                 </li>
                 <li class="nav-dropdown">
-                    <a href="proceedings.html" class="nav-link">Publications</a>
+                    <button type="button" class="nav-link" aria-haspopup="true">Publications</button>
                     <ul class="dropdown-menu">
                         <li><a href="proceedings.html">Proceedings</a></li>
                         <li><a href="best-paper-awards.html">Paper Awards</a></li>
@@ -149,8 +149,9 @@
                     </ul>
                 </li>
                 <li class="nav-dropdown">
-                    <a href="registration.html" class="nav-link">Registration</a>
+                    <button type="button" class="nav-link" aria-haspopup="true">Registration</button>
                     <ul class="dropdown-menu">
+                        <li><a href="registration.html">Overview</a></li>
                         <li><a href="registration-fees.html">Fees &amp; Payment</a></li>
                         <li><a href="register.html">Register</a></li>
                     </ul>
@@ -466,6 +467,7 @@
             </a>
 
         </div>
+    </div>
 </section>
 
 
@@ -813,6 +815,7 @@
                     const isOpen = menu.classList.contains('is-open');
                     document.querySelectorAll('.dropdown-menu').forEach(item => item.classList.remove('is-open'));
                     if (!isOpen) menu.classList.add('is-open');
+                    document.querySelectorAll('.nav-dropdown > button.nav-link').forEach(b => b.setAttribute('aria-expanded', b.nextElementSibling.classList.contains('is-open')));
                 }
             }
         });
