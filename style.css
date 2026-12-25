@@ -3334,3 +3334,6 @@ h2,.welcome-letter h2,.deadlines-preview-layout h2,.audience-intro h2,.series-fa
 .ps-chips a:hover{background:#087F68;color:#fff}
 @media(max-width:800px){.ps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.ps-grid{grid-template-columns:1fr}.ps-panel li{grid-template-columns:1fr;gap:2px}.ps-tab b{font-size:14px}.ps-tab span{font-size:13px}}
+
+/* Dropdown names are buttons: they open the menu and do not load a page. */
+button.nav-link { -webkit-appearance: none; appearance: none; background: none; border: 0; line-height: inherit; cursor: pointer; }
