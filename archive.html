@@ -38,11 +38,17 @@
 /* 2025 gallery */
 .slider{display:flex;gap:12px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .slider::-webkit-scrollbar{display:none}
-.slider img{flex:0 0 calc(50% - 6px);width:calc(50% - 6px);min-width:0;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;scroll-snap-align:start;background:var(--green-wash)}
+.slider img{flex:0 0 calc(25% - 9px);width:calc(25% - 9px);cursor:zoom-in;min-width:0;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;scroll-snap-align:start;background:var(--green-wash)}
 .arrows{display:flex;justify-content:center;gap:12px;margin:14px 0 22px}
 .arrows button{width:44px;height:44px;border:1.5px solid var(--green-700);border-radius:50%;background:#fff;color:var(--green-700);font-size:20px;cursor:pointer}
 .arrows button:hover{background:var(--green-700);color:#fff}
-@media(max-width:600px){.slider img{flex-basis:100%;width:100%}}
+@media(max-width:900px){.slider img{flex-basis:calc(33.333% - 8px);width:calc(33.333% - 8px)}}
+@media(max-width:600px){.slider img{flex-basis:calc(50% - 6px);width:calc(50% - 6px)}}
+.zoom{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(0,0,0,.92)}
+.zoom[open]{display:flex;align-items:center;justify-content:center}
+.zoom img{max-width:88vw;max-height:84vh;object-fit:contain;border-radius:8px}
+.zoom button{position:absolute;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#064B3D;font-size:20px;cursor:pointer}
+.zoom .close{top:16px;right:16px}.zoom .prev{left:10px;top:calc(50% - 22px)}.zoom .nxt{right:10px;top:calc(50% - 22px)}
 </style>
 </head>
 <body>
@@ -144,6 +150,7 @@
         </div>
     </div>
 </footer>
+<dialog class="zoom" aria-label="Photo viewer"><img alt=""><button type="button" class="close" aria-label="Close">✕</button><button type="button" class="prev" aria-label="Previous photo">←</button><button type="button" class="nxt" aria-label="Next photo">→</button></dialog>
 <script>
 document.querySelectorAll('.nav-dropdown > .nav-link').forEach(l => l.addEventListener('click', e => {
   if (matchMedia('(max-width: 900px)').matches) { e.preventDefault(); l.nextElementSibling.classList.toggle('is-open'); }
@@ -178,6 +185,31 @@ document.querySelectorAll('.arrows button').forEach(b => b.addEventListener('cli
   const row = document.querySelector('.slider');
   row.scrollBy({ left: b.dataset.dir * (row.clientWidth + 12), behavior: 'smooth' });
 }));
+(function () {
+  const photos = [...document.querySelectorAll('.slider img')];
+  const box = document.querySelector('.zoom');
+  const big = box.querySelector('img');
+  let n = 0;
+  function view(i) {
+    n = (i + photos.length) % photos.length;
+    big.src = photos[n].getAttribute('src');
+    big.alt = photos[n].alt;
+    if (!box.open) box.showModal();
+  }
+  photos.forEach((p, i) => {
+    p.tabIndex = 0;
+    p.addEventListener('click', () => view(i));
+    p.addEventListener('keydown', e => { if (e.key === 'Enter') view(i); });
+  });
+  box.querySelector('.prev').addEventListener('click', () => view(n - 1));
+  box.querySelector('.nxt').addEventListener('click', () => view(n + 1));
+  box.querySelector('.close').addEventListener('click', () => box.close());
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  box.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') view(n - 1);
+    if (e.key === 'ArrowRight') view(n + 1);
+  });
+})();
 </script>
 </body>
 </html>
