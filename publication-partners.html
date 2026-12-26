@@ -179,6 +179,23 @@
             .pp-card, .pp-cover img, .pp-btn, .pp-link { transition: none; }
             .pp-card:hover, .pp-card:hover .pp-cover img { transform: none; }
         }
+
+        /* Card size matched to the homepage journal cards */
+        .pp-grid { gap: 20px; }
+        .pp-card { border-radius: 17px; }
+        .pp-cover { box-sizing: border-box; height: 260px; min-height: 0; padding: 14px; }
+        .pp-cover img { max-height: 231px; }
+        .pp-initials { width: 172px; height: 231px; }
+        .pp-body { padding: 16px; }
+        .pp-tag { margin-bottom: 8px; }
+        .pp-body h3 { font-size: 1rem; margin: 0 0 6px; }
+        .pp-publisher { font-size: .82rem; margin-bottom: 8px; }
+        .pp-desc { font-size: .9rem; line-height: 1.55; margin-bottom: 12px; }
+        .pp-chips { gap: 6px; margin-bottom: 12px; }
+        .pp-chips li { padding: 4px 9px; font-size: .75rem; }
+        .pp-actions { gap: 8px; }
+        .pp-btn, .pp-link { padding: 9px 16px; font-size: .82rem; }
+        @media (max-width: 800px) { .pp-grid { grid-template-columns: minmax(0, 1fr); max-width: 340px; } }
     </style>
 </head>
 <body id="top">
