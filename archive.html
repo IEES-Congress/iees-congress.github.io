@@ -35,6 +35,14 @@
 .years a.on{background:var(--green-700);color:#fff}
 .js .ed{display:none}.js .ed.on{display:block}
 .next{display:flex;justify-content:flex-end}.next button{background:var(--green-700);color:#fff;cursor:pointer}
+/* 2025 gallery */
+.slider{display:flex;gap:12px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slider::-webkit-scrollbar{display:none}
+.slider img{flex:0 0 calc(50% - 6px);width:calc(50% - 6px);min-width:0;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;scroll-snap-align:start;background:var(--green-wash)}
+.arrows{display:flex;justify-content:center;gap:12px;margin:14px 0 22px}
+.arrows button{width:44px;height:44px;border:1.5px solid var(--green-700);border-radius:50%;background:#fff;color:var(--green-700);font-size:20px;cursor:pointer}
+.arrows button:hover{background:var(--green-700);color:#fff}
+@media(max-width:600px){.slider img{flex-basis:100%;width:100%}}
 </style>
 </head>
 <body>
@@ -60,9 +68,35 @@
 <!-- EDITION 2025 -->
 <article class="ed" id="y2025"><span class="tag">Fourth edition</span><h3>IEES 2025</h3>
 <p>Organized in partnership with ATSR.</p>
-<ul class="facts"><li><b>City:</b> to be added</li><li><b>Dates:</b> to be added</li><li><b>Proceedings and journal issues:</b> to be added</li></ul>
+<ul class="facts"><li><b>City:</b> Djerba, Tunisia</li><li><b>Dates:</b> 31 October – 02 November 2025</li><li><b>Proceedings and journal issues:</b></li></ul>
 <h3 style="margin-top:22px;font-size:1.1rem">Photo gallery</h3>
-<div class="photos"><div class="ph" style="background-image:url('iees-2025-1.jpg'),linear-gradient(135deg,#087F68,#1CB08F)" role="img" aria-label="IEES 2025 photo 1"></div><div class="ph" style="background-image:url('iees-2025-2.jpg'),linear-gradient(135deg,#087F68,#1CB08F)" role="img" aria-label="IEES 2025 photo 2"></div><div class="ph" style="background-image:url('iees-2025-3.jpg'),linear-gradient(135deg,#087F68,#1CB08F)" role="img" aria-label="IEES 2025 photo 3"></div><div class="ph" style="background-image:url('iees-2025-4.jpg'),linear-gradient(135deg,#087F68,#1CB08F)" role="img" aria-label="IEES 2025 photo 4"></div><div class="ph" style="background-image:url('iees-2025-5.jpg'),linear-gradient(135deg,#087F68,#1CB08F)" role="img" aria-label="IEES 2025 photo 5"></div><div class="ph" style="background-image:url('iees-2025-6.jpg'),linear-gradient(135deg,#087F68,#1CB08F)" role="img" aria-label="IEES 2025 photo 6"></div></div></article>
+<div class="slider">
+<img src="2025.JPG" alt="IEES 2025 in Djerba, photo 1" loading="lazy">
+<img src="2025%20(2).JPG" alt="IEES 2025 in Djerba, photo 2" loading="lazy">
+<img src="2025%20(3).JPG" alt="IEES 2025 in Djerba, photo 3" loading="lazy">
+<img src="2025%20(4).JPG" alt="IEES 2025 in Djerba, photo 4" loading="lazy">
+<img src="2025%20(5).JPG" alt="IEES 2025 in Djerba, photo 5" loading="lazy">
+<img src="2025%20(6).JPG" alt="IEES 2025 in Djerba, photo 6" loading="lazy">
+<img src="2025%20(7).JPG" alt="IEES 2025 in Djerba, photo 7" loading="lazy">
+<img src="2025%20(8).JPG" alt="IEES 2025 in Djerba, photo 8" loading="lazy">
+<img src="2025%20(9).JPG" alt="IEES 2025 in Djerba, photo 9" loading="lazy">
+<img src="2025%20(10).JPG" alt="IEES 2025 in Djerba, photo 10" loading="lazy">
+<img src="2025%20(11).JPG" alt="IEES 2025 in Djerba, photo 11" loading="lazy">
+<img src="2025%20(12).JPG" alt="IEES 2025 in Djerba, photo 12" loading="lazy">
+<img src="2025%20(13).JPG" alt="IEES 2025 in Djerba, photo 13" loading="lazy">
+<img src="2025%20(14).JPG" alt="IEES 2025 in Djerba, photo 14" loading="lazy">
+<img src="2025%20(15).JPG" alt="IEES 2025 in Djerba, photo 15" loading="lazy">
+<img src="2025%20(16).JPG" alt="IEES 2025 in Djerba, photo 16" loading="lazy">
+<img src="2025%20(17).JPG" alt="IEES 2025 in Djerba, photo 17" loading="lazy">
+<img src="2025%20(18).JPG" alt="IEES 2025 in Djerba, photo 18" loading="lazy">
+<img src="2025%20(19).JPG" alt="IEES 2025 in Djerba, photo 19" loading="lazy">
+<img src="2025%20(20).JPG" alt="IEES 2025 in Djerba, photo 20" loading="lazy">
+<img src="2025%20(21).JPG" alt="IEES 2025 in Djerba, photo 21" loading="lazy">
+<img src="2025%20(22).JPG" alt="IEES 2025 in Djerba, photo 22" loading="lazy">
+<img src="2025%20(23).JPG" alt="IEES 2025 in Djerba, photo 23" loading="lazy">
+</div>
+<div class="arrows"><button type="button" data-dir="-1" aria-label="Previous photos">←</button><button type="button" data-dir="1" aria-label="Next photos">→</button></div>
+<a class="button btn-map" href="https://www.facebook.com/radiotataouine.tn/posts/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9-%D9%84%D9%84%D9%85%D8%A4%D8%AA%D9%85%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A-%D9%84%D8%A7%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D8%B7%D8%A7%D9%82%D8%A9-%D9%88%D8%A7%D9%84%D8%A8%D9%8A%D8%A6%D8%A9-iees-2025-international-cong/1231337099030289/" target="_blank" rel="noopener">View on Facebook ↗</a></article>
 <!-- EDITION 2023 -->
 <article class="ed" id="y2023"><span class="tag">Third edition</span><h3>IEES 2023</h3>
 <p>Organized in partnership with ATSR.</p>
@@ -140,6 +174,10 @@ document.querySelectorAll('.nav-dropdown > .nav-link').forEach(l => l.addEventLi
   nav.style.scrollMarginTop = '110px';
   show();
 })();
+document.querySelectorAll('.arrows button').forEach(b => b.addEventListener('click', () => {
+  const row = document.querySelector('.slider');
+  row.scrollBy({ left: b.dataset.dir * (row.clientWidth + 12), behavior: 'smooth' });
+}));
 </script>
 </body>
 </html>
