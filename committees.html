@@ -308,6 +308,20 @@
         .cm-card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
         .cm-card:hover, .cm-card.is-lead:hover, .cm-committee .cm-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(6, 75, 61, .08); }
         @media (prefers-reduced-motion: reduce) { .cm-card { transition: none; } .cm-card:hover, .cm-card.is-lead:hover { transform: none; } }
+
+        /* Alternating surfaces: white cards on green sections, green cards on white sections */
+        .cm-section.cm-alt { background: var(--green-wash); }
+        .cm-section .cm-card, .cm-section .cm-card.is-lead { background: var(--green-wash); border-color: var(--line); }
+        .cm-section.cm-alt .cm-card, .cm-section.cm-alt .cm-card.is-lead { background: #fff; }
+        .cm-section .cm-panel { background: var(--green-wash); }
+        .cm-section.cm-alt .cm-panel { background: #fff; }
+        .cm-section.cm-alt .cm-committee .cm-card { background: var(--green-wash); }
+        .cm-count { background: var(--green-pale); }
+        .cm-section:not(.cm-alt) .cm-count { background: #fff; }
+        .cm-member:hover { background: transparent; }
+        /* Explore buttons: green gradient */
+        .cm-accordion summary { background: linear-gradient(110deg, var(--green-900), var(--green-700)); color: #fff; border-top: 0; }
+        .cm-accordion summary:hover { color: #fff; filter: brightness(1.08); }
     </style>
 </head>
 <body id="top">
