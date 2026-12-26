@@ -322,6 +322,21 @@
         /* Explore buttons: green gradient */
         .cm-accordion summary { background: linear-gradient(110deg, var(--green-900), var(--green-700)); color: #fff; border-top: 0; }
         .cm-accordion summary:hover { color: #fff; filter: brightness(1.08); }
+        /* Member lists: white, lines between names, soft green on click */
+        .cm-section .cm-panel, .cm-section.cm-alt .cm-panel { background: #fff; }
+        .cm-count, .cm-section:not(.cm-alt) .cm-count { background: var(--green-pale); }
+        .cm-member { display: block; padding: 12px 10px; border-bottom: 1px solid var(--line); border-radius: 0; cursor: pointer; transition: background .25s ease, box-shadow .25s ease; }
+        .cm-member p { margin-top: 2px; }
+        .cm-member:hover { background: #F6FBF9; border-bottom: 1px solid var(--line); }
+        .cm-member:focus, .cm-member:active { background: var(--green-pale); box-shadow: inset 3px 0 0 var(--green-700); outline: none; }
+        .cm-member:focus-visible { outline: 2px solid var(--green-700); outline-offset: -2px; }
+        /* Explore buttons: soft green, lists open only on click */
+        .cm-accordion summary { background: var(--green-pale); color: var(--green-900); border-top: 1px solid var(--line); }
+        .cm-accordion summary:hover { background: #D7F0E4; color: var(--green-900); filter: none; }
+        /* Soft effect on the organizing, scientific and review boxes */
+        .cm-panel, .cm-committee { transition: box-shadow .35s ease, border-color .35s ease, transform .35s ease; }
+        .cm-panel:hover, .cm-committee:hover { transform: translateY(-2px); border-color: #BFE0D2; box-shadow: 0 10px 26px rgba(6, 75, 61, .08); }
+        @media (prefers-reduced-motion: reduce) { .cm-panel, .cm-committee { transition: none; } .cm-panel:hover, .cm-committee:hover { transform: none; } }
     </style>
 </head>
 <body id="top">
@@ -510,23 +525,23 @@
                     </div>
                     <span class="cm-count">13 members</span>
                 </div>
-                <details class="cm-accordion" open>
+                <details class="cm-accordion">
                     <summary>Explore Organizing Committee Members</summary>
                     <div class="cm-accordion-content">
                         <div class="cm-members-list">
-                            <div class="cm-member"><h4> Abdelmajid Saoud</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Baha Chamam</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Faouzi Ghribi</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Ferid Ben Nasr</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Malek Madani</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Mohieddine Ben Salah</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Mohsen Erouel</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Mokhtar Chnib</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Mouna Hamed</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Nafti Mohamed Bessadok</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Salwa Yahia</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Sana Jmai</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Souha Harabi</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Abdelmajid Saoud</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Baha Chamam</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Faouzi Ghribi</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Ferid Ben Nasr</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Malek Madani</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Mohieddine Ben Salah</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Mohsen Erouel</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Mokhtar Chnib</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Mouna Hamed</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Nafti Mohamed Bessadok</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Salwa Yahia</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Sana Jmai</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Souha Harabi</h4><p>Tunisia</p></div>
                         </div>
                     </div>
                 </details>
@@ -560,35 +575,35 @@
                     </div>
                     <span class="cm-count">25 members</span>
                 </div>
-                <details class="cm-accordion" open>
+                <details class="cm-accordion">
                     <summary>Explore Scientific Committee Members</summary>
                     <div class="cm-accordion-content">
                         <div class="cm-members-list">
-                            <div class="cm-member"><h4> A. Bouloufa</h4><p>Algeria</p></div>
-                            <div class="cm-member"><h4> A. M. Al-Kelsh</h4><p>Libya</p></div>
-                            <div class="cm-member"><h4> Abderrafik Nemamcha </h4><p>Algeria</p></div>
-                            <div class="cm-member"><h4> Akrem Krichene</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Chaker Bouzidi</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Fadhel El Kamel</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Ferid Mezdari</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Hassen Dahman</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Juan Carles Bruno</h4><p>Spain</p></div>
-                            <div class="cm-member"><h4> Kamel Khirouni</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Mabrouk Zemzmi</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Marco Noro</h4><p>Italy</p></div>
-                            <div class="cm-member"><h4> Mohamed A. Lemine</h4><p>KSA</p></div>
-                            <div class="cm-member"><h4> Mohammed El Hadi Attia </h4><p>Algeria</p></div>
-                            <div class="cm-member"><h4> Mourad Nouiri</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Muslum Arici</h4><p>Turkey</p></div>
-                            <div class="cm-member"><h4> Nabil Ben Mansour</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Nejib Ihzez</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Noureddine Bouguila</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Sahbi Alaya</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Salwa Bouadila</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Sami Guiza</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Slah Mansouri</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Zouhaier Ben Ayadi</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Zouhaier Mehrez</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> A. Bouloufa</h4><p>Algeria</p></div>
+                            <div class="cm-member" tabindex="0"><h4> A. M. Al-Kelsh</h4><p>Libya</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Abderrafik Nemamcha </h4><p>Algeria</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Akrem Krichene</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Chaker Bouzidi</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Fadhel El Kamel</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Ferid Mezdari</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Hassen Dahman</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Juan Carles Bruno</h4><p>Spain</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Kamel Khirouni</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Mabrouk Zemzmi</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Marco Noro</h4><p>Italy</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Mohamed A. Lemine</h4><p>KSA</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Mohammed El Hadi Attia </h4><p>Algeria</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Mourad Nouiri</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Muslum Arici</h4><p>Turkey</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Nabil Ben Mansour</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Nejib Ihzez</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Noureddine Bouguila</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Sahbi Alaya</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Salwa Bouadila</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Sami Guiza</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Slah Mansouri</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Zouhaier Ben Ayadi</h4><p>Tunisia</p></div>
+                            <div class="cm-member" tabindex="0"><h4> Zouhaier Mehrez</h4><p>Tunisia</p></div>
                         </div>
                     </div>
                 </details>
