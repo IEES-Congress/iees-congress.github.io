@@ -337,6 +337,13 @@
         .cm-panel, .cm-committee { transition: box-shadow .35s ease, border-color .35s ease, transform .35s ease; }
         .cm-panel:hover, .cm-committee:hover { transform: translateY(-2px); border-color: #BFE0D2; box-shadow: 0 10px 26px rgba(6, 75, 61, .08); }
         @media (prefers-reduced-motion: reduce) { .cm-panel, .cm-committee { transition: none; } .cm-panel:hover, .cm-committee:hover { transform: none; } }
+
+        /* Members: no separating lines, country under the name */
+        .cm-members-list .cm-member, .cm-members-list .cm-member:hover { display: block; border: 0; }
+        .cm-members-list .cm-member p { display: block; margin-top: 2px; }
+        /* All Explore buttons: green gradient */
+        .cm-accordion summary, .cm-accordion summary:hover { background: linear-gradient(110deg, var(--green-900), var(--green-700)); color: #fff; border-top: 0; }
+        .cm-accordion summary:hover { filter: brightness(1.08); }
     </style>
 </head>
 <body id="top">
