@@ -274,6 +274,40 @@
         @media (prefers-reduced-motion: reduce) {
             .cm-card, .cm-index a, .cm-member, .cm-accordion summary { transition: none; }
         }
+
+        /* ---------- Simple cards ---------- */
+        .cm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+        .cm-card, .cm-card.is-lead, .cm-committee .cm-card { display: block; padding: 18px 20px; background: #fff; border: 1px solid #E3E8E6; border-radius: 10px; box-shadow: none; }
+        .cm-card:hover, .cm-card.is-lead:hover { border-color: #047857; box-shadow: none; }
+        .cm-avatar { display: none; }
+        .cm-role { display: block; margin: 0 0 6px; padding: 0; background: none; color: #6B7773; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .cm-info h3 { font-size: 1.02rem; color: #17211E; }
+        .cm-info p.cm-position { color: #6B7773; font-weight: 500; }
+        .cm-members-list { display: block; columns: 3 230px; column-gap: 40px; }
+        .cm-member, .cm-member:hover { break-inside: avoid; display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border: 0; border-bottom: 1px solid #E8ECEA; border-radius: 0; background: none; }
+        .cm-member::before { display: none; }
+        .cm-member h4 { color: #17211E; font-weight: 600; }
+        .cm-panel, .cm-committee { box-shadow: none; border-radius: 10px; }
+        .cm-accordion summary { background: #fff; color: #17211E; border-top: 1px solid #E3E8E6; }
+        .cm-accordion summary:hover { filter: none; color: #047857; }
+        .cm-count { background: none; border: 1px solid #E3E8E6; color: #6B7773; }
+        .cm-badge { display: none; }
+        .cm-committee-head { display: block; background: #fff; }
+
+        /* Light green cards, orange Chair and Co-Chair words */
+        .cm-card, .cm-card.is-lead, .cm-committee .cm-card { background: #F2F9F6; border-color: #D5EBE2; }
+        .cm-card.is-chair .cm-role { color: #B5651D; font-size: .8rem; font-weight: 800; }
+        .cm-accordion summary { background: #F2F9F6; border-color: #D5EBE2; color: #064B3D; }
+        .cm-member, .cm-member:hover { border-bottom-color: #CBE6DA; padding-left: 8px; padding-right: 8px; }
+        .cm-member:hover { background: #F2F9F6; }
+        .cm-member p { color: #047857; }
+        .cm-count { background: #F2F9F6; border-color: #D5EBE2; color: #047857; }
+        .cm-member, .cm-member:hover { border-bottom: 0; }
+
+        /* Very soft card effect */
+        .cm-card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+        .cm-card:hover, .cm-card.is-lead:hover, .cm-committee .cm-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(6, 75, 61, .08); }
+        @media (prefers-reduced-motion: reduce) { .cm-card { transition: none; } .cm-card:hover, .cm-card.is-lead:hover { transform: none; } }
     </style>
 </head>
 <body id="top">
@@ -428,10 +462,10 @@
                 </div>
             </div>
             <div class="cm-grid">
-                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">MR</div><div class="cm-info"><span class="cm-role">Honorary Chair</span><h3>Prof. Mehrez Romdhane</h3></div></article>
-                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">LE</div><div class="cm-info"><span class="cm-role">Chair</span><h3>Prof. Lassaad El Mir</h3></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">NH</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Noureddine Hamdi </h3></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">AF</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Ali Fellah</h3></div></article>
+                <article class="cm-card is-chair is-lead"><div class="cm-avatar" aria-hidden="true">MR</div><div class="cm-info"><span class="cm-role">Honorary Chair</span><h3>Prof. Mehrez Romdhane</h3></div></article>
+                <article class="cm-card is-chair is-lead"><div class="cm-avatar" aria-hidden="true">LE</div><div class="cm-info"><span class="cm-role">Chair</span><h3>Prof. Lassaad El Mir</h3></div></article>
+                <article class="cm-card is-chair"><div class="cm-avatar" aria-hidden="true">AF</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Ali Fellah</h3></div></article>
+                <article class="cm-card is-chair"><div class="cm-avatar" aria-hidden="true">NH</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Prof. Noureddine Hamdi </h3></div></article>
             </div>
         </div>
     </section>
@@ -449,9 +483,9 @@
                 </div>
             </div>
             <div class="cm-grid">
-                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">NH</div><div class="cm-info"><span class="cm-role">Chair</span><h3>Dr. Mohamed Shili Bouhdima </h3></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">MB</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Dr. Mohamed Shili Bouhdima</h3></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">YB</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Dr. Yasmina Boukhchana</h3></div></article>
+                <article class="cm-card is-chair is-lead"><div class="cm-avatar" aria-hidden="true">NH</div><div class="cm-info"><span class="cm-role">Chair</span><h3>Dr. Mohamed Shili Bouhdima </h3></div></article>
+                <article class="cm-card is-chair"><div class="cm-avatar" aria-hidden="true">MB</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Dr. Mohamed Shili Bouhdima</h3></div></article>
+                <article class="cm-card is-chair"><div class="cm-avatar" aria-hidden="true">YB</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3>Dr. Yasmina Boukhchana</h3></div></article>
             </div>
 
             <div class="cm-panel">
@@ -462,23 +496,23 @@
                     </div>
                     <span class="cm-count">13 members</span>
                 </div>
-                <details class="cm-accordion">
+                <details class="cm-accordion" open>
                     <summary>Explore Organizing Committee Members</summary>
                     <div class="cm-accordion-content">
                         <div class="cm-members-list">
-                            <div class="cm-member"><h4> Ferid Ben Nasr</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Mohieddine Ben Salah</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Nafti Mohamed Bessadok</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Baha Chamam</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Mokhtar Chnib</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Mohsen Erouel</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Faouzi Ghribi</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Mouna Hamed</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Souha Harabi</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Sana Jmai</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Malek Madani</h4><p>Tunisia</p></div>
                             <div class="cm-member"><h4> Abdelmajid Saoud</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Baha Chamam</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Faouzi Ghribi</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Ferid Ben Nasr</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Malek Madani</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Mohieddine Ben Salah</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Mohsen Erouel</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Mokhtar Chnib</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Mouna Hamed</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Nafti Mohamed Bessadok</h4><p>Tunisia</p></div>
                             <div class="cm-member"><h4> Salwa Yahia</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Sana Jmai</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Souha Harabi</h4><p>Tunisia</p></div>
                         </div>
                     </div>
                 </details>
@@ -499,9 +533,9 @@
                 </div>
             </div>
             <div class="cm-grid">
-                <article class="cm-card is-lead"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Chair</span><h3 class="cm-tba">To be announced</h3></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3 class="cm-tba">To be announced</h3></div></article>
-                <article class="cm-card"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3 class="cm-tba">To be announced</h3></div></article>
+                <article class="cm-card is-chair is-lead"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Chair</span><h3 class="cm-tba">To be announced</h3></div></article>
+                <article class="cm-card is-chair"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3 class="cm-tba">To be announced</h3></div></article>
+                <article class="cm-card is-chair"><div class="cm-avatar" aria-hidden="true">—</div><div class="cm-info"><span class="cm-role">Co-Chair</span><h3 class="cm-tba">To be announced</h3></div></article>
             </div>
 
             <div class="cm-panel">
@@ -512,35 +546,35 @@
                     </div>
                     <span class="cm-count">25 members</span>
                 </div>
-                <details class="cm-accordion">
+                <details class="cm-accordion" open>
                     <summary>Explore Scientific Committee Members</summary>
                     <div class="cm-accordion-content">
                         <div class="cm-members-list">
-                            <div class="cm-member"><h4> Sahbi Alaya</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> A. M. Al-Kelsh</h4><p>Libya</p></div>
-                            <div class="cm-member"><h4> Muslum Arici</h4><p>Turkey</p></div>
-                            <div class="cm-member"><h4> Mohammed El Hadi Attia </h4><p>Algeria</p></div>
-                            <div class="cm-member"><h4> Zouhaier Ben Ayadi</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Nabil Ben Mansour</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Salwa Bouadila</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Noureddine Bouguila</h4><p>Tunisia</p></div>
                             <div class="cm-member"><h4> A. Bouloufa</h4><p>Algeria</p></div>
-                            <div class="cm-member"><h4> Chaker Bouzidi</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Juan Carles Bruno</h4><p>Spain</p></div>
-                            <div class="cm-member"><h4> Hassen Dahman</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Fadhel El Kamel</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Sami Guiza</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Nejib Ihzez</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Kamel Khirouni</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Akrem Krichene</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Mohamed A. Lemine</h4><p>KSA</p></div>
-                            <div class="cm-member"><h4> Slah Mansouri</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Zouhaier Mehrez</h4><p>Tunisia</p></div>
-                            <div class="cm-member"><h4> Ferid Mezdari</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> A. M. Al-Kelsh</h4><p>Libya</p></div>
                             <div class="cm-member"><h4> Abderrafik Nemamcha </h4><p>Algeria</p></div>
-                            <div class="cm-member"><h4> Marco Noro</h4><p>Italy</p></div>
-                            <div class="cm-member"><h4> Mourad Nouiri</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Akrem Krichene</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Chaker Bouzidi</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Fadhel El Kamel</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Ferid Mezdari</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Hassen Dahman</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Juan Carles Bruno</h4><p>Spain</p></div>
+                            <div class="cm-member"><h4> Kamel Khirouni</h4><p>Tunisia</p></div>
                             <div class="cm-member"><h4> Mabrouk Zemzmi</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Marco Noro</h4><p>Italy</p></div>
+                            <div class="cm-member"><h4> Mohamed A. Lemine</h4><p>KSA</p></div>
+                            <div class="cm-member"><h4> Mohammed El Hadi Attia </h4><p>Algeria</p></div>
+                            <div class="cm-member"><h4> Mourad Nouiri</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Muslum Arici</h4><p>Turkey</p></div>
+                            <div class="cm-member"><h4> Nabil Ben Mansour</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Nejib Ihzez</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Noureddine Bouguila</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Sahbi Alaya</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Salwa Bouadila</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Sami Guiza</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Slah Mansouri</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Zouhaier Ben Ayadi</h4><p>Tunisia</p></div>
+                            <div class="cm-member"><h4> Zouhaier Mehrez</h4><p>Tunisia</p></div>
                         </div>
                     </div>
                 </details>
