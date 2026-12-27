@@ -221,14 +221,11 @@
             .fe-copy, .fe-print { transition: none; }
         }
 
-        /* Printing: only the payment order form */
-        @media print {
-            body * { visibility: hidden !important; }
-            #tn-order-form, #tn-order-form * { visibility: visible !important; }
-            #tn-order-form { position: absolute; left: 0; top: 0; width: 100%; border: 0; box-shadow: none; }
-            #tn-order-form summary, .fe-print { display: none !important; }
-            .fe-field input, .fe-field select, .fe-field textarea { border: 1px solid #777; }
-        }
+        /* No side lines on cards; table headers in the chosen green */
+        .fe-box::before { display: none; }
+        .fe-box { padding-left: 24px; }
+        .fe-ref { border-left-width: 1px; }
+        .fe-table thead th, .fe-table thead th:first-child { background: #087F68; }
     </style>
 </head>
 <body id="top">
@@ -500,29 +497,6 @@
                     <p>Cash may be accepted only in very special and limited cases, with prior approval from the organizing committee.</p>
                 </article>
             </div>
-
-            <!-- Payment order form for Tunisian institutions -->
-            <details class="fe-accordion" id="tn-order-form">
-                <summary><span>Payment order form<small>For Tunisian participants who need a Bon de commande</small></span></summary>
-                <div class="fe-form">
-                    <p>Fill in and print this form to give to your institution’s administration. It is a printable template, not an invoice and not an automatic order. Your institution issues its own Bon de commande using the beneficiary details above. Registration is confirmed once the payment or the approved administrative commitment has been verified.</p>
-                    <div class="fe-form-grid">
-                        <div class="fe-field"><label for="of-name">Participant’s full name</label><input id="of-name" type="text" placeholder="Full name"></div>
-                        <div class="fe-field"><label for="of-email">Email address</label><input id="of-email" type="email" placeholder="Email address"></div>
-                        <div class="fe-field"><label for="of-inst">Institution / University</label><input id="of-inst" type="text" placeholder="Institution name"></div>
-                        <div class="fe-field"><label for="of-cat">Participant category</label>
-                            <select id="of-cat"><option value="">Select category</option><option>Local academic</option><option>Local industrial</option></select></div>
-                        <div class="fe-field"><label for="of-pack">Package</label>
-                            <select id="of-pack"><option value="">Select package</option><option>With accommodation – 3 nights</option><option>With accommodation – 2 nights</option><option>Without accommodation</option></select></div>
-                        <div class="fe-field"><label for="of-amount">Amount (TND)</label><input id="of-amount" type="text" placeholder="Amount in TND"></div>
-                        <div class="fe-field"><label for="of-addr">Institution’s billing address</label><input id="of-addr" type="text" placeholder="Institution address"></div>
-                        <div class="fe-field"><label for="of-ref">Registration reference</label><input id="of-ref" type="text" placeholder="Registration number, if available"></div>
-                        <div class="fe-field full"><label for="of-notes">Additional information</label><textarea id="of-notes" placeholder="Additional administrative information"></textarea></div>
-                    </div>
-                    <p class="fe-form-note"><strong>Beneficiary:</strong> Association Tunisienne des Sciences et de la Recherche · Tax ID 1295057K · CCP 17706000000202361582 · IBAN TN59 17706000000202361582</p>
-                    <button type="button" class="fe-print" onclick="window.print()">Print payment order form</button>
-                </div>
-            </details>
 
         </div>
     </section>
