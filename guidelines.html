@@ -164,6 +164,19 @@
             .gd-template, .gd-btn, .gd-link span { transition: none; }
             .gd-template:hover { transform: none; }
         }
+
+        /* Cards without side lines, dates as a timeline */
+        .gd-card::before { display: none; }
+        .gd-card { padding-left: 32px; }
+        .gd-timeline { margin: 0; padding: 0; list-style: none; }
+        .gd-timeline li { position: relative; display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 16px; align-items: center; padding-bottom: 18px; }
+        .gd-timeline li:not(:last-child)::after { content: ""; position: absolute; left: 28px; top: 60px; bottom: 2px; width: 2px; background: var(--line); }
+        .gd-timeline li:last-child { padding-bottom: 0; }
+        .gd-timeline time { display: grid; place-content: center; width: 58px; height: 58px; border-radius: 14px; background: var(--green-pale); color: var(--green-700); text-align: center; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; }
+        .gd-timeline time b { display: block; font-family: "Manrope", sans-serif; font-size: 1.3rem; letter-spacing: 0; }
+        .gd-timeline strong { display: block; color: var(--green-900); font-size: 1rem; }
+        .gd-timeline span { display: block; margin-top: 2px; color: var(--muted); font-size: .9rem; font-weight: 600; }
+        .gd-timeline .is-event time { background: var(--green-700); color: #fff; }
     </style>
 </head>
 <body id="top">
@@ -275,13 +288,13 @@
 
                 <aside class="gd-card is-orange">
                     <h3>Important dates</h3>
-                    <div class="gd-dates">
-                        <div class="gd-date"><strong>01 January 2027</strong><span>Acceptance notification</span></div>
-                        <div class="gd-date"><strong>01 February 2027</strong><span>Full paper submission</span></div>
-                        <div class="gd-date"><strong>01 March 2027</strong><span>Registration deadline</span></div>
-                        <div class="gd-date"><strong>15 March 2027</strong><span>Abstract submission deadline</span></div>
-                        <div class="gd-date"><strong>01–03 June 2027</strong><span>IEES 2027 congress, Monastir</span></div>
-                    </div>
+                    <ol class="gd-timeline">
+                        <li><time datetime="2027-03-15" aria-hidden="true"><b>15</b>Mar</time><div><strong>Abstract submission</strong><span>15 March 2027</span></div></li>
+                        <li><time datetime="2027-03-31" aria-hidden="true"><b>31</b>Mar</time><div><strong>Acceptance notification</strong><span>31 March 2027</span></div></li>
+                        <li><time datetime="2027-04-30" aria-hidden="true"><b>30</b>Apr</time><div><strong>Full paper submission</strong><span>30 April 2027</span></div></li>
+                        <li><time datetime="2027-05-15" aria-hidden="true"><b>15</b>May</time><div><strong>Registration deadline</strong><span>15 May 2027</span></div></li>
+                        <li class="is-event"><time datetime="2027-06-01" aria-hidden="true"><b>01</b>Jun</time><div><strong>IEES 2027 congress</strong><span>01–03 June 2027 · Monastir</span></div></li>
+                    </ol>
                     </aside>
 
             </div>
@@ -338,14 +351,6 @@
                     <a href="./IEES_Poster_template.pptx" class="gd-btn" download>Download template <span aria-hidden="true">↓</span></a>
                 </article>
 
-            </div>
-
-            <div class="gd-help">
-                <div>
-                    <h3>Any question about submission?</h3>
-                    <p>Write to the organizing team and we will get back to you.</p>
-                </div>
-                <a class="gd-mail" href="mailto:contact@iees-congress.org">contact@iees-congress.org</a>
             </div>
 
         </div>
