@@ -124,6 +124,16 @@
 .hp-wide .hp-photo{flex-basis:30%;min-height:190px}
 @media(max-width:800px){.hp-grid{max-width:340px}}
 </style>
+<style>
+/* IEES Series: text left, whole photo right */
+#iees-series{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center;min-height:0;padding:56px max(20px,calc((100% - 1280px)/2));overflow:hidden;background:#F3F9F6}
+#iees-series::before,#iees-series::after,#iees-series .series-photo::before,#iees-series .series-photo::after{display:none}
+#iees-series .series-layout{grid-row:1;grid-column:1;display:block;width:100%;max-width:none;margin:0;padding:0}
+#iees-series .series-content{width:auto;max-width:none;margin:0;padding:0}
+#iees-series .series-photo{grid-row:1;grid-column:2;position:static;width:100%;height:auto;opacity:1;-webkit-mask-image:none;mask-image:none}
+#iees-series .series-photo img{position:static;display:block;width:100%;height:auto;object-fit:contain;opacity:1;filter:none;-webkit-mask-image:none;mask-image:none;border-radius:16px;box-shadow:0 18px 44px rgba(6,75,61,.18)}
+@media(max-width:900px){#iees-series{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:40px;padding-bottom:40px}#iees-series .series-photo{grid-row:2;grid-column:1}}
+</style>
 </head>
 <body id="top">
 
