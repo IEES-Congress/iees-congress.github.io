@@ -154,6 +154,16 @@
 .information-section .rg-table thead th{background:#087F68}
 .updates-preview-section{background:#fff}
 </style>
+<style>
+/* Speaker "View profile" shown as a button */
+.home-speaker-card .home-speaker-link{align-self:flex-start;width:auto;margin-top:auto;padding:9px 16px;border:0;border-radius:99px;background:#064B3D;color:#fff;font-size:.82rem}
+.home-speaker-card .home-speaker-link span{color:#fff}
+.home-speaker-card:hover .home-speaker-link{background:#087F68;color:#fff}
+/* Sponsorship box: same green as "Explore registration" */
+.sponsor-box{background:#087F68}
+.sponsor-box h3,.sponsor-box p:not(.section-kicker),.sponsor-box .section-kicker{color:#fff}
+.sponsor-box .sponsor-button{background:#fff;color:#064B3D}
+</style>
 </head>
 <body id="top">
 
@@ -839,4 +849,39 @@
         </div>
 
         <div class="footer-right">
-            <div class="footer-socials" aria-label="Social
+            <div class="footer-socials" aria-label="Social media">
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+                <a href="#" aria-label="X">X</a>
+                <a href="#" aria-label="YouTube">▶</a>
+            </div>
+            <p class="footer-copy">© IEES. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* Sponsor slider and "See all sponsors" button */
+(function () {
+    var slider = document.querySelector('.logo-slider');
+    var track = document.querySelector('.logo-track');
+    var button = document.querySelector('.see-all');
+    if (!slider || !track || !button) return;
+
+    /* A second set of logos makes the sliding loop seamless */
+    Array.prototype.slice.call(track.children).forEach(function (item) {
+        var copy = item.cloneNode(true);
+        copy.classList.add('is-copy');
+        copy.setAttribute('aria-hidden', 'true');
+        track.appendChild(copy);
+    });
+
+    button.addEventListener('click', function () {
+        var open = slider.classList.toggle('show-all');
+        button.setAttribute('aria-expanded', open);
+        button.textContent = open ? 'Show less' : 'See all sponsors';
+    });
+})();
+</script>
+</body>
+</html>
