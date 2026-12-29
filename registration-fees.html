@@ -227,6 +227,21 @@
         .fe-ref { border-left-width: 1px; }
         .fe-table thead th, .fe-table thead th:first-child { background: #087F68; }
     </style>
+<style>
+/* Desktop: side cards run from the first table's green header to the bottom of the last table */
+@media (min-width: 1021px) {
+    #fees .fe-layout { align-items: stretch; }
+    #fees .fe-tables > .fe-sub:first-child { line-height: 24px; }
+    #fees .fe-side { display: flex; flex-direction: column; gap: 20px; margin-top: 34px; }
+    #fees .fe-side > :last-child { flex: 1; }
+    #fees .fe-side .fe-box { padding-top: 18px; padding-bottom: 18px; }
+    #fees .fe-side .fe-checks { gap: 7px; }
+    /* narrower screens: let the last table grow if the cards are taller */
+    #fees .fe-tables { display: flex; flex-direction: column; }
+    #fees .fe-tables > .fe-table-wrap:last-child { flex: 1 0 auto; display: flex; flex-direction: column; }
+    #fees .fe-tables > .fe-table-wrap:last-child > table { flex: 1; }
+}
+</style>
 </head>
 <body id="top">
 
