@@ -1,128 +1,73 @@
+/* IEES 2027: hero photo slider + section effects (desktop and mobile) */
+(function () {
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* =========================================================
-   IEES 2027 — TWO-SLIDE HORIZONTAL HERO CAROUSEL
-   ECOMAT-inspired smooth horizontal transition
-========================================================= */
+  /* 1. Two-photo hero slider */
+  var hero = document.querySelector('.hero-section');
+  var overlay = hero && hero.querySelector('.hero-overlay');
+  if (overlay) {
+    var photos = ['hero-background.jpg.png', 'iees-2027-hero-background.webp.jpg'];
+    var view = document.createElement('div');
+    var track = document.createElement('div');
+    var dots = document.createElement('div');
+    view.style.cssText = 'position:absolute;inset:0;z-index:-1;overflow:hidden';
+    track.style.cssText = 'display:flex;width:200%;height:100%;transition:transform ' + (calm ? '0s' : '1.1s ease');
+    dots.style.cssText = 'position:absolute;z-index:5;left:0;right:0;bottom:12px;display:flex;justify-content:center';
+    var current = 0, buttons = [];
 
-/* Carousel viewport */
-.hero-carousel {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-}
-
-/* Horizontal sliding track */
-.hero-track {
-    display: flex;
-    width: 200%;
-    transform: translateX(0);
-    transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1);
-    will-change: transform;
-}
-
-/* Each slide occupies exactly one viewport */
-.hero-track .hero-slide {
-    flex: 0 0 50%;
-    width: 50%;
-    min-width: 0;
-}
-
-/* Keep the original slide background */
-.hero-slide-1::before {
-    background-image: url("./hero-background.jpg.png");
-}
-
-/* Second slide background */
-.hero-slide-2::before {
-    background-image: url("./iees-2027-hero-background.webp.jpg");
-}
-
-/* Keep the same background positioning and animation */
-.hero-slide::before {
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-}
-
-/* Second slide keeps the same visual overlay */
-.hero-slide-2 .hero-overlay {
-    background: linear-gradient(
-        112deg,
-        rgba(3, 57, 45, 0.83) 0%,
-        rgba(5, 78, 62, 0.72) 52%,
-        rgba(3, 57, 45, 0.77) 100%
-    );
-}
-
-/* =========================================================
-   CAROUSEL NAVIGATION INDICATORS
-========================================================= */
-
-.hero-carousel-indicators {
-    position: absolute;
-    z-index: 10;
-    right: 0;
-    bottom: 68px;
-    left: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-}
-
-.hero-indicator {
-    display: block;
-    width: 34px;
-    height: 4px;
-    padding: 0;
-    border: 0;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.55);
-    cursor: pointer;
-    transition:
-        width 0.35s ease,
-        background-color 0.35s ease,
-        opacity 0.35s ease;
-}
-
-.hero-indicator.active {
-    width: 48px;
-    background: #1CB08F;
-}
-
-.hero-indicator:hover {
-    background: #FFFFFF;
-}
-
-.hero-indicator.active:hover {
-    background: #1CB08F;
-}
-
-.hero-indicator:focus-visible {
-    outline: 2px solid #FFFFFF;
-    outline-offset: 5px;
-}
-
-/* Mobile adjustments */
-@media (max-width: 600px) {
-    .hero-carousel-indicators {
-        bottom: 66px;
-        gap: 8px;
+    function show(n) {
+      current = n;
+      track.style.transform = 'translateX(' + (-50 * n) + '%)';
+      buttons.forEach(function (b, i) {
+        b.firstChild.style.background = i === n ? '#1CB08F' : 'rgba(255,255,255,.55)';
+        b.setAttribute('aria-pressed', i === n);
+      });
     }
 
-    .hero-indicator {
-        width: 27px;
-        height: 3px;
-    }
+    photos.forEach(function (src, i) {
+      var slide = document.createElement('div');
+      slide.style.cssText = 'width:50%;height:100%;background:url("./' + src + '") center/cover no-repeat';
+      track.appendChild(slide);
 
-    .hero-indicator.active {
-        width: 40px;
-    }
-}
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Show photo ' + (i + 1));
+      dot.style.cssText = 'padding:12px 5px;border:0;background:none;cursor:pointer';
+      dot.innerHTML = '<span style="display:block;width:34px;height:4px;border-radius:4px"></span>';
+      dot.onclick = function () { show(i); };
+      dots.appendChild(dot);
+      buttons.push(dot);
+    });
 
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-    .hero-track {
-        transition: none;
-    }
-}
+    view.appendChild(track);
+    hero.insertBefore(view, overlay);
+    hero.appendChild(dots);
+    show(0);
+    if (!calm) setInterval(function () { show((current + 1) % photos.length); }, 6000);
+  }
+
+  /* 2. Section effects: each element animates when it reaches the screen */
+  if (calm || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+
+  var PARTS = 'h2,h3,p,li,img,table,form,article';
+  var items = Array.prototype.filter.call(document.querySelectorAll('section ' + PARTS.split(',').join(',section ')), function (el) {
+    return !el.closest('.hero-section, .logo-track') && !el.parentElement.closest(PARTS);
+  });
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
+      var el = e.target;
+      observer.unobserve(el);
+      el.style.opacity = '';
+      el.animate(
+        [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 700, delay: Math.min(i * 90, 450), easing: 'ease-out', fill: 'backwards' }
+      );
+    });
+  });
+
+  items.forEach(function (el) {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+})();
