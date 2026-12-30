@@ -840,4 +840,48 @@
     <div class="container footer-compact">
         <div class="footer-left">
             <a href="index.html" class="footer-brand-row" aria-label="IEES 2027 home">
- 
+                <img src="./IEES%20LOGO.png" alt="IEES logo">
+                <span>International Congress on<br>Energetic and Environmental Systems</span>
+            </a>
+            <p class="footer-about">A global forum for clean energy, sustainable technologies and engineering innovation.</p>
+            <p class="footer-action">Stay updated: <a href="contact.html#newsletter">Subscribe to our newsletter.</a></p>
+            <p class="footer-action">Need help? <a href="contact.html">Contact us.</a></p>
+        </div>
+
+        <div class="footer-right">
+            <div class="footer-socials" aria-label="Social media">
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+                <a href="#" aria-label="X">X</a>
+                <a href="#" aria-label="YouTube">▶</a>
+            </div>
+            <p class="footer-copy">© IEES. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* Sponsor slider and "See all sponsors" button */
+(function () {
+    var slider = document.querySelector('.logo-slider');
+    var track = document.querySelector('.logo-track');
+    var button = document.querySelector('.see-all');
+    if (!slider || !track || !button) return;
+
+    /* A second set of logos makes the sliding loop seamless */
+    Array.prototype.slice.call(track.children).forEach(function (item) {
+        var copy = item.cloneNode(true);
+        copy.classList.add('is-copy');
+        copy.setAttribute('aria-hidden', 'true');
+        track.appendChild(copy);
+    });
+
+    button.addEventListener('click', function () {
+        var open = slider.classList.toggle('show-all');
+        button.setAttribute('aria-expanded', open);
+        button.textContent = open ? 'Show less' : 'See all sponsors';
+    });
+})();
+</script>    
+</body>
+</html>
